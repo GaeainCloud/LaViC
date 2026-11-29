@@ -1,0 +1,12 @@
+#ifndef CRASHSERVICE_GLOBAL_H
+#define CRASHSERVICE_GLOBAL_H
+
+#include <QtCore/qglobal.h>
+
+#if defined(CRASHSERVICE_LIBRARY)
+#  define CRASHSERVICE_EXPORT Q_DECL_EXPORT
+#else
+#  define CRASHSERVICE_EXPORT Q_DECL_IMPORT
+#endif
+
+#endif // CRASHSERVICE_GLOBAL_H

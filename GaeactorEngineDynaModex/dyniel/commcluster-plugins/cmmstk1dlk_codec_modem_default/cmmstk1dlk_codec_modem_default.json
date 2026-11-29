@@ -1,0 +1,97 @@
+{
+    "pluginName" : "cmmstk1dlk_codec_modem_default",
+    "pluginNote" : "CodecModemDefault",
+    "pluginNoteI18n" : "默认编码调制解调",
+    "pluginDescription": {
+        "introduction": "默认编码调制解调模块是一个通用型通信处理插件，用于实现数据流的编码、调制与解调功能。其核心设计目标是为用户提供标准化的通信协议适配能力，支持快速集成到无线通信系统或数字信号处理链路中。",
+        "coreFunctions": [
+            "标准编码调制",
+            "前向纠错编码（FEC）",
+            "自适应码率控制",
+            "多协议兼容"
+        ],
+        "functions": [
+            "信息比特配置",
+            "调制解调参数化",
+            "实时信道仿真",
+            "数据完整性保障"
+        ],
+        "applicationScenarios": [
+            "无线通信系统",
+            "卫星数传链路",
+            "物联网设备",
+            "软件定义无线电（SDR）"
+        ],
+        "application": [
+            "5G小基站上行链路",
+            "深空通信",
+            "工业物联网网关"
+        ],
+        "parameters": [
+            {
+                "name": "调制方式",
+                "value": "QPSK, 16-QAM, 64-QAM（默认QPSK）"
+            },
+            {
+                "name": "编码码率",
+                "value": "1/2,3/4,5/6(可动态切换)"
+            },
+            {
+                "name": "最大信息比特数（K）",
+                "value": "2048(默认值),可扩展至8192"
+            },
+            {
+                "name": "符号速率",
+                "value": "1Msps∼100Msps"
+            },
+            {
+                "name": "接口协议",
+                "value": "UDP, TCP, SPI"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "信息比特数（K）超出范围导致编码失败？",
+                "solution": "检查 K 是否在有效范围内（1-8192），或升级硬件支持更大帧长。"
+            },
+            {
+                "question": "解调误码率过高？",
+                "solution": "启用信道估计与均衡功能，或切换至高纠错能力的编码码率（如1/2）。"
+            },
+            {
+                "question": "插件无法适配自定义协议？",
+                "solution": "在配置文件中扩展 symbolMapping 或 preamblePattern 字段覆盖默认逻辑。"
+            },
+            {
+                "question": "实时性不满足需求？",
+                "solution": "减少信息比特数 K 或关闭复杂调制模式（如64-QAM）。"
+            }
+        ]
+    },
+    "pluginSignature" : "cmmstk1dlk_68Xz64ZDmaFXOjxzlQNs",
+    "pluginDefaultSettings" : {
+    },
+    "pluginVariables" : [
+        {
+            "varKeyword" : "K",
+            "varType" : "Integer",
+            "varUnit" : "",
+            "varLimits" : "",
+            "varNameEn" : "InfoBits",
+            "varNoteEn" : "number of information bits",
+            "varNameI18n" : "#",
+            "varNoteI18n" : "信息比特数量",
+            "varDefault" : 2048
+        }
+    ]
+}

@@ -1,0 +1,55 @@
+{
+    "pluginName" : "gaingraph_foo",
+    "pluginNote" : "Foo",
+    "pluginNoteI18n" : "缺省",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "gaingraph_q3XIDGbXxsSVp69YdERv",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 255,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "Pt",
+            "varType" : "Double",
+            "varUnit" : "kW",
+            "varLimits" : "f>=0.01",
+            "varNameEn" : "Indir. Trans. Power(kW)",
+            "varNoteEn" : "Indir. Trans. Power(kW)",
+            "varNameI18n" : "全向发射功率(kW)",
+            "varNoteI18n" : "全向发射功率(kW)",
+            "varDefault" : 1.0
+        }
+    ]
+}

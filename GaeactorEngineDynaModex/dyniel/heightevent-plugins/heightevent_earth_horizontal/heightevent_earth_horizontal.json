@@ -1,0 +1,44 @@
+{
+    "pluginName" : "heightevent_earth_horizontal",
+    "pluginNote" : "Earth.Horizon",
+    "pluginNoteI18n" : "地球地平线高度事件模型",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "heightevent_FtTLGwNiY5wsVJI6nFtR",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 0,
+    "pluginVariables" : [
+    ]
+}

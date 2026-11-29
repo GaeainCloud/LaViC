@@ -1,0 +1,82 @@
+{
+    "pluginName" : "cmmstk3tsf_flux_ctrl_default",
+    "pluginNote" : "FluxControlDefault",
+    "pluginNoteI18n" : "默认流量控制",
+    "pluginDescription": {
+        "introduction": "默认流量控制模块是一个网络流量管理插件，用于实现数据流的动态调控与资源分配。其核心功能包括带宽限制、优先级调度、拥塞避免等，旨在优化网络资源的利用率并保障关键业务的服务质量（QoS）。",
+        "coreFunctions": [
+            "带宽限制",
+            "流量优先级调度",
+            "拥塞避免机制",
+            "流量整形"
+        ],
+        "functions": [
+            "多协议支持",
+            "动态策略调整",
+            "流量监控与统计"
+        ],
+        "applicationScenarios": [
+            "企业网络QoS管理",
+            "云计算资源分配",
+            "物联网边缘计算",
+            "CDN流量调度"
+        ],
+        "application": [
+            "5G核心网切片管理",
+            "工业物联网网关"
+        ],
+        "parameters": [
+            {
+                "name": "带宽控制精度",
+                "value": "±1%(10 Mbps∼10Gbps)"
+            },
+            {
+                "name": "优先级等级",
+                "value": "8级（0-7，7为最高）"
+            },
+            {
+                "name": "最大策略数",
+                "value": "512条"
+            },
+            {
+                "name": "流量整形延迟",
+                "value": "<5ms(典型值)"
+            },
+            {
+                "name": "兼容接口类型",
+                "value": "以太网、Wi-Fi、虚拟接口（VLAN/VXLAN）"
+            },
+            {
+                "name": "日志输出",
+                "value": "CSV、Syslog"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "带宽限制策略未生效？",
+                "solution": "检查接口绑定是否正确，或确认流量分类规则（如协议/端口）是否匹配目标数据流。"
+            },
+            {
+                "question": "突发流量导致瞬时丢包？",
+                "solution": "增大令牌桶的突发容量（Burst Size），或启用流量整形功能。"
+            },
+            {
+                "question": "多租户场景下策略冲突？",
+                "solution": "为不同租户分配独立的策略命名空间，或限制每租户的最大策略数。"
+            }
+        ]
+    },
+    "pluginSignature" : "cmmstk3tsf_LFhouoj2QiTYBhG7HXuG",
+    "pluginDefaultSettings" : {
+    }
+}

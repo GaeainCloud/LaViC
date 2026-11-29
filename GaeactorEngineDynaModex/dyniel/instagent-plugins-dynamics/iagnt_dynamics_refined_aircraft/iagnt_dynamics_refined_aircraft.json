@@ -1,0 +1,49 @@
+{
+    "pluginName" : "iagnt_dynamics_refined_aircraft",
+    "pluginNote" : "Refined Aircraft",
+    "pluginNoteI18n" : "精细化飞行器控制",
+    "pluginDescription": {
+        "introduction": "精细化飞行器控制插件，提供了航向高度速度的控制通道，用于控制飞机的航向高度和速度。",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "dynamics_pQYhN8Jqna8gKprp5CII",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {
+            "maxSpeed" : 300.0,
+            "minSpeed" : 10.0,
+            "maxRollRate" : 4.5,
+            "maxPitchRate" : 3.5,
+            "maxYawRate" : 10.5,
+            "maxAccel" : 20.0
+        }
+    }
+}

@@ -1,0 +1,137 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "PurepursuitVehicle",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "PurepursuitVehicle",
+            "dynPluginName": "iagnt_dynamics_purepursuit_vehicle",
+            "dynSettings": {}
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [],
+    "varpool": [],
+    "waypoints": [
+        {
+            "wpsKey": "223497492109557761",
+            "wpsUsage": "rootInit",
+            "wpsKeyword": "RunningWpk",
+            "wpsFrame": 0,
+            "wps": [
+                {
+                    "wpsCore": [
+                        113.28957128835566,
+                        23.388952304233342,
+                        25.0,
+                        0.0,
+                        0.0
+                    ],
+                    "useExt": 0,
+                    "speed": 0.0,
+                    "roll": 0.0,
+                    "pitch": 0.0,
+                    "yaw": 0.0,
+                    "yawEx": 0.0
+                },
+                {
+                    "wpsCore": [
+                        113.28740509459624,
+                        23.38105193549498,
+                        25.0,
+                        0.0,
+                        0.0
+                    ],
+                    "useExt": 0,
+                    "speed": 0.0,
+                    "roll": 0.0,
+                    "pitch": 0.0,
+                    "yaw": 0.0,
+                    "yawEx": 0.0
+                },
+                {
+                    "wpsCore": [
+                        113.28618571400443,
+                        23.37649584205755,
+                        25.0,
+                        0.0,
+                        0.0
+                    ],
+                    "useExt": 0,
+                    "speed": 0.0,
+                    "roll": 0.0,
+                    "pitch": 0.0,
+                    "yaw": 0.0,
+                    "yawEx": 0.0
+                },
+                {
+                    "wpsCore": [
+                        113.28410559417063,
+                        23.376890885261957,
+                        25.0,
+                        0.0,
+                        0.0
+                    ],
+                    "useExt": 0,
+                    "speed": 0.0,
+                    "roll": 0.0,
+                    "pitch": 0.0,
+                    "yaw": 0.0,
+                    "yawEx": 0.0
+                },
+                {
+                    "wpsCore": [
+                        113.28350307670075,
+                        23.377048902214398,
+                        25.0,
+                        0.0,
+                        0.0
+                    ],
+                    "useExt": 0,
+                    "speed": 0.0,
+                    "roll": 0.0,
+                    "pitch": 0.0,
+                    "yaw": 0.0,
+                    "yawEx": 0.0
+                },
+                {
+                    "wpsCore": [
+                        113.28397648328303,
+                        23.37882657994352,
+                        25.0,
+                        0.0,
+                        0.0
+                    ],
+                    "useExt": 0,
+                    "speed": 0.0,
+                    "roll": 0.0,
+                    "pitch": 0.0,
+                    "yaw": 0.0,
+                    "yawEx": 0.0
+                }
+            ],
+            "wpsGenPOIs": [],
+            "wpsPathPlanner": "",
+            "wpsGenFences": [],
+            "wpsGenTimeConsumed": 0,
+            "wpsTalk": []
+        }
+    ]
+}

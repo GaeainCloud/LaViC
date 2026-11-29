@@ -1,0 +1,44 @@
+{
+  "recordSig": "sr_maritime_escort_asw_s03",
+  "tickHz": 1,
+  "decisionArchitecture": "hybrid",
+  "taskGoal": {
+    "decisionLoop": "task_goal",
+    "todoSourceMode": "task_goal_executor",
+    "globalPlanningEnabled": true,
+    "autoCompleteGlobalGoalOnChildSuccess": false
+  },
+  "adaptiveTick": {
+    "enabled": true,
+    "idleTickHz": 0.2,
+    "activeTickHz": 2,
+    "activateOnEventTypes": [
+      "target_detected",
+      "target_updated",
+      "command_rejected",
+      "weapon_launch",
+      "weapon_impact"
+    ],
+    "activateOnKeywords": [
+      "red-sub-",
+      "red-fac-",
+      "red-asm-",
+      "red-torpedo-",
+      "sonar",
+      "gate-"
+    ]
+  },
+  "phases": ["observe", "classify", "coordinate", "command", "review"],
+  "agents": [
+    "maritime-track-fusion",
+    "convoy-operations-commander",
+    "asw-coordinator",
+    "red-maritime-threat-commander",
+    "maritime-engagement-reviewer"
+  ],
+  "workflows": ["default"],
+  "defaults": {
+    "proposalTimeoutMs": 350,
+    "reviewTimeoutMs": 175
+  }
+}

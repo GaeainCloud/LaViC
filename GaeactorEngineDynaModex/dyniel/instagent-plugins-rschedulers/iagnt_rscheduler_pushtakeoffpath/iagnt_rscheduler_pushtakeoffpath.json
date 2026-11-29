@@ -1,0 +1,41 @@
+{
+    "pluginName" : "iagnt_rscheduler_pushtakeoffpath",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "rSchedulerName" : "Foo",
+    "rSchedulerNameI18n" : "缺省",
+    "rSchedulerKey" : "rscheduler_vxfh03yK18Hg5lVx4NLb",
+    "rSchedulerKeyword" : "Foo",
+    "rscType" : 0
+}

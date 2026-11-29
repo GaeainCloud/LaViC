@@ -1,0 +1,273 @@
+#ifndef GENERALMAINPATHFOLLOWER_H
+#define GENERALMAINPATHFOLLOWER_H
+
+#include <iostream>
+#include <armadillo>
+
+class GeneralMainPathFollower
+{
+public:
+    GeneralMainPathFollower();
+
+    /**
+     * 初始化跟随者状态
+     *
+     * @param lon
+     * @param lat
+     * @param hgt
+     * @param ref
+     * @param roll
+     * @param pitch
+     * @param speed
+     * @param acceleration
+     * @param azimuth
+     * @param azimuth_speed
+     *
+     */
+    void init(double lon,
+              double lat,
+              double hgt,
+              int ref,
+              double roll,
+              double pitch,
+              double speed,
+              double acceleration,
+              double azimuth,
+              double azimuth_speed);
+
+    /**
+     * 更新领导者状态，用于牵动跟随者
+     *
+     * @param dt
+     * @param ldr_lon
+     * @param ldr_lat
+     * @param ldr_hgt
+     * @param ldr_ref
+     * @param ldr_roll
+     * @param ldr_pitch
+     * @param ldr_azimuth
+     * @param ldr_speed
+     * @param ldr_acceleration
+     * @param ldr_azimuth_speed
+     * @param formOffsetX
+     * @param formOffsetY
+     * @param formOffsetZ
+     *
+     */
+    void update_leader(double dt,
+                       double ldr_lon,
+                       double ldr_lat,
+                       double ldr_hgt,
+                       int ldr_ref,
+                       double ldr_roll,
+                       double ldr_pitch,
+                       double ldr_azimuth,
+                       double ldr_speed,
+                       double ldr_acceleration,
+                       double ldr_azimuth_speed,
+                       double formOffsetX,
+                       double formOffsetY,
+                       double formOffsetZ);
+
+    /**
+     * 更新状态
+     *
+     * @param dt
+     * @param lon
+     * @param lat
+     * @param hgt
+     * @param ref
+     * @param roll
+     * @param pitch
+     * @param azimuth
+     *
+     */
+    void step(double dt,
+              double &lon,
+              double &lat,
+              double &hgt,
+              int &ref,
+              double &roll,
+              double &pitch,
+              double &azimuth);
+
+    double lon() const;
+    double lat() const;
+    double hgt() const;
+    int ref() const;
+
+    double roll() const;
+    double pitch() const;
+    double azimuth() const;
+
+    double speed() const;
+    double acceleration() const;
+    double azimuth_speed() const;
+
+private:
+
+    class MathUtilities {
+    public:
+        static double Faiv(double r);
+        static double Faixy(double r);
+        static void TA(double th, double v, double &a, double &b, double &c, double &d);
+        static void TAinv(double th, double v, double &a, double &b, double &c, double &d);
+    };
+
+    class Location
+    {
+    public:
+        // 默认构造函数
+        Location() : lon_(0.0), lat_(0.0), alt_(0.0) {}
+        Location(double lon, double lat, double alt)
+            : lon_(lon), lat_(lat), alt_(alt) {}
+
+        void get(double &lon, double &lat, double &alt) const
+        {
+            lon = lon_;
+            lat = lat_;
+            alt = alt_;
+        }
+        void set(double lon, double lat, double alt)
+        {
+            lon_ = lon;
+            lat_ = lat;
+            alt_ = alt;
+        }
+
+        void toPosition(const Location &refLoc, arma::vec3 &pos) const
+        {
+            Tools::lonlat2xy(lon_, lat_, refLoc.lon_, refLoc.lat_, pos(0), pos(1));
+            pos(2) = alt_;
+        }
+
+        void fromPosition(const Location &refLoc, const arma::vec3 &pos)
+        {
+            Tools::xy2lonlat(pos(0), pos(1), refLoc.lon_, refLoc.lat_, lon_, lat_);
+            alt_ = pos(2);
+        }
+
+        void fromLocation(const Location &refLoc) {
+            lon_ = refLoc.lon_;
+            lat_ = refLoc.lat_;
+            alt_ = refLoc.alt_;
+        }
+
+        double lon_;
+        double lat_;
+        double alt_;
+    };
+
+
+    class Tools
+    {
+    public:
+        static double lonlat_distance(double lon1,
+                                      double lat1,
+                                      double lon2,
+                                      double lat2);
+        static double lonlatalt_distance(double lon1,
+                                         double lat1,
+                                         double alt1,
+                                         double lon2,
+                                         double lat2,
+                                         double alt2);
+        static double lonlatalt_distance(Location loc1,
+                                         Location loc2);
+
+        static void lonlat2xy(double loni, double lati,
+                              double origin_loni,
+                              double origin_lati,
+                              double &x,
+                              double &y);
+
+        static void xy2lonlat(double x, double y,
+                              double origin_loni, double origin_lati,
+                              double &loni, double &lati);
+
+        /**
+         * @brief translate_lon_lat
+         * @param lonref, longitude reference
+         * @param latref, latitude reference
+         * @param transdist, translation distance
+         * @param direction, direction ranges continuously and in period
+         *                   North 0, East 90deg, South 180deg, West 270deg, for reference
+         * @param lon, result longitude
+         * @param lat, result latitude
+         */
+        static void lonlat_translate(const double lonref,
+                                     const double latref,
+                                     const double transdist,
+                                     const double direction,
+                                     double &lon,
+                                     double &lat);
+
+        /**
+         * @brief lonlat_rotate
+         * 按照lonref/latref参考点旋转lon/lat一个theta角度，逆时针为正，到lonr/latr
+         * @param lonref
+         * @param latref
+         * @param lon
+         * @param lat
+         * @param theta
+         * @param lonr
+         * @param latr
+         */
+        static void lonlat_rotate(const double lonref,
+                                  const double latref,
+                                  const double lon,
+                                  const double lat,
+                                  const double theta,
+                                  double &lonr,
+                                  double &latr);
+
+        /**
+         * @brief azimuth2angle
+         * @param azimuth azimuth 0~360
+         * @return 0~360 convert to angle in degree for xy frame angle
+         */
+        static double azimuth2angle(double azimuth_dgr);
+
+        /**
+         * @brief angle2azimuth
+         * @param angle_dgr angle in degree
+         * @return angle in degree to 0~360 azimuth
+         */
+        static double angle2azimuth(double angle_dgr);
+
+        /**
+         * @brief speed2velocity
+         * use azimuth to compute velocity
+         * @param speed
+         * @param azimuth
+         * @return
+         */
+        static arma::vec2 speed2velocity(double speed, double azimuth);
+
+    private:
+        static double longitude_scale(double lat);
+    };
+
+
+
+private:
+    double lon_;
+    double lat_;
+    double hgt_;
+    int ref_;
+
+    double roll_;
+    double pitch_;
+    double azimuth_;
+
+    double speed_;
+    double acceleration_;
+    double azimuth_speed_;
+
+    double dx_ = 100.0;
+    double dy_ = 100.0;
+
+    arma::vec2 velocity_;
+};
+
+#endif // GENERALMAINPATHFOLLOWER_H

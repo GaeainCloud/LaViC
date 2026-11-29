@@ -1,0 +1,24 @@
+% 变量名      物理意义                    
+% DaLCmd      左副翼控制指令        
+% DaRCmd      右副翼控制指令             
+% DeLCmd      左V尾控制指令      
+% DeRCmd      右V尾控制指令        
+% ThrCmd      尾桨油门控制指令    
+*SOF
+
+$ DaLCmd 
+0.000000
+
+$ DaRCmd
+1.000000
+
+$ DeLCmd 
+0.000000
+
+$ DeRCmd
+1.000000
+
+$ ThrCmd
+0.000000 
+
+*EOF

@@ -1,0 +1,150 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LaViC SimulationGateway",
+    "version": "1.0.0",
+    "description": "Platform-neutral runtime/adapter boundary. Active operations fail closed when any required engine capability is absent."
+  },
+  "paths": {
+    "/v1/handshake": {
+      "get": {
+        "operationId": "handshake",
+        "parameters": [{ "name": "versions", "in": "query", "required": true, "schema": { "type": "string" } }],
+        "responses": {
+          "200": { "description": "Negotiated provider and engine capabilities", "content": { "application/json": { "schema": { "$ref": "schemas.json#/$defs/handshake" } } } },
+          "426": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/v1/runs/{runId}/bind": {
+      "parameters": [{ "$ref": "#/components/parameters/RunId" }],
+      "post": {
+        "operationId": "bindRun",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/Bind" },
+        "responses": { "200": { "$ref": "#/components/responses/Json" }, "400": { "$ref": "#/components/responses/Error" }, "409": { "$ref": "#/components/responses/Error" }, "503": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/runs/{runId}/control/{operation}": {
+      "parameters": [
+        { "$ref": "#/components/parameters/RunId" },
+        { "name": "operation", "in": "path", "required": true, "schema": { "enum": ["inspect", "acquire", "revoke", "release"] } }
+      ],
+      "post": {
+        "operationId": "control",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/Control" },
+        "responses": { "200": { "$ref": "#/components/responses/Json" }, "400": { "$ref": "#/components/responses/Error" }, "403": { "$ref": "#/components/responses/Error" }, "409": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/runs/{runId}/observation": {
+      "parameters": [
+        { "$ref": "#/components/parameters/RunId" },
+        { "$ref": "#/components/parameters/SideId" },
+        { "name": "runFingerprint", "in": "query", "required": true, "schema": { "type": "string", "minLength": 1 } },
+        { "name": "maxAgeMs", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 60000, "default": 5000 } }
+      ],
+      "get": {
+        "operationId": "getObservation",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Engine-authorized faction projection", "content": { "application/json": { "schema": { "$ref": "schemas.json#/$defs/observationEnvelope" } } } },
+          "403": { "$ref": "#/components/responses/Error" }, "409": { "$ref": "#/components/responses/Error" }, "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/v1/runs/{runId}/events": {
+      "parameters": [
+        { "$ref": "#/components/parameters/RunId" },
+        { "$ref": "#/components/parameters/SideId" },
+        { "name": "after", "in": "query", "schema": { "type": "string" } },
+        { "name": "pageSize", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 1000, "default": 100 } }
+      ],
+      "get": {
+        "operationId": "getEvents",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Faction-scoped durable replay page", "content": { "application/json": { "schema": { "$ref": "schemas.json#/$defs/eventPage" } } } },
+          "403": { "$ref": "#/components/responses/Error" }, "409": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/v1/runs/{runId}/actions": {
+      "parameters": [{ "$ref": "#/components/parameters/RunId" }, { "name": "actorId", "in": "query", "schema": { "type": "string" } }],
+      "get": { "operationId": "listActions", "responses": { "200": { "$ref": "#/components/responses/Json" }, "503": { "$ref": "#/components/responses/Error" } } }
+    },
+    "/v1/runs/{runId}/actions/{actionId}": {
+      "parameters": [{ "$ref": "#/components/parameters/RunId" }, { "$ref": "#/components/parameters/ActionId" }],
+      "get": { "operationId": "describeAction", "responses": { "200": { "$ref": "#/components/responses/Json" }, "503": { "$ref": "#/components/responses/Error" } } }
+    },
+    "/v1/runs/{runId}/actions/check": {
+      "parameters": [{ "$ref": "#/components/parameters/RunId" }],
+      "post": {
+        "operationId": "checkAction", "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/ActionCheck" },
+        "responses": { "200": { "$ref": "#/components/responses/Json" }, "400": { "$ref": "#/components/responses/Error" }, "403": { "$ref": "#/components/responses/Error" }, "409": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/runs/{runId}/commands": {
+      "parameters": [{ "$ref": "#/components/parameters/RunId" }],
+      "post": {
+        "operationId": "submitCommand", "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/Command" },
+        "responses": { "200": { "$ref": "#/components/responses/Json" }, "400": { "$ref": "#/components/responses/Error" }, "403": { "$ref": "#/components/responses/Error" }, "409": { "$ref": "#/components/responses/Error" }, "503": { "$ref": "#/components/responses/Error" }, "504": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/runs/{runId}/commands/{commandId}": {
+      "parameters": [{ "$ref": "#/components/parameters/RunId" }, { "$ref": "#/components/parameters/CommandId" }],
+      "get": { "operationId": "getCommand", "security": [{ "bearerAuth": [] }], "responses": { "200": { "$ref": "#/components/responses/Json" }, "403": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" } } }
+    },
+    "/v1/runs/{runId}/commands/{commandId}/events": {
+      "parameters": [{ "$ref": "#/components/parameters/RunId" }, { "$ref": "#/components/parameters/CommandId" }],
+      "get": { "operationId": "getCommandEvents", "security": [{ "bearerAuth": [] }], "responses": { "200": { "$ref": "#/components/responses/Json" }, "403": { "$ref": "#/components/responses/Error" }, "404": { "$ref": "#/components/responses/Error" } } }
+    },
+    "/v1/runs/{runId}/commands/{commandId}/retire-if-absent": {
+      "parameters": [{ "$ref": "#/components/parameters/RunId" }, { "$ref": "#/components/parameters/CommandId" }],
+      "post": {
+        "operationId": "retireIfAbsent", "security": [{ "bearerAuth": [] }],
+        "description": "Requires the original persisted portable command so the engine can tombstone its exact native digest.",
+        "requestBody": { "$ref": "#/components/requestBodies/CommandOperation" },
+        "responses": { "200": { "$ref": "#/components/responses/Json" }, "400": { "$ref": "#/components/responses/Error" }, "403": { "$ref": "#/components/responses/Error" }, "409": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/runs/{runId}/commands/{commandId}/settle": {
+      "parameters": [{ "$ref": "#/components/parameters/RunId" }, { "$ref": "#/components/parameters/CommandId" }],
+      "post": {
+        "operationId": "settleCommand", "security": [{ "bearerAuth": [] }],
+        "requestBody": { "$ref": "#/components/requestBodies/CommandOperation" },
+        "responses": { "200": { "$ref": "#/components/responses/Json" }, "400": { "$ref": "#/components/responses/Error" }, "403": { "$ref": "#/components/responses/Error" }, "409": { "$ref": "#/components/responses/Error" } }
+      }
+    },
+    "/v1/health/live": {
+      "get": { "operationId": "liveness", "responses": { "200": { "$ref": "#/components/responses/Json" } } }
+    },
+    "/v1/health/ready": {
+      "get": { "operationId": "activeReadiness", "responses": { "200": { "$ref": "#/components/responses/Json" }, "503": { "$ref": "#/components/responses/Json" } } }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "description": "Engine admin token for bind/control or faction lease credential for scoped reads/writes." }
+    },
+    "parameters": {
+      "RunId": { "name": "runId", "in": "path", "required": true, "schema": { "type": "string", "minLength": 1 } },
+      "SideId": { "name": "sideId", "in": "query", "required": true, "schema": { "type": "string", "minLength": 1 } },
+      "ActionId": { "name": "actionId", "in": "path", "required": true, "schema": { "type": "string", "minLength": 1 } },
+      "CommandId": { "name": "commandId", "in": "path", "required": true, "schema": { "type": "string", "minLength": 1 } }
+    },
+    "requestBodies": {
+      "Bind": { "required": true, "content": { "application/json": { "schema": { "$ref": "schemas.json#/$defs/bindRequest" } } } },
+      "Control": { "required": true, "content": { "application/json": { "schema": { "$ref": "schemas.json#/$defs/controlRequest" } } } },
+      "ActionCheck": { "required": true, "content": { "application/json": { "schema": { "$ref": "schemas.json#/$defs/actionCheck" } } } },
+      "Command": { "required": true, "content": { "application/json": { "schema": { "$ref": "schemas.json#/$defs/command" } } } },
+      "CommandOperation": { "required": true, "content": { "application/json": { "schema": { "$ref": "schemas.json#/$defs/commandOperation" } } } }
+    },
+    "responses": {
+      "Json": { "description": "Successful versioned JSON response", "content": { "application/json": { "schema": { "type": "object" } } } },
+      "Error": { "description": "SimulationGateway error", "content": { "application/json": { "schema": { "$ref": "schemas.json#/$defs/error" } } } }
+    }
+  }
+}

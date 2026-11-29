@@ -1,0 +1,2942 @@
+Model {
+  Name			  "RocketModel2Order"
+  Version		  8.6
+  MdlSubVersion		  0
+  SavedCharacterEncoding  "GBK"
+  GraphicalInterface {
+    NumRootInports	    2
+    Inport {
+      Name		      "CG_o"
+      BusObject		      ""
+      OutputFunctionCall      "off"
+    }
+    Inport {
+      Name		      "IgnitionCmd"
+      BusObject		      ""
+      OutputFunctionCall      "off"
+    }
+    NumRootOutports	    2
+    Outport {
+      Name		      "FM_rocket"
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+    }
+    Outport {
+      Name		      "Mass_rocket"
+      BusObject		      ""
+      BusOutputAsStruct	      "off"
+    }
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.162"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  slprops.hdlmdlprops {
+    $PropName		    "HDLParams"
+    $ObjectID		    1
+    Array {
+      Type		      "Cell"
+      Dimension		      2
+      Cell		      "HDLSubsystem"
+      Cell		      "RocketModel2Order"
+      PropName		      "mdlProps"
+    }
+  }
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  DataTypeOverrideAppliesTo "AllNumericTypes"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  FPTRunName		  "Run 1"
+  MaxMDLFileLineLength	  120
+  Object {
+    $PropName		    "BdWindowsInfo"
+    $ObjectID		    2
+    $ClassName		    "Simulink.BDWindowsInfo"
+    Object {
+      $PropName		      "WindowsInfo"
+      $ObjectID		      3
+      $ClassName	      "Simulink.WindowInfo"
+      IsActive		      [1]
+      Location		      [1958.0, 0.0, 1932.0, 1045.0]
+      Object {
+	$PropName		"ModelBrowserInfo"
+	$ObjectID		4
+	$ClassName		"Simulink.ModelBrowserInfo"
+	Visible			[0]
+	DockPosition		"Left"
+	Width			[50]
+	Height			[50]
+	Filter			[9]
+      }
+      Object {
+	$PropName		"ExplorerBarInfo"
+	$ObjectID		5
+	$ClassName		"Simulink.ExplorerBarInfo"
+	Visible			[1]
+      }
+      Object {
+	$PropName		"EditorsInfo"
+	$ObjectID		6
+	$ClassName		"Simulink.EditorInfo"
+	IsActive		[1]
+	ViewObjType		"SimulinkTopLevel"
+	LoadSaveID		"0"
+	Extents			[1882.0, 868.0]
+	ZoomFactor		[0.8]
+	Offset			[-116.57738095238074, 219.16904761904766]
+      }
+    }
+  }
+  Created		  "Fri Nov 17 23:35:42 2017"
+  Creator		  "Dean"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "zhouwenjie"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Tue Mar 17 17:19:29 2020"
+  RTWModifiedTimeStamp	  506366366
+  ModelVersionFormat	  "1.%<AutoIncrement:162>"
+  ConfigurationManager	  "none"
+  SampleTimeColors	  off
+  SampleTimeAnnotations	  off
+  LibraryLinkDisplay	  "disabled"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowDesignRanges	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowSignalResolutionIcons on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  ShowVisualizeInsertedRTB on
+  ShowMarkup		  on
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  SimulationMode	  "normal"
+  PauseTimes		  "5"
+  NumberOfSteps		  1
+  SnapshotBufferSize	  10
+  SnapshotInterval	  10
+  NumberOfLastSnapshots	  0
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  Object {
+    $PropName		    "DataLoggingOverride"
+    $ObjectID		    7
+    $ClassName		    "Simulink.SimulationData.ModelLoggingInfo"
+    model_		    "EngSysModel"
+    overrideMode_	    [0.0]
+    Array {
+      Type		      "Cell"
+      Dimension		      1
+      Cell		      "EngSysModel"
+      PropName		      "logAsSpecifiedByModels_"
+    }
+    Array {
+      Type		      "Cell"
+      Dimension		      1
+      Cell		      []
+      PropName		      "logAsSpecifiedByModelsSSIDs_"
+    }
+  }
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      8
+      Version		      "1.15.1"
+      Array {
+	Type			"Handle"
+	Dimension		10
+	Simulink.SolverCC {
+	  $ObjectID		  9
+	  Version		  "1.15.1"
+	  StartTime		  "0.0"
+	  StopTime		  "inf"
+	  AbsTol		  "auto"
+	  FixedStep		  "globals.Ts"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ZcThreshold		  "auto"
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "SingleTasking"
+	  EnableConcurrentExecution off
+	  ConcurrentTasks	  off
+	  Solver		  "ode4"
+	  SolverName		  "ode4"
+	  SolverJacobianMethodControl "auto"
+	  ShapePreserveControl	  "DisableAll"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  ZeroCrossAlgorithm	  "Nonadaptive"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverInfoToggleStatus  off
+	  IsAutoAppliedInSIP	  off
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  InsertRTBMode		  "Whenever possible"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  10
+	  Version		  "1.15.1"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveCompleteFinalSimState off
+	  SaveFormat		  "Dataset"
+	  SignalLoggingSaveFormat "Dataset"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  DSMLogging		  on
+	  InspectSignalLogs	  off
+	  VisualizeSimOutput	  on
+	  StreamToWorkspace	  off
+	  StreamVariableName	  "streamout"
+	  SaveTime		  on
+	  ReturnWorkspaceOutputs  off
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  DSMLoggingName	  "dsmout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  ReturnWorkspaceOutputsName "out"
+	  Refine		  "1"
+	  LoggingIntervals	  "[-inf, inf]"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  11
+	  Version		  "1.15.1"
+	  BlockReduction	  off
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  DefaultParameterBehavior "Tunable"
+	  UseDivisionForNetSlopeComputation "off"
+	  UseFloatMulNetSlope	  off
+	  DefaultUnderspecifiedDataType	"double"
+	  UseSpecifiedMinMax	  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnhancedBackFolding	  off
+	  CachingGlobalReferences off
+	  GlobalBufferReuse	  on
+	  StrengthReduction	  off
+	  ExpressionFolding	  on
+	  BooleansAsBitfields	  off
+	  BitfieldContainerType	  "uint_T"
+	  EnableMemcpy		  on
+	  MemcpyThreshold	  64
+	  PassReuseOutputArgsAs	  "Structure reference"
+	  PassReuseOutputArgsThreshold 12
+	  ExpressionDepthLimit	  128
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  ActiveStateOutputEnumStorageType "Native Integer"
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  off
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  EfficientMapNaN2IntZero on
+	  OptimizeModelRefInitCode on
+	  LifeSpan		  "1"
+	  MaxStackSize		  "Inherit from target"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "off"
+	  AccelVerboseBuild	  off
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  12
+	  Version		  "1.15.1"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"warning"
+	  CheckSSInitialOutputMsg on
+	  UnderspecifiedInitializationDetection	"Simplified"
+	  MergeDetectMultiDrivingBlocksExec "error"
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "UseLocalSettings"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  MaskedZcDiagnostic	  "warning"
+	  IgnoredZcDiagnostic	  "warning"
+	  SolverPrmCheckMsg	  "none"
+	  InheritedTsInSrcMsg	  "warning"
+	  MultiTaskDSMMsg	  "error"
+	  MultiTaskCondExecSysMsg "error"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  ParameterTunabilityLossMsg "warning"
+	  FixptConstUnderflowMsg  "none"
+	  FixptConstOverflowMsg	  "none"
+	  FixptConstPrecisionLossMsg "none"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "EnableAllAsError"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  FrameProcessingCompatibilityMsg "error"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  AllowSymbolicDim	  off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceMultiInstanceNormalModeStructChecksumCheck "error"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "none"
+	  SimStateInterfaceChecksumMismatchMsg "warning"
+	  SimStateOlderReleaseMsg "error"
+	  InitInArrayFormatMsg	  "warning"
+	  StrictBusMsg		  "ErrorLevel1"
+	  BusNameAdapt		  "WarnAndRepair"
+	  NonBusSignalsTreatedAsBus "none"
+	  SymbolicDimMinMaxWarning "warning"
+	  BlockIODiagnostic	  "none"
+	  SFUnusedDataAndEventsDiag "warning"
+	  SFUnexpectedBacktrackingDiag "warning"
+	  SFInvalidInputDataAccessInChartInitDiag "warning"
+	  SFNoUnconditionalDefaultTransitionDiag "warning"
+	  SFTransitionOutsideNaturalParentDiag "warning"
+	  SFUnconditionalTransitionShadowingDiag "warning"
+	  SFUndirectedBroadcastEventsDiag "warning"
+	  SFTransitionActionBeforeConditionDiag	"warning"
+	  SFOutputUsedAsStateInMooreChartDiag "error"
+	  IntegerSaturationMsg	  "warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  13
+	  Version		  "1.15.1"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdBitPerLongLong	  64
+	  ProdBitPerFloat	  32
+	  ProdBitPerDouble	  64
+	  ProdBitPerPointer	  32
+	  ProdLargestAtomicInteger "Char"
+	  ProdLargestAtomicFloat  "None"
+	  ProdIntDivRoundTo	  "Zero"
+	  ProdEndianess		  "LittleEndian"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdLongLongMode	  off
+	  ProdHWDeviceType	  "Generic->32-bit x86 compatible"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetBitPerLongLong	  64
+	  TargetBitPerFloat	  32
+	  TargetBitPerDouble	  64
+	  TargetBitPerPointer	  32
+	  TargetLargestAtomicInteger "Char"
+	  TargetLargestAtomicFloat "None"
+	  TargetShiftRightIntArith on
+	  TargetLongLongMode	  off
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  14
+	  Version		  "1.15.1"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  EnableRefExpFcnMdlSchedulingChecks on
+	  CheckModelReferenceTargetMessage "error"
+	  EnableParallelModelReferenceBuilds off
+	  ParallelModelReferenceErrorOnInvalidPool on
+	  ParallelModelReferenceMATLABWorkerInit "None"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  PropagateVarSize	  "Infer from blocks in model"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	  PropagateSignalLabelsOutOfModel off
+	  SupportModelReferenceSimTargetCustomCode off
+	}
+	Simulink.SFSimCC {
+	  $ObjectID		  15
+	  Version		  "1.15.1"
+	  SFSimEcho		  on
+	  SimCtrlC		  on
+	  SimIntegrity		  on
+	  SimUseLocalCustomCode	  off
+	  SimParseCustomCode	  on
+	  SimBuildMode		  "sf_incremental_build"
+	  SimGenImportedTypeDefs  off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  16
+	  Version		  "1.15.1"
+	  SystemTargetFile	  "rass.tlc"
+	  TLCOptions		  ""
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  PackageGeneratedCodeAndArtifacts off
+	  TemplateMakefile	  "rass_vc.tmf"
+	  PostCodeGenCommand	  ""
+	  Description		  "Rass Windows Target"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  off
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  RTWUseLocalCustomCode	  off
+	  RTWUseSimCustomCode	  off
+	  Toolchain		  "Automatically locate an installed toolchain"
+	  BuildConfiguration	  "Faster Builds"
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  PortableWordSizes	  off
+	  CreateSILPILBlock	  "None"
+	  CodeExecutionProfiling  off
+	  CodeExecutionProfileVariable "executionProfile"
+	  CodeProfilingSaveOptions "SummaryOnly"
+	  CodeProfilingInstrumentation off
+	  SILDebugging		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  GenerateTraceInfo	  off
+	  GenerateTraceReport	  off
+	  GenerateTraceReportSl	  off
+	  GenerateTraceReportSf	  off
+	  GenerateTraceReportEml  off
+	  GenerateWebview	  off
+	  GenerateCodeMetricsReport off
+	  GenerateCodeReplacementReport	off
+	  GenerateMissedCodeReplacementReport off
+	  RTWCompilerOptimization "off"
+	  RTWCustomCompilerOptimizations ""
+	  CheckMdlBeforeBuild	  "Off"
+	  SharedConstantsCachingThreshold 1024
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      17
+	      Version		      "1.15.1"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      CommentStyle	      "Auto"
+	      IgnoreCustomStorageClasses off
+	      IgnoreTestpoints	      off
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      128
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      OperatorAnnotations     off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      MATLABFcnDesc	      off
+	      IncDataTypeInIds	      off
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M_T"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrFcnArg   "rt$I$N$M"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      CustomSymbolStrUtil     "$N$C"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      InsertPolySpaceComments off
+	      SimulinkBlockComments   on
+	      MATLABSourceComments    off
+	      EnableCustomComments    off
+	      InternalIdentifier      "Shortened"
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	      UseSimReservedNames     off
+	    }
+	    Simulink.STFCustomTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      18
+	      Version		      "1.15.1"
+	      Array {
+		Type			"Cell"
+		Dimension		1
+		Cell			"ModelReferenceCompliant"
+		PropName		"DisabledProps"
+	      }
+	      TargetFcnLib	      "ansi_tfl_table_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      GenFloatMathFcnCalls    "NOT IN USE"
+	      TargetLangStandard      "C89/C90 (ANSI)"
+	      CodeReplacementLibrary  "None"
+	      UtilityFuncGeneration   "Auto"
+	      ERTMultiwordTypeDef     "System defined"
+	      ERTMultiwordLength      256
+	      MultiwordLength	      2048
+	      GenerateFullHeader      on
+	      InferredTypesCompatibility off
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      ModelReferenceCompliant on
+	      ParMdlRefBuildCompliant off
+	      CompOptLevelCompliant   off
+	      ConcurrentExecutionCompliant off
+	      IncludeMdlTerminateFcn  on
+	      GeneratePreprocessorConditionals "Use local settings"
+	      CombineOutputUpdateFcns on
+	      CombineSignalStateStructs	off
+	      SuppressErrorStatus     off
+	      ERTFirstTimeCompliant   off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    on
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      off
+	      MultiInstanceERTCode    off
+	      CodeInterfacePackaging  "Nonreusable function"
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      SupportVariableSizeSignals off
+	      ParenthesesLevel	      "Nominal"
+	      CastingMode	      "Nominal"
+	      MATLABClassNameForMDSCustomization "Simulink.SoftwareTarget.ERTCustomization"
+	      ModelStepFunctionPrototypeControlCompliant off
+	      CPPClassGenCompliant    off
+	      AutosarCompliant	      off
+	      GRTInterface	      off
+	      GenerateAllocFcn	      off
+	      UseToolchainInfoCompliant	off
+	      GenerateSharedConstants on
+	      SystemTargetFile	      "rass.tlc"
+	      DialogCategory	      0
+	      Array {
+		Type			"Handle"
+		Dimension		1
+		Simulink.ERTTargetCC {
+		  $BackupClass		  "Simulink.TargetCC"
+		  $ObjectID		  19
+		  Version		  "1.15.1"
+		  Array {
+		    Type		    "Cell"
+		    Dimension		    1
+		    Cell		    "ModelReferenceCompliant"
+		    PropName		    "DisabledProps"
+		  }
+		  TargetFcnLib		  "ansi_tfl_table_tmw.mat"
+		  TargetLibSuffix	  ""
+		  TargetPreCompLibLocation ""
+		  GenFloatMathFcnCalls	  "NOT IN USE"
+		  TargetLangStandard	  "C89/C90 (ANSI)"
+		  CodeReplacementLibrary  "None"
+		  UtilityFuncGeneration	  "Auto"
+		  ERTMultiwordTypeDef	  "System defined"
+		  ERTMultiwordLength	  256
+		  MultiwordLength	  2048
+		  GenerateFullHeader	  on
+		  InferredTypesCompatibility off
+		  GenerateSampleERTMain	  off
+		  GenerateTestInterfaces  off
+		  ModelReferenceCompliant on
+		  ParMdlRefBuildCompliant off
+		  CompOptLevelCompliant	  off
+		  ConcurrentExecutionCompliant off
+		  IncludeMdlTerminateFcn  on
+		  GeneratePreprocessorConditionals "Use local settings"
+		  CombineOutputUpdateFcns on
+		  CombineSignalStateStructs off
+		  SuppressErrorStatus	  off
+		  ERTFirstTimeCompliant	  off
+		  IncludeFileDelimiter	  "Auto"
+		  ERTCustomFileBanners	  on
+		  SupportAbsoluteTime	  on
+		  LogVarNameModifier	  "rt_"
+		  MatFileLogging	  off
+		  MultiInstanceERTCode	  off
+		  CodeInterfacePackaging  "Nonreusable function"
+		  SupportNonFinite	  on
+		  SupportComplex	  on
+		  PurelyIntegerCode	  off
+		  SupportContinuousTime	  on
+		  SupportNonInlinedSFcns  on
+		  SupportVariableSizeSignals off
+		  ParenthesesLevel	  "Nominal"
+		  CastingMode		  "Nominal"
+		  MATLABClassNameForMDSCustomization "Simulink.SoftwareTarget.ERTCustomization"
+		  ModelStepFunctionPrototypeControlCompliant off
+		  CPPClassGenCompliant	  off
+		  AutosarCompliant	  off
+		  GRTInterface		  off
+		  GenerateAllocFcn	  off
+		  UseToolchainInfoCompliant off
+		  GenerateSharedConstants on
+		  GenerateASAP2		  off
+		  ExtMode		  off
+		  ExtModeTransport	  0
+		  ExtModeStaticAlloc	  off
+		  ExtModeStaticAllocSize  1000000
+		  ExtModeTesting	  off
+		  ExtModeMexFile	  "ext_comm"
+		  ExtModeIntrfLevel	  "Level1"
+		  InlinedParameterPlacement "Hierarchical"
+		  TargetOS		  "BareBoardExample"
+		  MultiInstanceErrorCode  "Error"
+		  RateGroupingCode	  on
+		  RootIOFormat		  "Individual arguments"
+		  RTWCAPISignals	  on
+		  RTWCAPIParams		  on
+		  RTWCAPIStates		  on
+		  RTWCAPIRootIO		  off
+		  ERTSrcFileBannerTemplate "ert_code_template.cgt"
+		  ERTHdrFileBannerTemplate "ert_code_template.cgt"
+		  ERTDataSrcFileTemplate  "ert_code_template.cgt"
+		  ERTDataHdrFileTemplate  "ert_code_template.cgt"
+		  ERTCustomFileTemplate	  "example_file_process.tlc"
+		  EnableDataOwnership	  off
+		  SignalDisplayLevel	  10
+		  ParamTuneLevel	  10
+		  GlobalDataDefinition	  "Auto"
+		  DataDefinitionFile	  "global.c"
+		  GlobalDataReference	  "Auto"
+		  ERTFilePackagingFormat  "Modular"
+		  DataReferenceFile	  "global.h"
+		  PreserveExpressionOrder off
+		  PreserveIfCondition	  off
+		  ConvertIfToSwitch	  off
+		  PreserveExternInFcnDecls on
+		  SuppressUnreachableDefaultCases off
+		  EnableSignedLeftShifts  on
+		  HoistShortCircuitFcnCalls off
+		  EnableSignedRightShifts on
+		  IndentStyle		  "K&R"
+		  IndentSize		  "2"
+		  EnableUserReplacementTypes off
+		  Array {
+		    Type		    "Struct"
+		    Dimension		    1
+		    MATStruct {
+		    double		    ""
+		    single		    ""
+		    int32		    ""
+		    int16		    ""
+		    int8		    ""
+		    uint32		    ""
+		    uint16		    ""
+		    uint8		    ""
+		    boolean		    ""
+		    int			    ""
+		    uint		    ""
+		    char		    ""
+		    }
+		    PropName		    "ReplacementTypes"
+		  }
+		  MaxIdInt32		  "MAX_int32_T"
+		  MinIdInt32		  "MIN_int32_T"
+		  MaxIdUint32		  "MAX_uint32_T"
+		  MaxIdInt16		  "MAX_int16_T"
+		  MinIdInt16		  "MIN_int16_T"
+		  MaxIdUint16		  "MAX_uint16_T"
+		  MaxIdInt8		  "MAX_int8_T"
+		  MinIdInt8		  "MIN_int8_T"
+		  MaxIdUint8		  "MAX_uint8_T"
+		  BooleanTrueId		  "true"
+		  BooleanFalseId	  "false"
+		  MemSecPackage		  "--- None ---"
+		  MemSecDataConstants	  "Default"
+		  MemSecDataIO		  "Default"
+		  MemSecDataInternal	  "Default"
+		  MemSecDataParameters	  "Default"
+		  MemSecFuncInitTerm	  "Default"
+		  MemSecFuncExecute	  "Default"
+		  MemSecFuncSharedUtil	  "Default"
+		}
+		PropName		"Components"
+	      }
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	SlCovCC.ConfigComp {
+	  $ObjectID		  20
+	  Version		  "1.15.1"
+	  Description		  "Simulink Coverage Configuration Component"
+	  Name			  "Simulink Coverage"
+	  RecordCoverage	  off
+	  CovPath		  "/"
+	  CovSaveName		  "covdata"
+	  CovMetricSettings	  "dw"
+	  CovNameIncrementing	  off
+	  CovHtmlReporting	  on
+	  CovForceBlockReductionOff on
+	  CovEnableCumulative	  on
+	  CovSaveCumulativeToWorkspaceVar on
+	  CovSaveSingleToWorkspaceVar on
+	  CovCumulativeVarName	  "covCumulativeData"
+	  CovCumulativeReport	  off
+	  CovReportOnPause	  on
+	  CovModelRefEnable	  "off"
+	  CovExternalEMLEnable	  off
+	  CovSFcnEnable		  on
+	  CovBoundaryAbsTol	  1e-05
+	  CovBoundaryRelTol	  0.01
+	  CovUseTimeInterval	  off
+	  CovStartTime		  0
+	  CovStopTime		  0
+	}
+	hdlcoderui.hdlcc {
+	  $ObjectID		  21
+	  Version		  "1.15.1"
+	  Description		  "HDL Coder custom configuration component"
+	  Name			  "HDL Coder"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    " "
+	    PropName		    "HDLConfigFile"
+	  }
+	  HDLCActiveTab		  "0"
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      ExtraOptions	      "-aGenerateTraceInfo=0 -aHostCAPINeeded=1 -aIgnoreTestpoints=0 "
+      CurrentDlgPage	      "Code Generation/Interface"
+      ConfigPrmDlgPosition     [ 118, 40, 1326, 992 ] 
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    8
+  }
+  Object {
+    $PropName		    "DataTransfer"
+    $ObjectID		    22
+    $ClassName		    "Simulink.GlobalDataTransfer"
+    DefaultTransitionBetweenSyncTasks "Ensure deterministic transfer (maximum delay)"
+    DefaultTransitionBetweenAsyncTasks "Ensure data integrity only"
+    DefaultTransitionBetweenContTasks "Ensure deterministic transfer (minimum delay)"
+    DefaultExtrapolationMethodBetweenContTasks "None"
+    AutoInsertRateTranBlk   [0]
+  }
+  ExplicitPartitioning	  off
+  BlockDefaults {
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+    BlockRotation	    0
+    BlockMirror		    off
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  MaskDefaults {
+    SelfModifiable	    "off"
+    IconFrame		    "on"
+    IconOpaque		    "on"
+    RunInitForIconRedraw    "off"
+    IconRotate		    "none"
+    PortRotate		    "default"
+    IconUnits		    "autoscale"
+  }
+  MaskParameterDefaults {
+    Evaluate		    "on"
+    Tunable		    "on"
+    NeverSave		    "off"
+    Internal		    "off"
+    ReadOnly		    "off"
+    Enabled		    "on"
+    Visible		    "on"
+    ToolTip		    "on"
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      SamplingMode	      "Sample based"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit from 'Constant value'"
+      LockScale		      off
+      SampleTime	      "inf"
+      FramePeriod	      "inf"
+      PreserveConstantTs      off
+    }
+    Block {
+      BlockType		      Demux
+      Outputs		      "4"
+      DisplayOption	      "none"
+      BusSelectionMode	      off
+    }
+    Block {
+      BlockType		      From
+      GotoTag		      "A"
+      IconDisplay	      "Tag"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParamMin		      "[]"
+      ParamMax		      "[]"
+      ParamDataTypeStr	      "Inherit: Same as input"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Goto
+      GotoTag		      "A"
+      IconDisplay	      "Tag"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      OutputFunctionCall      off
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchInputForFeedbackSignals off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Interpolation_n-D
+      NumberOfTableDimensions "2"
+      TableSource	      "Dialog"
+      Table		      "sqrt([1:11]' * [1:11])"
+      InterpMethod	      "Linear"
+      ExtrapMethod	      "Linear"
+      DiagnosticForOutOfRangeInput "None"
+      RemoveProtectionIndex   off
+      ValidIndexMayReachLast  off
+      NumSelectionDims	      "0"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit from 'Table data'"
+      InternalRulePriority    "Precision"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      TableMin		      "[]"
+      TableMax		      "[]"
+      TableDataTypeStr	      "Inherit: Same as output"
+      IntermediateResultsDataTypeStr "Inherit: Same as output"
+      LUTDesignTableMode      "Redesign Table"
+      LUTDesignDataSource     "Block Dialog"
+      LUTDesignFunctionName   "sqrt(x)"
+      LUTDesignUseExistingBP  on
+      LUTDesignRelError	      "0.01"
+      LUTDesignAbsError	      "1e-6"
+    }
+    Block {
+      BlockType		      Math
+      Operator		      "exp"
+      OutputSignalType	      "auto"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as first input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      IntermediateResultsDataTypeStr "Inherit: Inherit via internal rule"
+      AlgorithmType	      "Newton-Raphson"
+      Iterations	      "3"
+    }
+    Block {
+      BlockType		      Memory
+      X0		      "0"
+      InheritSampleTime	      off
+      LinearizeMemory	      off
+      LinearizeAsDelay	      off
+      StateMustResolveToSignalObject off
+      RTWStateStorageClass    "Auto"
+    }
+    Block {
+      BlockType		      Mux
+      Inputs		      "4"
+      DisplayOption	      "none"
+      UseBusObject	      off
+      BusObject		      "BusObject"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      SourceOfInitialOutputValue "Dialog"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      PreLookup
+      BreakpointsDataSource   "Dialog"
+      BreakpointsData	      "[10:10:100]"
+      BreakpointsSpecification "Explicit values"
+      BreakpointsNumPoints    "11"
+      BreakpointsFirstPoint   "10"
+      BreakpointsSpacing      "10"
+      IndexSearchMethod	      "Binary search"
+      BeginIndexSearchUsingPreviousIndexResult off
+      OutputOnlyTheIndex      off
+      ExtrapMethod	      "Clip"
+      UseLastBreakpoint	      off
+      RemoveProtectionInput   off
+      DiagnosticForOutOfRangeInput "None"
+      BreakpointMin	      "[]"
+      BreakpointMax	      "[]"
+      BreakpointDataTypeStr   "Inherit: Same as input"
+      IndexDataTypeStr	      "uint32"
+      FractionDataTypeStr     "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Product
+      Inputs		      "2"
+      Multiplication	      "Element-wise(.*)"
+      CollapseMode	      "All dimensions"
+      CollapseDim	      "1"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as first input"
+      LockScale		      off
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      "FromPortIcon"
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      CheckFcnCallInpInsideContextMsg off
+      SystemSampleTime	      "-1"
+      RTWSystemCode	      "Auto"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      FunctionInterfaceSpec   "void_void"
+      FunctionWithSeparateData off
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      DataTypeOverrideAppliesTo	"AllNumericTypes"
+      MinMaxOverflowLogging   "UseLocalSettings"
+      Opaque		      off
+      MaskHideContents	      off
+      SFBlockType	      "NONE"
+      GeneratePreprocessorConditionals off
+      ContentPreviewEnabled   off
+      IsWebBlock	      off
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      CollapseMode	      "All dimensions"
+      CollapseDim	      "1"
+      InputSameDT	      on
+      AccumDataTypeStr	      "Inherit: Inherit via internal rule"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as first input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Switch
+      Criteria		      "u2 >= Threshold"
+      Threshold		      "0"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+      AllowDiffInputSizes     off
+    }
+    Block {
+      BlockType		      Terminator
+    }
+    Block {
+      BlockType		      TransferFcn
+      Numerator		      "[1]"
+      Denominator	      "[1 2 1]"
+      AbsoluteTolerance	      "auto"
+      ContinuousStateAttributes	"''"
+      Realization	      "auto"
+    }
+    Block {
+      BlockType		      Trigonometry
+      Operator		      "sin"
+      ApproximationMethod     "None"
+      NumberOfIterations      "11"
+      OutputSignalType	      "auto"
+      SampleTime	      "-1"
+    }
+  }
+  System {
+    Name		    "RocketModel2Order"
+    Location		    [1958, 0, 3890, 1045]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "A4"
+    PaperUnits		    "centimeters"
+    TiledPaperMargins	    [1.270000, 1.270000, 1.270000, 1.270000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "80"
+    ReportName		    "simulink-default.rpt"
+    SIDHighWatermark	    "954"
+    Block {
+      BlockType		      Inport
+      Name		      "CG_o"
+      SID		      "779"
+      Position		      [605, 548, 635, 562]
+      ZOrder		      1808
+      BackgroundColor	      "green"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      IconDisplay	      "Port number"
+      PortDimensions	      "1"
+    }
+    Block {
+      BlockType		      Inport
+      Name		      "IgnitionCmd"
+      SID		      "808"
+      Position		      [590, 928, 620, 942]
+      ZOrder		      1821
+      BackgroundColor	      "green"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Port		      "2"
+      IconDisplay	      "Port number"
+      PortDimensions	      "1"
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Add1"
+      SID		      "867"
+      Ports		      [2, 1]
+      Position		      [705, 531, 720, 629]
+      ZOrder		      3157
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Inputs		      "+-"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Reference
+      Name		      "AxB"
+      SID		      "868"
+      Ports		      [2, 1]
+      Position		      [1500, 424, 1550, 511]
+      ZOrder		      3184
+      NamePlacement	      "alternate"
+      LibraryVersion	      "1.100"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      SourceBlock	      "aerolibutil/3x3 Cross Product"
+      SourceType	      "CrossProduct"
+      ContentPreviewEnabled   off
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "ForceOver"
+      SID		      "873"
+      Position		      [1165, 694, 1255, 716]
+      ZOrder		      3181
+      BackgroundColor	      "red"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Value		      "0"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA1"
+      SID		      "950"
+      Position		      [555, 1201, 645, 1219]
+      ZOrder		      3195
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "Timer"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA2"
+      SID		      "874"
+      Position		      [1360, 436, 1450, 454]
+      ZOrder		      3186
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "ldh_RC"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_FbEng1"
+      SID		      "953"
+      Position		      [1165, 776, 1260, 794]
+      ZOrder		      3196
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "Timer"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_FbEng29"
+      SID		      "878"
+      Position		      [820, 441, 915, 459]
+      ZOrder		      3185
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "ldh_RC"
+    }
+    Block {
+      BlockType		      Interpolation_n-D
+      Name		      "Interpolation\nUsing Prelookup"
+      SID		      "951"
+      Ports		      [2, 1]
+      Position		      [900, 1163, 965, 1252]
+      ZOrder		      3194
+      ShowName		      off
+      FontSize		      12
+      FontWeight	      "bold"
+      InputPortMap	      "u0,u1"
+      NumberOfTableDimensions "1"
+      Table		      "rocket_info.RocketMass.data  "
+      ExtrapMethod	      "Clip"
+      DiagnosticForOutOfRangeInput "Warning"
+      IntermediateResultsDataTypeStr "Inherit: Inherit via internal rule"
+    }
+    Block {
+      BlockType		      Math
+      Name		      "Math\nFunction2"
+      SID		      "880"
+      Ports		      [1, 1]
+      Position		      [1215, 545, 1245, 575]
+      ZOrder		      3174
+      ShowName		      off
+      FontSize		      12
+      FontWeight	      "bold"
+      Operator		      "transpose"
+    }
+    Block {
+      BlockType		      Memory
+      Name		      "Memory3"
+      SID		      "881"
+      Position		      [1065, 745, 1095, 775]
+      ZOrder		      3175
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux"
+      SID		      "882"
+      Ports		      [3, 1]
+      Position		      [940, 480, 945, 640]
+      ZOrder		      3162
+      ShowName		      off
+      Inputs		      "3"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux1"
+      SID		      "883"
+      Ports		      [3, 1]
+      Position		      [1215, 910, 1220, 1070]
+      ZOrder		      3164
+      ShowName		      off
+      Inputs		      "3"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      Mux
+      Name		      "Mux2"
+      SID		      "949"
+      Ports		      [2, 1]
+      Position		      [1650, 412, 1655, 643]
+      ZOrder		      3192
+      ShowName		      off
+      Inputs		      "2"
+      DisplayOption	      "bar"
+    }
+    Block {
+      BlockType		      PreLookup
+      Name		      "Prelookup1"
+      SID		      "952"
+      Ports		      [1, 2]
+      Position		      [720, 1161, 795, 1254]
+      ZOrder		      3193
+      ShowName		      off
+      FontSize		      12
+      FontWeight	      "bold"
+      InputPortMap	      "u0"
+      BreakpointsData	      "rocket_info.RocketMass.vx"
+      DiagnosticForOutOfRangeInput "Warning"
+    }
+    Block {
+      BlockType		      Product
+      Name		      "Product3"
+      SID		      "887"
+      Ports		      [2, 1]
+      Position		      [1425, 535, 1470, 630]
+      ZOrder		      3163
+      NamePlacement	      "alternate"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Multiplication	      "Matrix(*)"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "PushForceConst"
+      SID		      "888"
+      Position		      [560, 869, 650, 891]
+      ZOrder		      3155
+      BackgroundColor	      "red"
+      FontSize		      12
+      FontWeight	      "bold"
+      Value		      "rocket_info.PushForceConst"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "PushForceInit"
+      SID		      "889"
+      Position		      [560, 979, 650, 1001]
+      ZOrder		      3154
+      BackgroundColor	      "red"
+      FontSize		      12
+      FontWeight	      "bold"
+      Value		      "mass.L_sglmssl_mass"
+    }
+    Block {
+      BlockType		      TransferFcn
+      Name		      "RocketForce"
+      SID		      "890"
+      Position		      [825, 902, 1180, 968]
+      ZOrder		      3152
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Numerator		      "[rocket_info.wn^2]"
+      Denominator	      "[1 2*rocket_info.ksi*rocket_info.wn rocket_info.wn^2]"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "RocketMount"
+      SID		      "891"
+      Position		      [575, 594, 665, 616]
+      ZOrder		      3156
+      BackgroundColor	      "red"
+      FontSize		      12
+      FontWeight	      "bold"
+      Value		      "rocket_info.CG_Rocket  "
+    }
+    Block {
+      BlockType		      Sum
+      Name		      "Sum2"
+      SID		      "893"
+      Ports		      [2, 1]
+      Position		      [1030, 750, 1050, 770]
+      ZOrder		      3177
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      IconShape		      "round"
+      Inputs		      "|++"
+      InputSameDT	      off
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Switch
+      Name		      "Switch"
+      SID		      "894"
+      Position		      [735, 852, 775, 1018]
+      ZOrder		      3153
+      ShowName		      off
+      Criteria		      "u2 ~= 0"
+      InputSameDT	      off
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Switch
+      Name		      "Switch1"
+      SID		      "895"
+      Position		      [960, 677, 1000, 843]
+      ZOrder		      3178
+      ShowName		      off
+      Criteria		      "u2 ~= 0"
+      InputSameDT	      off
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      Switch
+      Name		      "Switch2"
+      SID		      "896"
+      Position		      [1270, 677, 1310, 843]
+      ZOrder		      3180
+      ShowName		      off
+      Threshold		      "rocket_info.PushForceTime  "
+      InputSameDT	      off
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "T_trans6"
+      SID		      "898"
+      Ports		      [1, 1]
+      Position		      [1040, 544, 1115, 576]
+      ZOrder		      3158
+      ShowName		      off
+      FontWeight	      "bold"
+      RequestExecContextInheritance off
+      Variant		      off
+      System {
+	Name			"T_trans6"
+	Location		[-7, 2, 1925, 1047]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	TiledPaperMargins	[1.270000, 1.270000, 1.270000, 1.270000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"83"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Ang321"
+	  SID			  "899"
+	  Position		  [-425, 483, -395, 497]
+	  ZOrder		  2642
+	  BackgroundColor	  "green"
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Create Transformation Matrix"
+	  SID			  "900"
+	  Ports			  [9, 1]
+	  Position		  [65, 689, 120, 1011]
+	  ZOrder		  -11
+	  ShowName		  off
+	  LibraryVersion	  "1.100"
+	  FontWeight		  "bold"
+	  SourceBlock		  "aerolibutil/Create 3x3 Matrix"
+	  SourceType		  "Create 3x3 Matrix"
+	  ContentPreviewEnabled	  off
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Create Transformation Matrix1"
+	  SID			  "901"
+	  Ports			  [9, 1]
+	  Position		  [65, 39, 120, 361]
+	  ZOrder		  2648
+	  ShowName		  off
+	  LibraryVersion	  "1.100"
+	  FontWeight		  "bold"
+	  SourceBlock		  "aerolibutil/Create 3x3 Matrix"
+	  SourceType		  "Create 3x3 Matrix"
+	  ContentPreviewEnabled	  off
+	}
+	Block {
+	  BlockType		  Reference
+	  Name			  "Create Transformation Matrix2"
+	  SID			  "902"
+	  Ports			  [9, 1]
+	  Position		  [65, 364, 120, 686]
+	  ZOrder		  2656
+	  ShowName		  off
+	  LibraryVersion	  "1.100"
+	  FontWeight		  "bold"
+	  SourceBlock		  "aerolibutil/Create 3x3 Matrix"
+	  SourceType		  "Create 3x3 Matrix"
+	  ContentPreviewEnabled	  off
+	}
+	Block {
+	  BlockType		  Demux
+	  Name			  "Demux"
+	  SID			  "903"
+	  Ports			  [1, 3]
+	  Position		  [-335, 2, -330, 978]
+	  ZOrder		  2559
+	  ShowName		  off
+	  Outputs		  "3"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Gain1"
+	  SID			  "904"
+	  Position		  [-15, 290, 15, 320]
+	  ZOrder		  2653
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Gain			  "-1"
+	  ParamDataTypeStr	  "Inherit: Inherit via internal rule"
+	  OutDataTypeStr	  "Inherit: Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Gain2"
+	  SID			  "905"
+	  Position		  [-20, 800, 10, 830]
+	  ZOrder		  2645
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Gain			  "-1"
+	  ParamDataTypeStr	  "Inherit: Inherit via internal rule"
+	  OutDataTypeStr	  "Inherit: Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Gain
+	  Name			  "Gain3"
+	  SID			  "906"
+	  Position		  [-15, 440, 15, 470]
+	  ZOrder		  2709
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Gain			  "-1"
+	  ParamDataTypeStr	  "Inherit: Inherit via internal rule"
+	  OutDataTypeStr	  "Inherit: Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Product1"
+	  SID			  "907"
+	  Ports			  [2, 1]
+	  Position		  [350, 490, 395, 565]
+	  ZOrder		  2669
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Multiplication	  "Matrix(*)"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Product10"
+	  SID			  "908"
+	  Ports			  [2, 1]
+	  Position		  [230, 470, 275, 545]
+	  ZOrder		  2266
+	  NamePlacement		  "alternate"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Multiplication	  "Matrix(*)"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Trigonometry
+	  Name			  "SinCos"
+	  SID			  "909"
+	  Ports			  [1, 2]
+	  Position		  [-180, 743, -145, 887]
+	  ZOrder		  -13
+	  FontWeight		  "bold"
+	  Operator		  "sincos"
+	}
+	Block {
+	  BlockType		  Trigonometry
+	  Name			  "SinCos1"
+	  SID			  "910"
+	  Ports			  [1, 2]
+	  Position		  [-180, 93, -145, 237]
+	  ZOrder		  2647
+	  FontWeight		  "bold"
+	  Operator		  "sincos"
+	}
+	Block {
+	  BlockType		  Trigonometry
+	  Name			  "SinCos2"
+	  SID			  "911"
+	  Ports			  [1, 2]
+	  Position		  [-180, 418, -145, 562]
+	  ZOrder		  2655
+	  FontWeight		  "bold"
+	  Operator		  "sincos"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c1"
+	  SID			  "912"
+	  Position		  [-25, 875, 20, 895]
+	  ZOrder		  2644
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c10"
+	  SID			  "913"
+	  Position		  [-25, 945, 20, 965]
+	  ZOrder		  2646
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c11"
+	  SID			  "914"
+	  Position		  [-25, 550, 20, 570]
+	  ZOrder		  2660
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c12"
+	  SID			  "915"
+	  Position		  [-25, 620, 20, 640]
+	  ZOrder		  2662
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c14"
+	  SID			  "916"
+	  Position		  [-25, 480, 20, 500]
+	  ZOrder		  2667
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c16"
+	  SID			  "917"
+	  Position		  [-25, 50, 20, 70]
+	  ZOrder		  2663
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c17"
+	  SID			  "918"
+	  Position		  [-25, 85, 20, 105]
+	  ZOrder		  2664
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c18"
+	  SID			  "919"
+	  Position		  [-25, 155, 20, 175]
+	  ZOrder		  2665
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c2"
+	  SID			  "920"
+	  Position		  [-25, 980, 20, 1000]
+	  ZOrder		  2643
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c3"
+	  SID			  "921"
+	  Position		  [-25, 770, 20, 790]
+	  ZOrder		  -4
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c4"
+	  SID			  "922"
+	  Position		  [-25, 910, 20, 930]
+	  ZOrder		  -4
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c5"
+	  SID			  "923"
+	  Position		  [-25, 410, 20, 430]
+	  ZOrder		  2666
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c6"
+	  SID			  "924"
+	  Position		  [-25, 515, 20, 535]
+	  ZOrder		  2668
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c8"
+	  SID			  "925"
+	  Position		  [-25, 120, 20, 140]
+	  ZOrder		  2650
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "c9"
+	  SID			  "926"
+	  Position		  [-25, 260, 20, 280]
+	  ZOrder		  2649
+	  BackgroundColor	  "red"
+	  ShowName		  off
+	  FontWeight		  "bold"
+	  Value			  "0"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "T_rans"
+	  SID			  "927"
+	  Position		  [450, 523, 480, 537]
+	  ZOrder		  -14
+	  BackgroundColor	  "orange"
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	  PortDimensions	  "[3,3]"
+	  InitialOutput		  "0"
+	}
+	Line {
+	  ZOrder		  1
+	  SrcBlock		  "c4"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix"
+	  DstPort		  7
+	}
+	Line {
+	  ZOrder		  2
+	  SrcBlock		  "SinCos"
+	  SrcPort		  1
+	  Points		  [54, 0]
+	  Branch {
+	    ZOrder		    3
+	    Points		    [0, 35]
+	    DstBlock		    "Gain2"
+	    DstPort		    1
+	  }
+	  Branch {
+	    ZOrder		    4
+	    Points		    [0, -35]
+	    DstBlock		    "Create Transformation Matrix"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  ZOrder		  5
+	  SrcBlock		  "c3"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix"
+	  DstPort		  3
+	}
+	Line {
+	  ZOrder		  6
+	  SrcBlock		  "SinCos"
+	  SrcPort		  2
+	  Points		  [16, 0]
+	  Branch {
+	    ZOrder		    7
+	    DstBlock		    "Create Transformation Matrix"
+	    DstPort		    5
+	  }
+	  Branch {
+	    ZOrder		    8
+	    Points		    [0, -140]
+	    DstBlock		    "Create Transformation Matrix"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  ZOrder		  9
+	  SrcBlock		  "Ang321"
+	  SrcPort		  1
+	  DstBlock		  "Demux"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  10
+	  SrcBlock		  "Gain2"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix"
+	  DstPort		  4
+	}
+	Line {
+	  ZOrder		  11
+	  SrcBlock		  "c1"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix"
+	  DstPort		  6
+	}
+	Line {
+	  ZOrder		  12
+	  SrcBlock		  "c10"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix"
+	  DstPort		  8
+	}
+	Line {
+	  ZOrder		  13
+	  SrcBlock		  "c2"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix"
+	  DstPort		  9
+	}
+	Line {
+	  ZOrder		  14
+	  SrcBlock		  "Demux"
+	  SrcPort		  1
+	  DstBlock		  "SinCos1"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  15
+	  SrcBlock		  "c9"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix1"
+	  DstPort		  7
+	}
+	Line {
+	  ZOrder		  16
+	  SrcBlock		  "c8"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix1"
+	  DstPort		  3
+	}
+	Line {
+	  ZOrder		  17
+	  SrcBlock		  "SinCos1"
+	  SrcPort		  1
+	  Points		  [55, 0; 0, 105]
+	  Branch {
+	    ZOrder		    18
+	    Points		    [0, 70]
+	    DstBlock		    "Gain1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    ZOrder		    19
+	    DstBlock		    "Create Transformation Matrix1"
+	    DstPort		    6
+	  }
+	}
+	Line {
+	  ZOrder		  20
+	  SrcBlock		  "SinCos1"
+	  SrcPort		  2
+	  Points		  [29, 0]
+	  Branch {
+	    ZOrder		    21
+	    Points		    [0, 140]
+	    DstBlock		    "Create Transformation Matrix1"
+	    DstPort		    9
+	  }
+	  Branch {
+	    ZOrder		    22
+	    DstBlock		    "Create Transformation Matrix1"
+	    DstPort		    5
+	  }
+	}
+	Line {
+	  ZOrder		  23
+	  SrcBlock		  "c11"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix2"
+	  DstPort		  6
+	}
+	Line {
+	  ZOrder		  24
+	  SrcBlock		  "c12"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix2"
+	  DstPort		  8
+	}
+	Line {
+	  ZOrder		  25
+	  SrcBlock		  "c16"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix1"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  26
+	  SrcBlock		  "c17"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix1"
+	  DstPort		  2
+	}
+	Line {
+	  ZOrder		  27
+	  SrcBlock		  "c18"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix1"
+	  DstPort		  4
+	}
+	Line {
+	  ZOrder		  28
+	  SrcBlock		  "Gain1"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix1"
+	  DstPort		  8
+	}
+	Line {
+	  ZOrder		  29
+	  SrcBlock		  "c5"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix2"
+	  DstPort		  2
+	}
+	Line {
+	  ZOrder		  30
+	  SrcBlock		  "c14"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix2"
+	  DstPort		  4
+	}
+	Line {
+	  ZOrder		  31
+	  SrcBlock		  "c6"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix2"
+	  DstPort		  5
+	}
+	Line {
+	  ZOrder		  32
+	  SrcBlock		  "Create Transformation Matrix"
+	  SrcPort		  1
+	  Points		  [78, 0; 0, -75; 7, 0; 0, -196; 103, 0; 0, -34]
+	  DstBlock		  "Product1"
+	  DstPort		  2
+	}
+	Line {
+	  ZOrder		  33
+	  SrcBlock		  "Create Transformation Matrix2"
+	  SrcPort		  1
+	  DstBlock		  "Product10"
+	  DstPort		  2
+	}
+	Line {
+	  ZOrder		  34
+	  SrcBlock		  "Product10"
+	  SrcPort		  1
+	  DstBlock		  "Product1"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  35
+	  SrcBlock		  "Create Transformation Matrix1"
+	  SrcPort		  1
+	  Points		  [188, 0; 0, 256; -98, 0]
+	  DstBlock		  "Product10"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  36
+	  SrcBlock		  "Product1"
+	  SrcPort		  1
+	  DstBlock		  "T_rans"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  37
+	  SrcBlock		  "Demux"
+	  SrcPort		  2
+	  DstBlock		  "SinCos2"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  38
+	  SrcBlock		  "Demux"
+	  SrcPort		  3
+	  DstBlock		  "SinCos"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  39
+	  SrcBlock		  "SinCos2"
+	  SrcPort		  2
+	  Points		  [55, 0]
+	  Branch {
+	    ZOrder		    40
+	    Points		    [0, 140]
+	    DstBlock		    "Create Transformation Matrix2"
+	    DstPort		    9
+	  }
+	  Branch {
+	    ZOrder		    41
+	    Points		    [0, -140]
+	    DstBlock		    "Create Transformation Matrix2"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  ZOrder		  42
+	  SrcBlock		  "SinCos2"
+	  SrcPort		  1
+	  Points		  [75, 0]
+	  Branch {
+	    ZOrder		    43
+	    Points		    [0, 140]
+	    DstBlock		    "Create Transformation Matrix2"
+	    DstPort		    7
+	  }
+	  Branch {
+	    ZOrder		    44
+	    DstBlock		    "Gain3"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  ZOrder		  45
+	  SrcBlock		  "Gain3"
+	  SrcPort		  1
+	  DstBlock		  "Create Transformation Matrix2"
+	  DstPort		  3
+	}
+      }
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "TimeInit"
+      SID		      "928"
+      Position		      [785, 804, 875, 826]
+      ZOrder		      3179
+      BackgroundColor	      "red"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Value		      "0"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Tpsi"
+      SID		      "929"
+      Ports		      [1, 1]
+      Position		      [835, 597, 905, 633]
+      ZOrder		      3160
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      RequestExecContextInheritance off
+      Variant		      off
+      System {
+	Name			"Tpsi"
+	Location		[6, 15, 1938, 1060]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	TiledPaperMargins	[1.270000, 1.270000, 1.270000, 1.270000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Vec"
+	  SID			  "930"
+	  Position		  [30, 78, 60, 92]
+	  ZOrder		  -1
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Demux
+	  Name			  "Demux1"
+	  SID			  "931"
+	  Ports			  [1, 3]
+	  Position		  [100, 26, 105, 144]
+	  ZOrder		  -2
+	  BackgroundColor	  "black"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Outputs		  "3"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Trigonometry
+	  Name			  "Incidence1"
+	  SID			  "932"
+	  Ports			  [2, 1]
+	  Position		  [270, 52, 300, 83]
+	  ZOrder		  2278
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Operator		  "atan2"
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  "Terminator3"
+	  SID			  "933"
+	  Position		  [165, 115, 185, 135]
+	  ZOrder		  2279
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  14
+	  FontWeight		  "bold"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Fpsi"
+	  SID			  "934"
+	  Position		  [350, 63, 380, 77]
+	  ZOrder		  -7
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  ZOrder		  1
+	  SrcBlock		  "Demux1"
+	  SrcPort		  3
+	  DstBlock		  "Terminator3"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  2
+	  SrcBlock		  "Demux1"
+	  SrcPort		  2
+	  Points		  [78, 0; 0, -25]
+	  DstBlock		  "Incidence1"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  3
+	  SrcBlock		  "Demux1"
+	  SrcPort		  1
+	  Points		  [119, 0; 0, 30]
+	  DstBlock		  "Incidence1"
+	  DstPort		  2
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  4
+	  SrcBlock		  "Vec"
+	  SrcPort		  1
+	  DstBlock		  "Demux1"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  5
+	  SrcBlock		  "Incidence1"
+	  SrcPort		  1
+	  DstBlock		  "Fpsi"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Troll"
+      SID		      "935"
+      Position		      [825, 494, 915, 516]
+      ZOrder		      3161
+      BackgroundColor	      "red"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Value		      "0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "TsCtrl"
+      SID		      "936"
+      Position		      [785, 694, 875, 716]
+      ZOrder		      3176
+      BackgroundColor	      "red"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Value		      "globals.Ts"
+      OutDataTypeStr	      "double"
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "Ttheta"
+      SID		      "937"
+      Ports		      [1, 1]
+      Position		      [835, 542, 905, 578]
+      ZOrder		      3159
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      RequestExecContextInheritance off
+      Variant		      off
+      System {
+	Name			"Ttheta"
+	Location		[-7, 2, 1925, 1047]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	TiledPaperMargins	[1.270000, 1.270000, 1.270000, 1.270000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	Block {
+	  BlockType		  Inport
+	  Name			  "Vec"
+	  SID			  "938"
+	  Position		  [30, 78, 60, 92]
+	  ZOrder		  -1
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Demux
+	  Name			  "Demux1"
+	  SID			  "939"
+	  Ports			  [1, 3]
+	  Position		  [100, 26, 105, 144]
+	  ZOrder		  -2
+	  BackgroundColor	  "black"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Outputs		  "3"
+	  DisplayOption		  "bar"
+	}
+	Block {
+	  BlockType		  Trigonometry
+	  Name			  "Incidence1"
+	  SID			  "940"
+	  Ports			  [2, 1]
+	  Position		  [430, 72, 460, 103]
+	  ZOrder		  2278
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Operator		  "atan2"
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Product"
+	  SID			  "941"
+	  Ports			  [2, 1]
+	  Position		  [160, 22, 190, 53]
+	  ZOrder		  -3
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Product
+	  Name			  "Product1"
+	  SID			  "942"
+	  Ports			  [2, 1]
+	  Position		  [160, 77, 190, 108]
+	  ZOrder		  -4
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum"
+	  SID			  "943"
+	  Ports			  [2, 1]
+	  Position		  [245, 85, 265, 105]
+	  ZOrder		  -6
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconShape		  "round"
+	  Inputs		  "++|"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Math
+	  Name			  "sqrt"
+	  SID			  "944"
+	  Ports			  [1, 1]
+	  Position		  [310, 80, 340, 110]
+	  ZOrder		  2275
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Operator		  "sqrt"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "Ftheta"
+	  SID			  "945"
+	  Position		  [510, 83, 540, 97]
+	  ZOrder		  -7
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  1
+	  SrcBlock		  "sqrt"
+	  SrcPort		  1
+	  DstBlock		  "Incidence1"
+	  DstPort		  2
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  2
+	  SrcBlock		  "Incidence1"
+	  SrcPort		  1
+	  DstBlock		  "Ftheta"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  3
+	  SrcBlock		  "Product"
+	  SrcPort		  1
+	  Points		  [60, 0]
+	  DstBlock		  "Sum"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  4
+	  SrcBlock		  "Product1"
+	  SrcPort		  1
+	  DstBlock		  "Sum"
+	  DstPort		  2
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  5
+	  SrcBlock		  "Sum"
+	  SrcPort		  1
+	  DstBlock		  "sqrt"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  6
+	  SrcBlock		  "Vec"
+	  SrcPort		  1
+	  DstBlock		  "Demux1"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  7
+	  SrcBlock		  "Demux1"
+	  SrcPort		  1
+	  Points		  [30, 0]
+	  Branch {
+	    ZOrder		    8
+	    DstBlock		    "Product"
+	    DstPort		    2
+	  }
+	  Branch {
+	    ZOrder		    9
+	    Points		    [0, -15]
+	    DstBlock		    "Product"
+	    DstPort		    1
+	  }
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  10
+	  SrcBlock		  "Demux1"
+	  SrcPort		  2
+	  Points		  [30, 0]
+	  Branch {
+	    ZOrder		    11
+	    DstBlock		    "Product1"
+	    DstPort		    1
+	  }
+	  Branch {
+	    ZOrder		    12
+	    Points		    [0, 15]
+	    DstBlock		    "Product1"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  ZOrder		  13
+	  SrcBlock		  "Demux1"
+	  SrcPort		  3
+	  Points		  [280, 0; 0, -45]
+	  DstBlock		  "Incidence1"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Ty"
+      SID		      "946"
+      Position		      [1090, 979, 1180, 1001]
+      ZOrder		      3165
+      BackgroundColor	      "red"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Value		      "0"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "Tz"
+      SID		      "947"
+      Position		      [1090, 1034, 1180, 1056]
+      ZOrder		      3166
+      BackgroundColor	      "red"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Value		      "0"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "FM_rocket"
+      SID		      "810"
+      Position		      [1690, 523, 1720, 537]
+      ZOrder		      1823
+      BackgroundColor	      "orange"
+      FontSize		      12
+      FontWeight	      "bold"
+      IconDisplay	      "Port number"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "Mass_rocket"
+      SID		      "954"
+      Position		      [1020, 1203, 1050, 1217]
+      ZOrder		      3197
+      BackgroundColor	      "orange"
+      FontSize		      12
+      FontWeight	      "bold"
+      Port		      "2"
+      IconDisplay	      "Port number"
+    }
+    Line {
+      ZOrder		      405
+      SrcBlock		      "Product3"
+      SrcPort		      1
+      Points		      [5, 0]
+      Branch {
+	ZOrder			473
+	Points			[0, -95]
+	DstBlock		"AxB"
+	DstPort			2
+      }
+      Branch {
+	ZOrder			469
+	DstBlock		"Mux2"
+	DstPort			2
+      }
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      433
+      SrcBlock		      "CG_o"
+      SrcPort		      1
+      DstBlock		      "Add1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      383
+      SrcBlock		      "Switch"
+      SrcPort		      1
+      DstBlock		      "RocketForce"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      384
+      SrcBlock		      "PushForceInit"
+      SrcPort		      1
+      DstBlock		      "Switch"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      434
+      SrcBlock		      "IgnitionCmd"
+      SrcPort		      1
+      Points		      [65, 0]
+      Branch {
+	ZOrder			386
+	Points			[0, -175]
+	DstBlock		"Switch1"
+	DstPort			2
+      }
+      Branch {
+	ZOrder			385
+	DstBlock		"Switch"
+	DstPort			2
+      }
+    }
+    Line {
+      ZOrder		      388
+      SrcBlock		      "PushForceConst"
+      SrcPort		      1
+      DstBlock		      "Switch"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      389
+      SrcBlock		      "RocketForce"
+      SrcPort		      1
+      DstBlock		      "Mux1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      390
+      SrcBlock		      "RocketMount"
+      SrcPort		      1
+      DstBlock		      "Add1"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      395
+      SrcBlock		      "Add1"
+      SrcPort		      1
+      Points		      [14, 0]
+      Branch {
+	ZOrder			394
+	Points			[0, -130]
+	DstBlock		"Goto_FbEng29"
+	DstPort			1
+      }
+      Branch {
+	ZOrder			393
+	Points			[38, 0]
+	Branch {
+	  ZOrder		  392
+	  Points		  [0, 35]
+	  DstBlock		  "Tpsi"
+	  DstPort		  1
+	}
+	Branch {
+	  ZOrder		  391
+	  Points		  [1, 0; 0, -20]
+	  DstBlock		  "Ttheta"
+	  DstPort		  1
+	}
+      }
+    }
+    Line {
+      ZOrder		      396
+      SrcBlock		      "Ttheta"
+      SrcPort		      1
+      DstBlock		      "Mux"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      397
+      SrcBlock		      "Tpsi"
+      SrcPort		      1
+      DstBlock		      "Mux"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      398
+      SrcBlock		      "Troll"
+      SrcPort		      1
+      DstBlock		      "Mux"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      401
+      SrcBlock		      "Mux"
+      SrcPort		      1
+      DstBlock		      "T_trans6"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      402
+      SrcBlock		      "T_trans6"
+      SrcPort		      1
+      DstBlock		      "Math\nFunction2"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      406
+      SrcBlock		      "Ty"
+      SrcPort		      1
+      DstBlock		      "Mux1"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      407
+      SrcBlock		      "Tz"
+      SrcPort		      1
+      DstBlock		      "Mux1"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      411
+      SrcBlock		      "Math\nFunction2"
+      SrcPort		      1
+      DstBlock		      "Product3"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      412
+      SrcBlock		      "Sum2"
+      SrcPort		      1
+      DstBlock		      "Memory3"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      415
+      SrcBlock		      "Memory3"
+      SrcPort		      1
+      Points		      [18, 0]
+      Branch {
+	ZOrder			513
+	Points			[17, 0]
+	Branch {
+	  ZOrder		  515
+	  Points		  [0, 25]
+	  DstBlock		  "Goto_FbEng1"
+	  DstPort		  1
+	}
+	Branch {
+	  ZOrder		  514
+	  DstBlock		  "Switch2"
+	  DstPort		  2
+	}
+      }
+      Branch {
+	ZOrder			413
+	Points			[0, 30; -78, 0]
+	DstBlock		"Sum2"
+	DstPort			2
+      }
+    }
+    Line {
+      ZOrder		      416
+      SrcBlock		      "Switch1"
+      SrcPort		      1
+      DstBlock		      "Sum2"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      417
+      SrcBlock		      "TsCtrl"
+      SrcPort		      1
+      DstBlock		      "Switch1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      418
+      SrcBlock		      "TimeInit"
+      SrcPort		      1
+      DstBlock		      "Switch1"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      419
+      SrcBlock		      "ForceOver"
+      SrcPort		      1
+      DstBlock		      "Switch2"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      420
+      SrcBlock		      "Mux1"
+      SrcPort		      1
+      Points		      [20, 0; 0, -175]
+      DstBlock		      "Switch2"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      423
+      SrcBlock		      "Switch2"
+      SrcPort		      1
+      Points		      [53, 0; 0, -155]
+      DstBlock		      "Product3"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      425
+      SrcBlock		      "From_LLA2"
+      SrcPort		      1
+      DstBlock		      "AxB"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      467
+      SrcBlock		      "AxB"
+      SrcPort		      1
+      DstBlock		      "Mux2"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      471
+      SrcBlock		      "Mux2"
+      SrcPort		      1
+      DstBlock		      "FM_rocket"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      510
+      SrcBlock		      "Prelookup1"
+      SrcPort		      1
+      DstBlock		      "Interpolation\nUsing Prelookup"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      511
+      SrcBlock		      "Prelookup1"
+      SrcPort		      2
+      DstBlock		      "Interpolation\nUsing Prelookup"
+      DstPort		      2
+    }
+    Line {
+      ZOrder		      512
+      SrcBlock		      "From_LLA1"
+      SrcPort		      1
+      DstBlock		      "Prelookup1"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      516
+      SrcBlock		      "Interpolation\nUsing Prelookup"
+      SrcPort		      1
+      DstBlock		      "Mass_rocket"
+      DstPort		      1
+    }
+  }
+}
+#Finite State Machines
+#
+#   Stateflow 80000006
+#
+#
+Stateflow {
+  machine {
+    id			    1
+    name		    "RocketModel2Order"
+    created		    "17-Nov-2017 23:35:48"
+    isLibrary		    0
+    firstTarget		    2
+    sfVersion		    80000006
+  }
+  target {
+    id			    2
+    name		    "sfun"
+    description		    "Default Simulink S-Function Target."
+    machine		    1
+    linkNode		    [1 0 3]
+  }
+  target {
+    id			    3
+    name		    "rtw"
+    machine		    1
+    linkNode		    [1 2 0]
+  }
+}

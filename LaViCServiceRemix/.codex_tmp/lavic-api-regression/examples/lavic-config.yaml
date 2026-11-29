@@ -1,0 +1,51 @@
+base_url: "http://127.0.0.1:7980"
+default_timeout_seconds: 20
+verify_tls: false
+mock_data_file: "./examples/mock-data.json"
+
+auth:
+  enabled: true
+  login_path: "/api/v1/lavic-user/login"
+  method: "POST"
+  content_type: "form"
+  token_field_path: "data"
+  token_header_name: "Authorization"
+  token_prefix: "admin-Token="
+  static_headers: {}
+  credentials:
+    userName: "${LAVIC_TEST_USERNAME}"
+    password: "${LAVIC_TEST_PASSWORD}"
+    tenantId: "${LAVIC_TEST_TENANT}"
+
+default_headers:
+  X-UserId: "${LAVIC_TEST_USER_ID}"
+
+service_prefixes:
+  user: "/api/v1/lavic-user"
+  core: "/api/v1/lavic-core"
+  gis: "/api/v1/lavic-gis"
+  check: "/api/v1/lavic-check"
+
+auth_exempt_keywords:
+  - "login"
+  - "ssoLogin"
+  - "getTenantIsEnable"
+
+skip_keywords:
+  - "connect"
+  - "review"
+  - "websocket"
+
+default_query_values:
+  pageNum: 1
+  pageSize: 10
+  id: "1"
+  name: "test"
+
+default_body_values:
+  string: "string"
+  integer: 1
+  number: 1.0
+  boolean: true
+  array: []
+  object: {}

@@ -1,0 +1,33 @@
+{
+  "servers": {
+    "replace-with-your-alias": {
+      "host": "REPLACE_SERVER_IP_OR_HOST",
+      "user": "REPLACE_SSH_USER",
+      "port": 22,
+      "remote_os": "linux",
+      "deploy_mode": "systemd",
+      "upload_merged_config": true,
+      "modules": {
+        "lavic_core": {
+          "profile": "prd",
+          "remote_jar": "/path/to/lavic/core/core.jar",
+          "remote_config": "/path/to/lavic/core/application-prd.yml",
+          "service_name": "lavic-core",
+          "health_check_url": "http://REPLACE_HOST:7982/actuator/health"
+        },
+        "lavic_gateway": {
+          "profile": "prd",
+          "remote_jar": "/path/to/lavic/gateway/gateway.jar",
+          "remote_config": "/path/to/lavic/gateway/application-prd.yml",
+          "service_name": "lavic-gateway"
+        },
+        "lavic_user": {
+          "profile": "prd",
+          "remote_jar": "/path/to/lavic/user/user.jar",
+          "remote_config": "/path/to/lavic/user/application-prd.yml",
+          "service_name": "lavic-user"
+        }
+      }
+    }
+  }
+}

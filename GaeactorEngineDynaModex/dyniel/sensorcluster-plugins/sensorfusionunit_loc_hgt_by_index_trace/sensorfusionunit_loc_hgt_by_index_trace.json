@@ -1,0 +1,68 @@
+{
+    "pluginName" : "sensorfusionunit_loc_hgt_by_index",
+    "pluginNote" : "FusionLocationHeightByIndex",
+    "pluginNoteI18n" : "位置高度索引融合",
+    "pluginDescription": {
+        "introduction": "位置高度索引融合模块是一个专为多源异构传感器设计的数据融合插件，通过动态索引机制整合位置（经度、纬度）与高度（海拔）信息，优化复杂环境下的三维定位精度。其核心目标是通过智能加权与误差补偿算法，解决单一传感器数据漂移、噪声干扰等问题，适用于高精度导航与动态场景感知。",
+        "coreFunctions": [
+            "多源数据融合",
+            "动态索引加权",
+            "高度补偿算法",
+            "异常检测与容错"
+        ],
+        "functions": [
+            "异构数据同步",
+            "索引优先级配置",
+            "实时轨迹平滑",
+            "地理围栏告警",
+            "插件签名验证"
+        ],
+        "applicationScenarios": [
+            "无人机精准降落",
+            "自动驾驶定位",
+            "智能仓储机器人"
+        ],
+        "application": [
+            "卫星拒止环境导航",
+            "高层建筑消防无人机",
+            "农业无人机喷洒"
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "多传感器数据冲突如何解决？",
+                "solution": "插件根据预设优先级自动选择高置信度数据源，并触发异常日志记录。"
+            },
+            {
+                "question": "索引权重分配不均衡？",
+                "solution": "用户可通过配置文件手动调整权重系数，或启用自适应学习模式。"
+            },
+            {
+                "question": "气压计受天气影响导致高度漂移？",
+                "solution": "启用温度与湿度补偿算法，或融合激光雷达高度数据进行校正。"
+            },
+            {
+                "question": "高动态场景下数据延迟明显？",
+                "solution": "限制融合传感器数量，或升级硬件计算单元（如FPGA加速）。"
+            }
+        ]
+    },
+    "pluginSignature" : "sensorfusionunit_HhXz6jkl5yn1DO0vwQW6",
+    "pluginDefaultSettings" : {
+    }
+}

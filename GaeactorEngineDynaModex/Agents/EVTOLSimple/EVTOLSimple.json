@@ -1,0 +1,101 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "EVTOLSimple",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "EVTOLSimple",
+            "dynPluginName": "iagnt_dynamics_evtol_simple",
+            "dynSettings": {
+                "V_max": 27.0,
+                "V_min": 10.0,
+                "a_max": 0.3,
+                "omega_max": 0.52,
+                "d_slow": 800.0,
+                "h_slow" : 20.0,
+                "platform_lon": 118.2887858492799,
+                "platform_lat": 21.79035600608291,
+                "platform_alt": 0,
+                "modeSettings": [
+                    {
+                        "modeIndex": 0,
+                        "modeName": "VerticalTakeOff",
+                        "modeNameI18n": "垂直起飞",
+                        "modeKeyword": "VerticalTakeOff",
+                        "modeParamType": "Location"
+                    },
+                    {
+                        "modeIndex": 1,
+                        "modeName": "ReturnPlatform",
+                        "modeNameI18n": "返航垂降平台",
+                        "modeKeyword": "ReturnPlatform",
+                        "modeParamType": ""
+                    },
+                    {
+                        "modeIndex": 2,
+                        "modeName": "Hover",
+                        "modeNameI18n": "悬停",
+                        "modeKeyword": "Hover",
+                        "modeParamType": ""
+                    },
+                    {
+                        "modeIndex" : 3,
+                        "modeName" : "Resume",
+                        "modeNameI18n" : "继续任务",
+                        "modeKeyword" : "Resume",
+                        "modeParamType" : ""
+                    },
+                    {
+                        "modeIndex": 20,
+                        "modeName": "NewHeading",
+                        "modeNameI18n": "执行航点",
+                        "modeKeyword": "NewHeading",
+                        "modeParamType": "Location"
+                    },
+                    {
+                        "modeIndex": 21,
+                        "modeName": "NewHeadings",
+                        "modeNameI18n": "执行航点列",
+                        "modeKeyword": "NewHeadings",
+                        "modeParamType": "Waypoints"
+                    },
+                    {
+                        "modeIndex": 22,
+                        "modeName": "PolygonHeadings",
+                        "modeNameI18n": "执行多边形航点",
+                        "modeKeyword": "PolygonHeadings",
+                        "modeParamType": "Waypoints"
+                    },
+                    {
+                        "modeIndex": 31,
+                        "modeName": "ChangePlatformParams",
+                        "modeNameI18n": "改变平台参数",
+                        "modeKeyword": "ChangePlatformParams",
+                        "modeParamType": "DoubleVector"
+                    }
+                ]
+            }
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [],
+    "varpool": [],
+    "waypoints": []
+}

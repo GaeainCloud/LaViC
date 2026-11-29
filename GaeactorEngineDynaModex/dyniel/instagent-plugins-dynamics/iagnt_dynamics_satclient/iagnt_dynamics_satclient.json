@@ -1,0 +1,93 @@
+{
+    "pluginName": "iagnt_dynamics_satclient",
+    "pluginNote": "Satellite Dynamics Client",
+    "pluginNoteI18n": "卫星动力学客端接入",
+    "pluginDescription": {
+        "introduction": "卫星动力学客端接入插件通过WebSocket协议与卫星动力学服务器建立连接，允许用户访问和操作卫星的动力学模型。用户可以通过插件设置服务器地址、指定卫星的标识符以及获取特定时间戳的卫星状态信息。",
+        "coreFunctions": [
+            "实时卫星数据同步",
+            "时间戳对齐",
+            "多卫星实例管理"
+        ],
+        "functions": [
+            "数据实时订阅",
+            "状态动态更新",
+            "连接管理",
+            "时间轴同步"
+        ],
+        "applicationScenarios": [
+            "卫星任务仿真",
+            "航天器协同控制",
+            "地面站监控"
+        ],
+        "application": [
+            "星链卫星轨道同步",
+            "卫星姿态异常检测",
+            "多星协同仿真"
+        ],
+        "parameters": [
+            {
+                "name": "服务端协议",
+                "value": "WebSocket (ws://)"
+            },
+            {
+                "name": "卫星唯一标识",
+                "value": "satKeyedName（如 STARLINK-1031）"
+            },
+            {
+                "name": "实例ID格式",
+                "value": "UUID（如 634427ee-4401-4b00-8e8a-d6eb3f77b686）"
+            },
+            {
+                "name": "时间戳格式",
+                "value": "ISO 8601（如 2024-09-23T11:30:00）"
+            },
+            {
+                "name": "数据更新频率",
+                "value": "依赖服务端配置（默认 10Hz）"
+            },
+            {
+                "name": "数据字段",
+                "value": "轨道根数、姿态角、燃料状态、太阳能板展开状态等"
+            }
+        ],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何解决连接超时问题？",
+                "solution": "检查服务端状态与网络防火墙设置，启用插件内置的自动重连机制。"
+            },
+            {
+                "question": "数据延迟过高如何处理？",
+                "solution": "优化服务端数据处理逻辑，或降低数据更新频率以匹配仿真步长。"
+            },
+            {
+                "question": "是否支持自定义数据协议？",
+                "solution": "需与服务端约定字段顺序与编码格式（如JSON/Protobuf），当前版本需手动适配解析脚本。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_mZeDSgC24AiB1I70ewwQ",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "serverUrl": "ws://127.0.0.1:7994/ws",
+            "satKeyedName": "STARLINK-1031",
+            "satInstanceId": "634427ee-4401-4b00-8e8a-d6eb3f77b686",
+            "satTimestamp": "2024-09-23T11:30:00"
+        }
+    }
+}

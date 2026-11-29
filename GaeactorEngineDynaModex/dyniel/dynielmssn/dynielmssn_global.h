@@ -1,0 +1,12 @@
+﻿#ifndef DYNIELMSSN_GLOBAL_H
+#define DYNIELMSSN_GLOBAL_H
+
+#include <QtCore/qglobal.h>
+
+#if defined(DYNIELMSSN_LIBRARY)
+#  define DYNIELMSSN_EXPORT Q_DECL_EXPORT
+#else
+#  define DYNIELMSSN_EXPORT Q_DECL_IMPORT
+#endif
+
+#endif // DYNIELMSSN_GLOBAL_H

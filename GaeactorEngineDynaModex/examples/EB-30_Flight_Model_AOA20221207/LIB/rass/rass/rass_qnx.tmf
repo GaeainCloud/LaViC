@@ -1,0 +1,300 @@
+# Copyright 1994-2008 The MathWorks, Inc.
+#
+# File: ert_tornado.tmf   $Revision: 1.3.4.12 $
+#
+# Abstract:
+#   Simplified version of matlabroot/rtw/c/tornado/tornado.tmf to support
+#   the Embedded Real-Time (ERT) code format on the VxWorks operating
+#   system. Supports referenced models and user C++ files.
+#
+#   This file can be used as a starting point for supporting ERT on the
+#   Tornado environment.
+#
+# You need to configure the Tornado environment:
+#   MAKECMD
+#   WIND_*
+#   TGT_TYPE
+
+MAKECMD          = D:/QNX630/host/win32/x86/usr/bin/make
+HOST             = ANY
+BUILD            = yes
+BUILD_SUCCESS    = Rass Qnx Target Created
+SYS_TARGET_FILE  = rass.tlc
+
+#---------------------- Tokens expanded by make_rtw ----------------------------
+#
+# The following tokens, when wrapped with "|>" and "<|" are expanded by the 
+# Real-Time Workshop build procedure.
+#   
+MODEL               = |>MODEL_NAME<|
+MODULES             = |>MODEL_MODULES<|
+MAKEFILE            = |>MAKEFILE_NAME<|
+MATLAB_ROOT         = |>MATLAB_ROOT<|
+ALT_MATLAB_ROOT     = |>ALT_MATLAB_ROOT<|
+S_FUNCTIONS         = |>S_FUNCTIONS<|
+S_FUNCTIONS_LIB     = |>S_FUNCTIONS_LIB<|
+NUMST               = |>NUMST<|
+NCSTATES            = |>NCSTATES<|
+COMPUTER            = |>COMPUTER<|
+BUILDARGS           = |>BUILDARGS<|
+MULTITASKING        = |>MULTITASKING<|
+MODELREFS           = |>MODELREFS<|
+SHARED_SRC_ORG      = |>SHARED_SRC<|
+SHARED_SRC_DIR_ORG  = |>SHARED_SRC_DIR<|
+SHARED_BIN_DIR_ORG  = |>SHARED_BIN_DIR<|
+SHARED_LIB_ORG      = |>SHARED_LIB<|
+GEN_SAMPLE_MAIN     = |>GEN_SAMPLE_MAIN<|
+TARGET_LANG_EXT     = |>TARGET_LANG_EXT<|
+EXT_MODE            = |>EXT_MODE<|
+EXTMODE_TRANSPORT   = |>EXTMODE_TRANSPORT<|
+EXTMODE_STATIC      = |>EXTMODE_STATIC_ALLOC<|
+EXTMODE_STATIC_SIZE = |>EXTMODE_STATIC_ALLOC_SIZE<|
+NUMST               = |>NUMST<|
+
+SHARED_SRC = $(subst \,/,$(SHARED_SRC_ORG))
+SHARED_SRC_DIR = $(subst \,/,$(SHARED_SRC_DIR_ORG))
+SHARED_BIN_DIR = $(subst \,/,$(SHARED_BIN_DIR_ORG))
+SHARED_LIB1 = $(subst \,/,$(SHARED_LIB_ORG))
+SHARED_LIB = $(subst $(SHARED_SRC_DIR)/, ,$(SHARED_LIB1))
+
+#--------------------------- Model and reference models -----------------------
+MODELLIB                  = |>MODELLIB<|
+MODELREF_LINK_LIBS        = |>MODELREF_LINK_LIBS<|
+MODELREF_INC_PATH         = |>START_MDLREFINC_EXPAND_INCLUDES<|-I|>MODELREF_INC_PATH<| |>END_MDLREFINC_EXPAND_INCLUDES<|
+RELATIVE_PATH_TO_ANCHOR   = |>RELATIVE_PATH_TO_ANCHOR<|
+# NONE: standalone, SIM: modelref sim, RTW: modelref rtw
+MODELREF_TARGET_TYPE       = |>MODELREF_TARGET_TYPE<|
+
+#-- In the case when directory name contains space ---
+ifneq ($(MATLAB_ROOT),$(ALT_MATLAB_ROOT))
+MATLAB_ROOT := $(ALT_MATLAB_ROOT)
+endif
+
+# RTW option makevariables that are not expanded in the template makefile are
+# automatically passed into make. To avoid this, create NOOP replacements.
+# For this custom target, these ERT makevariables are not used.
+#
+NOOP = |>MAT_FILE<|
+NOOP = |>INTEGER_CODE<|
+NOOP = |>INCLUDE_MDL_TERMINATE_FCN<|
+NOOP = |>COMBINE_OUTPUT_UPDATE_FCNS<|
+NOOP = |>GENERATE_ERT_S_FUNCTION<|
+
+
+#-------------------------------- GNU Tools ------------------------------------
+#
+# You may need to modify the following variables if you have installed the GNU
+# Tools in a different location.
+#
+GNUROOT = D:/QNX630/host/win32/x86/usr/bin
+GCC_EXEC_PREFIX = D:/QNX630/host/win32/x86/usr/lib/gcc-lib/
+export GCC_EXEC_PREFIX = D:/QNX630/host/win32/x86/usr/lib/gcc-lib/
+
+CC   = qcc
+CPP  = qcc
+LD   = i386-pc-nto-qnx6.3.0-ld
+AR   = i386-pc-nto-qnx6.3.0-ar
+
+# External Mode
+# Uncomment -DVERBOSE to have information printed to stdout
+# To add a new transport layer, see the comments in
+#   <matlabroot>/toolbox/simulink/simulink/extmode_transports.m
+ifeq ($(EXT_MODE),1)
+  EXT_CC_OPTS = -DEXT_MODE #-DVERBOSE
+  ifeq ($(EXTMODE_TRANSPORT),0) #tcpip
+    EXT_SRC = ext_svr.c updown.c ext_work.c rtiostream_interface.c rtiostream_tcpip.c
+  endif
+  ifeq ($(EXTMODE_STATIC),1)
+    EXT_SRC     += mem_mgr.c
+    EXT_CC_OPTS += -DEXTMODE_STATIC -DEXTMODE_STATIC_SIZE=$(EXTMODE_STATIC_SIZE)
+  endif
+endif
+
+#------------------------------ Include Path -----------------------------------
+#
+MATLAB_INCLUDES = \
+	-I$(MATLAB_ROOT)/simulink/include \
+  -I$(MATLAB_ROOT)/extern/include \
+	-I$(MATLAB_ROOT)/rtw/c/src \
+	-I$(MATLAB_ROOT)/rtw/c/ert \
+	-I$(MATLAB_ROOT)/rtw/c/src/ext_mode/common \
+	-I$(MATLAB_ROOT)/rtw/c/tornado/devices \
+
+# Additional includes 
+#
+ADD_INCLUDES = \
+|>START_EXPAND_INCLUDES<|	-I|>EXPAND_DIR_NAME<| \
+|>END_EXPAND_INCLUDES<|
+
+# Tornado includes
+#
+
+USER_INCLUDES = 
+
+SHARED_INCLUDES =
+ifneq ($(SHARED_SRC_DIR),)
+SHARED_INCLUDES = -I$(SHARED_SRC_DIR) 
+endif
+
+INCLUDES = -I. -I$(RELATIVE_PATH_TO_ANCHOR) $(MATLAB_INCLUDES) $(ADD_INCLUDES) \
+           $(USER_INCLUDES) $(MODELREF_INC_PATH) \
+           $(SHARED_INCLUDES)
+
+#-------------------------------- C Flags --------------------------------------
+# General User Options 
+OPTS      = 
+OPT_OPTS  = -O2
+
+# Required Options
+GCC_FLAGS = -Vgcc_ntox86 -Wall -fpic
+REQ_OPTS  = -DQNX $(GCC_FLAGS)
+
+CC_OPTS   = $(REQ_OPTS) $(OPTS) $(EXT_CC_OPTS)
+
+CPP_REQ_DEFINES = -DMT=$(MULTITASKING) -DNCSTATES=$(NCSTATES) -DNUMST=$(NUMST)
+
+CFLAGS    =$(CC_OPTS) $(CPP_REQ_DEFINES) $(INCLUDES) $(OPT_OPTS)
+CPPFLAGS = $(CPP_OPTS) $(CC_OPTS) $(CPP_REQ_DEFINES) $(INCLUDES)
+
+LDFLAGS   = -r
+
+LIBS =
+|>START_PRECOMP_LIBRARIES<|
+LIBS += |>EXPAND_LIBRARY_NAME<|.a
+|>END_PRECOMP_LIBRARIES<| |>START_EXPAND_LIBRARIES<|
+LIBS += |>EXPAND_LIBRARY_NAME<|.a |>END_EXPAND_LIBRARIES<|
+LIBS += $(S_FUNCTIONS_LIB) $(INSTRUMENT_LIBS)
+
+#----------------------------- Source Files ------------------------------------
+SHARED_OUTPUT_OPTS = -o $@
+SRCS = $(MODULES) $(S_FUNCTIONS)
+ifeq ($(MODELREF_TARGET_TYPE), NONE)
+  # Top-level model for RTW
+  PRODUCT            = $(RELATIVE_PATH_TO_ANCHOR)/$(MODEL).so
+#  BIN_SETTING        = $(LD) $(LDFLAGS) -lc -o $(PRODUCT) $(SYSLIBS) 
+  BIN_SETTING        = $(CC) -shared -Wl $(CPPFLAGS) -o $(PRODUCT) $(SYSLIBS)
+  BUILD_PRODUCT_TYPE = "executable"
+  SRCS               += $(MODEL).$(TARGET_LANG_EXT)  $(EXT_SRC)
+  ifeq ($(GEN_SAMPLE_MAIN),0)
+  else
+  endif
+
+else
+  # sub-model for RTW
+  PRODUCT            = $(MODELLIB)
+  BUILD_PRODUCT_TYPE = "library"
+endif
+
+
+USER_SRCS =
+USER_OBJS = $(addsuffix .o, $(basename $(USER_SRCS)))
+LOCAL_USER_OBJS = $(notdir $(USER_OBJS))
+
+OBJS      = $(addsuffix .o, $(basename $(SRCS))) $(USER_OBJS)
+LINK_OBJS = $(addsuffix .o, $(basename $(SRCS))) $(LOCAL_USER_OBJS)
+
+SHARED_SRC := $(wildcard $(SHARED_SRC))
+SHARED_OBJS = $(addsuffix .o, $(basename $(SHARED_SRC)))
+
+#--------------------------------- Rules ---------------------------------------
+ifeq ($(MODELREF_TARGET_TYPE),NONE)
+# Top-level model for RTW
+$(PRODUCT) : $(OBJS) $(SHARED_LIB) $(MODELREF_LINK_LIBS) $(LIBS) $(LIBFIXPT)
+	$(BIN_SETTING) -lm $(LINK_OBJS) $(MODELREF_LINK_LIBS) $(LIBS) $(LIBFIXPT) $(SHARED_LIB)
+	@echo "$(BUILD_SUCCESS) $(BUILD_PRODUCT_TYPE): $@"	
+else
+# sub-model for RTW
+$(PRODUCT) : $(OBJS) 
+	@rm -f $(MODELLIB)
+	$(AR) ruv $(MODELLIB) $(LINK_OBJS)
+	@echo "### $(MODELLIB) Created"
+	@echo "$(BUILD_SUCCESS) $(BUILD_PRODUCT_TYPE): $@"	
+endif
+
+%.o : %.c
+	$(CC) -c $(CFLAGS) $<
+
+%.o : %.cpp
+	$(CC) -c $(CPPFLAGS) $<
+
+%.o : ../%.c
+	$(CC) -c $(CFLAGS) $<
+
+%.o : ../%.cpp
+	$(CC) -c $(CPPFLAGS) $<
+
+%.o : $(RELATIVE_PATH_TO_ANCHOR)/%.c
+	$(CC) -c $(CFLAGS) $<
+
+%.o : $(RELATIVE_PATH_TO_ANCHOR)/%.cpp
+	$(CC) -c $(CPPFLAGS) $<
+
+ifeq ($(GEN_SAMPLE_MAIN),0)
+%.o : $(MATLAB_ROOT)/rtw/c/tornado/%.c
+	$(CC) -c $(CFLAGS) $<
+endif
+
+%.o : $(MATLAB_ROOT)/rtw/c/src/%.c
+	$(CC) -c $(CFLAGS) $<
+
+%.o : $(MATLAB_ROOT)/rtw/c/src/ext_mode/common/%.c
+	$(CC) -c $(CFLAGS) $<
+
+%.o : $(MATLAB_ROOT)/rtw/c/src/rtiostream/rtiostreamtcpip/%.c
+	$(CC) -c $(CFLAGS) $<
+
+%.o : $(MATLAB_ROOT)/rtw/c/src/ext_mode/custom/%.c
+	$(CC) -c $(CFLAGS) $<
+
+|>START_EXPAND_RULES<|%.o : |>EXPAND_DIR_NAME<|/%.c
+	$(CC) -c $(CFLAGS) $<
+
+|>END_EXPAND_RULES<|
+
+|>START_EXPAND_RULES<|%.o : |>EXPAND_DIR_NAME<|/%.cpp
+	$(CC) -c $(CPPFLAGS) $<
+
+|>END_EXPAND_RULES<|
+
+%.o : $(MATLAB_ROOT)/simulink/src/%.c
+	$(CC) -c $(CFLAGS) $<
+
+%.o : $(MATLAB_ROOT)/simulink/src/%.cpp
+	$(CC) -c $(CPPFLAGS) $<
+
+%.o : $(SHARED_SRC_DIR)/%.c
+	$(CC) -c $(CFLAGS) $<
+
+#------------------------------- Libraries -------------------------------------
+
+|>START_EXPAND_LIBRARIES<|MODULES_|>EXPAND_LIBRARY_NAME<| = \
+|>START_EXPAND_MODULES<|    |>EXPAND_MODULE_NAME<|.o \
+|>END_EXPAND_MODULES<|
+
+|>EXPAND_LIBRARY_NAME<|.a : $(MAKEFILE) rtw_proj.tmw $(MODULES_|>EXPAND_LIBRARY_NAME<|)
+	@echo "### Creating $@ "
+	$(AR) r $@ $(MODULES_|>EXPAND_LIBRARY_NAME<|)
+	@echo "### $@ Created"
+
+|>END_EXPAND_LIBRARIES<|
+
+|>START_PRECOMP_LIBRARIES<|MODULES_|>EXPAND_LIBRARY_NAME<| = \
+|>START_EXPAND_MODULES<|    |>EXPAND_MODULE_NAME<|.o \
+|>END_EXPAND_MODULES<|
+
+|>EXPAND_LIBRARY_NAME<|.a : $(MAKEFILE) rtw_proj.tmw $(MODULES_|>EXPAND_LIBRARY_NAME<|)
+	@echo "### Creating $@ "
+	$(AR) r $@ $(MODULES_|>EXPAND_LIBRARY_NAME<|)
+	@echo "### $@ Created"
+
+|>END_PRECOMP_LIBRARIES<|
+
+#----------------------------- Dependencies ------------------------------------
+
+$(OBJS) : $(MAKEFILE) rtw_proj.tmw
+
+SHARED_OBJS1 = $(subst $(SHARED_SRC_DIR)/, ,$(SHARED_OBJS))
+$(SHARED_LIB) : $(SHARED_OBJS1)
+	@echo "### Creating $@ "
+	$(AR) r $@ $(SHARED_OBJS1)
+	@echo "### $@ Created "

@@ -1,0 +1,91 @@
+{
+    "pluginName" : "propagator_fsppgtl_radar",
+    "pluginNote" : "FreeSpacePropagationLoss(RADAR)",
+    "pluginNoteI18n" : "自由空间传播损耗(雷达)",
+    "pluginDescription": {
+        "introduction": "自由空间传播损耗（雷达）插件是一个基于 ITU-R P.525-3 标准的雷达信号传播损耗计算工具，专用于评估雷达系统在自由空间环境下的信号衰减特性。其核心功能是通过雷达方程计算理想条件下雷达发射信号与目标回波之间的路径损耗，为雷达系统设计、目标检测灵敏度分析及功率预算提供理论支持。",
+        "coreFunctions": [
+            "雷达路径损耗计算",
+            "标准兼容性",
+            "雷达方程扩展支持"
+        ],
+        "functions": [
+            "双向距离计算",
+            "参数输入范围",
+            "多单位支持",
+            "实时计算与导出"
+        ],
+        "applicationScenarios": [
+            "雷达系统设计",
+            "目标检测范围分析",
+            "电子战仿真",
+            "教学与科研"
+        ],
+        "application": [
+            "机载雷达性能测试",
+            "舰载雷达抗干扰分析",
+            "气象雷达标定"
+        ],
+        "parameters": [
+            {
+                "name": "输入接口",
+                "value": "频率（Hz）、双向距离（m）"
+            },
+            {
+                "name": "计算精度",
+                "value": "±0.1dB（双精度浮点运算）"
+            },
+            {
+                "name": "输出接口",
+                "value": "路径损耗热力图、数值矩阵、CSV报表"
+            },
+            {
+                "name": "兼容性",
+                "value": "MATLAB、Python"
+            },
+            {
+                "name": "响应时间",
+                "value": "<1ms（单点计算）"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "实际雷达探测距离远小于理论值？",
+                "solution": "自由空间模型忽略大气衰减（如雨衰、氧气吸收）与多径效应，需叠加ITU-R P.676或P.838修正模型。"
+            },
+            {
+                "question": "如何扩展至含RCS的完整雷达方程计算？",
+                "solution": "需手动集成RCS参数"
+            },
+            {
+                "question": "高频段（如Ka波段）计算结果是否可靠？",
+                "solution": "是，但需注意高频信号易受大气吸收影响，实际工程需额外修正。"
+            },
+            {
+                "question": "插件无自定义变量，如何适配复杂场景？",
+                "solution": "当前版本支持基础路径损耗计算，复杂场景需调用其他插件（如大气衰减模型）。"
+            },
+            {
+                "question": "如何验证插件计算结果的正确性？",
+                "solution": "对比ITU-R P.525-3标准中的示例数据，或使用第三方工具（如MATLAB通信工具箱）交叉验证。"
+            }
+        ]
+    },
+    "pluginSignature" : "propagator_69DeoBSXPXsc78QVuC2p",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 2,
+    "ITU_Standard_Code" : "ITU-R P.525-3",
+    "pluginVariables" : [
+    ]
+}

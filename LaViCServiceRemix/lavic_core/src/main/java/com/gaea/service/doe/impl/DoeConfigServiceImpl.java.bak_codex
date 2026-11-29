@@ -1,0 +1,2734 @@
+﻿package com.gaea.service.doe.impl;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.gaea.agent.pojo.Agent;
+import com.gaea.agent.pojo.Doctrine;
+import com.gaea.agentinst.pojo.AgentInstance;
+import com.gaea.agentinst.pojo.Formation;
+import com.gaea.agentpattern.pojo.AgentRunningPattern;
+import com.gaea.agentpattern.pojo.PatternAgent;
+import com.gaea.build.BuildAgent;
+import com.gaea.check.pojo.SchemaError;
+import com.gaea.cmo.pojo.Audit;
+import com.gaea.cmo.pojo.SimulationStatus;
+import com.gaea.cmo.util.*;
+import com.gaea.debugger.dto.DebugDir;
+import com.gaea.doe.dto.*;
+import com.gaea.doe.gaeactor.*;
+import com.gaea.doe.pojo.*;
+import com.gaea.doe.pojo.Experiment;
+import com.gaea.eval.pojo.EvalResult;
+import com.gaea.log.LogContext;
+import com.gaea.service.agent.AgentInstanceService;
+import com.gaea.service.agent.AgentRunningPatternService;
+import com.gaea.service.agent.AgentService;
+import com.gaea.service.agent.SimulationService;
+import com.gaea.service.doe.*;
+import com.gaea.service.eval.EvalResultService;
+import com.gaea.simulation.pojo.RunningPattern;
+import com.gaea.simulation.pojo.Simulation;
+import com.gaea.simulation.pojo.WeatherModel;
+import com.gaea.user.pojo.LoginUser;
+import com.gaea.user.pojo.TenantSimulation;
+import com.gaea.util.CommonUtil;
+import com.gaea.util.DirectoryUtil;
+import com.gaea.util.GlobalVariableManager;
+import com.gaea.util.doe.ExperimentDesignUtil;
+import com.gaea.util.doe.GaeactorCommand;
+import com.gaea.util.schema.SchemaUtil;
+import com.gaea.util.schema.DoeSchemaUtil;
+import com.gaea.util.redis.RedisData;
+import com.gaea.util.redis.RedisThread;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.mongodb.client.result.DeleteResult;
+import com.networknt.schema.ValidationMessage;
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.data.domain.*;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.stream.Collectors;
+
+/**
+ * Doe鎺ュ彛瀹炵幇绫?
+ *
+ * @author lrr
+ * @since 2023 /8/16 10:10
+ */
+@Service
+public class DoeConfigServiceImpl implements DoeConfigService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(DoeConfigServiceImpl.class);
+
+    @Autowired
+    private MongoTemplate mongoTemplate;
+    @Autowired
+    private DoeResultService doeInstanceService;
+    @Autowired
+    private PortService portService;
+    @Autowired
+    private CommonUtil commonUtil;
+    @Autowired
+    private SimulationRecordService simulationRecordService;
+    @Autowired
+    private ExperimentDesignUtil experimentDesignUtil;
+    @Autowired
+    private OODAService oodaService;
+    @Autowired
+    private DoeSchemaUtil schemaUtil;
+    @Autowired
+    private GaeactorUtil gaeactorUtil;
+    @Autowired
+    private DoeInstanceConnectService doeInstanceConnectService;
+    @Autowired
+    private EvalResultService evalResultService;
+
+    @Autowired
+    private UserRecordService userRecordService;
+    private final SimulationService simulationService;
+    private final AgentRunningPatternService agentRunningPatternService;
+    @Autowired
+    private DirectoryUtil directoryUtil;
+
+    @Autowired
+    private SchemaUtil agentSchemaUtil;
+
+    Map<String, LinkedList<DoeProgress>> progressMap = new HashMap<>();
+
+
+    /**
+     * 鎳掑姞杞?
+     *
+     * @param simulationService          鎯冲畾鏈嶅姟瀹炵幇绫?
+     * @param agentRunningPatternService 杩愯鏍峰紡鏈嶅姟瀹炵幇绫?
+     */
+    @Autowired
+    public DoeConfigServiceImpl(@Lazy SimulationService simulationService, @Lazy AgentRunningPatternService agentRunningPatternService) {
+        this.simulationService = simulationService;
+        this.agentRunningPatternService = agentRunningPatternService;
+    }
+
+    @Autowired
+    private AgentService agentService;
+
+    @Autowired
+    private AgentInstanceService agentInstanceService;
+
+    Gson gson = new GsonBuilder().disableHtmlEscaping().create();
+
+    GaeactorCommand command = new GaeactorCommand();
+
+
+    /**
+     * The Mapper.
+     */
+    ObjectMapper mapper = new ObjectMapper();
+
+    private static ExecutorService executorService = Executors.newFixedThreadPool(100);
+
+    /**
+     * 鑾峰彇鎴栧垱寤虹嚎绋嬫睜
+     */
+    private ExecutorService getExecutorService() {
+        if (executorService.isTerminated() || executorService.isShutdown()) {
+            return Executors.newFixedThreadPool(100);
+        }
+        return executorService;
+    }
+
+
+    /**
+     * 鏍规嵁鐢ㄦ埛ID鏌ヨ鐢ㄦ埛淇℃伅
+     *
+     * @param userId 鐢ㄦ埛Id
+     * @return 褰撳墠鐧诲綍鐨勭敤鎴?
+     */
+    private LoginUser getLoginUser(String userId) {
+        return mongoTemplate.findById(userId, LoginUser.class);
+    }
+
+
+    /**
+     * 娣诲姞瀹為獙璁捐閰嶇疆
+     * 鏂板鐨凞OE浠ュ強杩愯浼氭湁涓€涓粯璁ょ殑鍙傛暟 --- 浠诲姟璺緞锛屽叾浣欏弬鏁伴渶瑕佷慨鏀笵oE鏃跺€欓噸鏂拌缃繍琛?
+     * 涓夌绠楁硶鍒嗘瀽锛?
+     * 1銆佸潎鍖€璁捐锛堟墍鏈夌畻娉曠敓鎴愮殑杩愯鏁伴噺瑕佷笌鏈€澶ф牱鏈噺鍋氭瘮杈冿紝瓒呭嚭鏈€澶ф牱鏈噺鎸夌収鏈€澶ф牱鏈噺鍙栧€硷級
+     * 1.1 鐢板彛绠楁硶锛氬埄鐢ㄦ浜よ〃杩涜瀹為獙璁捐
+     * 1.2 浜屾按骞矺鍥犲瓙锛氭瘡涓洜瀛愭湁涓や釜姘村钩锛堟按骞冲湪鏈€澶у€煎拰鏈€灏忓€间腑闅忔満鍙栧€硷級
+     * 1.3 缃戞牸鍏ㄥ洜瀛愶細鎵€鏈夊彲鑳界殑鍥犵礌姘村钩
+     * 2銆佺浉瀵硅璁?
+     * 涓€涓洜瀛愮浉瀵逛簬鍙﹀涓€涓洜瀛愮殑鍊嶆暟銆?Y鍥犲瓙鏄疿鍥犲瓙鐨勫嚑鍊嶃€傝秴鍑哄彇鍊艰寖鍥村悗閫夋嫨鏈€澶у€笺€?
+     * 3銆佽嚜鐢辫璁?
+     * 閫夊洜瀛愶紝閫夋嫨璇ュ洜瀛愮殑姘村钩锛岄€夊洜瀛愬苟涓鸿鍥犲瓙璧嬪€笺€?
+     * <p>
+     * 鎺掍紭
+     * 璁＄畻鍏紡锛氭瘮鐜?(鏁板€尖垝鑼冨洿涓嬮檺/鑼冨洿涓婇檺鈭掕寖鍥翠笅闄?脳100%
+     * 褰撴暟鍊肩瓑浜庤寖鍥翠笅闄愭椂锛屾瘮鐜囦负0%
+     * 褰撴暟鍊肩瓑浜庤寖鍥翠笂闄愭椂锛屾瘮鐜囦负100%
+     * 璁＄畻杩愯涓瘡涓€涓€肩浉瀵逛簬DoE涓瘡涓€涓弬鏁扮殑鑼冨洿鐨勬瘮鐜囥€?
+     * 姣旂巼涔嬪拰/鍙傛暟鐨勭殑鎬绘暟 鍗充负鎺掍紭鐨勫弬鐓ф暟鍊笺€?
+     *
+     * @param doeConfig Doe閰嶇疆鐨処d
+     * @return 娣诲姞Doe鎴愬姛涓庡惁鐨勬彁绀轰俊鎭?
+     */
+    @Override
+    public DoEConfig update(DoEConfig doeConfig) {
+        return mongoTemplate.save(doeConfig);
+    }
+
+    /**
+     * 娣诲姞瀹為獙璁捐閰嶇疆
+     * 鏂板鐨凞OE浠ュ強杩愯浼氭湁涓€涓粯璁ょ殑鍙傛暟 --- 浠诲姟璺緞锛屽叾浣欏弬鏁伴渶瑕佷慨鏀笵oE鏃跺€欓噸鏂拌缃繍琛?
+     * 涓夌绠楁硶鍒嗘瀽锛?
+     * 1銆佸潎鍖€璁捐锛堟墍鏈夌畻娉曠敓鎴愮殑杩愯鏁伴噺瑕佷笌鏈€澶ф牱鏈噺鍋氭瘮杈冿紝瓒呭嚭鏈€澶ф牱鏈噺鎸夌収鏈€澶ф牱鏈噺鍙栧€硷級
+     * 1.1 鐢板彛绠楁硶锛氬埄鐢ㄦ浜よ〃杩涜瀹為獙璁捐
+     * 1.2 浜屾按骞矺鍥犲瓙锛氭瘡涓洜瀛愭湁涓や釜姘村钩锛堟按骞冲湪鏈€澶у€煎拰鏈€灏忓€间腑闅忔満鍙栧€硷級
+     * 1.3 缃戞牸鍏ㄥ洜瀛愶細鎵€鏈夊彲鑳界殑鍥犵礌姘村钩
+     * 2銆佺浉瀵硅璁?
+     * 涓€涓洜瀛愮浉瀵逛簬鍙﹀涓€涓洜瀛愮殑鍊嶆暟銆?Y鍥犲瓙鏄疿鍥犲瓙鐨勫嚑鍊嶃€傝秴鍑哄彇鍊艰寖鍥村悗閫夋嫨鏈€澶у€笺€?
+     * 3銆佽嚜鐢辫璁?
+     * 閫夊洜瀛愶紝閫夋嫨璇ュ洜瀛愮殑姘村钩锛岄€夊洜瀛愬苟涓鸿鍥犲瓙璧嬪€笺€?
+     * <p>
+     * 鎺掍紭
+     * 璁＄畻鍏紡锛氭瘮鐜?(鏁板€尖垝鑼冨洿涓嬮檺/鑼冨洿涓婇檺鈭掕寖鍥翠笅闄?脳100%
+     * 褰撴暟鍊肩瓑浜庤寖鍥翠笅闄愭椂锛屾瘮鐜囦负0%
+     * 褰撴暟鍊肩瓑浜庤寖鍥翠笂闄愭椂锛屾瘮鐜囦负100%
+     * 璁＄畻杩愯涓瘡涓€涓€肩浉瀵逛簬DoE涓瘡涓€涓弬鏁扮殑鑼冨洿鐨勬瘮鐜囥€?
+     * 姣旂巼涔嬪拰/鍙傛暟鐨勭殑鎬绘暟 鍗充负鎺掍紭鐨勫弬鐓ф暟鍊笺€?
+     *
+     * @param doeConfig Doe閰嶇疆鐨処d
+     * @return 娣诲姞Doe鎴愬姛涓庡惁鐨勬彁绀轰俊鎭?
+     */
+    @Override
+    public ResponseResult saveDoe(DoEConfig doeConfig, String userId) {
+        //1銆佽幏鍙栧綋鍓嶇櫥褰曠殑鐢ㄦ埛淇℃伅
+        LoginUser loginUser = getLoginUser(userId);
+
+        //2銆佽幏鍙朌OE鐨勯噰鏍锋柟娉?
+        String samplingMethod = doeConfig.getSamplingMethod();
+        //3銆佽幏鍙朌OE鍒嗘瀽鍥犲瓙
+        String factorDesign = doeConfig.getFactorDesign();
+        //4銆佽幏鍙朌oE鏈€澶ф牱鏈噺
+        Integer maxSample = doeConfig.getMaxSample();
+        //5銆佽幏鍙朌oE鍙傛暟淇℃伅
+        List<DoEParam> doeParams = doeConfig.getDoEParams();
+
+        //6銆佽幏鍙栨兂瀹氫俊鎭?
+        Simulation simulation = mongoTemplate.findById(doeConfig.getAttachedScenarioSig(), Simulation.class);
+        if (simulation == null) {
+            return ResponseResult.notFound("DoE缁戝畾鐨勬兂瀹氫笉瀛樺湪锛岃妫€鏌ワ紒");
+        }
+
+
+        //7銆佽幏鍙栬繍琛屾牱寮?
+        List<RunningPattern> runningPatterns = simulation.getRunningPatterns();
+
+        if (runningPatterns == null || runningPatterns.isEmpty()) {
+            return ResponseResult.notFound("閫変腑鐨勬兂瀹氫笅娌℃湁瀹炰緥锛岃妫€鏌ワ紒");
+        }
+
+
+        //8銆佸畾涔変负doe璧嬪€艰矾寰勫弬鏁颁俊鎭垪琛?
+        List<VarSelection> varSelections = new ArrayList<>();
+
+        //9銆佸畾涔夌畻娉曠敓鎴愮殑瀹為獙鍒楄〃淇℃伅
+        List<ExperimentDesignUtil.Experiment> experiments = new ArrayList<>();
+
+
+        //11銆佸紑濮嬫牴鎹噰鏍锋柟娉曘€佸垎鏋愬洜瀛愩€佹渶澶ф牱鏈噺绛変俊鎭幏鍙栧疄楠岀粨鏋?
+        switch (factorDesign) {
+            //11.1 鍧囧寑璁捐
+            case "鍧囧寑璁捐":
+                //11.1.1 涓篋oE涓嬬殑杈撳叆鍙傛暟淇℃伅璧嬪€?
+                for (RunningPattern runningPattern : runningPatterns) {
+                    String patternSigRef = runningPattern.getPatternSigRef();
+                    if (patternSigRef != null) {
+                        AgentRunningPattern pattern = mongoTemplate.findById(patternSigRef, AgentRunningPattern.class);
+                        //鑾峰彇杩愯鏍峰紡涓嬬殑瀹炰緥
+                        if (pattern == null) {
+                            continue;
+                        }
+                        List<PatternAgent> patternAgents = pattern.getPatternAgents();
+                        for (PatternAgent patternAgent : patternAgents) {
+                            String instanceId = patternAgent.getAgentId();
+
+                            //鑾峰彇鍙傛暟璺緞
+                            List<VarPath> agentWpkIndex = agentInstanceService.getInputVar(instanceId, simulation.getSimulationSig(), "AgentWpkIndex");
+
+
+                            VarSelection varSelection = new VarSelection();
+                            varSelection.setAgentId(instanceId);
+
+                            InputVarSelection inputVar = new InputVarSelection();
+                            inputVar.setAgentVarType("AgentWpkIndex");
+
+                            inputVar.setParamPath(agentWpkIndex.get(0).getPath());
+                            inputVar.setSamplingBottom(0.0);
+                            inputVar.setSamplingTop((double) (agentWpkIndex.size() - 1));
+
+
+                            //10銆佸畾涔塂oE涓嬭緭鍏ュ弬鏁扮殑鍒楄〃淇℃伅
+                            List<InputVarSelection> inputVarSelections = new ArrayList<InputVarSelection>();
+                            inputVarSelections.add(inputVar);
+                            varSelection.setInputVarSelections(inputVarSelections);
+                            varSelections.add(varSelection);
+                        }
+                    }
+                }
+
+                //鑾峰彇鎵€鏈夎緭鍏ュ弬鏁?
+                List<InputVarSelection> inputVarSelections = collectInputVarSelections(varSelections);
+
+
+                //11.1.2 鑾峰彇褰撳墠DoE涓嬫墍鏈夌殑鍥犲瓙锛堝嵆杈撳叆鍙傛暟淇℃伅锛?
+                Map<String, List<InputVarSelection>> collect = inputVarSelections.stream()
+                        .collect(Collectors.groupingBy(InputVarSelection::getAgentVarType));
+
+                //11.1.3 鏍规嵁鍥犲瓙锛堣緭鍑哄弬鏁帮級浠ュ強閲囨牱鏂规硶绛夎繘琛屽疄楠岋紝鑾峰彇鏈€缁堢殑瀹為獙缁撴灉銆傚鏋淒oE涓嬪彧鏈変竴涓洜瀛愬垯鐩存帴鑾峰彇涓€涓疄楠岀粨鏋溿€?
+                if (collect.size() > 1) {
+                    System.out.println(collect.size());
+                    if (samplingMethod.contains("鐢板彛") || samplingMethod.contains("姝ｄ氦") || samplingMethod.contains("鎷変竵瓒呯珛鏂?)) {
+                        experiments.addAll(experimentDesignUtil.taguchiMethod(collect.size(), 2));
+                    } else if (samplingMethod.contains("浜屾按骞矺")) {
+                        experiments.addAll(experimentDesignUtil.twoLevelKFactorMethod(collect.size()));
+                    } else if (samplingMethod.contains("缃戞牸鍏?)) {
+                        experiments.addAll(experimentDesignUtil.fullFactorialMethod(collect.size(), 3));
+                    }
+                } else {
+                    ArrayList<Integer> integers = new ArrayList<>();
+                    integers.add(0);
+                    ExperimentDesignUtil.Experiment experiment0 = new ExperimentDesignUtil.Experiment(integers);
+                    ExperimentDesignUtil.Experiment experiment1 = new ExperimentDesignUtil.Experiment(integers);
+                    experiments.add(experiment0);
+                    experiments.add(experiment1);
+                }
+                break;
+            // 11.2 鑷敱璁捐
+            case "鑷敱璁捐":
+                //11.2.1 鏍规嵁杈撳叆鐨勫弬鏁颁俊鎭瀯寤篋oE鐨勮緭鍏ュ弬鏁?瀹為獙鍥犲瓙)
+                List<Integer> count = new ArrayList<>();
+                for (DoEParam doeParam : doeParams) {
+                    //鑾峰彇杈撳叆鍙傛暟淇℃伅
+                    String param1 = doeParam.getParam1();
+                    for (RunningPattern runningPattern : runningPatterns) {
+                        String patternSigRef = runningPattern.getPatternSigRef();
+                        AgentRunningPattern pattern = mongoTemplate.findById(patternSigRef, AgentRunningPattern.class);
+                        //鑾峰彇杩愯鏍峰紡涓嬬殑瀹炰緥
+                        List<PatternAgent> patternAgents = pattern.getPatternAgents();
+                        for (PatternAgent patternAgent : patternAgents) {
+                            String instanceId = patternAgent.getAgentId();
+
+                            //鑾峰彇鍙傛暟璺緞
+                            List<VarPath> varPaths = agentInstanceService.getInputVar(instanceId, simulation.getSimulationSig(), param1);
+
+                            if (!varPaths.isEmpty()) {
+
+                                VarSelection varSelection = new VarSelection();
+                                varSelection.setAgentId(instanceId);
+
+                                InputVarSelection inputVar = new InputVarSelection();
+                                inputVar.setAgentVarType(param1);
+
+                                inputVar.setParamPath(varPaths.get(0).getPath());
+                                inputVar.setSamplingBottom(doeParam.getValue());
+                                inputVar.setSamplingTop((double) (varPaths.size()));
+
+                                List<InputVarSelection> inputVarSelectionList = new ArrayList<>();
+                                inputVarSelectionList.add(inputVar);
+                                varSelection.setInputVarSelections(inputVarSelectionList);
+                                varSelections.add(varSelection);
+                            }
+                        }
+
+                    }
+                    count.add(0);
+                }
+
+                //11.2.2 鑾峰彇瀹為獙缁撴灉
+                ExperimentDesignUtil.Experiment experimentDesign = new ExperimentDesignUtil.Experiment(count);
+                experiments.add(experimentDesign);
+                break;
+            // 11.3 鐩稿璁捐
+            case "鐩稿璁捐":
+                List<Integer> count2 = new ArrayList<>();
+                //11.3.1 鑾峰彇瀹為獙鍥犲瓙
+                for (DoEParam doeParam : doeParams) {
+                    //鑾峰彇杈撳叆鍙傛暟淇℃伅
+                    String param1 = doeParam.getParam1();
+                    String param2 = doeParam.getParam2();
+                    for (RunningPattern runningPattern : runningPatterns) {
+                        String patternSigRef = runningPattern.getPatternSigRef();
+                        AgentRunningPattern pattern = mongoTemplate.findById(patternSigRef, AgentRunningPattern.class);
+                        //鑾峰彇杩愯鏍峰紡涓嬬殑瀹炰緥
+                        List<PatternAgent> patternAgents = pattern.getPatternAgents();
+                        for (PatternAgent patternAgent : patternAgents) {
+                            String instanceId = patternAgent.getAgentId();
+
+                            VarSelection varSelection = new VarSelection();
+                            varSelection.setAgentId(instanceId);
+                            List<InputVarSelection> newInputVarSelections = new ArrayList<>();
+                            //鑾峰彇鍙傛暟璺緞
+                            List<VarPath> varPaths = agentInstanceService.getInputVar(instanceId, simulation.getSimulationSig(), param1);
+                            if (!varPaths.isEmpty()) {
+
+                                InputVarSelection inputVar1 = new InputVarSelection();
+                                inputVar1.setAgentVarType(param1);
+
+                                inputVar1.setParamPath(varPaths.get(0).getPath());
+                                inputVar1.setSamplingBottom(doeParam.getValue());
+                                inputVar1.setSamplingTop((double) (varPaths.size()));
+
+
+                                newInputVarSelections.add(inputVar1);
+                            }
+
+                            //鑾峰彇鍙傛暟璺緞
+                            List<VarPath> varPaths2 = agentInstanceService.getInputVar(instanceId, simulation.getSimulationSig(), param2);
+
+                            if (!varPaths2.isEmpty()) {
+
+                                InputVarSelection inputVar2 = new InputVarSelection();
+                                inputVar2.setAgentVarType(param2);
+
+                                inputVar2.setParamPath(varPaths2.get(0).getPath());
+                                double v = doeParam.getValue() * doeParam.getMultiple();
+                                inputVar2.setSamplingBottom(v);
+                                inputVar2.setSamplingTop((double) (varPaths2.size()));
+
+                                newInputVarSelections.add(inputVar2);
+                            }
+
+                            varSelection.setInputVarSelections(newInputVarSelections);
+                            varSelections.add(varSelection);
+                        }
+
+                    }
+                    count2.add(0);
+                    count2.add(0);
+                }
+
+                //11.3.2 鑾峰彇瀹為獙缁撴灉
+                ExperimentDesignUtil.Experiment experimentDesign2 = new ExperimentDesignUtil.Experiment(count2);
+                experiments.add(experimentDesign2);
+                break;
+            default:
+                break;
+        }
+
+        //12 涓哄綋鍓岲oE璁剧疆杈撳叆鍙傛暟
+        doeConfig.setVarSelections(varSelections);
+
+
+        //13 鏍规嵁瀹為獙缁撴灉鍜屽洜瀛愪俊鎭紙鏈€澶у€煎拰鏈€灏忓€硷級鐢熸垚杩愯瀹炰緥骞跺偍瀛?
+        if (experiments.size() < maxSample) {
+            maxSample = experiments.size();
+        }
+
+        for (ExperimentDesignUtil.Experiment experiment : experiments) {
+            System.out.println(experiment.toString());
+        }
+
+
+        //13.2 鏍规嵁杩愯鏁伴噺鍒涘缓杩愯
+        List<InputVarSelection> inputVarSelections = collectInputVarSelections(varSelections);
+        for (int i = 0; i < maxSample; i++) {
+            //13.2.x 浼樺寲: 缁熶竴鍦ㄨ緟鍔╂柟娉曚腑鐢熸垚 doeResult 骞惰绠楀熀鍑嗘瘮鐜?
+            ExperimentDesignUtil.Experiment experiment = experiments.get(i);
+            DoeResult doeResult = buildDoeResult(experiment, inputVarSelections, doeConfig.getDoeConfigSig());
+            doeInstanceService.saveDoeResult(doeResult);
+        }
+
+        //14. 淇濆瓨DoE
+        doeConfig.setScenarioLifecycleCtrls(simulation.getScenarioLifecycleCtrls());
+        doeConfig.setScenarioName(simulation.getSimulationName());
+
+        Audit audit = doeConfig.getAudit();
+        if (audit == null) {
+            audit = new Audit();
+        }
+        audit.setCreatedBy(loginUser.getUsername());
+
+        doeConfig.setAudit(audit);
+        doeConfig = mongoTemplate.save(doeConfig);
+
+        return ResponseResult.success(doeConfig);
+    }
+
+
+    /**
+     * * 鏂板缓鍙湁鍗曚釜杩愯鐨凞oE
+     *
+     * @param simulationId 鎯冲畾Id
+     * @return 瀹為獙璁捐閰嶇疆瀵硅薄
+     */
+    @Override
+    public DoEConfig saveOneDoe(String simulationId) {
+
+
+        //鐢熸垚杩愯瀹炰緥骞跺偍瀛?
+        DoEConfig doeConfig = new DoEConfig();
+
+        //鑾峰彇鎯冲畾淇℃伅
+        Simulation simulation = mongoTemplate.findById(simulationId, Simulation.class);
+
+
+        //鍦╠oe涓缃甦oe鍏宠仈鐨勬兂瀹氫俊鎭?
+        doeConfig.setAttachedScenarioSig(simulationId);
+        doeConfig.setScenarioName(simulation.getSimulationName());
+        doeConfig.setTopic(simulation.getSimulationName());
+        doeConfig.setIsSingleton(true);
+
+        //鏍规嵁绠楁硶缁撴灉鐢熸垚瀹為獙璁捐
+        DoeResult doeResult = new DoeResult();
+        doeResult.setVarSamples(new ArrayList<>());
+
+        doeResult.setAttachedDoEConfigSig(doeConfig.getDoeConfigSig());
+
+        doeInstanceService.saveDoeResult(doeResult);
+
+        doeConfig.setScenarioLifecycleCtrls(simulation.getScenarioLifecycleCtrls());
+        Audit audit = simulation.getAudit();
+
+        doeConfig.setAudit(audit);
+        return mongoTemplate.save(doeConfig);
+    }
+
+    /**
+     * 浼樺寲: 缁熶竴澶勭悊 VarSelection -> InputVarSelection 鐨勫睍骞抽€昏緫锛岄伩鍏嶅澶勯噸澶嶄唬鐮併€?
+     */
+    private List<InputVarSelection> collectInputVarSelections(List<VarSelection> varSelections) {
+        if (varSelections == null) {
+            return Collections.emptyList();
+        }
+        return varSelections.stream()
+                .filter(Objects::nonNull)
+                .map(VarSelection::getInputVarSelections)
+                .filter(Objects::nonNull)
+                .flatMap(Collection::stream)
+                .filter(Objects::nonNull)
+                .distinct()
+                .collect(Collectors.toList());
+    }
+
+    /**
+     * 浼樺寲: 灏嗙敓鎴?DoeResult 鐨勯€昏緫灏佽锛岀‘淇濆疄楠屽洜瀛愪笌杈撳叆鍙傛暟涓€涓€瀵瑰簲骞舵纭绠楁瘮鐜囥€?
+     */
+    private DoeResult buildDoeResult(ExperimentDesignUtil.Experiment experiment,
+                                     List<InputVarSelection> inputVarSelections,
+                                     String doeConfigSig) {
+        DoeResult doeResult = new DoeResult();
+        List<VarSample> samples = new ArrayList<>();
+        if (experiment == null || inputVarSelections == null || inputVarSelections.isEmpty()) {
+            doeResult.setVarSamples(samples);
+            doeResult.setRefValue(0.0);
+            doeResult.setAttachedDoEConfigSig(doeConfigSig);
+            return doeResult;
+        }
+
+        List<Integer> factors = experiment.getFactors();
+        int factorSize = Math.min(factors.size(), inputVarSelections.size());
+        double endRate = 0.0;
+        for (int idx = 0; idx < factorSize; idx++) {
+            InputVarSelection inputSelection = inputVarSelections.get(idx);
+            Integer factor = factors.get(idx);
+            Double samplingTopValue = inputSelection.getSamplingTop();
+            Double samplingBottomValue = inputSelection.getSamplingBottom();
+            double samplingTop = samplingTopValue == null ? 0.0 : samplingTopValue;
+            double samplingBottom = samplingBottomValue == null ? 0.0 : samplingBottomValue;
+            int factorValue = factor == null ? 0 : factor;
+            double range = samplingTop - samplingBottom;
+            double normalizedValue = samplingBottom + factorValue * range;
+
+            VarSample sample = new VarSample();
+            sample.setVarSelectionSig(inputSelection.getVarSelectionSig());
+            List<String> varValues = new ArrayList<>();
+            varValues.add(String.valueOf(normalizedValue));
+            sample.setVarSampleValue(varValues);
+            samples.add(sample);
+
+            if (range != 0) {
+                endRate += (normalizedValue - samplingBottom) / range;
+            }
+        }
+        doeResult.setVarSamples(samples);
+        double refValue = samples.isEmpty() ? 0.0 : endRate / samples.size();
+        if (Double.isNaN(refValue) || Double.isInfinite(refValue)) {
+            refValue = 0.0;
+        }
+        doeResult.setRefValue(refValue);
+        doeResult.setAttachedDoEConfigSig(doeConfigSig);
+        return doeResult;
+    }
+
+    /**
+     * 鍚戝疄楠岃璁￠厤缃腑娣诲姞Doe鐨勭敓鎴愬懆鏈?
+     *
+     * @param doeConfig 瀹為獙璁捐閰嶇疆鐨処d
+     * @return 淇敼鍚庣殑Doe
+     */
+    @Override
+    public DoEConfig saveDoeLifeCycle(DoEConfig doeConfig, String userId) {
+        LoginUser loginUser = getLoginUser(userId);
+        Audit audit = doeConfig.getAudit();
+        if (audit == null) {
+            audit = new Audit();
+        }
+        audit.setUpdatedOn(TimeUtil.getCurrentTime());
+        audit.setUpdatedBy(loginUser.getUsername());
+
+        doeConfig.setAudit(audit);
+        return mongoTemplate.save(doeConfig);
+    }
+
+
+    /**
+     * * 鏌ヨ鎵€鏈夌殑DoE閰嶇疆
+     *
+     * @param pageNum  褰撳墠椤?
+     * @param pageSize 姣忛〉鏄剧ず鏁伴噺
+     * @return 鍒嗛〉鏌ヨ鍒扮殑Doe鍒楄〃
+     */
+    @Override
+    public Page<DoEConfig> getAllDoe(String pageNum, String pageSize, String userId) {
+        LoginUser loginUser = getLoginUser(userId);
+        List<String> tenantIds = loginUser.getTenantId();
+
+        List<TenantSimulation> simulations = simulationService.getTenantAgentByTenantId(tenantIds);
+        List<String> simSigs = simulations.stream()
+                .map(TenantSimulation::getSimulationId)
+                .collect(Collectors.toList());
+
+        Pageable pageable = PageRequest.of(Integer.valueOf(pageNum) - 1, Integer.valueOf(pageSize));
+        Query query = new Query().with(pageable);
+        query.addCriteria(Criteria.where("attachedScenarioSig").in(simSigs));
+
+
+        // 鏌ヨ鍒嗛〉鏁版嵁
+        List<DoEConfig> does = mongoTemplate.find(query, DoEConfig.class);
+
+        // 鏌ヨ鎬昏褰曟暟
+        long total = mongoTemplate.count(Query.of(query).limit(-1).skip(-1), DoEConfig.class);
+
+        // 鍒涘缓骞惰繑鍥濸age瀵硅薄
+        return new PageImpl<>(does, pageable, total);
+    }
+
+    /**
+     * * 鏍规嵁ID鏌ヨDoE閰嶇疆
+     *
+     * @param doeSig DoeSig
+     * @return 瀹為獙璁捐閰嶇疆瀵硅薄
+     */
+    @Override
+    public DoEConfig getDoeById(String doeSig) {
+        return mongoTemplate.findById(doeSig, DoEConfig.class);
+    }
+
+
+    /**
+     * 鏍规嵁鎯冲畾ID鑾峰彇DoE
+     *
+     * @param simulationId 鎯冲畾Id
+     * @return 瀹為獙璁捐閰嶇疆瀵硅薄
+     */
+    @Override
+    public DoEConfig getDoeBySimulationId(String simulationId) {
+
+        Query query = new Query(Criteria.where("attachedScenarioSig").is(simulationId).and("isSingleton").is(true));
+
+        return mongoTemplate.findOne(query, DoEConfig.class);
+    }
+
+
+    /**
+     * 鏍规嵁鎯冲畾鏌ヨDoE
+     *
+     * @param simulationKey 鎯冲畾Id
+     * @return DoE鍒楄〃
+     */
+    @Override
+    public List<DoEConfig> getAllDoeBySimulationId(String simulationKey) {
+
+        Query query = new Query(Criteria.where("attachedScenarioSig").is(simulationKey));
+
+        return mongoTemplate.find(query, DoEConfig.class);
+    }
+
+
+    /**
+     * 鍒犻櫎Doe
+     *
+     * @param doeSig DoeSig
+     * @return 鍒犻櫎Doe鏄惁鎴愬姛
+     */
+    @Override
+    public boolean deleteDoeById(String doeSig) {
+        DoEConfig doeConfig = mongoTemplate.findById(doeSig, DoEConfig.class);
+        if (doeConfig != null) {
+            DeleteResult remove = mongoTemplate.remove(doeConfig);
+
+            return remove.getDeletedCount() > 0;
+        } else {
+            return false;
+        }
+    }
+
+
+    /**
+     * 鏍规嵁鎯冲畾id涓婂共鍑篋oE
+     *
+     * @param simulationKey
+     * @return
+     */
+    @Override
+    public boolean deleteDoeBySimulationId(String simulationKey) {
+        List<DoEConfig> does = getAllDoeBySimulationId(simulationKey);
+
+        for (DoEConfig doeConfig : does) {
+            String doeSig = doeConfig.getDoeConfigSig();
+            List<DoeResult> instances = doeInstanceService.getAllDoeResultByConfig(doeSig);
+
+            deleteDoeById(doeSig);
+            List<String> doeInstSiglist = instances.stream()
+                    .map(DoeResult::getDoeResultSignature)
+                    .collect(Collectors.toList());
+            doeInstanceService.deleteBatch(doeInstSiglist);
+        }
+        return does.size() > 0;
+    }
+
+
+    /**
+     * 鎯冲畾鍙戝竷涓嬬殑DoE鍙戝竷
+     *
+     * @param simulation 鎯冲畾瀵硅薄
+     * @return Doe鍙戝竷鎯呭喌
+     */
+    @Override
+    public ResponseResult publishDoe(Simulation simulation) {
+        String smiSig = simulation.getSimulationSig();
+
+        List<String> bindTenants = simulation.getBindTenants();
+        List<DoEConfig> does = new ArrayList<DoEConfig>();
+        //鏍规嵁鎯冲畾鏌ヨDOE
+        Query query = new Query(Criteria.where("attachedScenarioSig").is(smiSig));
+
+        List<DoEConfig> doeConfigs = mongoTemplate.find(query, DoEConfig.class);
+
+        for (DoEConfig doeConfig : doeConfigs) {
+            doeConfig.setBindTenants(bindTenants);
+            mongoTemplate.save(doeConfig);
+            does.add(doeConfig);
+        }
+
+        return ResponseResult.success(does);
+    }
+
+    /**
+     * 鏍￠獙鏁版嵁锛?
+     * AgentData
+     * 杩愯鏍峰紡
+     * 鏉′护
+     * doe
+     *
+     * @param configId 瀹為獙璁捐閰嶇疆Id
+     * @return Doe鏍￠獙鎯呭喌
+     */
+    @Override
+    public Map<String, List<SchemaError>> checkData(String configId) {
+        Map<String, List<SchemaError>> error = new HashMap<>();
+        //鑾峰彇DoE
+        DoEConfig doe = getDoeById(configId);
+
+        //鑾峰彇鎯冲畾淇℃伅
+        ObjectMapper mapper = new ObjectMapper();
+        Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+
+
+        //鑾峰彇鏉′护鏁版嵁
+        List<Doctrine> doctrineList = simulationService.getDoctrineBySid(simulation.getSimulationSig());
+        DoctrinesDto DoctrinesDto = new DoctrinesDto();
+        DoctrinesDto.setDoctrines(doctrineList);
+
+        //鏍￠獙鏉′护
+        List<SchemaError> doctrineError = schemaUtil.validateDoctrine(DoctrinesDto);
+        if (!doctrineError.isEmpty()) {
+            error.put(simulation.getSimulationName() + " 鏉′护", doctrineError);
+        }
+
+        //鑾峰彇鎯冲畾涓嬭繍琛屾牱寮?
+        List<RunningPattern> runningPatterns = simulation.getRunningPatterns();
+
+
+        //鏍规嵁杩愯鏍峰紡鏍￠獙AgentData鍜岃繍琛屾牱寮?
+        for (RunningPattern pattern : runningPatterns) {
+            String patternSigRef = pattern.getPatternSigRef();
+            //鏍规嵁id鑾峰彇杩愯鏍峰紡
+            AgentRunningPattern agentPattern = mongoTemplate.findById(patternSigRef, AgentRunningPattern.class);
+
+            System.out.println(agentPattern);
+
+            //鏍￠獙杩愯鏍峰紡
+            List<SchemaError> patternErrors = schemaUtil.validateAgentPattern(agentPattern);
+            if (!patternErrors.isEmpty()) {
+                error.put("杩愯鏍峰紡 " + agentPattern.getPatternSig(), patternErrors);
+            }
+            List<PatternAgent> patternAgents = agentPattern.getPatternAgents();
+            for (PatternAgent patternAgent : patternAgents) {
+                String agentId = patternAgent.getAgentId();
+                Agent agent = mongoTemplate.findById(agentId, Agent.class);
+                List<SchemaError> agentError = schemaUtil.validateAgent(agent);
+                if (!agentError.isEmpty()) {
+                    error.put(agent.getAgentKey() + " " + agent.getAgentName(), agentError);
+                }
+            }
+        }
+
+        //鏍规嵁瀹為獙璁捐閰嶇疆鏌ヨ杩愯
+        List<DoeResult> doeResults = doeInstanceService.getAllDoeResultByConfig(configId);
+
+        DoEConfigDto doeConfigDto = new DoEConfigDto();
+
+        BeanUtils.copyProperties(doe, doeConfigDto);
+
+        for (DoeResult doeResult : doeResults) {
+            doeConfigDto.setDoeResult(doeResult);
+            //鏍￠獙DoE鏁版嵁
+            List<SchemaError> doeError = schemaUtil.validateDoe(doeConfigDto);
+            if (!doeError.isEmpty()) {
+                error.put("DoE 涓嬭繍琛?" + doeResult.getDoeResultSignature(), doeError);
+            }
+        }
+
+
+        return error;
+    }
+
+
+    /**
+     * 瀵煎叆DoE
+     *
+     * @param file   doe鏂囦欢
+     * @param userId 鐢ㄦ埛Id
+     * @return 瀵煎叆Doe鏄惁鎴愬姛鐨勬彁绀?
+     */
+    @Override
+    public ResponseResult inputDoE(MultipartFile file, String userId) {
+        try {
+            // 妫€鏌ヤ笂浼犵殑鏂囦欢鏄惁涓虹┖
+            if (file.isEmpty()) {
+                return null;
+            }
+
+            // 灏?MultipartFile 杞崲涓轰复鏃舵枃浠?
+            File tempFile = File.createTempFile("temp", null);
+            file.transferTo(tempFile);
+
+            // 浠庝复鏃舵枃浠朵腑璇诲彇鏁版嵁骞惰В鏋愪负瀵硅薄
+            DoEConfig doeConfig = mapper.readValue(tempFile, DoEConfig.class);
+            saveDoe(doeConfig, userId);
+            doeConfig = mongoTemplate.save(doeConfig);
+            return ResponseResult.success(doeConfig);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return ResponseResult.error("瀵煎叆鍑虹幇鏈煡閿欒");
+        }
+    }
+
+    /**
+     * 鏍￠獙DoE鏁版嵁
+     *
+     * @param file   涓婁紶鐨凞oe鏂囦欢
+     * @param userId 鐢ㄦ埛Id
+     * @return Doe鏍￠獙缁撴灉
+     */
+    @Override
+    public ResponseResult checkInputDoeData(MultipartFile file, String userId) {
+        try {
+            // 灏?MultipartFile 杞崲涓轰复鏃舵枃浠?
+            File tempFile = File.createTempFile("temp", null);
+            file.transferTo(tempFile);
+
+            // 浠庝复鏃舵枃浠朵腑璇诲彇鏁版嵁骞惰В鏋愪负瀵硅薄
+            DoEConfig doeConfig = mapper.readValue(tempFile, DoEConfig.class);
+            String doeConfigSig = doeConfig.getDoeConfigSig();
+            DoEConfig doe = mongoTemplate.findById(doeConfigSig, DoEConfig.class);
+            if (doe != null) {
+                return ResponseResult.warn("DOE宸茬粡瀛樺湪锛屾槸鍚﹁鐩栵紵");
+            }
+            String attachedScenarioSig = doeConfig.getAttachedScenarioSig();
+
+            //鑾峰彇鎯冲畾淇℃伅
+            Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+            if (simulation == null) {
+                return ResponseResult.notFound("DOE鍖归厤鐨勬兂瀹氫笉瀛樺湪,璇峰厛瀵煎叆鎯冲畾");
+            }
+            return ResponseResult.success("妫€鏌ラ€氳繃");
+        } catch (Exception e) {
+            return ResponseResult.error("妫€鏌ュけ璐?璇疯仈绯荤鐞嗗憳");
+        }
+    }
+
+    /**
+     * 鍒ゆ柇DoE鏄惁宸茬粡瀛樺湪
+     *
+     * @param file 涓婁紶鐨凞oe鏂囦欢
+     * @return doe鏄惁瀛樺湪鎻愮ず
+     */
+    @Override
+    public ResponseResult isDoeExist(MultipartFile file) {
+        try {
+            // 妫€鏌ヤ笂浼犵殑鏂囦欢鏄惁涓虹┖
+            if (file.isEmpty()) {
+                return null;
+            }
+
+            // 灏?MultipartFile 杞崲涓轰复鏃舵枃浠?
+            File tempFile = File.createTempFile("temp", null);
+            file.transferTo(tempFile);
+
+            // 浠庝复鏃舵枃浠朵腑璇诲彇鏁版嵁骞惰В鏋愪负瀵硅薄
+            DoEConfig doeConfig = mapper.readValue(tempFile, DoEConfig.class);
+            DoEConfig doe = mongoTemplate.findById(doeConfig.getDoeConfigSig(), DoEConfig.class);
+            if (doe != null) {
+                return ResponseResult.success("鏈壘鍒板凡瀛樺湪鐨凞oE,鍙户缁鍏?);
+            } else {
+                return ResponseResult.none("DoE宸插瓨鍦?鏄惁闇€瑕佽鐩栵紵");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+            return ResponseResult.error("鍙戠幇鏈煡閿欒锛?);
+        }
+
+    }
+
+    @Override
+    public DoEConfig saveInputVar(InputVarSelectionDto inputVarSelectionDto, String userId) {
+        DoEConfig doe = mongoTemplate.findById(inputVarSelectionDto.getDoeSig(), DoEConfig.class);
+
+        //鑾峰彇doe涓殑鍙傛暟閫夋嫨
+        List<VarSelection> varSelections = doe.getVarSelections();
+
+        if (varSelections == null) {
+            varSelections = new ArrayList<>();
+        }
+
+
+        final List<VarSelection> finalVarSelections = varSelections;
+        VarSelection varSe = finalVarSelections.stream()
+                .filter(v -> v.getAgentId().equals(inputVarSelectionDto.getAgentId()))
+                .findFirst()
+                .orElseGet(() -> {
+                    VarSelection newVarSelection = new VarSelection();
+                    newVarSelection.setAgentId(inputVarSelectionDto.getAgentId());
+                    finalVarSelections.add(newVarSelection);
+                    return newVarSelection;
+                });
+
+        varSelections.remove(varSe);
+
+        List<InputVarSelection> inputVarSelections = varSe.getInputVarSelections();
+        if (inputVarSelections == null) {
+            inputVarSelections = new ArrayList<>();
+            varSe.setInputVarSelections(inputVarSelections);
+        }
+
+        InputVarSelection inputVarSelection = new InputVarSelection();
+        BeanUtils.copyProperties(inputVarSelectionDto, inputVarSelection);
+        inputVarSelections.add(inputVarSelection);
+        varSe.setInputVarSelections(inputVarSelections);
+
+        varSelections.add(varSe);
+
+        doe.setVarSelections(varSelections);
+
+        doe = saveDoeLifeCycle(doe, userId);
+
+        //娓呯┖璇ラ厤缃笅鐨勬墍鏈夎繍琛?
+        doeInstanceService.deleteDoeResultByConfig(inputVarSelectionDto.getDoeSig());
+
+        //1銆佽幏鍙栧綋鍓嶇櫥褰曠殑鐢ㄦ埛淇℃伅
+        LoginUser loginUser = getLoginUser(userId);
+        Audit audit = doe.getAudit();
+        if (audit == null) {
+            audit = new Audit();
+        }
+        audit.setUpdatedBy(loginUser.getUsername());
+        audit.setUpdatedOn(TimeUtil.getCurrentTime());
+        doe.setAudit(audit);
+
+        doe = mongoTemplate.save(doe, userId);
+
+        //2銆佽幏鍙朌OE鐨勯噰鏍锋柟娉?
+        String samplingMethod = doe.getSamplingMethod();
+        //3銆佽幏鍙朌OE鍒嗘瀽鍥犲瓙
+        String factorDesign = doe.getFactorDesign();
+        //4銆佽幏鍙朌oE鏈€澶ф牱鏈噺
+        Integer maxSample = doe.getMaxSample();
+
+        //6銆佽幏鍙栨兂瀹氫俊鎭?
+        Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+        if (simulation == null) {
+            return null;
+        }
+
+
+        //9銆佸畾涔夌畻娉曠敓鎴愮殑瀹為獙鍒楄〃淇℃伅
+        List<ExperimentDesignUtil.Experiment> experiments = new ArrayList<ExperimentDesignUtil.Experiment>();
+
+
+        //11銆佸紑濮嬫牴鎹噰鏍锋柟娉曘€佸垎鏋愬洜瀛愩€佹渶澶ф牱鏈噺绛変俊鎭幏鍙栧疄楠岀粨鏋?
+        switch (factorDesign) {
+            //11.1 鍧囧寑璁捐
+            case "鍧囧寑璁捐":
+                //鑾峰彇鎵€鏈夎緭鍏ュ弬鏁?
+                inputVarSelections = varSelections.stream()
+                        // 鑾峰彇姣忎釜 VarSelection 涓殑 InputVarSelection 鍒楄〃
+                        .map(VarSelection::getInputVarSelections)
+                        // 灏嗗涓垪琛ㄥ悎骞朵负涓€涓祦
+                        .flatMap(List::stream)
+                        // 鍘婚噸锛岀‘淇濆厓绱犲敮涓€
+                        .distinct()
+                        // 鏀堕泦缁撴灉涓轰竴涓?List<InputVarSelection>
+                        .collect(Collectors.toList());
+
+
+                //11.1.2 鑾峰彇褰撳墠DoE涓嬫墍鏈夌殑鍥犲瓙锛堝嵆杈撳叆鍙傛暟淇℃伅锛?
+                Map<String, List<InputVarSelection>> collect = inputVarSelections.stream()
+                        .collect(Collectors.groupingBy(InputVarSelection::getAgentVarType));
+
+                //11.1.3 鏍规嵁鍥犲瓙锛堣緭鍑哄弬鏁帮級浠ュ強閲囨牱鏂规硶绛夎繘琛屽疄楠岋紝鑾峰彇鏈€缁堢殑瀹為獙缁撴灉銆傚鏋淒oE涓嬪彧鏈変竴涓洜瀛愬垯鐩存帴鑾峰彇涓€涓疄楠岀粨鏋溿€?
+                if (collect.size() > 1) {
+                    if (samplingMethod.contains("鐢板彛") || samplingMethod.contains("姝ｄ氦") || samplingMethod.contains("鎷変竵瓒呯珛鏂?)) {
+                        experiments.addAll(experimentDesignUtil.taguchiMethod(collect.size(), 2));
+                    } else if (samplingMethod.contains("浜屾按骞矺")) {
+                        experiments.addAll(experimentDesignUtil.twoLevelKFactorMethod(collect.size()));
+                    } else if (samplingMethod.contains("缃戞牸鍏?)) {
+                        experiments.addAll(experimentDesignUtil.fullFactorialMethod(collect.size(), 3));
+                    }
+                } else {
+                    ArrayList<Integer> integers = new ArrayList<>();
+                    integers.add(0);
+                    ExperimentDesignUtil.Experiment experiment = new ExperimentDesignUtil.Experiment(integers);
+                    experiments.add(experiment);
+                }
+
+                break;
+            // 11.2 鑷敱璁捐
+            case "鑷敱璁捐":
+                //11.2.1 鏍规嵁杈撳叆鐨勫弬鏁颁俊鎭瀯寤篋oE鐨勮緭鍏ュ弬鏁?瀹為獙鍥犲瓙)
+                List<Integer> count = new ArrayList<>();
+                for (int i = 0; i < varSelections.size(); i++) {
+                    count.add(i);
+                }
+
+                //11.2.2 鑾峰彇瀹為獙缁撴灉
+                ExperimentDesignUtil.Experiment experimentDesign = new ExperimentDesignUtil.Experiment(count);
+                experiments.add(experimentDesign);
+                break;
+            // 11.3 鐩稿璁捐
+            case "鐩稿璁捐":
+                //11.2.1 鏍规嵁杈撳叆鐨勫弬鏁颁俊鎭瀯寤篋oE鐨勮緭鍏ュ弬鏁?瀹為獙鍥犲瓙)
+                List<Integer> count2 = new ArrayList<>();
+                for (int i = 0; i < varSelections.size(); i++) {
+                    count2.add(i);
+                }
+
+                //11.3.2 鑾峰彇瀹為獙缁撴灉
+                ExperimentDesignUtil.Experiment experimentDesign2 = new ExperimentDesignUtil.Experiment(count2);
+                experiments.add(experimentDesign2);
+                break;
+            default:
+                break;
+        }
+
+
+        //13 鏍规嵁瀹為獙缁撴灉鍜屽洜瀛愪俊鎭紙鏈€澶у€煎拰鏈€灏忓€硷級鐢熸垚杩愯瀹炰緥骞跺偍瀛?
+        //13.1  鑾峰彇杩愯鏁伴噺
+        if (experiments.size() < maxSample) {
+            maxSample = experiments.size();
+        }
+
+        //13.2 鏍规嵁杩愯鏁伴噺鍒涘缓杩愯
+        for (int i = 0; i < maxSample; i++) {
+            //13.2.1 鑾峰彇鐢熸垚鐨勫叿浣撴煇涓€涓疄楠岀粨鏋?
+            ExperimentDesignUtil.Experiment experiment = experiments.get(i);
+
+            //13.2.2 鏍规嵁瀹為獙缁撴灉鑾峰彇鍥犵礌鏁伴噺
+            List<Integer> factors = experiment.getFactors();
+
+            //13.2.3 鏍规嵁绠楁硶缁撴灉鐢熸垚DoE杩愯锛屽苟涓篋oE杩愯璧嬪€?
+            DoeResult doeResult = new DoeResult();
+            //瀹氫箟姣忎釜鍙傛暟鐨勬瘮鐜囬泦鍚?
+            Double endRate = 0.0;
+            for (int factor : factors) {
+                // 瀹氫箟鍙傛暟鍒楄〃
+                List<VarSample> samples = new ArrayList<VarSample>();
+                System.out.println("" + inputVarSelections.size());
+                for (InputVarSelection inputSelection : inputVarSelections) {
+                    // 鑾峰彇杈撳叆鍙傛暟/鍥犲瓙鏈€澶у€煎拰鏈€灏忓€?骞朵笖鍦ㄨ鑼冨洿鍐呴殢鏈哄彇涓や釜鍊?
+                    // 鏈€澶у€?
+                    Double samplingTop = inputSelection.getSamplingTop();
+                    //鏈€灏忓€?
+                    Double samplingBottom = inputSelection.getSamplingBottom();
+
+                    // 鐢熸垚涓や釜闅忔満鍊?
+                    Random random = new Random();
+                    Double randomValue1 = samplingBottom + (samplingTop - samplingBottom) * random.nextDouble();
+                    Double randomValue2 = samplingBottom + (samplingTop - samplingBottom) * random.nextDouble();
+
+                    // 鍥涜垗浜斿叆
+                    Integer roundedValue1 = randomValue1.intValue();
+                    Integer roundedValue2 = randomValue2.intValue();
+
+                    // 鏍规嵁瀹為獙缁撴灉鑾峰彇鏈€缁堢殑鍊?
+                    VarSample sample = new VarSample();
+                    Integer value = Integer.valueOf(factor);
+                    sample.setVarSelectionSig(inputSelection.getVarSelectionSig());
+                    List<String> varValues = new ArrayList<>();
+                    String endValue;
+                    if (value > 0) {
+                        endValue = roundedValue1.toString();
+                    } else {
+                        endValue = roundedValue2.toString();
+                    }
+
+                    varValues.add(endValue);
+                    sample.setVarSampleValue(varValues);
+                    samples.add(sample);
+
+                    //璁＄畻姣旂巼
+                    double endValueDouble = Double.parseDouble(endValue);
+                    double rate = endValueDouble - samplingBottom / samplingTop - samplingBottom;
+                    endRate += rate;
+                }
+                doeResult.setVarSamples(samples);
+            }
+            endRate = endRate / inputVarSelections.size();
+            if (endRate.isNaN()) {
+                endRate = 0.0;
+            }
+            doeResult.setRefValue(endRate);
+            doeResult.setAttachedDoEConfigSig(doe.getDoeConfigSig());
+            doeInstanceService.saveDoeResult(doeResult);
+        }
+
+
+        return mongoTemplate.save(doe);
+
+    }
+
+
+    /**
+     * 鏁寸悊褰撳墠鍚姩鐨刣oe 杩愯涓嬬殑鏁版嵁杩斿洖缁欏墠绔?
+     * 娴嬭瘯鎺ュ彛
+     *
+     * @param recordSig 瀹為獙璁捐閰嶇疆Id
+     * @return 杩斿洖鐨勬兂瀹氥€丏oe銆丄gent浠ュ強杩愯鏍峰紡鏁版嵁
+     */
+    @Override
+    public ResponseEntity<Object> doeInstData(String recordSig) {
+        System.out.println(recordSig);
+        SimulationRecord record = simulationRecordService.getRecordById(recordSig);
+        if (record == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("鏈壘鍒板疄楠岃褰?);
+        }
+        String configId = record.getAttachedDoEConfigSig();
+        DoeResult doeResult = record.getDoeResult();
+
+        //鑾峰彇DoE
+        DoEConfig doe = getDoeById(configId);
+
+        if (doe == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("DoE 鏈壘鍒?);
+        }
+
+        //鑾峰彇鎯冲畾淇℃伅
+        Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+
+        //鑾峰彇缂栭槦鏁版嵁
+        List<Formation> formations = simulation.getFormations();
+        Formations formationsObjects = new Formations(formations);
+
+        //鑾峰彇鏉′护鏁版嵁
+        List<Doctrine> doctrineList = simulationService.getDoctrineBySid(simulation.getSimulationSig());
+        doctrineList.sort((o1, o2) -> CharSequence.compare(o2.getDoctSignature(), o1.getDoctSignature()));
+        DoctrinesDto DoctrinesDto = new DoctrinesDto();
+        DoctrinesDto.setDoctrines(doctrineList);
+
+
+
+        //鑾峰彇姘旇薄鏁版嵁
+        List<WeatherModel> weatherModel = simulation.getWeatherModel();
+
+
+        //鑾峰彇寤虹瓚鏁版嵁
+        List<BuildAgent> buildings = simulation.getBuildings();
+
+
+
+        //鑾峰彇鎯冲畾涓嬭繍琛屾牱寮?
+        List<RunningPattern> runningPatterns = simulation.getRunningPatterns();
+
+        List<AgentAndPattern> agentAndPatterns = new ArrayList<>();
+        for (RunningPattern pattern : runningPatterns) {
+            if (pattern == null || pattern.getPatternSigRef() == null) {
+                continue;
+            }
+            String patternSigRef = pattern.getPatternSigRef();
+            AgentListDto agentList = new AgentListDto();
+            AgentRunningPattern agentPattern = mongoTemplate.findById(patternSigRef, AgentRunningPattern.class);
+            if (agentPattern != null) {
+                List<PatternAgent> patternAgents = agentPattern.getPatternAgents();
+                for (PatternAgent patternAgent : patternAgents) {
+                    AgentInstance agentInst = mongoTemplate.findById(patternAgent.getAgentId(), AgentInstance.class);
+                    Agent agent = mongoTemplate.findById(patternAgent.getAgentKey(), Agent.class);
+                    if (agentInst != null) {
+                        BeanUtils.copyProperties(agentInst, agent);
+                    }
+                    agentList.getAgents().add(agent);
+                }
+            }
+            AgentRunningPattern agentRunningPattern = mongoTemplate.findById(patternSigRef, AgentRunningPattern.class);
+            AgentAndPattern agentAndPattern = new AgentAndPattern(agentList,agentRunningPattern);
+            agentAndPatterns.add(agentAndPattern);
+        }
+
+
+
+        DoEConfigDto doeConfigDto = new DoEConfigDto();
+
+        BeanUtils.copyProperties(doe, doeConfigDto);
+        doeConfigDto.setDoeResult(doeResult);
+
+
+        List<GaeactorBuild> gaeactorBuilds = new ArrayList<>();
+        if (buildings != null) {
+            for (BuildAgent item : buildings) {
+                GaeactorBuild build = new GaeactorBuild();
+                build.setAreaId(item.getBuildAgentKey());
+                build.setGeoJson(gson.toJson(item.getFeatures()));
+                gaeactorBuilds.add(build);
+            }
+        }
+
+        List<GaeactorWeather> gaeactorWeathers = new ArrayList<>();
+        if (weatherModel != null) {
+            for (WeatherModel item : weatherModel) {
+                GaeactorWeather weather = new GaeactorWeather();
+                weather.setAreaId(item.getWeatherModelSig());
+                weather.setModelJson(gson.toJson(item));
+                gaeactorWeathers.add(weather);
+            }
+        }
+
+        GaeactorData gaeactorData = new GaeactorData();
+        gaeactorData.setAgentAndPatterns(agentAndPatterns);
+        gaeactorData.setDoeConfig(doeConfigDto);
+        gaeactorData.setDoctrinesDto(DoctrinesDto);
+        gaeactorData.setFormations(formationsObjects);
+        gaeactorData.setBuilds(gaeactorBuilds);
+        gaeactorData.setWeatherModels(gaeactorWeathers);
+
+
+        ObjectMapper objectMapper = new ObjectMapper();
+
+
+        Path destinationPath = Paths.get(directoryUtil.doeDir).resolve(recordSig + ".json");
+        File destinationFile = destinationPath.toFile();
+        try {
+            if (!destinationFile.exists()) {
+                // 濡傛灉鏂囦欢涓嶅瓨鍦紝鍙互杩斿洖鍚堥€傜殑閿欒鍝嶅簲
+                Files.createFile(destinationPath);
+            }
+
+            objectMapper.writeValue(destinationFile, gaeactorData);
+
+
+            HttpHeaders headers = new HttpHeaders();
+            // 缂栫爜packageName
+
+            headers.setContentDispositionFormData("attachment", recordSig + ".json");
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            List<String> expose = new ArrayList<>();
+            expose.add("Content-Disposition");
+            headers.setAccessControlExposeHeaders(expose);
+            // 璇诲彇ZIP鏂囦欢鐨勪簩杩涘埗鏁版嵁
+            byte[] fileContent = Files.readAllBytes(destinationPath);
+
+
+            return ResponseEntity.ok()
+                    .headers(headers)
+                    .body(fileContent);
+        } catch (IOException e) {
+            return ResponseEntity.notFound().build();
+        } finally {
+            System.out.println("鍒犻櫎鏂囦欢" + destinationPath.toString());
+            destinationFile.delete();
+        }
+    }
+
+
+    /**
+     * 鍒ゆ柇褰撳墠鐢ㄦ埛鏄惁鍙互鍚姩鏂扮殑DoE
+     *
+     * @param userId 鐢ㄦ埛Id
+     * @return true/false
+     */
+    @Override
+    public boolean canStartNewSimulation(String userId) {
+        LoginUser loginUser = getLoginUser(userId);
+        //鑾峰彇褰撳墠鐢ㄦ埛鍙惎鍔―OE鐨勫ぇ鏁伴噺
+        Integer doeMaxRunNum = loginUser.getDoeMaxRunNum();
+
+        //鑾峰彇褰撳墠鐢ㄦ埛宸茬粡鍚姩鐨勬兂瀹氳褰曠殑鏁伴噺锛堢姸鎬佷负涓嶄负Unstart鐨勶級
+        List<SimulationRecord> simulationRecords = simulationRecordService.getRecordByUser(userId, SimulationStatus.RUNNING);
+        long count = simulationRecords.size();
+
+        return doeMaxRunNum > count;
+    }
+
+
+    /**
+     * * 璇ユ兂瀹氬惎鍔ㄥ悗瀵瑰簲鐨勮繛鎺ヤ俊鎭垪琛?
+     *
+     * @param simulationSig 鎯冲畾Id
+     * @return 璇ユ兂瀹氬惎鍔ㄥ悗瀵瑰簲鐨勮繛鎺ヤ俊鎭垪琛?
+     */
+    @Override
+    public List<DoeInstanceConnect> getDoeRuntimeInstance(String simulationSig) {
+        if (simulationSig == null) {
+            return null;
+        }
+        return doeInstanceConnectService.getConnectBySim(simulationSig, null);
+    }
+
+    /**
+     * 鑾峰彇姝ｅ湪杩愯鐨勫鍣ㄧ殑ip绔彛
+     *
+     * @param simulationSig 鎯冲畾Id
+     * @return 鎯冲畾瀵瑰簲鐨勮繍琛岀殑杩炴帴淇℃伅
+     */
+    @Override
+    public void getContainerStatus(SseEmitter emitter, String simulationSig, String doeInstSig) {
+        //鑾峰彇鎯冲畾瀵瑰簲鐨勮繛鎺ユ柟寮?
+        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+        scheduler.scheduleAtFixedRate(() -> {
+            try {
+                List<DoeInstanceConnect> doeInstanceConnect = doeInstanceConnectService.getConnectBySim(simulationSig, doeInstSig);
+                emitter.send(doeInstanceConnect);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }, 0, 2, TimeUnit.SECONDS);
+    }
+
+
+    /**
+     * 鑾峰彇姝ｅ湪杩愯鐨凞oE
+     */
+    @Override
+    public List<String> getRunDoE() {
+        List<DoeInstanceConnect> connects = doeInstanceConnectService.getAllConnect();
+        // 鑾峰彇 fieldName 瀛楁鐨勫敮涓€鍊煎垪琛?
+        List<String> doeConfig = connects.stream()
+                //鎻愬彇 fieldName
+                .map(DoeInstanceConnect::getDoeConfigSig)
+                // 鍘婚噸
+                .distinct()
+                // 杞负鍒楄〃
+                .collect(Collectors.toList());
+
+        return doeConfig;
+
+    }
+
+
+    /**
+     * * 鍚姩鐨勫崟涓兂瀹氭垨鑰呭崟涓狣oE
+     *
+     * @param startParam 鎯冲畾Id
+     * @return 鍚姩鎯冲畾鎴愬姛涓庡惁鐨勬彁绀?
+     */
+    @Override
+    @Transactional
+    public ResponseResult startSimulation(StartParam startParam, String userId) {
+        if (startParam == null) {
+            return ResponseResult.fail("鍚姩鍙傛暟涓虹┖锛岃妫€鏌ワ紒");
+        }
+        String startType = startParam.getStartType();
+        if (startType == null || startType.trim().isEmpty()) {
+            return ResponseResult.fail("鍚姩鏂瑰紡涓虹┖锛岃妫€鏌ワ紒");
+        }
+        if ("simulation".equals(startType)) {
+            String simulationId = startParam.getSimulationId();
+            if (simulationId == null || simulationId.trim().isEmpty()) {
+                return ResponseResult.fail("simulationId涓虹┖锛岃妫€鏌ワ紒");
+            }
+            Set<ValidationMessage> validationMessages = validateData(simulationId);
+            if (validationMessages != null) {
+                return ResponseResult.fail("鎯冲畾鏁版嵁鏈€氳繃妫€楠?, validationMessages);
+            }
+        } else if ("doe".equals(startType)) {
+            String configId = startParam.getConfigId();
+            if (configId == null || configId.trim().isEmpty()) {
+                return ResponseResult.fail("doeId涓虹┖锛岃妫€鏌ワ紒");
+            }
+        } else if ("record".equals(startType)) {
+            return ResponseResult.fail("鐩存帴鍚姩璁板綍杩樻湭涓婄嚎;鍚姩鏂瑰紡閿欒锛侊紝璇锋鏌ワ紒");
+        } else {
+            return ResponseResult.fail("鍚姩鏂瑰紡閿欒锛岃妫€鏌ワ紒");
+        }
+
+        LinkedList<DoeProgress> progresses = new LinkedList<>();
+
+
+        DoeProgress doeProgress = new DoeProgress("step_info", "鍒濆鍖栬繍琛岃褰?, 0.1);
+        progresses.add(doeProgress);
+
+        //鑾峰彇鐢ㄦ埛淇℃伅
+        LoginUser loginUser = getLoginUser(userId);
+        if (loginUser == null) {
+            return ResponseResult.fail("鐢ㄦ埛淇℃伅涓嶅瓨鍦紝璇烽噸鏂扮櫥褰曪紒");
+        }
+        UserRecord userRecord = userRecordService.findByUserId(userId);
+        // 濡傛灉鐢ㄦ埛绗竴娆¤繍琛岋紝鍒濆鍖栬褰?
+        if (userRecord == null) {
+            userRecord = new UserRecord(userId, loginUser.getDoeMaxRunNum());
+        }
+        List<DoeRecord> doeRecords = userRecord.getDoeRecord();
+        if (doeRecords == null) {
+            doeRecords = new ArrayList<>();
+        }
+
+        LinkedList<QueueObject> waitingQueue = userRecord.getWaitingQueue();
+        if (waitingQueue == null) {
+            waitingQueue = new LinkedList<>();
+        }
+        int doeMaxNum = userRecord.getDoeMaxNum();
+        int doeRunNum = userRecord.getDoeRunNum();
+        // 妫€鏌ユ槸鍚﹁揪鍒版渶澶ц繍琛屾暟閲?
+        if (doeRunNum >= doeMaxNum) {
+            return ResponseResult.fail("褰撳墠鐢ㄦ埛姝ｅ湪杩愯鐨勬兂瀹氭暟閲忓凡杈惧埌鏈€澶у€硷紝璇峰厛鍏抽棴褰撳墠杩愯鐨勬兂瀹氬悗鍐嶅惎鍔ㄥ叾浠栨兂瀹?褰撳墠鎺掗槦鏁伴噺锛? + waitingQueue.size());
+        }
+
+        //鑾峰彇鍚姩鏂瑰紡
+        DoEConfig doe = new DoEConfig();
+        Simulation simulation = new Simulation();
+        List<DoeResult> doeResults = new ArrayList<>();
+        switch (startType) {
+            case "simulation":
+                String simulationId = startParam.getSimulationId();
+                simulation = mongoTemplate.findById(simulationId, Simulation.class);
+                if (simulation == null) {
+                    return ResponseResult.fail("doe缁戝畾鐨勬兂瀹氫笉瀛樺湪锛岃妫€鏌ワ紒");
+                }
+                //鑾峰彇褰撳墠杩愯鐨凞oe
+                simulation.setSimulationRunType(startType);
+                doe = getDoeBySimulationId(simulationId);
+                if (doe == null) {
+                    return ResponseResult.fail("褰撳墠鎯冲畾鏈粦瀹歞oe锛岃妫€鏌ワ紒");
+                }
+                Query query = new Query(Criteria.where("doeConfigSig").is(doe.getDoeConfigSig()));
+                List<DoeInstanceConnect> connects = mongoTemplate.find(query, DoeInstanceConnect.class);
+                if (connects != null && !connects.isEmpty()) {
+                    return ResponseResult.fail("褰撳墠閫変腑鐨刣oe姝ｅ湪杩愯锛屼笉鑳介噸澶嶅惎鍔?);
+                }
+                DoeResult doeResult = doeInstanceService.getSingletonDoeResult(doe.getDoeConfigSig());
+                if (doeResult == null) {
+                    return ResponseResult.fail("doe涓嬫病鏈夊疄楠岀粨鏋滐紒锛岃妫€鏌ワ紒");
+                }
+                doeResults.add(doeResult);
+                break;
+            case "doe":
+                String configId = startParam.getConfigId();
+                doe = getDoeById(configId);
+                if (doe == null) {
+                    return ResponseResult.fail("doe涓嶅瓨鍦紝璇锋鏌ワ紒");
+                }
+                simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+                if (simulation == null) {
+                    return ResponseResult.fail("doe缁戝畾鐨勬兂瀹氫笉瀛樺湪锛岃妫€鏌ワ紒");
+                }
+                simulation.setSimulationRunType(startType);
+                int optimizationMethod = doe.getOptimizationMethod();
+                doeResults = doeInstanceService.getAllDoeResultByOm(configId, optimizationMethod);
+                if (doeResults == null || doeResults.isEmpty()) {
+                    return ResponseResult.fail("doe涓嬫病鏈夊疄楠岀粨鏋滐紝璇锋鏌ワ紒");
+                }
+                break;
+            default:
+                return ResponseResult.fail("鍚姩鏂瑰紡閿欒锛岃妫€鏌ワ紒");
+        }
+
+        String doeId = doe.getDoeConfigSig();
+        if (doeId == null || doeId.trim().isEmpty()) {
+            return ResponseResult.fail("doe閰嶇疆鏍囪瘑涓虹┖锛岃妫€鏌ワ紒");
+        }
+
+        List<String> recordSigs = new ArrayList<>();
+
+        List<RunningPattern> runningPatterns = simulation.getRunningPatterns();
+        if (runningPatterns == null) {
+            runningPatterns = Collections.emptyList();
+        }
+        long totalPatternCount = runningPatterns.stream()
+                .filter(Objects::nonNull)
+                .map(RunningPattern::getPatternAgentUpdates)
+                .filter(Objects::nonNull)
+                .mapToInt(List::size)
+                .sum();
+
+        int size = doeResults.size();
+
+        // 鏌ユ壘鎴栧垱寤烘柊鐨凞oeRecord
+        List<DoeRecord> finalDoeRecords = doeRecords;
+        doeRecords.stream()
+                .filter(Objects::nonNull)
+                .filter(r -> Objects.equals(r.getDoeId(), doeId))
+                .findFirst()
+                .orElseGet(() -> {
+                    DoeRecord newRecord = new DoeRecord();
+                    newRecord.setDoeId(doeId);
+                    newRecord.setDoeTotalNum(size);
+                    finalDoeRecords.add(newRecord);
+                    return newRecord;
+                });
+        userRecord.setDoeRecord(doeRecords);
+
+
+        //鍒涘缓闃熷垪
+        String currentTime = TimeUtil.getCurrentTime("yyyyMMddHHmmss");
+        String batchSig = currentTime + "_" + UniqueCode.generate();
+        for (int i = 0; i < doeResults.size(); i++) {
+            DoeResult doeResult = doeResults.get(i);
+            //鍒涘缓褰撳墠杩愯鐨勬兂瀹氳褰?
+            SimulationRecord simulationRecord = new SimulationRecord();
+            progressMap.put(simulationRecord.getRecordSig(), progresses);
+            recordSigs.add(simulationRecord.getRecordSig());
+            simulationRecord.setRecordName("杩愯_" + i);
+            simulationRecord.setDoe(doe);
+            simulationRecord.setDoeResult(doeResult);
+            Audit audit = simulationRecord.getAudit();
+            audit = AuditUtil.setCreateAudit(loginUser, audit);
+            simulationRecord.setAudit(audit);
+            simulationRecord.setRecordStatus(SimulationStatus.WAITING);
+            simulationRecord.setBatchSig(batchSig);
+            simulationRecord.setAttachedSimulationSig(doe.getAttachedScenarioSig());
+            simulationRecord.setAttachedDoEConfigSig(doe.getDoeConfigSig());
+            simulationRecord.setInstanceNum(totalPatternCount);
+            simulationRecord = simulationRecordService.saveSimulationRecord(simulationRecord);
+
+            DoeInstanceConnect connect = new DoeInstanceConnect();
+            //璁剧疆杩炴帴淇℃伅
+            connect.setDoeConfigSig(doe.getDoeConfigSig());
+            connect.setScenarioSig(doe.getAttachedScenarioSig());
+            connect.setScenarioName(simulation.getSimulationName());
+            connect.setRecordSig(simulationRecord.getRecordSig());
+            connect.setDoeResultSig(doeResult.getDoeResultSignature());
+            connect.setRecordName(simulationRecord.getRecordName());
+            connect.setStatus(SimulationStatus.STARTING);
+            doeInstanceConnectService.saveConnect(connect);
+
+            QueueObject queueObject = new QueueObject(simulationRecord.getRecordSig(), doeResult, simulation, doe, simulationRecord, connect);
+            waitingQueue.add(queueObject);
+        }
+        userRecord.setWaitingQueue(waitingQueue);
+        userRecordService.saveUserRecord(userRecord);
+        Callable<Void> subscribe = new Callable<Void>() {
+            @Override
+            public Void call() throws Exception {
+                startOneDoeInst(userId, progresses);
+                return null;
+            }
+        };
+        executorService.submit(subscribe);
+        System.gc();
+        if (recordSigs.isEmpty()) {
+            return ResponseResult.fail("鍚姩澶辫触锛氭湭鐢熸垚杩愯璁板綍锛岃妫€鏌ワ紒");
+        }
+        return ResponseResult.success(recordSigs.get(0));
+    }
+
+    private void addProgress(@Nullable LinkedList<DoeProgress> progressList, DoeProgress progress) {
+        if (progressList != null) {
+            progressList.add(progress);
+        }
+    }
+
+    /**
+     * 鍚姩鎯冲畾
+     *
+     * @param userId
+     * @return
+     */
+    private void startOneDoeInst(String userId, LinkedList<DoeProgress> progress) {
+        try {
+            DoeProgress doeProgress;
+
+            UserRecord record = userRecordService.findByUserId(userId);
+            if (record == null) {
+                LOGGER.warn("startOneDoeInst skipped: user record not found, userId={}", userId);
+                return;
+            }
+
+            LinkedList<QueueObject> waitingQueue = record.getWaitingQueue();
+            if (waitingQueue == null || waitingQueue.isEmpty()) {
+                return;
+            }
+            List<DoeRecord> doeRecords = record.getDoeRecord();
+            if (doeRecords == null) {
+                doeRecords = new ArrayList<>();
+            }
+
+            int doeMaxNum = record.getDoeMaxNum();
+            int doeRunNum = record.getDoeRunNum();
+            int size = waitingQueue.size();
+
+            Integer runningInstanceNumMax = doeMaxNum - doeRunNum;
+            if (runningInstanceNumMax <= 0) {
+                return;
+            }
+            if (runningInstanceNumMax > size) {
+                runningInstanceNumMax = size;
+            }
+
+
+            //鑾峰彇闃熷垪涓殑鏁版嵁
+            for (int i = 0; i < runningInstanceNumMax; i++) {
+                doeProgress = new DoeProgress("step_info", "鍑嗗鏁版嵁", 0.2);
+                addProgress(progress, doeProgress);
+
+                QueueObject poll = waitingQueue.poll();
+                if (poll == null) {
+                    continue;
+                }
+                DoeResult doeResult = poll.getDoeResult();
+                SimulationRecord simulationRecord = poll.getSimulationRecord();
+                Simulation simulation = poll.getSimulation();
+                DoEConfig doe = poll.getDoe();
+                DoeInstanceConnect connect = poll.getConnect();
+                if (doeResult == null || simulationRecord == null || simulation == null || doe == null || connect == null) {
+                    LOGGER.warn("startOneDoeInst skipped invalid queue object, userId={}", userId);
+                    continue;
+                }
+                String recordSig = simulationRecord.getRecordSig();
+                String simulationId = simulation.getSimulationSig();
+                String doeId = doe.getDoeConfigSig();
+                if (recordSig == null || simulationId == null || doeId == null) {
+                    LOGGER.warn("startOneDoeInst skipped with null key field, userId={}", userId);
+                    continue;
+                }
+                //淇敼鐘舵€佷负鍚姩涓?
+                updateSimStatus(doe, simulation, simulationRecord, connect, SimulationStatus.STARTING);
+
+                // 鏌ユ壘鎴栧垱寤烘柊鐨凞oeRecord
+                DoeRecord doeRecord = doeRecords.stream()
+                        .filter(Objects::nonNull)
+                        .filter(r -> Objects.equals(r.getDoeId(), doeId))
+                        .findFirst()
+                        .orElse(null);
+                if (doeRecord == null) {
+                    LOGGER.warn("startOneDoeInst skipped: doeRecord not found, userId={}, doeId={}", userId, doeId);
+                    continue;
+                }
+
+                doeRecords.remove(doeRecord);
+
+                //鑾峰彇鐢ㄦ埛鍦ㄥ綋鍓岲oe涓嬭繍琛岀殑鎬绘暟
+                int doeUsedNum = doeRecord.getDoeUsedNum();
+
+                //鑾峰彇鎯冲畾涓嬭繍琛屾牱寮?
+                List<RunningPattern> runningPatterns = simulation.getRunningPatterns();
+                if (runningPatterns == null) {
+                    runningPatterns = Collections.emptyList();
+                }
+
+                //鑾峰彇鏉′护鏁版嵁
+                List<Doctrine> doctrineList = simulationService.getDoctrineBySid(simulation.getSimulationSig());
+                DoctrinesDto doctrinesDto = new DoctrinesDto();
+                doctrinesDto.setDoctrines(doctrineList);
+
+                //鑾峰彇缂栭槦鏁版嵁
+                List<Formation> formations = simulation.getFormations();
+                Formations formationsObject = new Formations(formations);
+
+                //鑾峰彇姘旇薄鏁版嵁
+                List<WeatherModel> weatherModel = simulation.getWeatherModel();
+
+
+                //鑾峰彇寤虹瓚鏁版嵁
+                List<BuildAgent> buildings = simulation.getBuildings();
+
+                //鍒涘缓瑕佸彂閫佺粰gaeactor鐨刣oe
+                DoEConfigDto doeConfigDto = new DoEConfigDto();
+                BeanUtils.copyProperties(doe, doeConfigDto);
+
+
+                doeConfigDto.setDoeResult(doeResult);
+
+                try {
+                    doeProgress = new DoeProgress("step_info", "鍒嗛厤绔彛", 0.3);
+                    addProgress(progress, doeProgress);
+
+                    List<ContainerPort> connectPorts = new ArrayList<>();
+                    Map<String, Integer> portMap = new HashMap<>();
+                    portService.getGaeactorPort(connectPorts, portMap);
+                    connect.setPorts(connectPorts);
+
+
+                    //gaeactor_hub_http_port
+                    String url18087 = "http://" + commonUtil.privateIp + ":" + portMap.get("gaeactor_hub_http_port");
+                    System.out.println("gaeactor_hub_http_port  18087   " + url18087);
+
+                    //gaeactor_hub_manager_http_port
+                    String url18088 = "http://" + commonUtil.privateIp + ":" + portMap.get("gaeactor_hub_manager_http_port");
+                    System.out.println("gaeactor_hub_manager_http_port  18088   " + url18088);
+
+
+                    //鍒涘缓鍚姩gaeactor鐨勫懡浠?
+                    doeProgress = new DoeProgress("step_info", "鍚姩Gaeactor", 0.4);
+                    addProgress(progress, doeProgress);
+                    command.startSimpleGaeactor(recordSig, portMap, commonUtil);
+
+                    doeProgress = new DoeProgress("step_info", "鍚姩Gaeactor", 0.6);
+                    addProgress(progress, doeProgress);
+
+
+                    //鍒ゆ柇gaeactor鏄惁宸茬粡鍚姩
+                    boolean groupStatus = gaeactorUtil.getGroupStatus(url18088);
+                    if (groupStatus) {
+                        //鍚姩gaeactor
+                        ProgressCtrl progressCtrl = new ProgressCtrl("processctrl", "start", simulationId + "-" + simulation.getSimulationName());
+                        gaeactorUtil.progressCtrl(progressCtrl, url18088);
+                    } else {
+                        updateSimStatus(doe, simulation, simulationRecord, connect, SimulationStatus.UNSTART);
+                        stopGaeactor(doeResult.getDoeResultSignature());
+                        doeProgress = new DoeProgress("fail", "鑾峰彇gaeactor鍚姩鐘舵€佸け璐?, 0.0);
+                        addProgress(progress, doeProgress);
+                    }
+
+                    Thread.sleep(2000);
+
+                    doeProgress = new DoeProgress("step_info", "鍚慓aeactor鍙戦€佸垵濮嬪寲鏁版嵁鍒?, 0.7);
+                    addProgress(progress, doeProgress);
+                    System.out.println("-----------------------------------------------------鍙戦€丄gentData鍜岃繍琛屾牱寮?-----------------------------------------------------------------");
+                    try {
+                        sendAgentData(runningPatterns, url18087);
+                    } catch (Exception e) {
+                        LOGGER.error("鍙戦€丄gentData涓庤繍琛屾牱寮忓け璐? recordSig={}", recordSig, e);
+                        updateSimStatus(doe, simulation, simulationRecord, null, SimulationStatus.UNSTART);
+                        stopGaeactor(doeResult.getDoeResultSignature());
+                        doeProgress = new DoeProgress("fail", "鍙戦€丄gentData涓庤繍琛屾牱寮忓け璐?, 0.0);
+                        addProgress(progress, doeProgress);
+                        progressMap.remove(recordSig);
+                        continue;
+                    }
+
+                    System.out.println("-----------------------------------------------------AgentData鍜岃繍琛屾牱寮忓彂閫佸畬鎴?-----------------------------------------------------------------");
+
+                    //灏嗚繍琛屾暟鎹寘鍙戠粰gaeactor
+                    gaeactorUtil.doctrinesConfig(doctrinesDto, url18087);
+
+
+                    //鍙戦€佺紪闃熺紪鎴?
+                    if (formations != null && !formations.isEmpty()) {
+                        gaeactorUtil.formationsData(formationsObject, url18087);
+                    }
+
+                    //鍙戦€佹皵璞℃暟鎹?                    if (weatherModel != null && !weatherModel.isEmpty()) {
+                        System.out.println("鎯冲畾涓嬪瓨鍦ㄦ皵璞℃暟鎹?);
+                        gaeactorUtil.WeatherData(weatherModel, url18087);
+                    } else {
+                        System.out.println("鎯冲畾涓嬩笉瀛樺湪姘旇薄鏁版嵁锛岃烦杩囧彂閫佹皵璞℃暟鎹?);
+                    }
+
+                    //鍙戦€佸缓绛戞暟鎹?                    if (buildings != null && !buildings.isEmpty()) {
+                        System.out.println("鎯冲畾涓嬪瓨鍦ㄥ缓绛戞暟鎹?);
+                        gaeactorUtil.buildingsData(buildings, url18087);
+                    } else {
+                        System.out.println("鎯冲畾涓嬩笉瀛樺湪寤虹瓚鏁版嵁锛岃烦杩囧彂閫佸缓绛戞暟鎹?);
+                    }
+
+
+                    //灏嗚繍琛屾暟鎹寘鍙戠粰gaeactor
+                    gaeactorUtil.experimentConfig(doeConfigDto, url18087);
+
+
+                    //璁㈤槄鏁版嵁
+                    RedisThread thread = new RedisThread(commonUtil.privateIp, portMap.get("redis_port"), mongoTemplate, recordSig, oodaService);
+                    thread.start();
+
+                    RedisData data = new RedisData(commonUtil.privateIp, portMap.get("redis_port"), recordSig, thread);
+                    GlobalVariableManager.redis.add(data);
+
+
+                    updateSimStartTime(doe, userId, simulationRecord, simulation);
+                    updateSimStatus(doe, simulation, simulationRecord, connect, SimulationStatus.RUNNING);
+
+
+                    ++doeRunNum;
+                    ++doeUsedNum;
+
+                    doeRecord.setDoeUsedNum(doeUsedNum);
+                    doeRecords.add(doeRecord);
+                    record.setDoeRecord(doeRecords);
+                    record.setDoeRunNum(doeRunNum);
+                    doeProgress = new DoeProgress("success", "鍚姩鎴愬姛", 1.00);
+                    addProgress(progress, doeProgress);
+                    progressMap.remove(recordSig);
+
+                } catch (Exception e) {
+                    LOGGER.error("鍚姩杩愯寮傚父, recordSig={}", recordSig, e);
+                    doeRecords.remove(doeRecord);
+                    record.setDoeRecord(doeRecords);
+
+                    updateSimStatus(doe, simulation, simulationRecord, null, SimulationStatus.FAILED);
+                    stopGaeactor(recordSig);
+                    doeProgress = new DoeProgress("fail", "鍚庡彴鍙戠幇寮傚父淇℃伅", 0.0);
+                    addProgress(progress, doeProgress);
+                    progressMap.remove(recordSig);
+                } finally {
+                    userRecordService.saveUserRecord(record);
+                }
+            }
+        } catch (Exception e) {
+            LOGGER.error("startOneDoeInst鎵ц寮傚父, userId={}", userId, e);
+        }
+    }
+
+
+    @Override
+    public SseEmitter getStartSse(String recordSig) {
+        // 0 琛ㄧず涓嶈秴鏃讹紱濡傛灉鎷呭績闀挎椂闂存寕姝伙紝鍙 5-10 鍒嗛挓
+        SseEmitter emitter = new SseEmitter(0L);
+        LinkedList<DoeProgress> progresses = progressMap.get(recordSig);
+        try {
+            DoeInstanceConnect connect = mongoTemplate.findById(recordSig, DoeInstanceConnect.class);
+            if (connect != null && "Running".equals(connect.getStatus())) {
+                DoeProgress doeProgress = new DoeProgress("Running", "鎯冲畾宸茬粡鍚姩锛?, 0.0);
+                emitter.send(doeProgress);
+                return emitter;
+            }
+
+            if (progresses == null) {
+                // recordSig 涓嶅瓨鍦紝鐩存帴缁欎竴鏉￠敊璇苟缁撴潫
+                DoeProgress doeProgress = new DoeProgress("fail", "鑾峰彇sse澶辫触锛宺ecordSig涓虹┖", 0.0);
+                emitter.send(doeProgress);
+                return emitter;
+            }
+        } catch (IOException ignore) {
+            emitter.completeWithError(ignore);
+        }
+
+        // 1. 鍏堟妸褰撳墠宸叉湁鐨勮繘搴︿竴娆℃€ф帹瀹?
+        synchronized (progresses) {
+            progresses.forEach(p -> sendProgress(emitter, p));
+        }
+
+        // 3. 鍚姩瀹堟姢绾跨▼锛屾寔缁?push 鏂拌繘搴?
+        executorService.submit(() -> {
+            int next = progresses.size();   // 涓嬩竴娆¤鍙栫殑涓嬫爣
+            try {
+                while (true) {
+                    synchronized (progresses) {
+                        // 娌℃湁鏂版暟鎹氨绛?500 ms
+                        while (next >= progresses.size()) {
+                            progresses.wait(500);
+                        }
+                        // 涓€娆℃€ф妸鏂板鐨勫叏閮ㄦ帹鍑哄幓
+                        while (next < progresses.size()) {
+                            DoeProgress p = progresses.get(next++);
+                            sendProgress(emitter, p);
+                        }
+                    }
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                emitter.completeWithError(e);
+            } finally {
+                progressMap.remove(recordSig);
+            }
+        });
+
+        return emitter;
+    }
+
+    /* 杈呭姪锛氬彂閫佸崟琛屼簨浠?*/
+    private void sendProgress(SseEmitter emitter, DoeProgress p) {
+        try {
+            emitter.send(p);
+        } catch (IOException e) {
+        }
+    }
+
+    /**
+     * 鏍规嵁DoE鍋滄杩愯
+     *
+     * @param stopParam Doe Id
+     * @return ResponseResult
+     */
+    @Override
+    public void stopSimulation(StopParam stopParam, SseEmitter emitter) {
+        Callable<Void> subscribe = new Callable<Void>() {
+            @Override
+            public Void call() throws Exception {
+                DoeProgress doeProgress = null;
+
+                try {
+                    if (stopParam == null) {
+                        doeProgress = new DoeProgress("fail", "鍋滄鍙傛暟涓虹┖", 0.0);
+                        emitter.send(doeProgress);
+                        return null;
+                    }
+
+                    Boolean isStopAll = stopParam.getIsStopAll();
+                    if (isStopAll == null) {
+                        doeProgress = new DoeProgress("fail", "isStopAll涓虹┖", 0.0);
+                        emitter.send(doeProgress);
+                        return null;
+                    }
+                    String configId = stopParam.getConfigId();
+                    String recordSig = stopParam.getRecordSig();
+
+                    if (isStopAll) {
+                        if (configId == null || configId.trim().isEmpty()) {
+                            doeProgress = new DoeProgress("fail", "doeId涓虹┖", 0.0);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+                    } else {
+                        if (recordSig == null || recordSig.trim().isEmpty()) {
+                            doeProgress = new DoeProgress("fail", "recordSig涓虹┖", 0.0);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+                    }
+
+
+                    if (isStopAll) {
+                        //鑾峰彇闇€瑕佸叧闂殑DoE
+                        doeProgress = new DoeProgress("step_info", "鍏抽棴doe涓嬫墍鏈夎繍琛?, 0.1);
+                        emitter.send(doeProgress);
+                        DoEConfig doe = mongoTemplate.findById(configId, DoEConfig.class);
+                        if (doe == null) {
+                            doeProgress = new DoeProgress("fail", "doe涓嶅瓨鍦紝鏃犳硶鍏抽棴", 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+
+                        //鑾峰彇鎯冲畾
+                        Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+                        if (simulation == null) {
+                            doeProgress = new DoeProgress("fail", "doe缁戝畾鐨勬兂瀹氫笉瀛樺湪锛屾棤娉曞叧闂?, 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+
+                        //鑾峰彇鐢ㄦ埛鐨勫惎鍔ㄨ褰曟儏鍐?
+                        Audit audit = doe.getAudit();
+                        String userId = audit == null ? null : audit.getStartById();
+                        if (userId == null || userId.trim().isEmpty()) {
+                            doeProgress = new DoeProgress("fail", "doe鍚姩浜轰俊鎭己澶憋紝鏃犳硶鍏抽棴", 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+                        UserRecord userRecord = userRecordService.findByUserId(userId);
+                        if (userRecord == null) {
+                            doeProgress = new DoeProgress("fail", "鐢ㄦ埛杩愯璁板綍涓嶅瓨鍦紝鏃犳硶鍏抽棴", 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+                        LinkedList<QueueObject> waitingQueue = userRecord.getWaitingQueue();
+                        if (waitingQueue == null) {
+                            waitingQueue = new LinkedList<>();
+                        }
+
+                        //鐢变簬鏄叧闂墍鏈夛紝鎵€浠ラ渶瑕佽幏鍙栬Doe涓嬫墍鏈夌殑鎯冲畾杩愯璁板綍杩涜鍏抽棴
+                        List<SimulationRecord> simRecords = simulationRecordService.getRecordByDoe(doe.getDoeConfigSig());
+                        if (simRecords == null) {
+                            simRecords = new ArrayList<>();
+                        }
+                        List<String> recordSigs = simRecords.stream()
+                                .filter(Objects::nonNull)
+                                .map(SimulationRecord::getRecordSig)
+                                .filter(Objects::nonNull)
+                                .collect(Collectors.toList());
+
+                        //浠庣瓑寰呴槦鍒椾腑鍒犻櫎璇oe涓嬫墍鏈夌瓑寰呯殑璁板綍
+                        waitingQueue = waitingQueue.stream()
+                                .filter(Objects::nonNull)
+                                .filter(queueObject -> !recordSigs.contains(queueObject.getRecordSig()))
+                                .collect(Collectors.toCollection(LinkedList::new));
+                        userRecord.setWaitingQueue(waitingQueue);
+
+                        //鑾峰彇璇oe涓嬫鍦ㄨ繍琛岀殑鎵€鏈夌殑杩炴帴淇℃伅
+                        List<DoeInstanceConnect> connects = doeInstanceConnectService.getConnectBySim(doe.getAttachedScenarioSig(), null);
+                        if (connects == null) {
+                            connects = new ArrayList<>();
+                        }
+
+                        //鍏抽棴绾跨▼
+                        List<RedisData> redis = GlobalVariableManager.redis;
+                        if (redis != null) {
+                            Iterator<RedisData> redisIterator = redis.iterator();
+                            while (redisIterator.hasNext()) {
+                                RedisData redisData = redisIterator.next();
+                                if (redisData == null) {
+                                    continue;
+                                }
+                                if (recordSigs.contains(redisData.getRecordSig())) {
+                                    if (redisData.getThread() != null) {
+                                        redisData.getThread().stopSubscription();
+                                    }
+                                    redisIterator.remove();
+                                }
+                            }
+                        }
+
+
+                        //閲婃斁鐢ㄦ埛璁板綍涓殑宸茬粡杩愯鐨勬暟閲?
+                        int index = userRecord.getDoeRunNum() - connects.size();
+                        if (index < 0) {
+                            index = 0;
+                        }
+                        userRecord.setDoeRunNum(index);
+
+                        //鐢变簬鏄垹闄ゆ墍鏈?鎵€浠ラ渶瑕佸垹闄ょ敤鎴疯褰曚腑褰撳墠Doe鐨勮褰曚俊鎭?
+                        List<DoeRecord> doeRecords = userRecord.getDoeRecord();
+                        if (doeRecords == null) {
+                            doeRecords = new ArrayList<>();
+                        }
+                        doeRecords = doeRecords.stream()
+                                .filter(Objects::nonNull)
+                                .filter(dr -> !Objects.equals(dr.getDoeId(), configId))
+                                .collect(Collectors.toList());
+                        userRecord.setDoeRecord(doeRecords);
+
+                        //鏇存柊鐢ㄦ埛璁板綍
+                        userRecordService.saveUserRecord(userRecord);
+
+                        //淇敼鐘舵€?
+                        simulation.setSimulationRunType("");
+
+
+                        int simRecordSize = simRecords.size();
+                        for (int i = 0; i < simRecords.size(); i++) {
+                            SimulationRecord record = simRecords.get(i);
+                            if (record == null) {
+                                continue;
+                            }
+                            double saveRate = simRecordSize == 0 ? 0.0 : 0.9 / simRecordSize / 2;
+                            doeProgress = new DoeProgress("step_info", "淇濆瓨绗? + (i + 1) + "涓繍琛岀殑璇勪及缁撴灉鍜岃繃绋嬫€ф暟鎹?, saveRate);
+                            emitter.send(doeProgress);
+                            DoeInstanceConnect connect = doeInstanceConnectService.getConnectById(record.getRecordSig());
+                            if (connect == null) {
+                                continue;
+                            }
+                            try {
+                                //淇濆瓨璇勪及缁撴灉
+                                EvalResult evalResult = evalResultService.saveEvalResult(connect, doe.getAttachedScenarioSig());
+                                if (evalResult != null) {
+                                    record.setEvalSig(evalResult.getEvalRsSig());
+                                }
+
+                                //淇濆瓨鍥炴斁id
+                                List<ContainerPort> connectPorts = connect.getPorts();
+                                String gaeactorConnectPath = connectPorts == null ? null : connectPorts.stream()
+                                        .filter(port -> "gaeactor_hub_manager_http_port".equals(port.getName()))
+                                        .findFirst()
+                                        .map(port -> "http://" + port.getPrivateIP() + ":" + port.getHostPort())
+                                        .orElse(null);
+
+                                DebugDir logDir = gaeactorUtil.getLogDir(gaeactorConnectPath);
+                                if (logDir != null) {
+
+                                    String reviewSig = logDir.getReviewsig();
+
+                                    record.setReviewId(reviewSig);
+
+                                    //淇濆瓨杩囩▼鎬ф暟鎹矾寰?
+                                    String rootdir = logDir.getRootdir();
+                                    double folderSizeInMB = FolderSizeCalculator.getFolderSizeInMB(rootdir);
+
+                                    record.setStorageSize(folderSizeInMB);
+                                    record.setRootDir(logDir.getRootdir());
+
+                                    String processDataurl = logDir.getRootdir() + "/debugdata/gaeactor_data.db";
+
+                                    record.setProcessDataUrl(processDataurl);
+                                }
+
+                            } catch (Exception e) {
+                                LOGGER.error("淇濆瓨杩愯缁撴灉澶辫触, recordSig={}", record.getRecordSig(), e);
+                            }
+                            //鍏抽棴gaeactor
+                            double stopRate = simRecordSize == 0 ? 0.0 : 0.9 / simRecordSize;
+                            doeProgress = new DoeProgress("step_info", "鍏抽棴绗? + (i + 1) + "涓繍琛岀殑璇勪及缁撴灉鍜岃繃绋嬫€ф暟鎹?, stopRate);
+                            emitter.send(doeProgress);
+                            String logUrl = command.stopSimpleGaeactor(connect.getRecordSig(), commonUtil);
+                            record.setLogUrl(logUrl);
+
+                            updateSimStopTime(null, userId, record, null);
+                            updateSimStatus(null, null, record, null, SimulationStatus.FINISHED);
+                        }
+                        updateSimStopTime(doe, userId, null, simulation);
+                        // All-stop: recycle ports only after stop commands are done.
+                        portService.setPortFalse(connects);
+                        doeInstanceConnectService.removeBySim(simulation.getSimulationSig(), null);
+                        updateSimStatus(doe, simulation, null, null, SimulationStatus.UNSTART);
+
+                        //鍏抽棴gaeactor
+                        doeProgress = new DoeProgress("success", "鍏抽棴鎴愬姛", 1.00);
+                        emitter.send(doeProgress);
+
+
+                        doeProgress = new DoeProgress("success", "鏃犵瓑寰呬腑鐨勮繍琛岋紝鍏抽棴鎴愬姛锛?, 1.00);
+                        emitter.send(doeProgress);
+
+                    } else {
+                        //鑾峰彇褰撳墠鎯冲畾鐨勮繛鎺ヤ俊鎭苟杩涜绔彛鍥炴敹
+                        DoeInstanceConnect connect = doeInstanceConnectService.getConnectById(recordSig);
+                        if (connect == null || connect.getPorts() == null) {
+                            doeProgress = new DoeProgress("fail", "鎯冲畾鏈惎鍔紝鏃犳硶鍏抽棴锛?, 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+                        //鍏抽棴鍗曚釜
+                        doeProgress = new DoeProgress("step_info", "寮€濮嬪叧闂崟涓繍琛?, 0.1);
+                        emitter.send(doeProgress);
+                        //鑾峰彇闇€瑕佸叧闂殑鎯冲畾璁板綍
+                        SimulationRecord simulationRecord = simulationRecordService.getRecordById(recordSig);
+                        if (simulationRecord == null) {
+                            doeProgress = new DoeProgress("fail", "杩愯璁板綍涓嶅瓨鍦紝鏃犳硶鍏抽棴", 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+
+                        //鑾峰彇Doe
+                        DoEConfig doe = mongoTemplate.findById(simulationRecord.getAttachedDoEConfigSig(), DoEConfig.class);
+                        if (doe == null) {
+                            doeProgress = new DoeProgress("fail", "doe涓嶅瓨鍦紝鏃犳硶鍏抽棴", 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+
+                        //鑾峰彇鎯冲畾
+                        Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+                        if (simulation == null) {
+                            doeProgress = new DoeProgress("fail", "鎯冲畾涓嶅瓨鍦紝鏃犳硶鍏抽棴", 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+
+                        //鑾峰彇鐢ㄦ埛璁板綍
+                        Audit audit = doe.getAudit();
+                        String userId = audit == null ? null : audit.getStartById();
+                        if (userId == null || userId.trim().isEmpty()) {
+                            doeProgress = new DoeProgress("fail", "doe鍚姩浜轰俊鎭己澶憋紝鏃犳硶鍏抽棴", 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+                        UserRecord userRecord = userRecordService.findByUserId(userId);
+                        if (userRecord == null) {
+                            doeProgress = new DoeProgress("fail", "鐢ㄦ埛杩愯璁板綍涓嶅瓨鍦紝鏃犳硶鍏抽棴", 1.00);
+                            emitter.send(doeProgress);
+                            return null;
+                        }
+
+
+                        //鍏抽棴绾跨▼
+                        List<RedisData> redis = GlobalVariableManager.redis;
+                        if (redis != null) {
+                            Iterator<RedisData> redisIterator = redis.iterator();
+                            while (redisIterator.hasNext()) {
+                                RedisData redisData = redisIterator.next();
+                                if (redisData == null) {
+                                    continue;
+                                }
+                                if (recordSig.equals(redisData.getRecordSig())) {
+                                    if (redisData.getThread() != null) {
+                                        redisData.getThread().stopSubscription();
+                                    }
+                                    redisIterator.remove();
+                                    break;
+                                }
+                            }
+                        }
+
+
+                        //淇濆瓨璇勪及缁撴灉
+                        doeProgress = new DoeProgress("step_info", "淇濆瓨璇勪及缁撴灉", 0.2);
+                        emitter.send(doeProgress);
+
+                        EvalResult evalResult = evalResultService.saveEvalResult(connect, doe.getAttachedScenarioSig());
+                        if (evalResult != null) {
+                            simulationRecord.setEvalSig(evalResult.getEvalRsSig());
+                        }
+
+                        try {
+                            //淇濆瓨鍥炴斁id
+                            String gaeactorConnectPath = connect.getPorts().stream()
+                                    .filter(port -> "gaeactor_hub_manager_http_port".equals(port.getName()))
+                                    .findFirst()
+                                    .map(port -> "http://" + port.getPrivateIP() + ":" + port.getHostPort())
+                                    .orElse(null);
+
+
+                            doeProgress = new DoeProgress("step_info", "淇濆瓨杩囩▼鎬ф暟鎹?, 0.3);
+                            emitter.send(doeProgress);
+
+                            DebugDir logDir = gaeactorUtil.getLogDir(gaeactorConnectPath);
+
+                            if (logDir != null) {
+                                String reviewSig = logDir.getReviewsig();
+
+                                simulationRecord.setReviewId(reviewSig);
+
+                                //淇濆瓨杩囩▼鎬ф暟鎹矾寰?
+                                String rootdir = logDir.getRootdir();
+                                simulationRecord.setRootDir(rootdir);
+                                double folderSizeInMB = FolderSizeCalculator.getFolderSizeInMB(rootdir);
+
+                                simulationRecord.setStorageSize(folderSizeInMB);
+
+                                String processDataurl = logDir.getRootdir() + "/debugdata/gaeactor_data.db";
+                                simulationRecord.setProcessDataUrl(processDataurl);
+                            }
+                        } catch (Exception e) {
+                            LOGGER.error("淇濆瓨杩囩▼鎬ф暟鎹け璐? recordSig={}", recordSig, e);
+                        }
+
+                        //鍏抽棴gaeactor
+                        doeProgress = new DoeProgress("step_info", "鍏抽棴Gaeactor", 0.7);
+                        emitter.send(doeProgress);
+                        String logUrl = command.stopSimpleGaeactor(connect.getRecordSig(), commonUtil);
+                        simulationRecord.setLogUrl(logUrl);
+
+                        List<DoeInstanceConnect> connects = new ArrayList<>();
+                        connects.add(connect);
+
+                        doeProgress = new DoeProgress("step_info", "鍥炴敹绔彛", 0.8);
+                        emitter.send(doeProgress);
+                        portService.setPortFalse(connects);
+                        doeInstanceConnectService.removeBySim(simulation.getSimulationSig(), recordSig);
+                        // Remove connect doc early so frontend won't keep reconnecting a stopped record.
+
+
+                        //淇敼鐢ㄦ埛璁板綍涓殑鐢ㄦ埛杩愯鏁伴噺
+                        int index = userRecord.getDoeRunNum() - 1;
+                        if (index < 0) {
+                            index = 0;
+                        }
+                        userRecord.setDoeRunNum(index);
+
+                        //鍒ゆ柇鏄惁闇€瑕佸垹闄ょ敤鎴疯褰曚腑鐨凞oe
+                        String doeId = doe.getDoeConfigSig();
+                        List<DoeRecord> doeRecords = userRecord.getDoeRecord();
+                        if (doeRecords == null) {
+                            doeRecords = new ArrayList<>();
+                        }
+                        DoeRecord doeRecord = doeRecords.stream()
+                                .filter(Objects::nonNull)
+                                .filter(dr -> Objects.equals(dr.getDoeId(), doeId))
+                                .findFirst()
+                                .orElse(null);
+                        if (doeRecord != null && doeRecord.getDoeUsedNum() >= doeRecord.getDoeTotalNum()) {
+                            //褰撳墠缁撴潫鐨勬槸Doe涓渶鍚庝竴鏉¤褰曪紝闇€瑕佸垹闄oe璁板綍
+                            doeRecords.remove(doeRecord);
+                            userRecord.setDoeRecord(doeRecords);
+                            updateSimStatus(doe, simulation, null, null, SimulationStatus.UNSTART);
+                        }
+
+
+                        doeProgress = new DoeProgress("step_info", "閲嶇疆鐘舵€?, 0.9);
+                        emitter.send(doeProgress);
+
+                        //Doe涓繕鏈夌瓑寰呯殑璁板綍锛岄渶缁х画杩愯
+                        updateSimStopTime(null, userId, simulationRecord, null);
+                        updateSimStatus(null, null, simulationRecord, null, SimulationStatus.FINISHED);
+
+                        //鏇存柊鐢ㄦ埛璁板綍
+                        userRecordService.saveUserRecord(userRecord);
+
+                        LinkedList<QueueObject> waitingQueue = userRecord.getWaitingQueue();
+                        if (waitingQueue == null || waitingQueue.isEmpty()) {
+                            doeProgress = new DoeProgress("success", "鏃犵瓑寰呬腑鐨勮繍琛岋紝鍏抽棴鎴愬姛锛?, 1.00);
+                            emitter.send(doeProgress);
+                        } else {
+                            doeProgress = new DoeProgress("success", "鍏抽棴鎴愬姛锛岀户缁惎鍔ㄧ瓑寰呬腑鐨勮繍琛岋紒", 1.00);
+                            emitter.send(doeProgress);
+
+                            // 寮傛澶勭悊涓嶅悓绫诲瀷鐨勮姹?
+                            Callable<Void> subscribe = new Callable<Void>() {
+                                @Override
+                                public Void call() throws Exception {
+                                    //鍏抽棴鎴愬姛锛岀户缁惎鍔ㄩ槦鍒椾腑鐨?
+                                    startOneDoeInst(userId, null);
+                                    return null;
+                                }
+                            };
+                            executorService.submit(subscribe);
+                        }
+
+                    }
+                } catch (Exception e) {
+                    LOGGER.error("stopSimulation鎵ц寮傚父, stopParam={}", stopParam, e);
+                    doeProgress = new DoeProgress("fail", "鍏抽棴澶辫触锛?, 1.00);
+                    try {
+                        emitter.send(doeProgress);
+                    } catch (IOException ex) {
+                        LOGGER.error("鍙戦€佸叧闂け璐SE娑堟伅寮傚父", ex);
+                    }
+                } finally {
+                    // 娓呯悊鍐呭瓨鍜岀紦瀛?
+                    try {
+                        emitter.complete();
+                        // 寮哄埗鍨冨溇鍥炴敹
+                        System.gc();
+                        System.runFinalization();
+
+                        // 娓呯悊鏃ュ織涓婁笅鏂?
+                        LogContext.clear();
+                        System.out.println("鍐呭瓨鍜岀紦瀛樻竻鐞嗗畬鎴?);
+                    } catch (Exception e) {
+                        LOGGER.error("娓呯悊鍐呭瓨鍜岀紦瀛樻椂鍙戠敓閿欒: {}", e.getMessage(), e);
+                    }
+                }
+                return null;
+            }
+        };
+        executorService.submit(subscribe);
+    }
+
+
+    /**
+     * 杩愯鏃跺鍏ヨ澶?
+     *
+     * @param agentId 瀹炰緥Id
+     * @return 娣诲姞缁撴灉鎻愮ず
+     */
+    @Override
+    public String appendAgentInstRunning(String agentId, String simulationSig) {
+        try {
+            List<DoeInstanceConnect> containerStatus = doeInstanceConnectService.getConnectBySim(simulationSig, null);
+
+            for (DoeInstanceConnect doeInstanceConnect : containerStatus) {
+                //鑾峰彇绔彛
+                List<ContainerPort> ports = doeInstanceConnect.getPorts();
+                ContainerPort containerPort = ports.get(0);
+                Integer hostPort = containerPort.getHostPort();
+
+                //鑾峰彇杩愯Id
+                String doeConfigSig = doeInstanceConnect.getDoeConfigSig();
+                String recordSig = doeInstanceConnect.getRecordSig();
+                System.out.println("-----------------------------------------------------鍙戦€丄gentData鍜岃繍琛屾牱寮?-----------------------------------------------------------------");
+                String url = "http://" + commonUtil.privateIp + ":" + hostPort + File.separator;
+                agentService.sendNewAgentToGaeactor(agentId, url);
+                agentRunningPatternService.createPatternSendGaeactor(agentId, url, simulationSig);
+//                Thread.sleep(5000);
+
+                System.out.println("-----------------------------------------------------鍚姩" + doeConfigSig + "涓嬬殑" + recordSig + "------------------------------------------------------------------");
+                Experiment experiment = new Experiment(doeConfigSig, recordSig);
+                gaeactorUtil.experimentStart(experiment, url);
+            }
+
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+        return "娣诲姞鎴愬姛";
+    }
+
+    @Override
+    public ResponseResult pauseSimulation(CtrlParam ctrlParam) {
+        boolean ctrlDoe = ctrlParam.isCtrlDoe();
+        String doeSig = ctrlParam.getDoeSig();
+        String recordSig = ctrlParam.getRecordSig();
+        try {
+            if (ctrlDoe) {
+                DoEConfig doe = mongoTemplate.findById(doeSig, DoEConfig.class);
+                Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+
+                ProgressCtrl progressCtrl = new ProgressCtrl("processctrl", "pause", doe.getAttachedScenarioSig());
+
+                List<DoeInstanceConnect> containerStatus = doeInstanceConnectService.getConnectBySim(doe.getAttachedScenarioSig(), null);
+                for (DoeInstanceConnect doeInstanceConnect : containerStatus) {
+                    List<ContainerPort> ports = doeInstanceConnect.getPorts();
+                    for (ContainerPort port : ports) {
+                        if (port.getContainerPort() == 18088) {
+                            //鏆傚仠gaeactor
+                            gaeactorUtil.progressCtrl(progressCtrl, "http://" + commonUtil.privateIp + ":" + port.getHostPort());
+                            doeInstanceConnect.setStatus(SimulationStatus.PAUSED);
+                            doeInstanceConnectService.saveConnect(doeInstanceConnect);
+                        }
+                    }
+                    recordSig = doeInstanceConnect.getRecordSig();
+                    SimulationRecord record = simulationRecordService.getRecordById(recordSig);
+
+
+                    updateSimStatus(doe, simulation, record, null, SimulationStatus.PAUSED);
+                }
+                return ResponseResult.success("鏆傚仠鎴愬姛");
+            } else {
+                SimulationRecord record = simulationRecordService.getRecordById(recordSig);
+
+                DoEConfig doe = mongoTemplate.findById(record.getAttachedDoEConfigSig(), DoEConfig.class);
+
+                Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+
+                List<DoeInstanceConnect> connects = doeInstanceConnectService.getConnectBySim(doe.getAttachedScenarioSig(), recordSig);
+
+                DoeInstanceConnect connect = connects.get(0);
+
+
+                String gaeactorConnectPath = connect.getPorts().stream()
+                        .filter(port -> "gaeactor_hub_manager_http_port".equals(port.getName()))
+                        .findFirst()
+                        .map(port -> "http://" + port.getPrivateIP() + ":" + port.getHostPort())
+                        .orElse(null);
+
+
+                //鏆傚仠gaeactor
+                ProgressCtrl progressCtrl = new ProgressCtrl("processctrl", "pause", doe.getAttachedScenarioSig());
+                gaeactorUtil.progressCtrl(progressCtrl, gaeactorConnectPath);
+
+                updateSimStatus(doe, simulation, record, connects.get(0), SimulationStatus.PAUSED);
+                return ResponseResult.success("鏆傚仠鎴愬姛");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    /**
+     * 閲嶅惎涓€涓繍琛屾牱寮?
+     *
+     * @param ctrlParam Doe杩愯瀵瑰簲鐨勭鍙?
+     * @return ResponseResult
+     */
+    @Override
+    public ResponseResult resumeSimulation(CtrlParam ctrlParam) {
+        boolean ctrlDoe = ctrlParam.isCtrlDoe();
+        String doeSig = ctrlParam.getDoeSig();
+        String recordSig = ctrlParam.getRecordSig();
+        try {
+            if (ctrlDoe) {
+                DoEConfig doe = mongoTemplate.findById(doeSig, DoEConfig.class);
+                Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+
+
+                List<DoeInstanceConnect> containerStatus = doeInstanceConnectService.getConnectBySim(doe.getAttachedScenarioSig(), null);
+                for (DoeInstanceConnect connect : containerStatus) {
+                    String gaeactorConnectPath = connect.getPorts().stream()
+                            .filter(port -> "gaeactor_hub_manager_http_port".equals(port.getName()))
+                            .findFirst()
+                            .map(port -> "http://" + port.getPrivateIP() + ":" + port.getHostPort())
+                            .orElse(null);
+                    recordSig = connect.getRecordSig();
+
+                    //鏆傚仠gaeactor
+                    ProgressCtrl progressCtrl = new ProgressCtrl("processctrl", "resume", doe.getAttachedScenarioSig());
+                    gaeactorUtil.progressCtrl(progressCtrl, gaeactorConnectPath);
+
+                    SimulationRecord record = simulationRecordService.getRecordById(recordSig);
+                    updateSimStatus(doe, simulation, record, null, SimulationStatus.RUNNING);
+                }
+                return ResponseResult.success("閲嶅惎鎴愬姛");
+            } else {
+                SimulationRecord record = simulationRecordService.getRecordById(recordSig);
+
+                DoEConfig doe = mongoTemplate.findById(record.getAttachedDoEConfigSig(), DoEConfig.class);
+
+                Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+
+                List<DoeInstanceConnect> connects = doeInstanceConnectService.getConnectBySim(doe.getAttachedScenarioSig(), recordSig);
+
+
+                DoeInstanceConnect connect = connects.get(0);
+                String gaeactorConnectPath = connect.getPorts().stream()
+                        .filter(port -> "gaeactor_hub_manager_http_port".equals(port.getName()))
+                        .findFirst()
+                        .map(port -> "http://" + port.getPrivateIP() + ":" + port.getHostPort())
+                        .orElse(null);
+
+
+                //鏆傚仠gaeactor
+                ProgressCtrl progressCtrl = new ProgressCtrl("processctrl", "resume", doe.getAttachedScenarioSig());
+                gaeactorUtil.progressCtrl(progressCtrl, gaeactorConnectPath);
+
+                updateSimStatus(doe, simulation, record, connects.get(0), SimulationStatus.RUNNING);
+                return ResponseResult.success("閲嶅惎鎴愬姛");
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+    public Set<ValidationMessage> validateData(String simulationSig) {
+        //鏍规嵁鎯冲畾id鑾峰彇鎵€鏈夌殑杩愯鏍峰紡
+        System.out.println(simulationSig);
+        Simulation simulation = mongoTemplate.findById(simulationSig, Simulation.class);
+        //鏍￠獙鎯冲畾鏁版嵁
+        List<RunningPattern> runningPatterns = simulation.getRunningPatterns();
+        List<String> runningPatternSigs = runningPatterns.stream()
+                .map(RunningPattern::getPatternSigRef)
+                .collect(Collectors.toList());
+
+        //鏍规嵁鎯冲畾id鑾峰彇鎵€鏈夌殑瀹炰緥
+        Query query = new Query(Criteria.where("patternSig").in(runningPatternSigs));
+        List<AgentRunningPattern> agentRunningPatterns = mongoTemplate.find(query, AgentRunningPattern.class);
+
+        //妫€楠岃繍琛屾牱寮?
+
+        List<String> agentKeys = agentRunningPatterns.stream()
+                .flatMap(pattern -> pattern.getPatternAgents().stream())
+                .map(PatternAgent::getAgentKey)
+                .collect(Collectors.toList());
+
+        //鏍规嵁鎯冲畾id鑾峰彇鎵€鏈夌殑Agent
+        Query agentQuery = new Query(Criteria.where("agentKey").in(agentKeys));
+        List<Agent> agents = mongoTemplate.find(agentQuery, Agent.class);
+
+        Set<ValidationMessage> validate = agentSchemaUtil.validateAgent(agents);
+        if (validate != null) {
+            return validate;
+        }
+
+        //鏍￠獙Agent
+        return null;
+    }
+
+
+    /**
+     * 鑾峰彇鎯冲畾鎴栬€卍oe鍚姩鍚庣殑杩炴帴淇℃伅
+     * @param simulationSig
+     * @param recordSig
+     * @return
+     */
+    @Override
+    public ResponseResult getSimulationPort(String simulationSig, String recordSig) {
+        List<DoeInstanceConnect> doeInstanceConnect = doeInstanceConnectService.getConnectBySim(simulationSig, recordSig);
+        return ResponseResult.success(doeInstanceConnect);
+    }
+
+
+    /**
+     * 鍋滄Doe鍏叡鍑芥暟
+     *
+     * @param recordSig
+     * @return
+     */
+    private @Nullable Void stopGaeactor(String recordSig) {
+
+        SimulationRecord record = simulationRecordService.getRecordById(recordSig);
+
+        DoEConfig doe = mongoTemplate.findById(record.getAttachedDoEConfigSig(), DoEConfig.class);
+
+        List<SimulationRecord> simRecords = simulationRecordService.getRecordByDoe(doe.getDoeConfigSig());
+
+
+        Simulation simulation = mongoTemplate.findById(doe.getAttachedScenarioSig(), Simulation.class);
+
+        updateSimStatus(doe, simulation, record, null, SimulationStatus.STOPPING);
+
+        List<DoeInstanceConnect> connect = doeInstanceConnectService.getConnectBySim(doe.getAttachedScenarioSig(), recordSig);
+
+        try {
+            command.stopSimpleGaeactor(recordSig, commonUtil);
+
+            //鍏抽棴绾跨▼
+            List<RedisData> redis = GlobalVariableManager.redis;
+
+            RedisData removeRedis = null;
+
+            for (RedisData redisData : redis) {
+                if (redisData == null) {
+                    continue;
+                }
+                if (redisData.getRecordSig().equals(recordSig)) {
+                    removeRedis = redisData;
+                    if (redisData.getThread() != null) {
+                        redisData.getThread().stopSubscription();
+                    }
+                }
+            }
+
+            GlobalVariableManager.redis.remove(removeRedis);
+
+        } finally {
+            simulation.setSimulationRunType("");
+            for (SimulationRecord simRecord : simRecords) {
+                updateSimStatus(null, null, simRecord, null, SimulationStatus.FAILED);
+            }
+            updateSimStatus(doe, simulation, null, null, SimulationStatus.UNSTART);
+            doeInstanceConnectService.removeBySim(simulation.getSimulationSig(), null);
+        }
+        return null;
+    }
+
+
+    /**
+     * 鍙戦€丄gentData涓庤繍琛屾牱寮忕粰Gaeactor
+     *
+     * @param runningPatterns
+     * @param url18087
+     * @throws Exception
+     */
+    private String sendAgentData(List<RunningPattern> runningPatterns, String url18087) throws Exception {
+        String result = "鍙戦€佹垚鍔燂紒";
+        for (RunningPattern pattern : runningPatterns) {
+            if (pattern == null || pattern.getPatternSigRef() == null) {
+                continue;
+            }
+            String patternSigRef = pattern.getPatternSigRef();
+            AgentListDto agentList = new AgentListDto();
+            AgentRunningPattern agentPattern = mongoTemplate.findById(patternSigRef, AgentRunningPattern.class);
+            if (agentPattern != null) {
+                List<PatternAgent> patternAgents = agentPattern.getPatternAgents();
+                for (PatternAgent patternAgent : patternAgents) {
+                    AgentInstance agentInst = mongoTemplate.findById(patternAgent.getAgentId(), AgentInstance.class);
+                    Agent agent = mongoTemplate.findById(patternAgent.getAgentKey(), Agent.class);
+                    if (agentInst != null) {
+                        BeanUtils.copyProperties(agentInst, agent);
+                    }
+                    agentList.getAgents().add(agent);
+                }
+            }
+            gaeactorUtil.agentData(agentList, url18087);
+            AgentRunningPattern agentRunningPattern = mongoTemplate.findById(patternSigRef, AgentRunningPattern.class);
+            gaeactorUtil.runtimeData(agentRunningPattern, url18087);
+        }
+        return result;
+    }
+
+
+    /**
+     * 淇敼鎯冲畾鐘舵€?
+     *
+     * @param doe        瀹為獙璁捐閰嶇疆
+     * @param simulation 鎯冲畾
+     * @param record     鎵规
+     * @param status     鐘舵€?
+     */
+    private void updateSimStatus(DoEConfig doe, Simulation simulation, SimulationRecord record, DoeInstanceConnect
+            connect, String status) {
+        //淇敼DoE鐘舵€?
+        if (doe != null) {
+            doe.setDoeStatus(status);
+            mongoTemplate.save(doe);
+        }
+
+        //淇敼鎯冲畾鐘舵€?
+        if (simulation != null) {
+            simulation.setSimulationStatus(status);
+            mongoTemplate.save(simulation, "Simulation");
+        }
+
+
+        //淇敼杩炴帴鐘舵€?
+        if (connect != null) {
+            connect.setStatus(status);
+            doeInstanceConnectService.saveConnect(connect);
+        }
+
+        //淇敼鎯冲畾杩愯璁板綍鐘舵€?
+        if (record != null) {
+            record.setRecordStatus(status);
+            simulationRecordService.saveSimulationRecord(record);
+        }
+
+    }
+
+    /**
+     * 淇敼鎯冲畾鍚姩鏃堕棿
+     *
+     * @param doe        瀹為獙璁捐閰嶇疆
+     * @param userId     褰撳墠鐧诲綍鐨勭敤鎴稩d
+     * @param record     鎵规淇℃伅
+     * @param simulation 鎯冲畾淇℃伅
+     */
+    private void updateSimStartTime(DoEConfig doe, String userId, SimulationRecord record, Simulation simulation) {
+        //鑾峰彇鐢ㄦ埛淇℃伅
+        LoginUser loginUser = getLoginUser(userId);
+        //淇敼DoE
+        if (doe != null) {
+            Audit audit = doe.getAudit();
+            audit = AuditUtil.setStartAudit(loginUser, audit);
+            doe.setAudit(audit);
+        }
+
+        //鍌ㄥ瓨DoE鎵规淇℃伅
+        if (record != null) {
+            Audit copyAudit = record.getAudit();
+            copyAudit = AuditUtil.setCreateAudit(loginUser, copyAudit);
+            copyAudit = AuditUtil.setStartAudit(loginUser, copyAudit);
+            record.setAudit(copyAudit);
+        }
+
+        //淇濆瓨鎯冲畾鐘舵€?
+        if (simulation != null) {
+            Audit simAudit = simulation.getAudit();
+            simAudit = AuditUtil.setStartAudit(loginUser, simAudit);
+            simulation.setAudit(simAudit);
+        }
+    }
+
+    /**
+     * 淇敼鎯冲畾鍚姩鏃堕棿
+     *
+     * @param doe        瀹為獙璁捐閰嶇疆
+     * @param userId     褰撳墠鐧诲綍鐨勭敤鎴稩d
+     * @param record     鎵规淇℃伅
+     * @param simulation 鎯冲畾淇℃伅
+     */
+    private void updateSimStopTime(DoEConfig doe, String userId, SimulationRecord record, Simulation simulation) {
+        //鑾峰彇鐢ㄦ埛淇℃伅
+        LoginUser loginUser = getLoginUser(userId);
+        //淇敼DoE
+        if (doe != null) {
+            Audit audit = doe.getAudit();
+            audit = AuditUtil.setStopAudit(loginUser, audit);
+            doe.setAudit(audit);
+        }
+
+        //鍌ㄥ瓨DoE鎵规淇℃伅
+        if (record != null) {
+            Audit copyAudit = record.getAudit();
+            copyAudit = AuditUtil.setStopAudit(loginUser, copyAudit);
+            record.setAudit(copyAudit);
+        }
+
+        //淇濆瓨鎯冲畾鐘舵€?
+        if (simulation != null) {
+            Audit simAudit = simulation.getAudit();
+            simAudit = AuditUtil.setStopAudit(loginUser, simAudit);
+            simulation.setAudit(simAudit);
+        }
+    }
+}

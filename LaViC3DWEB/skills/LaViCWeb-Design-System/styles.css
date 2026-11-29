@@ -1,0 +1,656 @@
+/* Tailwind CSS v4使用标准CSS导入 */
+@import "tailwindcss";
+@plugin "daisyui" {
+  prefix: daisy-;
+}
+
+/* 自定义主题配置 */
+
+@plugin "daisyui/theme" {
+  name: "gaea";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(100% 0 0);
+  --color-base-200: oklch(97% 0 0);
+  --color-base-300: oklch(97% 0.001 106.424);
+  --color-base-content: oklch(20% 0.042 265.755);
+  --color-primary: oklch(70% 0.165 254.624);
+  --color-primary-content: oklch(97% 0.014 254.604);
+  --color-secondary: oklch(68% 0.169 237.323);
+  --color-secondary-content: oklch(100% 0 0);
+  --color-accent: oklch(65% 0.241 354.308);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(44% 0.043 257.281);
+  --color-neutral-content: oklch(100% 0 0);
+  --color-info: oklch(90% 0.058 230.902);
+  --color-info-content: oklch(58% 0.158 241.966);
+  --color-success: oklch(62% 0.194 149.214);
+  --color-success-content: oklch(100% 0 0);
+  --color-warning: oklch(79% 0.184 86.047);
+  --color-warning-content: oklch(100% 0 0);
+  --color-error: oklch(63% 0.237 25.331);
+  --color-error-content: oklch(93% 0.032 17.717);
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 1;
+}
+
+/* @layer components {
+  .btn-primary {
+    @apply btn btn-sm bg-blue-600 hover:bg-blue-700 border-none text-white;
+    color: white !important;
+  }
+} */
+
+@plugin "daisyui/theme" {
+  name: "gaea_dark";
+  default: false;
+  prefersdark: false;
+  color-scheme: "dark";
+  --color-base-100: oklch(14% 0.004 49.25);
+  --color-base-200: oklch(21% 0.006 56.043);
+  --color-base-300: oklch(26% 0.007 34.298);
+  --color-base-content: oklch(97% 0.001 106.424);
+  --color-primary: oklch(62% 0.214 259.815);
+  --color-primary-content: oklch(97% 0.014 308.299);
+  --color-secondary: oklch(71% 0.143 215.221);
+  --color-secondary-content: oklch(98% 0.019 200.873);
+  --color-accent: oklch(71% 0.143 215.221);
+  --color-accent-content: oklch(98% 0.019 200.873);
+  --color-neutral: oklch(44% 0.011 73.639);
+  --color-neutral-content: oklch(98% 0.001 106.423);
+  --color-info: oklch(54% 0.245 262.881);
+  --color-info-content: oklch(97% 0.014 254.604);
+  --color-success: oklch(60% 0.118 184.704);
+  --color-success-content: oklch(98% 0.014 180.72);
+  --color-warning: oklch(68% 0.162 75.834);
+  --color-warning-content: oklch(98% 0.026 102.212);
+  --color-error: oklch(58% 0.253 17.585);
+  --color-error-content: oklch(96% 0.015 12.422);
+  --radius-selector: 1rem;
+  --radius-field: 0rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 1;
+}
+
+
+/* 基本样式 */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background-color 0.3s ease;
+  margin: 0;
+  padding: 0;
+  display: block;
+  min-height: 100vh;
+}
+
+.daisy-label {
+  padding-bottom: 0.5rem;
+  color: #000;
+}
+
+/* 自定义滚动条样式 - Webkit浏览器 (Chrome, Safari) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f5f7fc;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4f75e3;
+  border-radius: 4px;
+  border: 2px solid #f5f7fc;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a64e3;
+}
+
+/* Firefox滚动条样式 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4f75e3 #f5f7fc;
+}
+
+/* 增大select和input的字体大小 */
+/* .daisy-select, .daisy-input, .daisy-textarea {
+  font-size: 1rem !important;
+} */
+
+/* 增大option的字体大小 */
+/* option {
+  font-size: 1rem !important;
+} */
+
+/* 全局统一输入框和选择框样式 */
+/* input, select, .ant-select, .ant-input {
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.375rem !important;
+  font-size: 0.875rem !important;
+  background-color: white !important;
+  color: #111827 !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+input:focus, select:focus, .ant-select-focused, .ant-input-focused {
+  outline: none !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5) !important;
+  ring-color: #3b82f6 !important;
+  ring-width: 1px !important;
+}
+
+.ant-select-selector {
+  border: none !important;
+  padding: 0 !important;
+} */
+
+/* 为a-select组件中的选项也增大字体 */
+.ant-select-dropdown {
+  font-size: 1rem !important;
+}
+
+.ant-select-item {
+  font-size: 1rem !important;
+}
+
+/* 浅色模式滚动条 不再需要，直接使用上面的设置 */
+.light-mode ::-webkit-scrollbar-track {
+  background: #f5f7fc;
+}
+
+.light-mode ::-webkit-scrollbar-thumb {
+  background: #4f75e3;
+  border: 2px solid #f5f7fc;
+}
+
+.light-mode ::-webkit-scrollbar-thumb:hover {
+  background: #3a64e3;
+}
+
+.light-mode * {
+  scrollbar-color: #4f75e3 #f5f7fc;
+}
+
+/* 淡入动画 */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+  -webkit-animation: fadeIn 0.5s ease-in-out;
+}
+/* Route transition: fade + slight slide for page navigation */
+.route-fade-slide-enter-active,
+.route-fade-slide-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  will-change: opacity, transform;
+}
+.route-fade-slide-enter-from,
+.route-fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+/* Ensure stable start/end states */
+.route-fade-slide-enter-to,
+.route-fade-slide-leave-from {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fallback loading UI for async routes */
+.route-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1001;
+  color: #3b82f6; /* primary blue */
+  font-size: 1rem;
+}
+
+.route-loading-svg {
+  width: 56px;
+  height: 56px;
+}
+
+.route-loading-text {
+  margin-top: 10px;
+  font-weight: 500;
+  color: #475569; /* slate-600 */
+}
+
+/* Generic fade for loading indicators etc. */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+/* Route transition: push/pan for page navigation (no fade) */
+.route-push-enter-active,
+.route-push-leave-active {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.route-push-enter-from {
+  transform: translateX(24px) scale(0.98);
+}
+.route-push-enter-to {
+  transform: translateX(0) scale(1);
+}
+.route-push-leave-from {
+  transform: translateX(0) scale(1);
+}
+.route-push-leave-to {
+  transform: translateX(-24px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-push-enter-active,
+  .route-push-leave-active {
+    transition-duration: 0s;
+  }
+}
+/* Override: slower, staggered push transition with no scale */
+:root {
+  --route-push-distance: 40px;
+  --route-push-enter-duration: 0.7s;
+  --route-push-leave-duration: 0.6s;
+  --route-push-enter-delay: 60ms; /* old page先动，新页稍后跟进 */
+  --route-push-easing-enter: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --route-push-easing-leave: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.route-push-enter-active {
+  transition: transform var(--route-push-enter-duration) var(--route-push-easing-enter);
+  transition-delay: var(--route-push-enter-delay);
+  will-change: transform;
+}
+.route-push-leave-active {
+  transition: transform var(--route-push-leave-duration) var(--route-push-easing-leave);
+  will-change: transform;
+}
+.route-push-enter-from { transform: translateX(var(--route-push-distance)); }
+.route-push-enter-to   { transform: translateX(0); }
+.route-push-leave-from { transform: translateX(0); }
+.route-push-leave-to   { transform: translateX(calc(var(--route-push-distance) * -1)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .route-push-enter-active,
+  .route-push-leave-active {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+}
+/* Parallax cover transition: new page covers old page with layered motion */
+:root {
+  --route-parallax-enter-duration: 0.8s;
+  --route-parallax-leave-duration: 0.75s;
+  --route-parallax-enter-delay: 90ms; /* old page先动，新页稍后覆盖 */
+  --route-parallax-leave-distance: 12%; /* 旧页慢速左移的距离 */
+}
+
+.route-parallax-enter-active {
+  transition: transform var(--route-parallax-enter-duration) cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition-delay: var(--route-parallax-enter-delay);
+  will-change: transform;
+  position: relative;
+  z-index: 2; /* 新页在上层覆盖旧页 */
+}
+.route-parallax-leave-active {
+  transition: transform var(--route-parallax-leave-duration) cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  position: relative;
+  z-index: 1;
+}
+.route-parallax-enter-from {
+  transform: translateX(100%);
+  box-shadow: -16px 0 24px rgba(0, 0, 0, 0.06); /* 右侧边缘投影增强覆盖感 */
+}
+.route-parallax-enter-to { transform: translateX(0); }
+.route-parallax-leave-from { transform: translateX(0); }
+.route-parallax-leave-to { transform: translateX(calc(var(--route-parallax-leave-distance) * -1)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .route-parallax-enter-active,
+  .route-parallax-leave-active {
+    transition-duration: 0s;
+    transition-delay: 0s;
+  }
+}
+/* Route fade (crossfade) for page navigation with controlled timing */
+.route-fade-enter-active,
+.route-fade-leave-active {
+  transition: opacity 0.7s ease-in-out;
+  will-change: opacity;
+}
+.route-fade-enter-from,
+.route-fade-leave-to {
+  opacity: 0;
+}
+.route-fade-enter-to,
+.route-fade-leave-from {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-fade-enter-active,
+  .route-fade-leave-active {
+    transition-duration: 0s;
+  }
+}
+
+/* 全局导航覆盖层：在路由切换时显示的过渡层，避免白屏 */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1100; /* 高于页面内部遮罩 */
+  color: #3b82f6;
+}
+
+.nav-fade-enter-active,
+.nav-fade-leave-active {
+  transition: opacity 0.22s ease;
+}
+.nav-fade-enter-from,
+.nav-fade-leave-to {
+  opacity: 0;
+}
+
+/* 顶部进度条（循环闪动，减少等待焦虑） */
+.nav-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.06);
+  overflow: visible; /* 允许飞机图标稍微超出条尖 */
+}
+.nav-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, #4f75e3 0%, #7aa0f7 50%, #4f75e3 100%);
+  animation: navProgress 1.1s ease-in-out infinite;
+  overflow: visible; /* 确保前沿图标不被裁切 */
+}
+
+/* 飞机图标，贴合进度条前沿 */
+.nav-progress-plane {
+  position: absolute;
+  right: -14px; /* 稍超出条尖，保证完整显示 */
+  top: -10px;   /* 位于进度条之上 */
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.25)) drop-shadow(0 0 6px rgba(79,117,227,0.45));
+  pointer-events: none;
+  transform: rotate(90deg); /* 校正机头朝右，即前进方向 */
+  transform-origin: center;
+  z-index: 2;
+}
+
+/* 飞机尾迹：低透明度渐隐，和进度条节奏同步 */
+.nav-progress-plane::after {
+  content: "";
+  position: absolute;
+  left: -70px; /* 尾迹在飞机左侧，向后延伸 */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,
+    rgba(80, 140, 255, 0.0) 0%,
+    rgba(80, 140, 255, 0.18) 55%,
+    rgba(80, 140, 255, 0.35) 100%
+  );
+  filter: blur(2px);
+  opacity: 0.35;
+  z-index: 1;
+  animation: planeTrailPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes planeTrailPulse {
+  0%   { opacity: 0.22; width: 40px; }
+  50%  { opacity: 0.38; width: 70px; }
+  100% { opacity: 0.22; width: 40px; }
+}
+
+/* 暗色主题下尾迹轻微提亮但保持低透明度 */
+[data-theme='gaea-dark'] .nav-progress-plane::after {
+  background: linear-gradient(90deg,
+    rgba(120, 180, 255, 0.0) 0%,
+    rgba(120, 180, 255, 0.20) 55%,
+    rgba(120, 180, 255, 0.40) 100%
+  );
+  opacity: 0.40;
+}
+
+[data-theme='gaea-dark'] .nav-progress {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@keyframes navProgress {
+  0%   { transform: translateX(-100%); }
+  50%  { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+/* 科技风覆盖层扩展：网格背景、玻璃拟态与渐变环 */
+.nav-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1200px 600px at 70% 20%, rgba(79,117,227,0.18), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(79,117,227,0.09) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgba(79,117,227,0.06) 0 1px, transparent 1px 40px);
+  background-blend-mode: screen;
+  animation: gridShift 12s linear infinite;
+  opacity: 0.65;
+}
+
+@keyframes gridShift {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-6px) translateX(6px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+.nav-core {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.35);
+  border: 1px solid rgba(79,117,227,0.20);
+  box-shadow: 0 6px 30px rgba(79,117,227,0.15), inset 0 0 20px rgba(255,255,255,0.25);
+  backdrop-filter: saturate(160%) blur(8px);
+}
+
+.nav-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(79,117,227,0.10), rgba(79,117,227,0.95) 35%, rgba(79,117,227,0.10) 75%, rgba(79,117,227,0.65));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 0);
+          mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 0);
+  animation: spin 1.3s linear infinite, glowPulse 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px rgba(79,117,227,0.45));
+  display: grid;
+  place-items: center;
+}
+
+.nav-ring-inner {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(79,117,227,0.55), rgba(79,117,227,0.15) 55%, transparent 65%);
+  box-shadow: inset 0 0 12px rgba(79,117,227,0.55);
+}
+
+.nav-status-badge {
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  color: #475569;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.35));
+  border: 1px solid rgba(79,117,227,0.25);
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes glowPulse {
+  0% { filter: drop-shadow(0 0 8px rgba(79,117,227,0.35)); }
+  100% { filter: drop-shadow(0 0 22px rgba(79,117,227,0.65)); }
+}
+
+/* 暗色主题微调 */
+[data-theme='gaea-dark'] .nav-overlay {
+  background-color: rgba(10,14,18,0.55);
+}
+[data-theme='gaea-dark'] .nav-core {
+  background: rgba(18,22,28,0.45);
+  border-color: rgba(79,117,227,0.24);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45), inset 0 0 16px rgba(79,117,227,0.18);
+}
+[data-theme='gaea-dark'] .nav-status-badge {
+  color: #e5e7eb;
+  background: linear-gradient(180deg, rgba(40,46,54,0.55), rgba(30,36,44,0.35));
+  border-color: rgba(79,117,227,0.22);
+}
+
+/* 雷达扫光 + 轨道风格 */
+.nav-holo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.38);
+  border: 1px solid rgba(79,117,227,0.22);
+  box-shadow: 0 8px 36px rgba(79,117,227,0.18), inset 0 0 18px rgba(255,255,255,0.28);
+  backdrop-filter: saturate(160%) blur(8px);
+}
+
+.nav-radar {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background:
+    radial-gradient(60% 60% at 30% 30%, rgba(79,117,227,0.55), rgba(79,117,227,0.15) 55%, transparent 65%),
+    radial-gradient(circle, rgba(79,117,227,0.18), rgba(79,117,227,0.05) 60%, transparent 70%);
+  border: 1px solid rgba(79,117,227,0.35);
+  box-shadow: inset 0 0 14px rgba(79,117,227,0.5);
+  overflow: hidden;
+}
+.nav-radar::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    rgba(79,117,227,0.18) 0 1px,
+    transparent 1px 6px
+  );
+  opacity: 0.6;
+}
+.nav-radar-sweep {
+  position: absolute;
+  inset: -25%;
+  transform-origin: 50% 50%;
+  background: conic-gradient(from 0deg,
+    rgba(79,117,227,0) 0deg,
+    rgba(79,117,227,0.12) 8deg,
+    rgba(79,117,227,0.35) 24deg,
+    rgba(79,117,227,0) 25deg 360deg);
+  animation: radarRotate 2.2s linear infinite;
+  filter: blur(0.3px);
+}
+@keyframes radarRotate { to { transform: rotate(360deg); } }
+
+.nav-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(0deg);
+  border: 1px dashed rgba(79,117,227,0.35);
+  animation: orbitSpin 6s linear infinite;
+}
+.nav-orbit-1 { width: 120px; height: 120px; animation-duration: 5.5s; }
+.nav-orbit-2 { width: 150px; height: 150px; animation-duration: 7s; opacity: 0.85; }
+.nav-orbit-3 { width: 180px; height: 180px; animation-duration: 8.5s; opacity: 0.65; }
+@keyframes orbitSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.nav-orbit .dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4f75e3;
+  box-shadow: 0 0 10px rgba(79,117,227,0.7);
+}
+
+.nav-label {
+  position: relative;
+  margin-top: 10px;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  color: #1f2937;
+  background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.38));
+  border: 1px solid rgba(79,117,227,0.28);
+  padding: 8px 12px;
+  border-radius: 12px;
+  text-shadow: 0 0 8px rgba(79,117,227,0.25);
+}
+
+[data-theme='gaea-dark'] .nav-holo {
+  background: rgba(18,22,28,0.46);
+  border-color: rgba(79,117,227,0.24);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.45), inset 0 0 16px rgba(79,117,227,0.18);
+}
+[data-theme='gaea-dark'] .nav-label {
+  color: #e5e7eb;
+  background: linear-gradient(180deg, rgba(40,46,54,0.55), rgba(30,36,44,0.35));
+  border-color: rgba(79,117,227,0.22);
+}

@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>异构飞行器航线检测报告</title>
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Preline UI -->
+  <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&family=Fira+Code&family=Montserrat:wght@400;500;600;700&family=Caveat&display=swap" rel="stylesheet">
+  <!-- ApexCharts -->
+  <script src="https://fastly.jsdelivr.net/npm/apexcharts@3.45.1/dist/apexcharts.min.js"></script>
+  <!-- html2pdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Preline JS -->
+  <script src="https://fastly.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.js" defer></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: "#eff6ff",
+              100: "#dbeafe",
+              200: "#bfdbfe",
+              300: "#93c5fd",
+              400: "#60a5fa",
+              500: "#3b82f6",
+              600: "#2563eb",
+              700: "#1d4ed8",
+              800: "#1e40af",
+              900: "#1e3a8a"
+            },
+            secondary: {
+              50: "#f8fafc",
+              100: "#f1f5f9",
+              200: "#e2e8f0",
+              300: "#cbd5e1",
+              400: "#94a3b8",
+              500: "#64748b",
+              600: "#475569",
+              700: "#334155",
+              800: "#1e293b",
+              900: "#0f172a"
+            },
+            neutral: {
+              50: "#fafafa",
+              100: "#f4f4f5",
+              200: "#e4e4e7",
+              300: "#d4d4d8",
+              400: "#a1a1aa",
+              500: "#71717a",
+              600: "#52525b",
+              700: "#3f3f46",
+              800: "#27272a",
+              900: "#18181b"
+            }
+          },
+          borderRadius: {
+            DEFAULT: '8px',
+          },
+          typography: {
+            DEFAULT: {
+              css: {
+                fontSize: '16px',
+                lineHeight: 1.5,
+              }
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            mono: ['Fira Code', 'monospace'],
+            display: ['Montserrat', 'system-ui', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    .chart-container {
+      height: 300px;
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hover-scale {
+      transition: transform 0.2s ease-in-out;
+    }
+    .hover-scale:hover {
+      transform: scale(1.02);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      border-color: var(--color-primary-300);
+    }
+    .dark .card-hover:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+      border-color: var(--color-primary-700);
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 transition-colors duration-300">
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-50 bg-white dark:bg-neutral-800 shadow-sm">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <h1 class="text-xl md:text-2xl font-display font-bold text-primary-700 dark:text-primary-400">
+        <i class="fas fa-plane-departure mr-2"></i>异构飞行器航线检测报告
+      </h1>
+      <div class="flex items-center space-x-4">
+        <button id="downloadPdf" class="no-print bg-primary-600 hover:bg-primary-700 text-white px-3 py-1.5 rounded-md text-sm flex items-center transition-all">
+          <i class="fas fa-file-pdf mr-2"></i>导出PDF
+        </button>
+        <button id="darkModeToggle" class="no-print p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors">
+          <i class="fas fa-moon dark:hidden"></i>
+          <i class="fas fa-sun hidden dark:block"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- 主要内容 -->
+  <main class="container mx-auto px-4 py-8 max-w-7xl" id="report-content">
+    <!-- 报告标题 -->
+    <div class="text-center mb-12 fade-in">
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-neutral-900 dark:text-white">《电动垂直起降飞行器(eVTOL)航线检测报告》</h1>
+      <p class="text-neutral-600 dark:text-neutral-300 max-w-3xl mx-auto">
+        本报告提供了对电动垂直起降飞行器航线的全面分析，包括冲突检测、风险评估及避让方案建议
+      </p>
+      <div class="mt-6 inline-flex">
+        <span class="px-3 py-1 text-xs font-medium bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200 rounded-full mr-2">
+          <i class="fas fa-calendar-alt mr-1"></i> 报告日期: 2024年6月15日
+        </span>
+        <span class="px-3 py-1 text-xs font-medium bg-secondary-100 text-secondary-800 dark:bg-secondary-900 dark:text-secondary-200 rounded-full">
+          <i class="fas fa-chart-line mr-1"></i> 数据更新: 实时
+        </span>
+      </div>
+    </div>
+    <!-- 数据概览 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-database mr-2 text-primary-600 dark:text-primary-400"></i>数据概览
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 数据卡片 1 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-neutral-500 dark:text-neutral-400 text-sm font-medium">活跃飞行器</p>
+              <h3 class="text-2xl font-bold mt-1 text-neutral-900 dark:text-white">1,248</h3>
+            </div>
+            <div class="p-2 bg-primary-100 dark:bg-primary-900/50 rounded-md">
+              <i class="fas fa-drone text-primary-600 dark:text-primary-400"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-center">
+              <span class="text-green-500 text-sm font-medium flex items-center">
+                <i class="fas fa-arrow-up mr-1"></i> 12.5%
+              </span>
+              <span class="text-neutral-500 dark:text-neutral-400 text-sm ml-2">较上月</span>
+            </div>
+          </div>
+        </div>
+        <!-- 数据卡片 2 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-neutral-500 dark:text-neutral-400 text-sm font-medium">检测到的冲突点</p>
+              <h3 class="text-2xl font-bold mt-1 text-neutral-900 dark:text-white">87</h3>
+            </div>
+            <div class="p-2 bg-red-100 dark:bg-red-900/50 rounded-md">
+              <i class="fas fa-exclamation-triangle text-red-600 dark:text-red-400"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-center">
+              <span class="text-red-500 text-sm font-medium flex items-center">
+                <i class="fas fa-arrow-up mr-1"></i> 8.2%
+              </span>
+              <span class="text-neutral-500 dark:text-neutral-400 text-sm ml-2">较上月</span>
+            </div>
+          </div>
+        </div>
+        <!-- 数据卡片 3 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-neutral-500 dark:text-neutral-400 text-sm font-medium">平均冲突风险</p>
+              <h3 class="text-2xl font-bold mt-1 text-neutral-900 dark:text-white">23.4%</h3>
+            </div>
+            <div class="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-md">
+              <i class="fas fa-chart-pie text-yellow-600 dark:text-yellow-400"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-center">
+              <span class="text-green-500 text-sm font-medium flex items-center">
+                <i class="fas fa-arrow-down mr-1"></i> 3.1%
+              </span>
+              <span class="text-neutral-500 dark:text-neutral-400 text-sm ml-2">较上月</span>
+            </div>
+          </div>
+        </div>
+        <!-- 数据卡片 4 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-neutral-500 dark:text-neutral-400 text-sm font-medium">避让成功率</p>
+              <h3 class="text-2xl font-bold mt-1 text-neutral-900 dark:text-white">96.8%</h3>
+            </div>
+            <div class="p-2 bg-green-100 dark:bg-green-900/50 rounded-md">
+              <i class="fas fa-check-circle text-green-600 dark:text-green-400"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-center">
+              <span class="text-green-500 text-sm font-medium flex items-center">
+                <i class="fas fa-arrow-up mr-1"></i> 1.2%
+              </span>
+              <span class="text-neutral-500 dark:text-neutral-400 text-sm ml-2">较上月</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 三维交通数据 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-cube mr-2 text-primary-600 dark:text-primary-400"></i>三维交通数据
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- 物流无人机运输路线 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-truck-loading mr-2 text-blue-500"></i>物流无人机运输路线
+            </h3>
+            <div class="chart-container" id="logisticsDroneChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>主要集中在城市商业区与郊区物流中心之间，平均飞行高度: 120米</p>
+              <div class="mt-2 flex items-center">
+                <span class="inline-block w-3 h-3 bg-blue-500 rounded-full mr-2"></span>
+                <span>活跃路线: 42条</span>
+                <span class="inline-block w-3 h-3 bg-blue-300 rounded-full ml-4 mr-2"></span>
+                <span>备用路线: 18条</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- eVTOL航线图 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-helicopter mr-2 text-purple-500"></i>eVTOL航线图
+            </h3>
+            <div class="chart-container" id="evtolChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>连接城市中心与周边卫星城，平均飞行高度: 250米</p>
+              <div class="mt-2 flex items-center">
+                <span class="inline-block w-3 h-3 bg-purple-500 rounded-full mr-2"></span>
+                <span>主要航线: 12条</span>
+                <span class="inline-block w-3 h-3 bg-purple-300 rounded-full ml-4 mr-2"></span>
+                <span>季节性航线: 5条</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 监管无人机巡逻路线图 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-shield-alt mr-2 text-green-500"></i>监管无人机巡逻路线
+            </h3>
+            <div class="chart-container" id="patrolDroneChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>覆盖关键基础设施与高风险区域，平均飞行高度: 180米</p>
+              <div class="mt-2 flex items-center">
+                <span class="inline-block w-3 h-3 bg-green-500 rounded-full mr-2"></span>
+                <span>固定巡逻: 28条</span>
+                <span class="inline-block w-3 h-3 bg-green-300 rounded-full ml-4 mr-2"></span>
+                <span>动态巡逻: 15条</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 气象数据 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-cloud-sun mr-2 text-primary-600 dark:text-primary-400"></i>气象数据
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 风廓线 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-wind mr-2 text-teal-500"></i>0-300m风廓线
+            </h3>
+            <div class="chart-container" id="windProfileChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>风速随高度变化明显，200米以上区域存在较强横向风切变</p>
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <div class="flex items-center">
+                  <span class="inline-block w-3 h-3 bg-teal-500 rounded-full mr-2"></span>
+                  <span>平均风速: 4.8m/s</span>
+                </div>
+                <div class="flex items-center">
+                  <span class="inline-block w-3 h-3 bg-red-400 rounded-full mr-2"></span>
+                  <span>最大风速: 12.3m/s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 温度梯度 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-temperature-high mr-2 text-orange-500"></i>温度梯度与虚位温
+            </h3>
+            <div class="chart-container" id="temperatureChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>地面附近存在明显温度逆转层，可能影响低空飞行器性能</p>
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <div class="flex items-center">
+                  <span class="inline-block w-3 h-3 bg-orange-500 rounded-full mr-2"></span>
+                  <span>温度范围: 18-26°C</span>
+                </div>
+                <div class="flex items-center">
+                  <span class="inline-block w-3 h-3 bg-yellow-400 rounded-full mr-2"></span>
+                  <span>虚位温: 20-28°C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 压力梯度 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-compress-arrows-alt mr-2 text-indigo-500"></i>压力梯度
+            </h3>
+            <div class="chart-container" id="pressureChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>区域内存在微弱气压梯度，西北方向气压略低</p>
+              <div class="mt-2 flex items-center">
+                <span class="inline-block w-3 h-3 bg-indigo-500 rounded-full mr-2"></span>
+                <span>平均气压: 1013.2 hPa</span>
+                <span class="inline-block w-3 h-3 bg-indigo-300 rounded-full ml-4 mr-2"></span>
+                <span>变化范围: ±2.5 hPa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 气象风险区域 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-exclamation-circle mr-2 text-red-500"></i>气象风险区域
+            </h3>
+            <div class="chart-container" id="weatherRiskChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>城市东部区域存在湍流风险，建议调整航线或增加间隔</p>
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <div class="flex items-center">
+                  <span class="inline-block w-3 h-3 bg-red-500 rounded-full mr-2"></span>
+                  <span>高风险区: 3处</span>
+                </div>
+                <div class="flex items-center">
+                  <span class="inline-block w-3 h-3 bg-yellow-400 rounded-full mr-2"></span>
+                  <span>中风险区: 8处</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 通信基站分布 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-broadcast-tower mr-2 text-primary-600 dark:text-primary-400"></i>通信基站分布
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 基站分布图 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-map-marked-alt mr-2 text-blue-500"></i>基站分布与覆盖
+            </h3>
+            <div class="chart-container" id="baseStationMapChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>城市区域覆盖完善，郊区存在部分信号弱区</p>
+            </div>
+          </div>
+        </div>
+        <!-- 基站类型统计 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-chart-pie mr-2 text-purple-500"></i>基站类型与信号分析
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="chart-container h-64" id="baseStationTypeChart"></div>
+                <p class="text-sm text-center text-neutral-600 dark:text-neutral-400 mt-2">基站类型分布</p>
+              </div>
+              <div>
+                <div class="chart-container h-64" id="signalStrengthChart"></div>
+                <p class="text-sm text-center text-neutral-600 dark:text-neutral-400 mt-2">信号强度分布</p>
+              </div>
+            </div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">基站类型:</p>
+                  <ul class="list-disc list-inside">
+                    <li>5G基站: 68个</li>
+                    <li>4G基站: 124个</li>
+                    <li>专用航空通信: 32个</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">信号特性:</p>
+                  <ul class="list-disc list-inside">
+                    <li>平均覆盖半径: 1.8公里</li>
+                    <li>信号盲区: 4处</li>
+                    <li>冗余覆盖区域: 86%</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- GIS地理数据 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-mountain mr-2 text-primary-600 dark:text-primary-400"></i>GIS地理数据
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 地理环境信息 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-tree mr-2 text-green-500"></i>地理环境信息分布
+            </h3>
+            <div class="chart-container" id="geoEnvironmentChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>区域内包含城市建筑区、水域、绿地和开放空间</p>
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">主要地形:</p>
+                  <ul class="list-disc list-inside">
+                    <li>建筑密集区: 42%</li>
+                    <li>开放空间: 28%</li>
+                    <li>水域: 15%</li>
+                    <li>绿地: 15%</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">关键地标:</p>
+                  <ul class="list-disc list-inside">
+                    <li>高层建筑: 24栋</li>
+                    <li>桥梁: 8座</li>
+                    <li>机场: 1个</li>
+                    <li>直升机停机坪: 6个</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 高程数据 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-chart-area mr-2 text-blue-500"></i>高程数据
+            </h3>
+            <div class="chart-container" id="elevationChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>区域整体呈现东高西低的地形特征，中部有明显的城市建筑高度变化</p>
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">高程特征:</p>
+                  <ul class="list-disc list-inside">
+                    <li>最高点: 海拔128米</li>
+                    <li>最低点: 海拔12米</li>
+                    <li>平均高度: 海拔45米</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">建筑高度:</p>
+                  <ul class="list-disc list-inside">
+                    <li>最高建筑: 320米</li>
+                    <li>平均建筑高度: 68米</li>
+                    <li>高层建筑密度: 中等</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 异构飞行器性能数据 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-rocket mr-2 text-primary-600 dark:text-primary-400"></i>异构飞行器性能数据
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- 物流无人机性能 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-box mr-2 text-blue-500"></i>物流无人机性能
+            </h3>
+            <div class="chart-container" id="logisticsDronePerformanceChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">基本参数:</p>
+                  <ul class="list-disc list-inside">
+                    <li>平均速度: 60 km/h</li>
+                    <li>最大载重: 5 kg</li>
+                    <li>续航时间: 45 分钟</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">运行特性:</p>
+                  <ul class="list-disc list-inside">
+                    <li>飞行高度: 80-150 m</li>
+                    <li>转弯半径: 15 m</li>
+                    <li>抗风能力: 6级</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- eVTOL性能 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-helicopter mr-2 text-purple-500"></i>eVTOL性能
+            </h3>
+            <div class="chart-container" id="evtolPerformanceChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">基本参数:</p>
+                  <ul class="list-disc list-inside">
+                    <li>巡航速度: 180 km/h</li>
+                    <li>最大载客: 4 人</li>
+                    <li>续航里程: 120 km</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">运行特性:</p>
+                  <ul class="list-disc list-inside">
+                    <li>飞行高度: 200-300 m</li>
+                    <li>转弯半径: 80 m</li>
+                    <li>抗风能力: 7级</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 监管无人机性能 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-shield-alt mr-2 text-green-500"></i>监管无人机性能
+            </h3>
+            <div class="chart-container" id="patrolDronePerformanceChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">基本参数:</p>
+                  <ul class="list-disc list-inside">
+                    <li>巡航速度: 75 km/h</li>
+                    <li>最大载荷: 2 kg</li>
+                    <li>续航时间: 90 分钟</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">运行特性:</p>
+                  <ul class="list-disc list-inside">
+                    <li>飞行高度: 120-200 m</li>
+                    <li>悬停能力: 优秀</li>
+                    <li>抗风能力: 5级</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 评估指标 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-chart-line mr-2 text-primary-600 dark:text-primary-400"></i>评估指标
+      </h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 冲突点检测 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-exclamation-triangle mr-2 text-red-500"></i>冲突点检测
+            </h3>
+            <div class="chart-container" id="conflictPointsChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>冲突点主要集中在城市中心区域和主要交通枢纽附近</p>
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">冲突点统计:</p>
+                  <ul class="list-disc list-inside">
+                    <li>高密度区域: 12处</li>
+                    <li>中密度区域: 28处</li>
+                    <li>低密度区域: 47处</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">时间分布:</p>
+                  <ul class="list-disc list-inside">
+                    <li>早高峰(7-9点): 38%</li>
+                    <li>晚高峰(17-19点): 42%</li>
+                    <li>其他时段: 20%</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 冲突类型与等级 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-exclamation-circle mr-2 text-yellow-500"></i>冲突类型与等级
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="chart-container h-64" id="conflictTypeChart"></div>
+                <p class="text-sm text-center text-neutral-600 dark:text-neutral-400 mt-2">冲突类型分布</p>
+              </div>
+              <div>
+                <div class="chart-container h-64" id="riskLevelChart"></div>
+                <p class="text-sm text-center text-neutral-600 dark:text-neutral-400 mt-2">风险等级分布</p>
+              </div>
+            </div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">冲突类型:</p>
+                  <ul class="list-disc list-inside">
+                    <li>航线交叉: 42%</li>
+                    <li>速度差异: 28%</li>
+                    <li>高度重叠: 18%</li>
+                    <li>其他类型: 12%</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">风险等级:</p>
+                  <ul class="list-disc list-inside">
+                    <li>高风险(红色): 15%</li>
+                    <li>中风险(黄色): 35%</li>
+                    <li>低风险(蓝色): 50%</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 冲突概率 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-percentage mr-2 text-blue-500"></i>冲突概率
+            </h3>
+            <div class="chart-container" id="conflictProbabilityChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>基于历史数据和当前交通流量预测的冲突概率分布</p>
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">概率区间:</p>
+                  <ul class="list-disc list-inside">
+                    <li>高概率(>50%): 8处</li>
+                    <li>中概率(20-50%): 24处</li>
+                    <li>低概率(&lt;20%): 55处</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">影响因素:</p>
+                  <ul class="list-disc list-inside">
+                    <li>交通密度: 45%</li>
+                    <li>气象条件: 30%</li>
+                    <li>通信质量: 15%</li>
+                    <li>其他因素: 10%</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 避让方案 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+              <i class="fas fa-random mr-2 text-green-500"></i>避让方案
+            </h3>
+            <div class="chart-container" id="avoidanceStrategyChart"></div>
+            <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+              <p>针对不同冲突类型和风险等级的推荐避让策略</p>
+              <div class="mt-2 grid grid-cols-2 gap-2">
+                <div>
+                  <p class="font-medium mb-1">主要策略:</p>
+                  <ul class="list-disc list-inside">
+                    <li>高度调整: 38%</li>
+                    <li>速度调整: 25%</li>
+                    <li>航线重规划: 22%</li>
+                    <li>时间间隔调整: 15%</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="font-medium mb-1">策略效果:</p>
+                  <ul class="list-disc list-inside">
+                    <li>高效率(>90%): 65%</li>
+                    <li>中效率(70-90%): 28%</li>
+                    <li>低效率(&lt;70%): 7%</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 综合评级 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-star mr-2 text-primary-600 dark:text-primary-400"></i>综合评级
+      </h2>
+      <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+        <div class="p-5">
+          <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+            <i class="fas fa-table mr-2 text-purple-500"></i>冲突矩阵
+          </h3>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-neutral-200 dark:divide-neutral-700">
+              <thead>
+                <tr>
+                  <th class="px-4 py-3 bg-neutral-50 dark:bg-neutral-800 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">飞行器类型</th>
+                  <th class="px-4 py-3 bg-neutral-50 dark:bg-neutral-800 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">物流无人机</th>
+                  <th class="px-4 py-3 bg-neutral-50 dark:bg-neutral-800 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">eVTOL</th>
+                  <th class="px-4 py-3 bg-neutral-50 dark:bg-neutral-800 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">监管无人机</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white dark:bg-neutral-800 divide-y divide-neutral-200 dark:divide-neutral-700">
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-neutral-800 dark:text-neutral-200">物流无人机</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-400">
+                    <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 rounded-full">中风险 (28%)</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-400">
+                    <span class="px-2 py-1 text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 rounded-full">高风险 (42%)</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-400">
+                    <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-full">低风险 (15%)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-neutral-800 dark:text-neutral-200">eVTOL</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-400">
+                    <span class="px-2 py-1 text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200 rounded-full">高风险 (42%)</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-400">
+                    <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-full">低风险 (12%)</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-400">
+                    <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 rounded-full">中风险 (24%)</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-neutral-800 dark:text-neutral-200">监管无人机</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-400">
+                    <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-full">低风险 (15%)</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-400">
+                    <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200 rounded-full">中风险 (24%)</span>
+                  </td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-neutral-600 dark:text-neutral-400">
+                    <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-full">低风险 (8%)</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-6 text-sm text-neutral-600 dark:text-neutral-400">
+            <p class="mb-2">综合评估结论:</p>
+            <ul class="list-disc list-inside space-y-1">
+              <li>物流无人机与eVTOL之间存在最高冲突风险，主要由于航线交叉和高度重叠</li>
+              <li>监管无人机与其他飞行器的冲突风险相对较低，得益于其灵活的飞行能力和优先避让策略</li>
+              <li>建议在城市中心区域实施更严格的空域分层管理，减少不同类型飞行器之间的交互</li>
+              <li>高峰时段应增加时间间隔，特别是在交通枢纽附近区域</li>
+              <li>气象条件恶化时，应优先考虑降低飞行密度或调整航线</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 建议与结论 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-lightbulb mr-2 text-primary-600 dark:text-primary-400"></i>建议与结论
+      </h2>
+      <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+        <div class="p-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 短期建议 -->
+            <div>
+              <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4 flex items-center">
+                <span class="flex items-center justify-center w-8 h-8 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full mr-2">1</span>
+                短期建议
+              </h3>
+              <ul class="space-y-3 text-sm text-neutral-600 dark:text-neutral-400">
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>在高冲突风险区域实施临时交通管制措施，限制同时段飞行器数量</span>
+                </li>
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>优化现有航线，增加物流无人机与eVTOL之间的垂直分离</span>
+                </li>
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>在信号弱区增设临时通信中继站，确保全区域通信覆盖</span>
+                </li>
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>加强气象监测，建立恶劣天气预警与航线调整机制</span>
+                </li>
+              </ul>
+            </div>
+            <!-- 中期建议 -->
+            <div>
+              <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4 flex items-center">
+                <span class="flex items-center justify-center w-8 h-8 bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 rounded-full mr-2">2</span>
+                中期建议
+              </h3>
+              <ul class="space-y-3 text-sm text-neutral-600 dark:text-neutral-400">
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>建立统一的低空交通管理系统，实现不同类型飞行器的协同避让</span>
+                </li>
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>完善通信基站网络，消除信号盲区，提高数据传输可靠性</span>
+                </li>
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>制定标准化的空域分层方案，明确不同类型飞行器的优先级</span>
+                </li>
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>升级飞行器感知与避障系统，提高自主避让能力</span>
+                </li>
+              </ul>
+            </div>
+            <!-- 长期建议 -->
+            <div>
+              <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4 flex items-center">
+                <span class="flex items-center justify-center w-8 h-8 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 rounded-full mr-2">3</span>
+                长期建议
+              </h3>
+              <ul class="space-y-3 text-sm text-neutral-600 dark:text-neutral-400">
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>建设专用的低空走廊，分离不同类型飞行器的运行空域</span>
+                </li>
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>发展基于人工智能的动态航线规划系统，实时优化交通流</span>
+                </li>
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>推动飞行器间直接通信标准化，实现点对点协同避让</span>
+                </li>
+                <li class="flex">
+                  <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                  <span>建立低空交通大数据平台，支持精确风险预测与管理</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <!-- 总结 -->
+          <div class="mt-8 p-4 bg-primary-50 dark:bg-primary-900/30 rounded-lg border border-primary-100 dark:border-primary-800">
+            <h3 class="text-lg font-semibold text-primary-800 dark:text-primary-300 mb-2">结论</h3>
+            <p class="text-sm text-primary-700 dark:text-primary-400">
+              本报告通过对异构飞行器航线的全面分析，识别了主要冲突点和风险因素。研究表明，物流无人机与eVTOL之间的交互存在最高风险，主要集中在城市中心区域和交通枢纽附近。通过实施分层空域管理、优化航线设计和加强通信基础设施建设，可以显著降低冲突风险，提高低空交通运行效率。未来应着重发展智能化交通管理系统，实现不同类型飞行器的协同运行，为城市空中交通的可持续发展奠定基础。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- 页脚 -->
+  <footer class="bg-neutral-100 dark:bg-neutral-800 py-8 border-t border-neutral-200 dark:border-neutral-700">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <h3 class="text-lg font-display font-semibold text-neutral-800 dark:text-neutral-100">GAEAINCLOUD</h3>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">异构飞行器航线检测专家</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="#" title="公众号：云中盖娅GaeaInCloud" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <i class="fab fa-weixin text-xl"></i>
+          </a>
+          <a href="http://www.gaeaincloud.com" target="_blank" title="官网：http://www.gaeaincloud.com" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <i class="fas fa-globe text-xl"></i>
+          </a>
+          
+          <a href="#" title="邮箱：guanwenjing@gaeaincloud.com" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <i class="fas fa-envelope text-xl"></i>
+          </a>
+        </div>
+      </div>
+      <div class="mt-6 pt-6 border-t border-neutral-200 dark:border-neutral-700 text-center text-sm text-neutral-600 dark:text-neutral-400">
+        <p>云中盖娅版权所有</p>
+      </div>
+    </div>
+  </footer>
+  <!-- 图表和交互脚本 -->
+  <script>
+    // 深色模式切换
+    document.getElementById('darkModeToggle').addEventListener('click', function() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+      updateCharts(); // 切换模式时更新图表
+    });
+
+    // 更新图表函数
+    function updateCharts() {
+      // 获取当前主题
+      const isDark = document.documentElement.classList.contains('dark');
+      
+      // 所有图表共享的暗色模式配置
+      const darkModeColors = {
+        background: '#27272a',
+        foreColor: '#e5e7eb',
+        grid: {
+          borderColor: '#52525b'
+        },
+        theme: {
+          mode: 'dark'
+        }
+      };
+      
+      const lightModeColors = {
+        background: '#ffffff',
+        foreColor: '#4b5563',
+        grid: {
+          borderColor: '#e5e7eb'
+        },
+        theme: {
+          mode: 'light'
+        }
+      };
+      
+      // 更新每个图表
+      if (window.logisticsDroneChart) {
+        window.logisticsDroneChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+      
+      if (window.evtolChart) {
+        window.evtolChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.patrolDroneChart) {
+        window.patrolDroneChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.windProfileChart) {
+        window.windProfileChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.temperatureChart) {
+        window.temperatureChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.pressureChart) {
+        window.pressureChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.conflictPointsChart) {
+        window.conflictPointsChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.conflictTypeChart) {
+        window.conflictTypeChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.riskLevelChart) {
+        window.riskLevelChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.conflictProbabilityChart) {
+        window.conflictProbabilityChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.avoidanceStrategyChart) {
+        window.avoidanceStrategyChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.weatherRiskChart) {
+        window.weatherRiskChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.signalStrengthChart) {
+        window.signalStrengthChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.geoEnvironmentChart) {
+        window.geoEnvironmentChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.elevationChart) {
+        window.elevationChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.logisticsDronePerformanceChart) {
+        window.logisticsDronePerformanceChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.evtolPerformanceChart) {
+        window.evtolPerformanceChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.patrolDronePerformanceChart) {
+        window.patrolDronePerformanceChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+
+      if (window.baseStationMapChart) {
+        window.baseStationMapChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+      
+      if (window.baseStationTypeChart) {
+        window.baseStationTypeChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+    }
+    
+    // 检查系统偏好
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+    // PDF导出功能
+    document.getElementById('downloadPdf').addEventListener('click', function() {
+      const element = document.getElementById('report-content');
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: '异构飞行器航线检测报告.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      // 添加加载提示
+      const loadingEl = document.createElement('div');
+      loadingEl.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+      loadingEl.innerHTML = '<div class="bg-white dark:bg-neutral-800 p-5 rounded-lg shadow-lg"><p class="text-neutral-800 dark:text-neutral-200 mb-3">正在生成PDF，请稍候...</p><div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-2.5"><div class="bg-primary-600 h-2.5 rounded-full animate-pulse" style="width: 100%"></div></div></div>';
+      document.body.appendChild(loadingEl);
+      // 生成PDF
+      setTimeout(() => {
+        html2pdf().set(opt).from(element).save().then(() => {
+          document.body.removeChild(loadingEl);
+        });
+      }, 500);
+    });
+    // 初始化图表
+    document.addEventListener('DOMContentLoaded', function() {
+      // 物流无人机运输路线图
+      const logisticsDroneChart = new ApexCharts(document.getElementById('logisticsDroneChart'), {
+        series: [{
+          name: '航线密度',
+          data: [30, 40, 45, 50, 49, 60, 70, 91, 125]
+        }],
+        chart: {
+          type: 'area',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#3b82f6'],
+        fill: {
+          type: 'gradient',
+          gradient: {
+            shadeIntensity: 1,
+            opacityFrom: 0.7,
+            opacityTo: 0.3,
+            stops: [0, 90, 100]
+          }
+        },
+        dataLabels: { enabled: false },
+        stroke: { curve: 'smooth', width: 2 },
+        xaxis: {
+          categories: ['区域1', '区域2', '区域3', '区域4', '区域5', '区域6', '区域7', '区域8', '区域9'],
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      logisticsDroneChart.render();
+      window.logisticsDroneChart = logisticsDroneChart; // 保存到window对象
+      // eVTOL航线图
+      const evtolChart = new ApexCharts(document.getElementById('evtolChart'), {
+        series: [{
+          name: '航线密度',
+          data: [20, 25, 35, 55, 50, 40, 30, 20, 15]
+        }],
+        chart: {
+          type: 'area',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#8b5cf6'],
+        fill: {
+          type: 'gradient',
+          gradient: {
+            shadeIntensity: 1,
+            opacityFrom: 0.7,
+            opacityTo: 0.3,
+            stops: [0, 90, 100]
+          }
+        },
+        dataLabels: { enabled: false },
+        stroke: { curve: 'smooth', width: 2 },
+        xaxis: {
+          categories: ['区域1', '区域2', '区域3', '区域4', '区域5', '区域6', '区域7', '区域8', '区域9'],
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      evtolChart.render();
+      window.evtolChart = evtolChart; // 保存到window对象
+      // 监管无人机巡逻路线图
+      const patrolDroneChart = new ApexCharts(document.getElementById('patrolDroneChart'), {
+        series: [{
+          name: '航线密度',
+          data: [15, 25, 40, 30, 45, 35, 25, 15, 10]
+        }],
+        chart: {
+          type: 'area',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#10b981'],
+        fill: {
+          type: 'gradient',
+          gradient: {
+            shadeIntensity: 1,
+            opacityFrom: 0.7,
+            opacityTo: 0.3,
+            stops: [0, 90, 100]
+          }
+        },
+        dataLabels: { enabled: false },
+        stroke: { curve: 'smooth', width: 2 },
+        xaxis: {
+          categories: ['区域1', '区域2', '区域3', '区域4', '区域5', '区域6', '区域7', '区域8', '区域9'],
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      patrolDroneChart.render();
+      window.patrolDroneChart = patrolDroneChart; // 保存到window对象
+      // 风廓线图
+      const windProfileChart = new ApexCharts(document.getElementById('windProfileChart'), {
+        series: [{
+          name: '风速 (m/s)',
+          data: [2.5, 3.2, 4.1, 5.3, 6.8, 8.2, 9.5, 10.8, 12.3, 11.5]
+        }],
+        chart: {
+          type: 'line',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#14b8a6'],
+        markers: { size: 4 },
+        dataLabels: { enabled: false },
+        stroke: { curve: 'smooth', width: 3 },
+        xaxis: {
+          categories: ['0m', '30m', '60m', '90m', '120m', '150m', '180m', '210m', '240m', '270m'],
+          title: { text: '高度' }
+        },
+        yaxis: {
+          title: { text: '风速 (m/s)' }
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      windProfileChart.render();
+      window.windProfileChart = windProfileChart; // 保存到window对象
+      // 温度梯度图
+      const temperatureChart = new ApexCharts(document.getElementById('temperatureChart'), {
+        series: [{
+          name: '温度 (°C)',
+          data: [26, 25.5, 24.8, 23.5, 22.2, 21, 20, 19.2, 18.5, 18]
+        }, {
+          name: '虚位温 (°C)',
+          data: [28, 27.2, 26.5, 25.8, 24.5, 23.2, 22, 21.5, 20.8, 20]
+        }],
+        chart: {
+          type: 'line',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#f97316', '#facc15'],
+        dataLabels: { enabled: false },
+        stroke: { curve: 'smooth', width: 3 },
+        xaxis: {
+          categories: ['0m', '30m', '60m', '90m', '120m', '150m', '180m', '210m', '240m', '270m'],
+          title: { text: '高度' }
+        },
+        yaxis: {
+          title: { text: '温度 (°C)' }
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      temperatureChart.render();
+      window.temperatureChart = temperatureChart; // 保存到window对象
+      // 压力梯度图
+      const pressureChart = new ApexCharts(document.getElementById('pressureChart'), {
+        series: [{
+          name: '气压 (hPa)',
+          data: [1015.7, 1015.2, 1014.8, 1014.3, 1013.8, 1013.2, 1012.7, 1012.1, 1011.5, 1010.8]
+        }],
+        chart: {
+          type: 'line',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#6366f1'],
+        dataLabels: { enabled: false },
+        stroke: { curve: 'smooth', width: 3 },
+        xaxis: {
+          categories: ['西南', '西', '西北', '北', '东北', '东', '东南', '南', '南西', '西南'],
+          title: { text: '方向' }
+        },
+        yaxis: {
+          title: { text: '气压 (hPa)' },
+          min: 1010,
+          max: 1016
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      pressureChart.render();
+      window.pressureChart = pressureChart; // 保存到window对象
+      // 气象风险区域图
+      const weatherRiskChart = new ApexCharts(document.getElementById('weatherRiskChart'), {
+        series: [{
+          name: '风险指数',
+          data: [30, 40, 70, 85, 65, 45, 35, 25, 15]
+        }],
+        chart: {
+          type: 'radar',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#ef4444'],
+        fill: {
+          opacity: 0.4
+        },
+        markers: {
+          size: 4
+        },
+        xaxis: {
+          categories: ['西北区', '北区', '东北区', '东区', '东南区', '南区', '西南区', '西区', '中心区']
+        },
+        yaxis: {
+          show: false
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      weatherRiskChart.render();
+      window.weatherRiskChart = weatherRiskChart; // 保存到window对象
+      // 基站分布图
+      const baseStationMapChart = new ApexCharts(document.getElementById('baseStationMapChart'), {
+        series: [{
+          name: '5G基站',
+          data: [10, 15, 20, 25, 18, 12, 8, 5, 3]
+        }, {
+          name: '4G基站',
+          data: [15, 20, 25, 30, 22, 18, 12, 8, 5]
+        }, {
+          name: '专用航空通信',
+          data: [5, 8, 12, 15, 10, 7, 5, 3, 2]
+        }],
+        chart: {
+          type: 'bar',
+          height: 300,
+          stacked: true,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#3b82f6', '#64748b', '#10b981'],
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            columnWidth: '55%',
+            borderRadius: 5
+          },
+        },
+        dataLabels: { enabled: false },
+        xaxis: {
+          categories: ['区域1', '区域2', '区域3', '区域4', '区域5', '区域6', '区域7', '区域8', '区域9'],
+        },
+        fill: {
+          opacity: 1
+        },
+        legend: {
+          position: 'top',
+          horizontalAlign: 'left',
+          offsetX: 40
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      baseStationMapChart.render();
+      window.baseStationMapChart = baseStationMapChart; // 保存到window对象
+      // 基站类型饼图
+      const baseStationTypeChart = new ApexCharts(document.getElementById('baseStationTypeChart'), {
+        series: [68, 124, 32],
+        chart: {
+          type: 'donut',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        labels: ['5G基站', '4G基站', '专用航空通信'],
+        colors: ['#3b82f6', '#64748b', '#10b981'],
+        legend: {
+          position: 'bottom'
+        },
+        dataLabels: {
+          enabled: false
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      baseStationTypeChart.render();
+      window.baseStationTypeChart = baseStationTypeChart; // 保存到window对象
+      // 信号强度饼图
+      const signalStrengthChart = new ApexCharts(document.getElementById('signalStrengthChart'), {
+        series: [45, 35, 15, 5],
+        chart: {
+          type: 'donut',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        labels: ['强信号', '中等信号', '弱信号', '信号盲区'],
+        colors: ['#10b981', '#3b82f6', '#f59e0b', '#ef4444'],
+        legend: {
+          position: 'bottom'
+        },
+        dataLabels: {
+          enabled: false
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      signalStrengthChart.render();
+      window.signalStrengthChart = signalStrengthChart; // 保存到window对象
+      // 地理环境信息图
+      const geoEnvironmentChart = new ApexCharts(document.getElementById('geoEnvironmentChart'), {
+        series: [{
+          name: '面积占比',
+          data: [42, 28, 15, 15]
+        }],
+        chart: {
+          type: 'bar',
+          height: 300,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#6366f1'],
+        plotOptions: {
+          bar: {
+            borderRadius: 5,
+            dataLabels: {
+              position: 'top',
+            },
+          }
+        },
+        dataLabels: {
+          enabled: true,
+          formatter: function (val) {
+            return val + "%";
+          },
+          offsetY: -20,
+          style: {
+            fontSize: '12px',
+            colors: [document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569']
+          }
+        },
+        xaxis: {
+          categories: ["建筑密集区", "开放空间", "水域", "绿地"],
+          position: 'bottom',
+        },
+        yaxis: {
+          title: {
+            text: '占比 (%)'
+          }
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      geoEnvironmentChart.render();
+      window.geoEnvironmentChart = geoEnvironmentChart; // 保存到window对象
+      // 高程数据图
+      const elevationChart = new ApexCharts(document.getElementById('elevationChart'), {
+        series: [{
+          name: '地形高度',
+          type: 'area',
+          data: [30, 40, 45, 50, 49, 60, 70, 91, 125]
+        }, {
+          name: '建筑高度',
+          type: 'line',
+          data: [120, 150, 200, 320, 250, 180, 150, 120, 100]
+        }],
+        chart: {
+          height: 300,
+          type: 'line',
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        stroke: {
+          curve: 'smooth',
+          width: [0, 3]
+        },
+        fill: {
+          type: 'solid',
+          opacity: [0.35, 1],
+        },
+        colors: ['#3b82f6', '#ef4444'],
+        labels: ['西南', '西', '西北', '北', '东北', '东', '东南', '南', '南西'],
+        markers: {
+          size: 0
+        },
+        yaxis: [
+          {
+            title: {
+              text: '地形高度 (m)',
+            },
+          },
+          {
+            opposite: true,
+            title: {
+              text: '建筑高度 (m)'
+            }
+          }
+        ],
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      elevationChart.render();
+      window.elevationChart = elevationChart; // 保存到window对象
+      // 物流无人机性能图
+      const logisticsDronePerformanceChart = new ApexCharts(document.getElementById('logisticsDronePerformanceChart'), {
+        series: [{
+          name: '性能指标',
+          data: [80, 65, 75, 85, 60, 70]
+        }],
+        chart: {
+          type: 'radar',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#3b82f6'],
+        fill: {
+          opacity: 0.4
+        },
+        markers: {
+          size: 4
+        },
+        xaxis: {
+          categories: ['速度', '载重', '续航', '抗风性', '机动性', '通信能力']
+        },
+        yaxis: {
+          show: false
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      logisticsDronePerformanceChart.render();
+      window.logisticsDronePerformanceChart = logisticsDronePerformanceChart; // 保存到window对象
+      // eVTOL性能图
+      const evtolPerformanceChart = new ApexCharts(document.getElementById('evtolPerformanceChart'), {
+        series: [{
+          name: '性能指标',
+          data: [90, 75, 85, 80, 70, 85]
+        }],
+        chart: {
+          type: 'radar',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#8b5cf6'],
+        fill: {
+          opacity: 0.4
+        },
+        markers: {
+          size: 4
+        },
+        xaxis: {
+          categories: ['速度', '载重', '续航', '抗风性', '机动性', '通信能力']
+        },
+        yaxis: {
+          show: false
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      evtolPerformanceChart.render();
+      window.evtolPerformanceChart = evtolPerformanceChart; // 保存到window对象
+      // 监管无人机性能图
+      const patrolDronePerformanceChart = new ApexCharts(document.getElementById('patrolDronePerformanceChart'), {
+        series: [{
+          name: '性能指标',
+          data: [75, 55, 90, 65, 95, 80]
+        }],
+        chart: {
+          type: 'radar',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#10b981'],
+        fill: {
+          opacity: 0.4
+        },
+        markers: {
+          size: 4
+        },
+        xaxis: {
+          categories: ['速度', '载重', '续航', '抗风性', '机动性', '通信能力']
+        },
+        yaxis: {
+          show: false
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      patrolDronePerformanceChart.render();
+      window.patrolDronePerformanceChart = patrolDronePerformanceChart; // 保存到window对象
+      // 冲突点检测图
+      const conflictPointsChart = new ApexCharts(document.getElementById('conflictPointsChart'), {
+        series: [{
+          name: '冲突点数量',
+          data: [12, 28, 47]
+        }],
+        chart: {
+          type: 'bar',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#ef4444'],
+        plotOptions: {
+          bar: {
+            borderRadius: 5,
+            columnWidth: '50%',
+            distributed: true,
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        legend: {
+          show: false
+        },
+        xaxis: {
+          categories: ['高密度区域', '中密度区域', '低密度区域'],
+          labels: {
+            style: {
+              fontSize: '12px'
+            }
+          }
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      conflictPointsChart.render();
+      window.conflictPointsChart = conflictPointsChart; // 保存到window对象
+      // 冲突类型饼图
+      const conflictTypeChart = new ApexCharts(document.getElementById('conflictTypeChart'), {
+        series: [42, 28, 18, 12],
+        chart: {
+          type: 'donut',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        labels: ['航线交叉', '速度差异', '高度重叠', '其他类型'],
+        colors: ['#ef4444', '#f59e0b', '#3b82f6', '#8b5cf6'],
+        legend: {
+          position: 'bottom',
+          fontSize: '12px'
+        },
+        dataLabels: {
+          enabled: false
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      conflictTypeChart.render();
+      window.conflictTypeChart = conflictTypeChart; // 保存到window对象
+      // 风险等级饼图
+      const riskLevelChart = new ApexCharts(document.getElementById('riskLevelChart'), {
+        series: [15, 35, 50],
+        chart: {
+          type: 'donut',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        labels: ['高风险', '中风险', '低风险'],
+        colors: ['#ef4444', '#f59e0b', '#3b82f6'],
+        legend: {
+          position: 'bottom',
+          fontSize: '12px'
+        },
+        dataLabels: {
+          enabled: false
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      riskLevelChart.render();
+      window.riskLevelChart = riskLevelChart; // 保存到window对象
+      // 冲突概率图
+      const conflictProbabilityChart = new ApexCharts(document.getElementById('conflictProbabilityChart'), {
+        series: [{
+          name: '冲突概率',
+          data: [8, 24, 55]
+        }],
+        chart: {
+          type: 'bar',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        colors: ['#3b82f6'],
+        plotOptions: {
+          bar: {
+            borderRadius: 5,
+            columnWidth: '50%',
+            distributed: true,
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        legend: {
+          show: false
+        },
+        xaxis: {
+          categories: ['高概率(>50%)', '中概率(20-50%)', '低概率(<20%)'],
+          labels: {
+            style: {
+              fontSize: '12px'
+            }
+          }
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      conflictProbabilityChart.render();
+      window.conflictProbabilityChart = conflictProbabilityChart; // 保存到window对象
+      // 避让方案图
+      const avoidanceStrategyChart = new ApexCharts(document.getElementById('avoidanceStrategyChart'), {
+        series: [38, 25, 22, 15],
+        chart: {
+          type: 'pie',
+          height: 250,
+          toolbar: { show: false },
+          fontFamily: 'Inter, sans-serif',
+          foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+        },
+        labels: ['高度调整', '速度调整', '航线重规划', '时间间隔调整'],
+        colors: ['#10b981', '#3b82f6', '#8b5cf6', '#f59e0b'],
+        legend: {
+          position: 'bottom',
+          fontSize: '12px'
+        },
+        dataLabels: {
+          enabled: true,
+          formatter: function (val) {
+            return val + "%";
+          },
+          style: {
+            fontSize: '12px',
+            colors: ['#fff'],
+            textShadow: 'none'
+          },
+          background: {
+            enabled: true,
+            foreColor: '#000',
+            padding: 4,
+            borderRadius: 2,
+            borderWidth: 0,
+            opacity: 0.5,
+          },
+        },
+        tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+      });
+      avoidanceStrategyChart.render();
+      window.avoidanceStrategyChart = avoidanceStrategyChart; // 保存到window对象
+      // 添加淡入动画
+      const fadeElements = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      fadeElements.forEach(element => {
+        element.style.opacity = 0;
+        observer.observe(element);
+      });
+    });
+
+    // 默认使用暗黑模式
+    document.documentElement.classList.add('dark');
+    localStorage.setItem('color-theme', 'dark');
+  </script>
+</body>
+</html>

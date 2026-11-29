@@ -1,0 +1,13 @@
+﻿{
+    "settings" : {
+        "crcOption" : 0
+    },
+    "notes" : [
+        {
+            "crcOptions" : [
+                "0:KERMIT",
+                "1:XMODEM"
+            ]
+        }
+    ]
+}

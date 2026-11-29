@@ -1,0 +1,67 @@
+image: maven:3.8.4-openjdk-11
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=/root/.m2/repository"
+  GIT_STRATEGY: clone    # 确保完整克隆
+  GIT_SUBMODULE_STRATEGY: recursive  # 递归克隆子模块
+
+stages:
+  - build
+  - upload
+
+# 缓存 Maven 依赖
+cache:
+  paths:
+    - .m2/repository/
+    - target/
+
+# 构建阶段
+build:
+  stage: build
+  script:
+    - echo "显示工作目录和Maven仓库位置..."
+    - pwd
+    - echo $CI_PROJECT_DIR
+    - ls -la $CI_PROJECT_DIR/.m2/repository || true
+    - echo "开始构建..."
+    - mvn clean package -DskipTests -e
+  artifacts:
+    paths:
+      - lavic_gateway/target/*.jar
+      - lavic_user/target/*.jar
+      - lavic_core/target/*.jar
+      - lavic_eval/target/*.jar
+    expire_in: 1 week
+  rules:
+    - if: $CI_COMMIT_BRANCH == "20250327_test"    # 在 dev 分支上触发
+    - if: $CI_COMMIT_BRANCH == "20250327"   # 在 test 分支上触发
+    - if: $CI_COMMIT_BRANCH == "release" # 在 release 分支上触发 image.png
+  tags:
+    - maven
+
+
+# 上传阶段
+upload:
+  stage: upload
+  script:
+    - echo "开始上传到 MinIO..."
+    - apk add --no-cache curl
+    - : "${MINIO_ENDPOINT:?Set MINIO_ENDPOINT in GitLab CI/CD variables}"
+    - : "${MINIO_SECRET_KEY:?Set MINIO_SECRET_KEY in GitLab CI/CD variables}"
+    - : "${MINIO_BUCKET:?Set MINIO_BUCKET in GitLab CI/CD variables}"
+    - |
+      for file in lavic_gateway/target/*.jar lavic_user/target/*.jar lavic_core/target/*.jar lavic_eval/target/*.jar; do
+        if [ -f "$file" ]; then
+          echo "正在上传 $file 到 MinIO..."
+          curl -X PUT -T "$file" -H "Authorization: Bearer $MINIO_SECRET_KEY" "$MINIO_ENDPOINT/$MINIO_BUCKET/$CI_PROJECT_NAME/$CI_COMMIT_REF_NAME/$(basename $file)"
+        fi
+      done
+    - echo "上传完成。"
+  dependencies:
+    - build
+  rules:
+#    - if: $CI_COMMIT_BRANCH == "20250327_test"    # 在 dev 分支上触发
+#    - if: $CI_COMMIT_BRANCH == "20250327"   # 在 test 分支上触发
+    - if: $CI_COMMIT_BRANCH == "release" # 在 release 分支上触发
+  tags:
+    - maven

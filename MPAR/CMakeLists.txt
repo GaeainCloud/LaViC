@@ -1,0 +1,5 @@
+add_subdirectory(MPAR-Service)
+add_subdirectory(MPAR-Workbench)
+add_subdirectory(mparcore)
+add_dependencies(MPAR-Workbench mparcore)
+add_dependencies(MPAR-Service mparcore)

@@ -1,0 +1,95 @@
+{
+  "scenario": "S04 岛岸登陆与纵深协同",
+  "counts": {
+    "total": 41,
+    "bluePlatforms": 15,
+    "redGround": 13,
+    "weapons": 10,
+    "zones": 3
+  },
+  "ids": {
+    "platforms": [
+      "blue-c2-ship-01",
+      "blue-lst-01",
+      "blue-lst-02",
+      "blue-escort-01",
+      "blue-escort-02",
+      "blue-uav-01",
+      "blue-uav-02",
+      "blue-cas-01",
+      "blue-cas-02",
+      "blue-aav-01",
+      "blue-aav-02",
+      "blue-aav-03",
+      "blue-aav-04",
+      "blue-aav-05",
+      "blue-aav-06"
+    ],
+    "ground": [
+      "red-coastal-radar-01",
+      "red-asm-site-01",
+      "red-asm-site-02",
+      "red-artillery-01",
+      "red-artillery-02",
+      "red-armor-01",
+      "red-armor-02",
+      "red-armor-03",
+      "red-armor-04",
+      "red-strongpoint-01",
+      "red-strongpoint-02",
+      "red-strongpoint-03",
+      "red-c2-01"
+    ],
+    "weapons": [
+      "blue-arm-01",
+      "blue-arm-02",
+      "blue-pgm-01",
+      "blue-pgm-02",
+      "blue-pgm-03",
+      "blue-pgm-04",
+      "blue-nsm-01",
+      "blue-nsm-02",
+      "red-coastal-missile-01",
+      "red-coastal-missile-02"
+    ],
+    "zones": [
+      "zone-beach",
+      "obj-alpha",
+      "obj-bravo"
+    ]
+  },
+  "parentPaths": {
+    "blue-arm-01": "blue-cas-01/blue-arm-01",
+    "blue-arm-02": "blue-cas-02/blue-arm-02",
+    "blue-pgm-01": "blue-cas-01/blue-pgm-01",
+    "blue-pgm-02": "blue-cas-01/blue-pgm-02",
+    "blue-pgm-03": "blue-cas-02/blue-pgm-03",
+    "blue-pgm-04": "blue-cas-02/blue-pgm-04",
+    "blue-nsm-01": "blue-escort-01/blue-nsm-01",
+    "blue-nsm-02": "blue-escort-02/blue-nsm-02",
+    "red-coastal-missile-01": "red-asm-site-01/red-coastal-missile-01",
+    "red-coastal-missile-02": "red-asm-site-02/red-coastal-missile-02",
+    "blue-aav-01": "blue-lst-01/blue-aav-01",
+    "blue-aav-02": "blue-lst-01/blue-aav-02",
+    "blue-aav-03": "blue-lst-01/blue-aav-03",
+    "blue-aav-04": "blue-lst-02/blue-aav-04",
+    "blue-aav-05": "blue-lst-02/blue-aav-05",
+    "blue-aav-06": "blue-lst-02/blue-aav-06"
+  },
+  "autoStartUavs": [
+    "blue-uav-01",
+    "blue-uav-02"
+  ],
+  "landingShips": [
+    "blue-lst-01",
+    "blue-lst-02"
+  ],
+  "aavs": [
+    "blue-aav-01",
+    "blue-aav-02",
+    "blue-aav-03",
+    "blue-aav-04",
+    "blue-aav-05",
+    "blue-aav-06"
+  ]
+}

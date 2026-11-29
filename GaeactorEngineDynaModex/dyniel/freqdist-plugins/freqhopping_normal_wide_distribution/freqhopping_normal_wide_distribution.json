@@ -1,0 +1,126 @@
+{
+    "pluginName" : "freqhopping_normal_wide_distribution",
+    "pluginNote" : "NormalFreq",
+    "pluginNoteI18n" : "正态分布频率",
+    "pluginDescription": {
+        "introduction": "正态分布频率跳频插件是一款基于高斯分布算法的动态跳频工具，用于在指定频段内生成符合正态分布的跳频序列。该插件通过集中式频率分布策略优化频谱资源利用，兼顾抗干扰能力与频谱效率，适用于高可靠性通信系统设计、雷达信号抗截获及复杂电磁环境下的动态频率管理。",
+        "coreFunctions": [
+            "高斯频率分布",
+            "动态参数配置",
+            "抗干扰优化",
+            "多协议兼容"
+        ],
+        "functions": [
+            "参数化配置",
+            "跳频序列生成",
+            "频谱占用分析",
+            "硬件接口适配"
+        ],
+        "applicationScenarios": [
+            "军事抗干扰通信",
+            "工业物联网（IIoT）",
+            "雷达信号隐蔽性增强",
+            "无人机群协同通信"
+        ],
+        "application": [
+            "卫星通信抗雨衰优化",
+            "智能电网频谱管理",
+            "医疗设备无线监护"
+        ],
+        "parameters": [
+            {
+                "name": "跳频范围",
+                "value": "[FreqCenter−FreqSemiBandwidth,FreqCenter+FreqSemiBandwidth](默认 958 MHz - 1218 MHz)"
+            },
+            {
+                "name": "跳频速度",
+                "value": "100次/秒∼106次/秒(依赖硬件性能)"
+            },
+            {
+                "name": "频率分辨率",
+                "value": "1MHz"
+            },
+            {
+                "name": "分布特性",
+                "value": "68%频率落在[FreqCenter−σ,FreqCenter+σ]范围内"
+            },
+            {
+                "name": "输出接口",
+                "value": "JSON频率序列、二进制流"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "跳频序列集中在中心附近，如何扩展边缘频段利用率？",
+                "solution": "增大 FreqCenterVar 值或切换至均匀分布插件（如 freqhopping_uniform_wide_distribution）。"
+            },
+            {
+                "question": "方差设置为0时为何失去抗干扰能力？",
+                "solution": "方差为0时跳频退化为定频模式，无法规避窄带干扰。"
+            },
+            {
+                "question": "如何验证跳频序列的随机性？",
+                "solution": "使用内置NIST SP 800-22测试工具或导出数据至第三方分析软件（如MATLAB）。"
+            },
+            {
+                "question": "高频段（如毫米波）跳频支持吗？",
+                "solution": "需硬件支持，插件可通过调整 FreqCenter 适配，但需注意传播损耗与天线设计。"
+            },
+            {
+                "question": "跳频同步失败如何排查？",
+                "solution": "检查收发双方随机种子一致性，校准时钟同步误差（建议使用GPS授时）。"
+            }
+        ]
+    },
+    "pluginSignature" : "freqhopping_r77M2SsnR0hIqsPzSmrI",
+    "pluginDefaultSettings" : {
+        "freqdistPlugin" : "freqdist_mt19337_standard_normal",
+        "freqdistPluginSettings" : {}
+    },
+    "pluginIndex" : 3,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "FreqCenter",
+            "varType" : "Integer",
+            "varUnit" : "MHz",
+            "varLimits" : "",
+            "varNameEn" : "Freq.Center",
+            "varNoteEn" : "Freq.Center",
+            "varNameI18n" : "中心频率",
+            "varNoteI18n" : "中心频率",
+            "varDefault" : "1088"
+        },
+        {
+            "varKeyword" : "FreqCenterVar",
+            "varType" : "Integer",
+            "varUnit" : "MHz",
+            "varLimits" : "",
+            "varNameEn" : "Freq.Center.Var",
+            "varNoteEn" : "Frequency Center Variance",
+            "varNameI18n" : "中心频率方差",
+            "varNoteI18n" : "中心频率方差",
+            "varDefault" : "3"
+        },
+        {
+            "varKeyword" : "FreqSemiBandwidth",
+            "varType" : "Integer",
+            "varUnit" : "MHz",
+            "varLimits" : "",
+            "varNameEn" : "Freq.SemiBandwidth",
+            "varNoteEn" : "Freq.SemiBandwidth",
+            "varNameI18n" : "频率半带宽",
+            "varNoteI18n" : "频率半带宽",
+            "varDefault" : "130"
+        }
+    ]
+}

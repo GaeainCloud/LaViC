@@ -1,0 +1,696 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+<meta charset="utf-8">
+<title>WebSocket客户端</title>
+
+<script type="text/javascript">
+
+function getEndianness() {
+  var a = new ArrayBuffer(4);
+  var b = new Uint8Array(a);
+  var c = new Uint32Array(a);
+  b[0] = 0xa1;
+  b[1] = 0xb2;
+  b[2] = 0xc3;
+  b[3] = 0xd4;
+  if (c[0] === 0xd4c3b2a1) {
+    return BlobReader.ENDIANNESS.LITTLE_ENDIAN;
+  }
+  if (c[0] === 0xa1b2c3d4) {
+    return BlobReader.ENDIANNESS.BIG_ENDIAN;
+  } else {
+    throw new Error('Unrecognized endianness');
+  }
+}
+  //0x07
+  const dealSensorPosData=(data) => {
+    let hexListArray = []
+    let polygonArray = []
+    let startoffset = 8+4+4
+    // data.getUint64
+    let uildsrc = data.getBigUint64(startoffset,true)
+    startoffset+=8
+    let uilddst = data.getBigUint64(startoffset,true)
+    startoffset+=8
+    let eDdisplayMode = data.getUint32(startoffset,true)
+    startoffset+=4
+    let PARAM_elecmag_wave_properties = data.getUint8(startoffset,true)
+    startoffset+=1
+    let PARAM_sound_wave_properties = data.getUint8(startoffset,true)
+    startoffset+=1
+    let PARAM_wave_freq_mean_sgnfcnt = data.getUint32(startoffset,true)
+    startoffset+=4
+    let PARAM_wave_freq_std_dvtn_sgnfcnt = data.getUint32(startoffset,true)
+    startoffset+=4
+    let PARAM_wave_freq_distbtn = data.getUint8(startoffset,true)
+    startoffset+=1
+    let PARAM_wave_frequency_scale = data.getUint8(startoffset,true)
+    startoffset+=1
+    let PARAM_wave_usage = data.getUint8(startoffset,true)
+    startoffset+=1
+    let PARAM_wave_snd_rcv = data.getUint8(startoffset,true)
+    startoffset+=1
+    let PARAM_wave_silent_time_gap = data.getUint8(startoffset,true)
+    startoffset+=1
+    let PARAM_wave_field_media_id = data.getUint16(startoffset,true)
+    startoffset+=2
+    let PARAM_wave_modsig_id = data.getBigUint64(startoffset,true)
+    startoffset+=8
+    let buffersize = data.getUint32(startoffset,true)
+    startoffset+=4
+    if(buffersize == 0){
+      return
+    }else{
+      let hexlistflexarrycount = data.getUint16(startoffset,true)
+      startoffset+=2
+      if(hexlistflexarrycount != 0){
+        for (let index = 0; index < hexlistflexarrycount; index++) {
+          let hexlistflexarryele = data.getBigUint64(startoffset,true)
+          startoffset+=8          
+          hexListArray.push(hexlistflexarryele)
+        }
+      }
+      let polygonflexarrycount = data.getUint16(startoffset,true)
+      startoffset+=2
+      if(polygonflexarrycount != 0){
+        for (let index = 0; index < polygonflexarrycount; index++) {
+          //经度
+          let polygon_PARAM_longitude =  data.getUint32(startoffset,true)
+          startoffset+=4 
+          //纬度
+          let polygon_PARAM_latitude =  data.getUint32(startoffset,true)
+          startoffset+=4 
+          //高度
+          let polygon_PARAM_amsl =  data.getUint32(startoffset,true)
+          startoffset+=4
+          polygonArray.push({
+            polygon_PARAM_longitude:polygon_PARAM_longitude  / 10000000,
+            polygon_PARAM_latitude:polygon_PARAM_latitude / 10000000,
+            polygon_PARAM_amsl:polygon_PARAM_amsl / 1000
+          })
+        }
+//        console.log(polygonArray,'polygonArray')
+      }
+
+    }
+    return {
+      uildsrc,
+      uilddst,
+      eDdisplayMode,
+      PARAM_elecmag_wave_properties,
+      PARAM_sound_wave_properties,
+      PARAM_wave_freq_mean_sgnfcnt,
+      PARAM_wave_freq_std_dvtn_sgnfcnt,
+      PARAM_wave_freq_distbtn,
+      PARAM_wave_frequency_scale,
+      PARAM_wave_usage,
+      PARAM_wave_snd_rcv,
+      PARAM_wave_silent_time_gap,
+      PARAM_wave_field_media_id,
+      PARAM_wave_modsig_id,
+      hexListArray,
+      polygonArray
+    }
+    // let buffersize = data.getUint32(startoffset,true)
+  }
+  //0x08
+  const dealsinglePosData=(data) => {
+    let startoffset = 8+4+4
+    // data.getUint64
+    let uildsrc = data.getBigUint64(startoffset,true)
+    startoffset+=8
+    let uilddst = data.getBigUint64(startoffset,true)
+    startoffset+=8
+    let eDdisplayMode = data.getUint32(startoffset,true)
+    startoffset+=4
+    let PARAM_sensor_property = data.getUint16(startoffset,true)
+    startoffset+=2
+    let PARAM_pos_hexidx = data.getBigUint64(startoffset,true)
+    startoffset+=8
+    let PARAM_longitude = data.getUint32(startoffset,true)
+    startoffset+=4
+    let PARAM_latitude = data.getUint32(startoffset,true)
+    startoffset+=4
+    let PARAM_amsl = data.getUint32(startoffset,true)
+    startoffset+=4
+    let PARAM_roll = data.getFloat32(startoffset,true)
+    startoffset+=4
+    let PARAM_pitch = data.getFloat32(startoffset,true)
+    startoffset+=4
+    let PARAM_yaw = data.getFloat32(startoffset,true)
+    startoffset+=4
+    return {
+      uildsrc,
+      uilddst,
+      eDdisplayMode,
+      PARAM_sensor_property,
+      PARAM_pos_hexidx,
+      PARAM_longitude,
+      PARAM_latitude,
+      PARAM_amsl,
+      PARAM_roll,
+      PARAM_pitch,
+      PARAM_yaw
+    }
+  }
+  //0x0d
+  const dealArrayPosData=(data) => {
+    var datelen = data.getUint32(8+4,true)
+    let startoffset = 8+4+4
+    let num = datelen / 54
+    let posdataArray = []
+
+    if(num == 0){
+      return;
+    }else{
+      for (let index = 0; index < num; index++) {
+          let uildsrc = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let uilddst = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let eDdisplayMode = data.getUint32(startoffset,true)
+          startoffset+=4
+          let PARAM_sensor_property = data.getUint16(startoffset,true)
+          startoffset+=2
+          let PARAM_pos_hexidx = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let PARAM_longitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let PARAM_latitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let PARAM_amsl = data.getUint32(startoffset,true)
+          startoffset+=4
+          let PARAM_roll = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let PARAM_pitch = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let PARAM_yaw = data.getFloat32(startoffset,true)
+          startoffset+=4
+          posdataArray.push({
+            uildsrc,
+            uilddst,
+            eDdisplayMode,
+            PARAM_sensor_property,
+            PARAM_pos_hexidx,
+            PARAM_longitude : PARAM_longitude/ 10000000,
+            PARAM_latitude : PARAM_latitude/ 10000000,
+            PARAM_amsl:PARAM_amsl/1000,
+            PARAM_roll,
+            PARAM_pitch,
+            PARAM_yaw
+          })
+          console.log(PARAM_longitude/ 10000000,PARAM_latitude/ 10000000)
+        }
+    }
+    return posdataArray
+  }
+  //0x0b
+  const dealsingleEventData=(data) => {
+    let eventlistarray = []
+    let startoffset = 8+4+4
+    // data.getUint64
+    let eventType = data.getInt32(startoffset,true)
+    startoffset+=4
+    let eventCount = data.getUInt32(startoffset,true)
+    startoffset+=4
+    if(eventCount != 0){
+        for (let index = 0; index < eventCount; index++) {
+          //经度
+          let eventType =  data.getUint32(startoffset,true)
+          startoffset+=4 
+          let m_sensorid = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let m_entityid = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let m_sensortype = data.getInt32(startoffset,true)
+          startoffset+=4
+         ///////////////
+          let m_sensorposinfo_PARAM_sensor_property = data.getUint16(startoffset,true)
+          startoffset+=2
+          let m_sensorposinfo_PARAM_pos_hexidx = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let m_sensorposinfo_PARAM_longitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_latitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_amsl = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_roll = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_pitch = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_yaw = data.getFloat32(startoffset,true)
+          startoffset+=4
+            ///////////////
+          let m_entityposinfo_PARAM_sensor_property = data.getUint16(startoffset,true)
+          startoffset+=2
+          let m_entityposinfo_PARAM_pos_hexidx = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let m_entityposinfo_PARAM_longitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_latitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_amsl = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_roll = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_pitch = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_yaw = data.getFloat32(startoffset,true)
+          startoffset+=4
+          ////////////////////////////
+          let m_sensorproprety_PARAM_elecmag_wave_properties = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_sound_wave_properties = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_freq_mean_sgnfcnt = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorproprety_PARAM_wave_freq_std_dvtn_sgnfcnt = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorproprety_PARAM_wave_freq_distbtn = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_frequency_scale = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_usage = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_snd_rcv = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_silent_time_gap = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_field_media_id = data.getUint16(startoffset,true)
+          startoffset+=2
+          let m_sensorproprety_PARAM_wave_modsig_id = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          //////////
+          let m_entityisSensorProprety = data.getUint8(startoffset,true)
+          startoffset+=1
+          ////////////
+          let m_entityproprety_PARAM_elecmag_wave_properties = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_sound_wave_properties = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_freq_mean_sgnfcnt = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityproprety_PARAM_wave_freq_std_dvtn_sgnfcnt = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityproprety_PARAM_wave_freq_distbtn = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_frequency_scale = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_usage = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_snd_rcv = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_silent_time_gap = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_field_media_id = data.getUint16(startoffset,true)
+          startoffset+=2
+          let m_entityproprety_PARAM_wave_modsig_id = data.getBigUint64(startoffset,true)
+          startoffset+=8
+
+          eventlistarray.push({
+            eventType:eventType,
+            m_sensorid:m_sensorid,
+            m_entityid:m_entityid,
+            m_sensortype:m_sensortype,
+            m_sensorposinfo:{
+              m_sensorposinfo_PARAM_sensor_property,
+              m_sensorposinfo_PARAM_pos_hexidx,
+              m_sensorposinfo_PARAM_longitude: m_sensorposinfo_PARAM_longitude / 10000000,
+              m_sensorposinfo_PARAM_latitude : m_sensorposinfo_PARAM_latitude / 10000000,
+              m_sensorposinfo_PARAM_amsl: m_sensorposinfo_PARAM_amsl/1000,
+              m_sensorposinfo_PARAM_roll,
+              m_sensorposinfo_PARAM_pitch,
+              m_sensorposinfo_PARAM_yaw
+            },
+            m_entityposinfo:{
+              m_entityposinfo_PARAM_sensor_property,
+              m_entityposinfo_PARAM_pos_hexidx,
+              m_entityposinfo_PARAM_longitude:m_entityposinfo_PARAM_longitude/10000000,
+              m_entityposinfo_PARAM_latitude:m_entityposinfo_PARAM_latitude/10000000,
+              m_entityposinfo_PARAM_amsl:m_entityposinfo_PARAM_amsl/1000,
+              m_entityposinfo_PARAM_roll,
+              m_entityposinfo_PARAM_pitch,
+              m_entityposinfo_PARAM_yaw
+            },
+            m_sensorproprety:{
+              m_sensorproprety_PARAM_elecmag_wave_properties,
+              m_sensorproprety_PARAM_sound_wave_properties,
+              m_sensorproprety_PARAM_wave_freq_mean_sgnfcnt,
+              m_sensorproprety_PARAM_wave_freq_std_dvtn_sgnfcnt,
+              m_sensorproprety_PARAM_wave_freq_distbtn,
+              m_sensorproprety_PARAM_wave_frequency_scale,
+              m_sensorproprety_PARAM_wave_usage,
+              m_sensorproprety_PARAM_wave_snd_rcv,
+              m_sensorproprety_PARAM_wave_silent_time_gap,
+              m_sensorproprety_PARAM_wave_field_media_id,
+              m_sensorproprety_PARAM_wave_modsig_id
+            },
+            m_entityisSensorProprety: m_entityisSensorProprety,
+            m_entityproprety:{
+              m_entityproprety_PARAM_elecmag_wave_properties,
+              m_entityproprety_PARAM_sound_wave_properties,
+              m_entityproprety_PARAM_wave_freq_mean_sgnfcnt,
+              m_entityproprety_PARAM_wave_freq_std_dvtn_sgnfcnt,
+              m_entityproprety_PARAM_wave_freq_distbtn,
+              m_entityproprety_PARAM_wave_frequency_scale,
+              m_entityproprety_PARAM_wave_usage,
+              m_entityproprety_PARAM_wave_snd_rcv,
+              m_entityproprety_PARAM_wave_silent_time_gap,
+              m_entityproprety_PARAM_wave_field_media_id,
+              m_entityproprety_PARAM_wave_modsig_id
+            }
+          })
+        }
+      }
+    return eventlistarray
+  }
+  //0x10
+  const dealArrayEventData=(data) => {
+    var datelen = data.getUint32(8+4,true)
+    let startoffset = 8+4+4
+    let num = datelen / 155
+    let eventdataArray = []
+
+    if(num == 0)
+    {
+      return;
+    }
+    else{
+      for (let index = 0; index < num; index++) {
+          let eventType0 =  data.getUint32(startoffset,true)
+          startoffset+=4 
+
+          //经度
+          let eventType =  data.getUint32(startoffset,true)
+          startoffset+=4 
+          let m_sensorid = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let m_entityid = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let m_sensortype = data.getInt32(startoffset,true)
+          startoffset+=4
+         ///////////////
+          let m_sensorposinfo_PARAM_sensor_property = data.getUint16(startoffset,true)
+          startoffset+=2
+          let m_sensorposinfo_PARAM_pos_hexidx = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let m_sensorposinfo_PARAM_longitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_latitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_amsl = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_roll = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_pitch = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let m_sensorposinfo_PARAM_yaw = data.getFloat32(startoffset,true)
+          startoffset+=4
+            ///////////////
+          let m_entityposinfo_PARAM_sensor_property = data.getUint16(startoffset,true)
+          startoffset+=2
+          let m_entityposinfo_PARAM_pos_hexidx = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          let m_entityposinfo_PARAM_longitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_latitude = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_amsl = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_roll = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_pitch = data.getFloat32(startoffset,true)
+          startoffset+=4
+          let m_entityposinfo_PARAM_yaw = data.getFloat32(startoffset,true)
+          startoffset+=4
+          ////////////////////////////
+          let m_sensorproprety_PARAM_elecmag_wave_properties = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_sound_wave_properties = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_freq_mean_sgnfcnt = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorproprety_PARAM_wave_freq_std_dvtn_sgnfcnt = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_sensorproprety_PARAM_wave_freq_distbtn = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_frequency_scale = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_usage = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_snd_rcv = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_silent_time_gap = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_sensorproprety_PARAM_wave_field_media_id = data.getUint16(startoffset,true)
+          startoffset+=2
+          let m_sensorproprety_PARAM_wave_modsig_id = data.getBigUint64(startoffset,true)
+          startoffset+=8
+          //////////
+          let m_entityisSensorProprety = data.getUint8(startoffset,true)
+          startoffset+=1
+          ////////////
+          let m_entityproprety_PARAM_elecmag_wave_properties = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_sound_wave_properties = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_freq_mean_sgnfcnt = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityproprety_PARAM_wave_freq_std_dvtn_sgnfcnt = data.getUint32(startoffset,true)
+          startoffset+=4
+          let m_entityproprety_PARAM_wave_freq_distbtn = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_frequency_scale = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_usage = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_snd_rcv = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_silent_time_gap = data.getUint8(startoffset,true)
+          startoffset+=1
+          let m_entityproprety_PARAM_wave_field_media_id = data.getUint16(startoffset,true)
+          startoffset+=2
+          let m_entityproprety_PARAM_wave_modsig_id = data.getBigUint64(startoffset,true)
+          startoffset+=8
+
+          eventdataArray.push({
+            eventType0:eventType0,
+            eventType:eventType,
+            m_sensorid:m_sensorid,
+            m_entityid:m_entityid,
+            m_sensortype:m_sensortype,
+            m_sensorposinfo:{
+              m_sensorposinfo_PARAM_sensor_property,
+              m_sensorposinfo_PARAM_pos_hexidx,
+              m_sensorposinfo_PARAM_longitude: m_sensorposinfo_PARAM_longitude / 10000000,
+              m_sensorposinfo_PARAM_latitude : m_sensorposinfo_PARAM_latitude / 10000000,
+              m_sensorposinfo_PARAM_amsl: m_sensorposinfo_PARAM_amsl/1000,
+              m_sensorposinfo_PARAM_roll,
+              m_sensorposinfo_PARAM_pitch,
+              m_sensorposinfo_PARAM_yaw
+            },
+            m_entityposinfo:{
+              m_entityposinfo_PARAM_sensor_property,
+              m_entityposinfo_PARAM_pos_hexidx,
+              m_entityposinfo_PARAM_longitude:m_entityposinfo_PARAM_longitude/10000000,
+              m_entityposinfo_PARAM_latitude:m_entityposinfo_PARAM_latitude/10000000,
+              m_entityposinfo_PARAM_amsl:m_entityposinfo_PARAM_amsl/1000,
+              m_entityposinfo_PARAM_roll,
+              m_entityposinfo_PARAM_pitch,
+              m_entityposinfo_PARAM_yaw
+            },
+            m_sensorproprety:{
+              m_sensorproprety_PARAM_elecmag_wave_properties,
+              m_sensorproprety_PARAM_sound_wave_properties,
+              m_sensorproprety_PARAM_wave_freq_mean_sgnfcnt,
+              m_sensorproprety_PARAM_wave_freq_std_dvtn_sgnfcnt,
+              m_sensorproprety_PARAM_wave_freq_distbtn,
+              m_sensorproprety_PARAM_wave_frequency_scale,
+              m_sensorproprety_PARAM_wave_usage,
+              m_sensorproprety_PARAM_wave_snd_rcv,
+              m_sensorproprety_PARAM_wave_silent_time_gap,
+              m_sensorproprety_PARAM_wave_field_media_id,
+              m_sensorproprety_PARAM_wave_modsig_id
+            },
+            m_entityisSensorProprety: m_entityisSensorProprety,
+            m_entityproprety:{
+              m_entityproprety_PARAM_elecmag_wave_properties,
+              m_entityproprety_PARAM_sound_wave_properties,
+              m_entityproprety_PARAM_wave_freq_mean_sgnfcnt,
+              m_entityproprety_PARAM_wave_freq_std_dvtn_sgnfcnt,
+              m_entityproprety_PARAM_wave_freq_distbtn,
+              m_entityproprety_PARAM_wave_frequency_scale,
+              m_entityproprety_PARAM_wave_usage,
+              m_entityproprety_PARAM_wave_snd_rcv,
+              m_entityproprety_PARAM_wave_silent_time_gap,
+              m_entityproprety_PARAM_wave_field_media_id,
+              m_entityproprety_PARAM_wave_modsig_id
+            }
+          })
+        }
+    }
+    return eventdataArray
+  }
+
+var count = 0
+var sensorcount = 0
+var poscount = 0
+var eventcount = 0
+function WebSocketTest(url)
+{
+  if ("WebSocket" in window)
+  {
+    // 打开一个 web socket
+    var ws = new WebSocket(url);
+    ws.binaryType = 'arraybuffer';
+    ws.onopen = function()
+    {
+      alert("连接已建立");
+      ws.send("hello");
+    };
+
+    ws.onmessage = function(ev)
+    {
+      var received_msg = ev.data;
+
+
+      console.log("received websocket message: " + received_msg);
+      var dv = new DataView(received_msg);
+      var frame_head1 = dv.getUint8(0,true)
+      var frame_head2 = dv.getUint8(1,true)
+      var frame_head3 = dv.getUint8(2,true)
+      var frame_head4 = dv.getUint8(3,true)
+      var crc = dv.getUint32(4,true)
+      var datatype = dv.getInt32(8,true)
+      var datalen = dv.getUint32(8+4,true)
+      var msg=""
+      switch (datatype) {
+        
+        case 0x08:
+          {
+            msg="单个位置信息 "
+            msg +=" 0x"+frame_head1.toString(16)+" 0x"+frame_head2.toString(16)+" 0x"+frame_head3.toString(16)+" 0x"+frame_head4.toString(16)+" crc:0x"+crc.toString(16)+" type:0x"+datatype.toString(16)+" len:0x"+datalen.toString(16)
+            let formPostion =  dealsinglePosData(dv)
+            count++
+          }
+        break;
+        case 0x0b:
+          {
+            msg="单个事件信息 "
+            msg +=" 0x"+frame_head1.toString(16)+" 0x"+frame_head2.toString(16)+" 0x"+frame_head3.toString(16)+" 0x"+frame_head4.toString(16)+" crc:0x"+crc.toString(16)+" type:0x"+datatype.toString(16)+" len:0x"+datalen.toString(16)
+            let formPostion =  dealsingleEventData(dv)
+            count++
+          }
+        break;
+        case 0x0d:
+          {
+            msg="多个位置信息 "
+            msg +=" 0x"+frame_head1.toString(16)+" 0x"+frame_head2.toString(16)+" 0x"+frame_head3.toString(16)+" 0x"+frame_head4.toString(16)+" crc:0x"+crc.toString(16)+" type:0x"+datatype.toString(16)+" len:0x"+datalen.toString(16)
+            let formPostion =  dealArrayPosData(dv)
+            
+            msg+=" 数量:"+formPostion.length
+            for (let index = 0; index < formPostion.length; index++) {
+              msg+="【"
+              msg +=" 实体序号:0x"+formPostion[index].uildsrc.toString(16)
+              msg +=" 0x"+formPostion[index].uilddst.toString(16)
+              msg +=" 0x"+formPostion[index].eDdisplayMode.toString(16)
+              msg +=" 0x"+formPostion[index].PARAM_sensor_property.toString(16)
+              msg +=" 索引:0x"+formPostion[index].PARAM_pos_hexidx.toString(16)
+              msg +=" 经度:"+formPostion[index].PARAM_longitude
+              msg +=" 纬度:"+formPostion[index].PARAM_latitude
+              msg +=" 高度:"+formPostion[index].PARAM_amsl
+              msg +=" roll:"+formPostion[index].PARAM_roll
+              msg +=" pitch:"+formPostion[index].PARAM_pitch
+              msg +=" yaw:"+formPostion[index].PARAM_yaw
+              msg+="】"
+            }
+            
+            poscount++
+            count++
+          }
+        break;
+        case 0x10:
+          {
+            msg="多个事件信息 "
+            msg +=" 0x"+frame_head1.toString(16)+" 0x"+frame_head2.toString(16)+" 0x"+frame_head3.toString(16)+" 0x"+frame_head4.toString(16)+" crc:0x"+crc.toString(16)+" type:0x"+datatype.toString(16)+" len:0x"+datalen.toString(16)
+            let formPostion =  dealArrayEventData(dv)
+            msg+=" 数量:"+formPostion.length
+            for (let index = 0; index < formPostion.length; index++) {
+              msg+="【"
+              msg +=" 事件类型:0x"+formPostion[index].eventType.toString(16)
+              msg +=" 发现者:0x"+formPostion[index].m_sensorid.toString(16)
+              msg +=" 被发现者:0x"+formPostion[index].m_entityid.toString(16)
+              msg +=" 发现者索引:0x"+formPostion[index].m_sensorposinfo.m_sensorposinfo_PARAM_pos_hexidx.toString(16)
+              msg +=" 发现者_经度:"+formPostion[index].m_sensorposinfo.m_sensorposinfo_PARAM_longitude
+              msg +=" 发现者_纬度:"+formPostion[index].m_sensorposinfo.m_sensorposinfo_PARAM_latitude
+              msg +=" 发现者_高度:"+formPostion[index].m_sensorposinfo.m_sensorposinfo_PARAM_amsl
+              msg +=" 发现者_roll:"+formPostion[index].m_sensorposinfo.m_sensorposinfo_PARAM_roll
+              msg +=" 发现者_pitch:"+formPostion[index].m_sensorposinfo.m_sensorposinfo_PARAM_pitch
+              msg +=" 发现者_yaw:"+formPostion[index].m_sensorposinfo.m_sensorposinfo_PARAM_yaw
+
+              msg +=" 被发现者索引:0x"+formPostion[index].m_entityposinfo.m_entityposinfo_PARAM_pos_hexidx.toString(16)
+              msg +=" 被发现者_经度:"+formPostion[index].m_entityposinfo.m_entityposinfo_PARAM_longitude
+              msg +=" 被发现者_纬度:"+formPostion[index].m_entityposinfo.m_entityposinfo_PARAM_latitude
+              msg +=" 被发现者_高度:"+formPostion[index].m_entityposinfo.m_entityposinfo_PARAM_amsl
+              msg +=" 被发现者_roll:"+formPostion[index].m_entityposinfo.m_entityposinfo_PARAM_roll
+              msg +=" 被发现者_pitch:"+formPostion[index].m_entityposinfo.m_entityposinfo_PARAM_pitch
+              msg +=" 被发现者_yaw:"+formPostion[index].m_entityposinfo.m_entityposinfo_PARAM_yaw
+              msg+="】"
+
+            }
+            eventcount++
+            count++
+          }
+        break;
+        default:
+          break;
+      }
+      var orimsg=""
+      var orili=document.createElement("li");
+      for (let index = 0; index < dv.byteLength; index++) {
+          let ele = dv.getUint8(index,true)
+          orimsg+=" 0x"+ele.toString(16)
+        }
+      
+      orili.innerHTML=orimsg;
+      document.getElementById("msg_list").appendChild(orili);
+      var decodeli=document.createElement("li");
+      decodeli.innerHTML=msg;
+      document.getElementById("msg_list").appendChild(decodeli);
+
+
+      var lli=document.createElement("li");
+      lli.innerHTML="";
+      document.getElementById("msg_list").appendChild(lli);
+
+      var targetElement = document.getElementById('dynamicContent');
+      targetElement.textContent = "接收帧数:"+count.toString()+" 场数据接收帧数:"+sensorcount.toString()+" 位置数据接收帧数:"+poscount.toString()+" 事件接收帧数:"+eventcount.toString()
+    };
+
+    ws.onclose = function()
+    {
+      alert("连接已关闭");
+    };
+  }
+  else
+  {
+    alert("您的浏览器不支持 WebSocket!");
+  }
+}
+</script>
+</head>
+
+<body>
+  gaeactor-hub websocket url: <input type="text" id="url" value="ws://127.0.0.1:31769" style="width:300px;">
+  <button onclick="WebSocketTest(document.getElementById('url').value)">运行 WebSocket</button>
+  <div id="dynamicContent"></div>
+  <div>
+    <ul id="msg_list" style="height:1080px;overflow-x:scroll;overflow-y:scroll;">
+    </ul>
+  <div>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+$node-width: 200px;
+$socket-margin: 6px;
+$socket-size: 16px;
+// 如果需要导出这些变量给 JavaScript 使用
+:export {
+    nodeWidth: $node-width;
+    socketMargin: $socket-margin;
+    socketSize: $socket-size;
+  }

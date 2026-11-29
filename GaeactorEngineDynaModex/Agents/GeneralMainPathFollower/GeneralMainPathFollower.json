@@ -1,0 +1,257 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "GeneralMainPathFollower",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "GeneralMainPathFollower",
+            "dynPluginName": "iagnt_dynamics_general_mainpath_follower",
+            "dynSettings": {
+                "ldrAcceleration": "ldrAcceleration",
+                "ldrSpeed": "ldrSpeed",
+                "ldrLocation": "ldrLocation",
+                "ldrAzimuth": "ldrAzimuth",
+                "ldrAzimuthSpeed": "ldrAzimuthSpeed",
+                "formOffsetX": "formOffsetX",
+                "formOffsetY": "formOffsetY",
+                "formOffsetZ": "formOffsetZ"
+            }
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [
+        {
+            "varKeyword": "ldrAcceleration",
+            "varName": "ldrAcceleration",
+            "varSig": "ldrAcceleration",
+            "varNameI18n": "ldrAcceleration",
+            "i18nLabels": [],
+            "varType": "Number",
+            "stdCode": "",
+            "varSchema": {},
+            "varDefault": [
+                "0"
+            ],
+            "access": 0,
+            "varDecorator": "",
+            "varDecoratorSettings": {}
+        },
+        {
+            "varKeyword": "ldrSpeed",
+            "varName": "ldrSpeed",
+            "varSig": "ldrSpeed",
+            "varNameI18n": "ldrSpeed",
+            "i18nLabels": [],
+            "varType": "Number",
+            "stdCode": "",
+            "varSchema": {},
+            "varDefault": [
+                "0"
+            ],
+            "access": 0,
+            "varDecorator": "",
+            "varDecoratorSettings": {}
+        },
+        {
+            "varKeyword": "ldrLocation",
+            "varName": "ldrLocation",
+            "varSig": "ldrLocation",
+            "varNameI18n": "ldrLocation",
+            "i18nLabels": [],
+            "varType": "Location",
+            "stdCode": "",
+            "varSchema": {},
+            "varDefault": [
+                "118.22807065063",
+                "21.969132410797627",
+                "25.0",
+                "0",
+                "0"
+            ],
+            "access": 0,
+            "varDecorator": "",
+            "varDecoratorSettings": {}
+        },
+        {
+            "varKeyword": "ldrAzimuth",
+            "varName": "ldrAzimuth",
+            "varSig": "ldrAzimuth",
+            "varNameI18n": "ldrAzimuth",
+            "i18nLabels": [],
+            "varType": "Number",
+            "stdCode": "",
+            "varSchema": {},
+            "varDefault": [
+                "0"
+            ],
+            "access": 0,
+            "varDecorator": "",
+            "varDecoratorSettings": {}
+        },
+        {
+            "varKeyword": "ldrAzimuthSpeed",
+            "varName": "ldrAzimuthSpeed",
+            "varSig": "ldrAzimuthSpeed",
+            "varNameI18n": "ldrAzimuthSpeed",
+            "i18nLabels": [],
+            "varType": "Number",
+            "stdCode": "",
+            "varSchema": {},
+            "varDefault": [
+                "0"
+            ],
+            "access": 0,
+            "varDecorator": "",
+            "varDecoratorSettings": {}
+        },
+        {
+            "varKeyword": "formOffsetX",
+            "varName": "formOffsetX",
+            "varSig": "formOffsetX",
+            "varNameI18n": "formOffsetX",
+            "i18nLabels": [],
+            "varType": "Number",
+            "stdCode": "",
+            "varSchema": {},
+            "varDefault": [
+                "0"
+            ],
+            "access": 0,
+            "varDecorator": "",
+            "varDecoratorSettings": {}
+        },
+        {
+            "varKeyword": "formOffsetY",
+            "varName": "formOffsetY",
+            "varSig": "formOffsetY",
+            "varNameI18n": "formOffsetY",
+            "i18nLabels": [],
+            "varType": "Number",
+            "stdCode": "",
+            "varSchema": {},
+            "varDefault": [
+                "0"
+            ],
+            "access": 0,
+            "varDecorator": "",
+            "varDecoratorSettings": {}
+        },
+        {
+            "varKeyword": "formOffsetZ",
+            "varName": "formOffsetZ",
+            "varSig": "formOffsetZ",
+            "varNameI18n": "formOffsetZ",
+            "i18nLabels": [],
+            "varType": "Number",
+            "stdCode": "",
+            "varSchema": {},
+            "varDefault": [
+                "0"
+            ],
+            "access": 0,
+            "varDecorator": "",
+            "varDecoratorSettings": {}
+        }
+    ],
+    "varpool": [
+        {
+            "varSig": "ldrAcceleration",
+            "varData": [
+                "0"
+            ]
+        },
+        {
+            "varSig": "ldrSpeed",
+            "varData": [
+                "0"
+            ]
+        },
+        {
+            "varSig": "ldrLocation",
+            "varData": [
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+            ]
+        },
+        {
+            "varSig": "ldrAzimuth",
+            "varData": [
+                "0"
+            ]
+        },
+        {
+            "varSig": "ldrAzimuthSpeed",
+            "varData": [
+                "0"
+            ]
+        },
+        {
+            "varSig": "formOffsetX",
+            "varData": [
+                "0"
+            ]
+        },
+        {
+            "varSig": "formOffsetY",
+            "varData": [
+                "0"
+            ]
+        },
+        {
+            "varSig": "formOffsetZ",
+            "varData": [
+                "0"
+            ]
+        }
+    ],
+    "waypoints": [
+        {
+            "wpsKey": "223497492109557761",
+            "wpsUsage": "rootInit",
+            "wpsKeyword": "LaunchingWpk",
+            "wpsFrame": 0,
+            "wps": [
+                {
+                    "wpsCore": [
+                        118.22807065063,
+                        21.969132410797627,
+                        25.0,
+                        0.0,
+                        0.0
+                    ],
+                    "useExt": 0,
+                    "speed": 0.0,
+                    "roll": 0.0,
+                    "pitch": 0.0,
+                    "yaw": 0.0,
+                    "yawEx": 0.0
+                }
+            ],
+            "wpsGenPOIs": [],
+            "wpsPathPlanner": "",
+            "wpsGenFences": [],
+            "wpsGenTimeConsumed": 0,
+            "wpsTalk": []
+        }
+    ]
+}

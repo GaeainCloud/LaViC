@@ -1,0 +1,3 @@
+add_subdirectory(sar_runtime)
+add_subdirectory(sarcore)
+add_dependencies(sar_runtime sarcore)

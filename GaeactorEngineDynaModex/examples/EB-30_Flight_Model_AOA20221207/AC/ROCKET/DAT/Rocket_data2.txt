@@ -1,0 +1,42 @@
+*SOF 
+% 火箭推力峰值，单位:N
+$ PeakPushForce
+4400
+% 火箭推力稳定值，单位:N
+$ PushForceConst
+4360
+% 火箭推力持续时间，单位:s
+$ PushForceTime
+1.52
+% 火箭推力到达峰值时间，单位:s
+$ PeakPushForceTime
+0.05
+% 火箭安装位置，单位:m
+! CG_Rocket
+0;2.694;-0.123
+
+%%%%%%%%%%%%%%%火箭助推过程中推力，单位:N%%%%%%%%%%%%%%%
+@ PushForce
+1
+& Time
+5
+0  0.1 0.2 0.3 2
+=========== Data Block =========
+0  400  430  400  400
+
+% 火箭重量,单位：kg
+$ mass_rocket
+1.83
+
+% 火箭推进剂重量重量,单位：kg
+$ mass_fuel
+3.12
+
+% 火箭发射筒筒长,单位：m
+$ canister_length
+4
+
+% 火箭发射筒阻尼系数,单位：1
+$ canister_damp
+0.07
+*EOF

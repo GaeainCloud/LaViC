@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/lavic_aop/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lavic_center/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lavic_check/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lavic_common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lavic_core/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lavic_core/src/main/java/com/gaea/controller/plugin/ModelPluginController.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lavic_eval/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lavic_gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lavic_gis/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lavic_user/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/rsa_pri.der" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

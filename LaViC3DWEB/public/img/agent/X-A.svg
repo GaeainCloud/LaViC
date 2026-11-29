@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="XYZ-A" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+
+      .cls-3 {
+        font-family: MicrosoftYaHeiLight, 'Microsoft YaHei';
+        font-size: 37.68px;
+      }
+    </style>
+  </defs>
+  <text class="cls-3" transform="translate(37.93 29.77)"><tspan x="0" y="0">X</tspan></text>
+  <line class="cls-2" x1="-.2" y1="31.87" x2="63.8" y2="31.87"/>
+  <path class="cls-2" d="M29.63,24.73c.32,2.24.5,4.64.5,7.14,0,12.57-4.47,22.76-9.99,22.76s-9.99-10.19-9.99-22.76,4.47-22.76,9.99-22.76c2.76,0,5.27,2.56,7.08,6.69"/>
+  <polygon class="cls-1" points="33.08 25.09 26.18 26.15 28.41 17.64 28.4 17.65 33.08 25.09"/>
+</svg>

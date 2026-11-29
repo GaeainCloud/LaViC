@@ -1,0 +1,135 @@
+{
+    "pluginName": "iagnt_dynamics_uuv_flocking",
+    "pluginNote": "UUVFlocking",
+    "pluginNoteI18n": "无人艇围猎",
+    "pluginDescription": {
+        "introduction": "无人艇围猎插件是一个专业的无人艇群体行为模拟和分析工具，为用户提供全面的无人艇群体动力学模拟、仿真和分析能力。该插件采用先进的群体行为算法，支持多种无人艇群体行为模式的模拟和求解。",
+        "coreFunctions": [
+            "无人艇群体行为模拟",
+            "群体动力学参数分析",
+            "群体行为模式优化"
+        ],
+        "functions": [
+            "无人艇速度和加速度控制",
+            "无人艇位置和方向控制",
+            "群体行为模式的支持",
+            "动力学参数的实时监控和调整",
+            "无人艇群体路径规划和优化"
+        ],
+        "applicationScenarios": [
+            "海洋探索和研究",
+            "水下资源开发",
+            "军事和安全应用"
+        ],
+        "application": [
+            "无人艇群体的性能评估和优化",
+            "海洋环境的监测和数据收集",
+            "无人艇群体的自动化控制和导航"
+        ],
+        "parameters": [
+            {
+                "name": "领航者加速度（ldrAcceleration）",
+                "value": "动态参数"
+            },
+            {
+                "name": "领航者速度（ldrSpeed）",
+                "value": "动态参数"
+            },
+            {
+                "name": "领航者位置（ldrLocation）",
+                "value": "动态参数"
+            },
+            {
+                "name": "领航者方位角（ldrAzimuth）",
+                "value": "动态参数"
+            },
+            {
+                "name": "领航者方位角速度（ldrAzimuthSpeed）",
+                "value": "动态参数"
+            },
+            {
+                "name": "队形偏移X（formOffsetX）",
+                "value": "动态参数"
+            },
+            {
+                "name": "队形偏移Y（formOffsetY）",
+                "value": "动态参数"
+            },
+            {
+                "name": "队形偏移Z（formOffsetZ）",
+                "value": "动态参数"
+            },
+            {
+                "name": "最大速度（V_max）",
+                "value": "290.0 m/s"
+            },
+            {
+                "name": "最小速度（V_min）",
+                "value": "200.0 m/s"
+            },
+            {
+                "name": "最大加速度（a_max）",
+                "value": "3 m/s²"
+            },
+            {
+                "name": "最大角速度（omega_max）",
+                "value": "0.52 rad/s"
+            },
+            {
+                "name": "慢速距离（d_slow）",
+                "value": "800.0 m"
+            }
+        ],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何设置无人艇的初始参数？",
+                "solution": "使用内置的初始化工具或手动输入初始参数。"
+            },
+            {
+                "question": "支持哪些无人艇动力学模型？",
+                "solution": "支持无人艇围猎动力学模型，以及其他多种动力学模型。"
+            },
+            {
+                "question": "如何进行无人艇群体路径规划？",
+                "solution": "使用内置的规划工具，设置起点、终点和中间点。"
+            },
+            {
+                "question": "如何处理无人艇群体动力学问题？",
+                "solution": "使用内置的动力学模型，设置参数和模型参数。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_TyuQVX1npbi44lgJY4Xa",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "ldrAcceleration": "ldrAcceleration",
+            "ldrSpeed": "ldrSpeed",
+            "ldrLocation": "ldrLocation",
+            "ldrAzimuth": "ldrAzimuth",
+            "ldrAzimuthSpeed": "ldrAzimuthSpeed",
+            "formOffsetX": "formOffsetX",
+            "formOffsetY": "formOffsetY",
+            "formOffsetZ": "formOffsetZ",
+            "V_max": 290.0,
+            "V_min": 200.0,
+            "a_max": 3,
+            "omega_max": 0.52,
+            "d_slow": 800.0
+        }
+    }
+}

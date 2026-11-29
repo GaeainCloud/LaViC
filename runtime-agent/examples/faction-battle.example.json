@@ -1,0 +1,98 @@
+{
+  "recordSig": "record-example",
+  "mode": "shadow",
+  "factions": [
+    {
+      "factionId": "camp-red-example",
+      "displayName": "红方",
+      "engineIffCodes": [
+        "iff-red-example"
+      ],
+      "relations": {
+        "camp-blue-example": "hostile"
+      }
+    },
+    {
+      "factionId": "camp-blue-example",
+      "displayName": "蓝方",
+      "engineIffCodes": [
+        "iff-blue-example"
+      ],
+      "relations": {
+        "camp-red-example": "hostile"
+      }
+    }
+  ],
+  "agents": [
+    {
+      "agentId": "planner",
+      "factionId": "camp-red-example",
+      "authorityLevel": "supervisor",
+      "missionScope": [
+        "*"
+      ],
+      "inputPolicy": {
+        "worldState": [
+          "*"
+        ],
+        "events": [
+          "*"
+        ],
+        "taskGoals": "all",
+        "executorCatalog": [
+          "*"
+        ],
+        "memory": "session"
+      },
+      "outputPolicy": [
+        "task_goal.create",
+        "task_goal.update",
+        "task_goal.cancel"
+      ],
+      "canUpdate": {
+        "ownTaskGoals": true,
+        "groupTaskGoals": true,
+        "allTaskGoals": true
+      },
+      "sourceFile": "operator-api",
+      "sourceHash": "example-v1",
+      "promptBody": "根据最终任务的结构化判据生成可验证的里程碑及行动子目标。只能使用当前阵营目录中的执行器，不要重复创建已有目标。"
+    },
+    {
+      "agentId": "planner",
+      "factionId": "camp-blue-example",
+      "authorityLevel": "supervisor",
+      "missionScope": [
+        "*"
+      ],
+      "inputPolicy": {
+        "worldState": [
+          "*"
+        ],
+        "events": [
+          "*"
+        ],
+        "taskGoals": "all",
+        "executorCatalog": [
+          "*"
+        ],
+        "memory": "session"
+      },
+      "outputPolicy": [
+        "task_goal.create",
+        "task_goal.update",
+        "task_goal.cancel"
+      ],
+      "canUpdate": {
+        "ownTaskGoals": true,
+        "groupTaskGoals": true,
+        "allTaskGoals": true
+      },
+      "sourceFile": "operator-api",
+      "sourceHash": "example-v1",
+      "promptBody": "根据最终任务的结构化判据生成可验证的里程碑及行动子目标。只能使用当前阵营目录中的执行器，不要重复创建已有目标。"
+    }
+  ],
+  "autoTick": true,
+  "tickIntervalMs": 1000
+}

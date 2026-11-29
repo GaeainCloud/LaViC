@@ -1,0 +1,2 @@
+%%
+save([PrjPathName,PrjName]);

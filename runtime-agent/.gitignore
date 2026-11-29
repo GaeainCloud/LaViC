@@ -1,0 +1,56 @@
+# Keep this package source-only by default.
+*
+
+# Repository metadata
+!/.gitignore
+
+# Descriptive files
+!/*.md
+
+# Package and tool configuration
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vitest.config.ts
+
+# Source, tests, docs, and checked-in examples
+!/src/
+!/src/**
+!/tests/
+!/tests/**
+!/docs/
+!/docs/**
+!/examples/
+!/examples/**
+!/fixtures/
+!/fixtures/benchmark/
+!/fixtures/benchmark/*.json
+
+# Startup and utility scripts
+!/scripts/
+!/scripts/**
+
+# Runtime output stays local even under examples.
+/examples/output/
+/examples/runtime-agent.config.local.json5
+/examples/workspace*/
+!/examples/workspace-air-strike/
+!/examples/workspace-air-strike/plans/
+!/examples/workspace-air-strike/plans/**
+!/examples/workspace-forest-fire/
+!/examples/workspace-forest-fire/AGENTS.md
+!/examples/workspace-forest-fire/scenario.md
+!/examples/workspace-forest-fire/plans/
+!/examples/workspace-forest-fire/plans/**
+!/examples/workspace-multi-target-tot/
+!/examples/workspace-multi-target-tot/**
+!/examples/workspace-contested-air-sead/
+!/examples/workspace-contested-air-sead/**
+!/examples/workspace-maritime-escort-asw/
+!/examples/workspace-maritime-escort-asw/**
+!/examples/workspace-joint-island-operation/
+!/examples/workspace-joint-island-operation/**
+# Versioned red-faction decision workspace.
+!/examples/workspace-red-timeline-observer/
+!/examples/workspace-red-timeline-observer/**
+/tmp/

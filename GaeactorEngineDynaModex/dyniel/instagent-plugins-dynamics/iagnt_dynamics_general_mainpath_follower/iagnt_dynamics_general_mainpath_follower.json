@@ -1,0 +1,102 @@
+{
+    "pluginName": "iagnt_dynamics_general_mainpath_follower",
+    "pluginNote": "GeneralMainPathFollower",
+    "pluginNoteI18n": "通用主路径跟随",
+    "pluginDescription": {
+        "introduction": "通用主路径跟随插件是一个先进的动力学模拟工具，旨在为多种类型的移动平台提供精确的主路径跟踪能力。该插件通过模拟移动平台的动力学行为，包括速度、加速度、位置和航向等参数，使用户能够在模拟环境中对移动平台进行详细的性能分析和飞行测试，从而优化飞行策略和控制算法。",
+        "coreFunctions": [
+            "主路径动态跟随",
+            "运动约束与优化"
+        ],
+        "functions": [
+            "路径跟随",
+            "编队控制",
+            "动态参数调整",
+            "运动约束"
+        ],
+        "applicationScenarios": [
+            "无人机编队飞行",
+            "自动驾驶车队",
+            "多智能体仿真"
+        ],
+        "application": [
+            "军事编队飞行",
+            "物流车队协同",
+            "动态避障路径跟随"
+        ],
+        "parameters": [
+            {
+                "name": "速度范围",
+                "value": "200-290m/s"
+            },
+            {
+                "name": "最大加速度",
+                "value": "3m/s²"
+            },
+            {
+                "name": "最大角速度",
+                "value": "0.52rad/s"
+            },
+            {
+                "name": "减速距离",
+                "value": "800.0m"
+            },
+            {
+                "name": "编队偏移量",
+                "value": "[formOffsetX, formOffsetY, formOffsetZ]"
+            }
+        ],
+        "usageGuide": [
+            "1. 初始化移动平台参数",
+            "2. 加载或设置主路径",
+            "3. 配置跟随模式（单机/编队）",
+            "4. 设置运动约束参数",
+            "5. 启动路径跟随模拟",
+            "6. 实时监控和调整参数"
+        ],
+        "callSteps": [
+            "1. 创建路径跟随实例",
+            "2. 设置主路径数据（点序列或样条曲线）",
+            "3. 配置平台动力学参数",
+            "4. 设置编队参数（如适用）",
+            "5. 启动跟随模拟",
+            "6. 获取实时状态反馈"
+        ],
+        "faq": [
+            {
+                "question": "如何设置路径平滑度？",
+                "solution": "通过setPathSmoothingFactor()接口调整路径插值平滑系数"
+            },
+            {
+                "question": "编队模式下如何调整队形？",
+                "solution": "使用setFormationOffset()接口动态更新编队偏移量参数"
+            },
+            {
+                "question": "路径跟随过程中如何实现动态避障？",
+                "solution": "调用enableDynamicAvoidance()启用避障功能，并设置安全距离阈值"
+            },
+            {
+                "question": "是否支持实时路径更新？",
+                "solution": "支持，通过updatePath()接口可动态更新主路径点序列"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_tTfz74RqnTgX6MLibUrf",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "ldrAcceleration": "ldrAcceleration",
+            "ldrSpeed": "ldrSpeed",
+            "ldrLocation": "ldrLocation",
+            "ldrAzimuth": "ldrAzimuth",
+            "ldrAzimuthSpeed": "ldrAzimuthSpeed",
+            "formOffsetX": "formOffsetX",
+            "formOffsetY": "formOffsetY",
+            "formOffsetZ": "formOffsetZ",
+            "V_max": 290.0,
+            "V_min": 200.0,
+            "a_max": 3,
+            "omega_max": 0.52,
+            "d_slow": 800.0
+        }
+    }
+}

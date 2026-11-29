@@ -1,0 +1,5904 @@
+Model {
+  Name			  "EcuModel"
+  Version		  8.6
+  MdlSubVersion		  0
+  SavedCharacterEncoding  "GBK"
+  GraphicalInterface {
+    NumRootInports	    2
+    Inport {
+      Name		      "EngCmd"
+      BusObject		      "BUS_ENG_CMD"
+      OutputFunctionCall      "off"
+    }
+    Inport {
+      Name		      "EnginParam"
+      BusObject		      "BUS_AC_ACSTATE"
+      OutputFunctionCall      "off"
+    }
+    NumRootOutports	    2
+    Outport {
+      Name		      "ENG_CMD"
+      BusObject		      "BUS_ECU2ENG_CMD"
+      BusOutputAsStruct	      "off"
+    }
+    Outport {
+      Name		      "ECU_FDBK"
+      BusObject		      "BUS_ECU"
+      BusOutputAsStruct	      "off"
+    }
+    ParameterArgumentNames  ""
+    ComputedModelVersion    "1.442"
+    NumModelReferences	    0
+    NumTestPointedSignals   0
+  }
+  slprops.hdlmdlprops {
+    $PropName		    "HDLParams"
+    $ObjectID		    1
+    Array {
+      Type		      "Cell"
+      Dimension		      2
+      Cell		      "HDLSubsystem"
+      Cell		      "EcuModel"
+      PropName		      "mdlProps"
+    }
+  }
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  DataTypeOverride	  "UseLocalSettings"
+  DataTypeOverrideAppliesTo "AllNumericTypes"
+  MinMaxOverflowLogging	  "UseLocalSettings"
+  MinMaxOverflowArchiveMode "Overwrite"
+  FPTRunName		  "Run 1"
+  MaxMDLFileLineLength	  120
+  Object {
+    $PropName		    "BdWindowsInfo"
+    $ObjectID		    2
+    $ClassName		    "Simulink.BDWindowsInfo"
+    Object {
+      $PropName		      "WindowsInfo"
+      $ObjectID		      3
+      $ClassName	      "Simulink.WindowInfo"
+      IsActive		      [1]
+      Location		      [-1928.0, 0.0, 1936.0, 1096.0]
+      Object {
+	$PropName		"ModelBrowserInfo"
+	$ObjectID		4
+	$ClassName		"Simulink.ModelBrowserInfo"
+	Visible			[0]
+	DockPosition		"Left"
+	Width			[50]
+	Height			[50]
+	Filter			[9]
+      }
+      Object {
+	$PropName		"ExplorerBarInfo"
+	$ObjectID		5
+	$ClassName		"Simulink.ExplorerBarInfo"
+	Visible			[1]
+      }
+      Object {
+	$PropName		"EditorsInfo"
+	$ObjectID		6
+	$ClassName		"Simulink.EditorInfo"
+	IsActive		[1]
+	ViewObjType		"SimulinkTopLevel"
+	LoadSaveID		"0"
+	Extents			[1886.0, 919.0]
+	ZoomFactor		[0.87524557956777993]
+	Offset			[544.2131032547702, 305.00448933782263]
+      }
+    }
+  }
+  Created		  "Fri Nov 17 23:35:42 2017"
+  Creator		  "Dean"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "zhouwenjie"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Thu Oct 18 14:57:14 2018"
+  RTWModifiedTimeStamp	  461775423
+  ModelVersionFormat	  "1.%<AutoIncrement:442>"
+  ConfigurationManager	  "none"
+  SampleTimeColors	  off
+  SampleTimeAnnotations	  off
+  LibraryLinkDisplay	  "disabled"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  on
+  ShowDesignRanges	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowSignalResolutionIcons on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  ShowVisualizeInsertedRTB on
+  ShowMarkup		  on
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  SimulationMode	  "normal"
+  PauseTimes		  "5"
+  NumberOfSteps		  1
+  SnapshotBufferSize	  10
+  SnapshotInterval	  10
+  NumberOfLastSnapshots	  0
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  AccelSystemTargetFile	  "accel.tlc"
+  AccelTemplateMakefile	  "accel_default_tmf"
+  AccelMakeCommand	  "make_rtw"
+  TryForcingSFcnDF	  off
+  Object {
+    $PropName		    "DataLoggingOverride"
+    $ObjectID		    7
+    $ClassName		    "Simulink.SimulationData.ModelLoggingInfo"
+    model_		    "EngSysModel"
+    overrideMode_	    [0.0]
+    Array {
+      Type		      "Cell"
+      Dimension		      1
+      Cell		      "EngSysModel"
+      PropName		      "logAsSpecifiedByModels_"
+    }
+    Array {
+      Type		      "Cell"
+      Dimension		      1
+      Cell		      []
+      PropName		      "logAsSpecifiedByModelsSSIDs_"
+    }
+  }
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  Array {
+    Type		    "Handle"
+    Dimension		    1
+    Simulink.ConfigSet {
+      $ObjectID		      8
+      Version		      "1.15.1"
+      Array {
+	Type			"Handle"
+	Dimension		10
+	Simulink.SolverCC {
+	  $ObjectID		  9
+	  Version		  "1.15.1"
+	  StartTime		  "0.0"
+	  StopTime		  "inf"
+	  AbsTol		  "auto"
+	  FixedStep		  "globals.Ts"
+	  InitialStep		  "auto"
+	  MaxNumMinSteps	  "-1"
+	  MaxOrder		  5
+	  ZcThreshold		  "auto"
+	  ConsecutiveZCsStepRelTol "10*128*eps"
+	  MaxConsecutiveZCs	  "1000"
+	  ExtrapolationOrder	  4
+	  NumberNewtonIterations  1
+	  MaxStep		  "auto"
+	  MinStep		  "auto"
+	  MaxConsecutiveMinStep	  "1"
+	  RelTol		  "1e-3"
+	  SolverMode		  "SingleTasking"
+	  EnableConcurrentExecution off
+	  ConcurrentTasks	  off
+	  Solver		  "ode4"
+	  SolverName		  "ode4"
+	  SolverJacobianMethodControl "auto"
+	  ShapePreserveControl	  "DisableAll"
+	  ZeroCrossControl	  "UseLocalSettings"
+	  ZeroCrossAlgorithm	  "Nonadaptive"
+	  AlgebraicLoopSolver	  "TrustRegion"
+	  SolverInfoToggleStatus  on
+	  IsAutoAppliedInSIP	  off
+	  SolverResetMethod	  "Fast"
+	  PositivePriorityOrder	  off
+	  AutoInsertRateTranBlk	  off
+	  SampleTimeConstraint	  "Unconstrained"
+	  InsertRTBMode		  "Whenever possible"
+	}
+	Simulink.DataIOCC {
+	  $ObjectID		  10
+	  Version		  "1.15.1"
+	  Decimation		  "1"
+	  ExternalInput		  "[t, u]"
+	  FinalStateName	  "xFinal"
+	  InitialState		  "xInitial"
+	  LimitDataPoints	  on
+	  MaxDataPoints		  "1000"
+	  LoadExternalInput	  off
+	  LoadInitialState	  off
+	  SaveFinalState	  off
+	  SaveCompleteFinalSimState off
+	  SaveFormat		  "Dataset"
+	  SignalLoggingSaveFormat "Dataset"
+	  SaveOutput		  on
+	  SaveState		  off
+	  SignalLogging		  on
+	  DSMLogging		  on
+	  InspectSignalLogs	  off
+	  VisualizeSimOutput	  on
+	  StreamToWorkspace	  off
+	  StreamVariableName	  "streamout"
+	  SaveTime		  on
+	  ReturnWorkspaceOutputs  off
+	  StateSaveName		  "xout"
+	  TimeSaveName		  "tout"
+	  OutputSaveName	  "yout"
+	  SignalLoggingName	  "logsout"
+	  DSMLoggingName	  "dsmout"
+	  OutputOption		  "RefineOutputTimes"
+	  OutputTimes		  "[]"
+	  ReturnWorkspaceOutputsName "out"
+	  Refine		  "1"
+	  LoggingIntervals	  "[-inf, inf]"
+	}
+	Simulink.OptimizationCC {
+	  $ObjectID		  11
+	  Version		  "1.15.1"
+	  BlockReduction	  off
+	  BooleanDataType	  on
+	  ConditionallyExecuteInputs on
+	  DefaultParameterBehavior "Tunable"
+	  UseDivisionForNetSlopeComputation "off"
+	  UseFloatMulNetSlope	  off
+	  DefaultUnderspecifiedDataType	"double"
+	  UseSpecifiedMinMax	  off
+	  InlineInvariantSignals  off
+	  OptimizeBlockIOStorage  on
+	  BufferReuse		  on
+	  EnhancedBackFolding	  off
+	  CachingGlobalReferences off
+	  GlobalBufferReuse	  on
+	  StrengthReduction	  off
+	  ExpressionFolding	  on
+	  BooleansAsBitfields	  off
+	  BitfieldContainerType	  "uint_T"
+	  EnableMemcpy		  on
+	  MemcpyThreshold	  64
+	  PassReuseOutputArgsAs	  "Structure reference"
+	  PassReuseOutputArgsThreshold 12
+	  ExpressionDepthLimit	  128
+	  LocalBlockOutputs	  on
+	  RollThreshold		  5
+	  StateBitsets		  off
+	  DataBitsets		  off
+	  ActiveStateOutputEnumStorageType "Native Integer"
+	  ZeroExternalMemoryAtStartup on
+	  ZeroInternalMemoryAtStartup on
+	  InitFltsAndDblsToZero	  off
+	  NoFixptDivByZeroProtection off
+	  EfficientFloat2IntCast  off
+	  EfficientMapNaN2IntZero on
+	  OptimizeModelRefInitCode on
+	  LifeSpan		  "1"
+	  MaxStackSize		  "Inherit from target"
+	  BufferReusableBoundary  on
+	  SimCompilerOptimization "off"
+	  AccelVerboseBuild	  off
+	}
+	Simulink.DebuggingCC {
+	  $ObjectID		  12
+	  Version		  "1.15.1"
+	  RTPrefix		  "error"
+	  ConsistencyChecking	  "none"
+	  ArrayBoundsChecking	  "none"
+	  SignalInfNanChecking	  "none"
+	  SignalRangeChecking	  "none"
+	  ReadBeforeWriteMsg	  "UseLocalSettings"
+	  WriteAfterWriteMsg	  "UseLocalSettings"
+	  WriteAfterReadMsg	  "UseLocalSettings"
+	  AlgebraicLoopMsg	  "warning"
+	  ArtificialAlgebraicLoopMsg "warning"
+	  SaveWithDisabledLinksMsg "warning"
+	  SaveWithParameterizedLinksMsg	"warning"
+	  CheckSSInitialOutputMsg on
+	  UnderspecifiedInitializationDetection	"Simplified"
+	  MergeDetectMultiDrivingBlocksExec "error"
+	  CheckExecutionContextPreStartOutputMsg off
+	  CheckExecutionContextRuntimeOutputMsg	off
+	  SignalResolutionControl "UseLocalSettings"
+	  BlockPriorityViolationMsg "warning"
+	  MinStepSizeMsg	  "warning"
+	  TimeAdjustmentMsg	  "none"
+	  MaxConsecutiveZCsMsg	  "error"
+	  MaskedZcDiagnostic	  "warning"
+	  IgnoredZcDiagnostic	  "warning"
+	  SolverPrmCheckMsg	  "none"
+	  InheritedTsInSrcMsg	  "warning"
+	  MultiTaskDSMMsg	  "error"
+	  MultiTaskCondExecSysMsg "error"
+	  MultiTaskRateTransMsg	  "error"
+	  SingleTaskRateTransMsg  "none"
+	  TasksWithSamePriorityMsg "warning"
+	  SigSpecEnsureSampleTimeMsg "warning"
+	  CheckMatrixSingularityMsg "none"
+	  IntegerOverflowMsg	  "warning"
+	  Int32ToFloatConvMsg	  "warning"
+	  ParameterDowncastMsg	  "error"
+	  ParameterOverflowMsg	  "error"
+	  ParameterUnderflowMsg	  "none"
+	  ParameterPrecisionLossMsg "warning"
+	  ParameterTunabilityLossMsg "warning"
+	  FixptConstUnderflowMsg  "none"
+	  FixptConstOverflowMsg	  "none"
+	  FixptConstPrecisionLossMsg "none"
+	  UnderSpecifiedDataTypeMsg "none"
+	  UnnecessaryDatatypeConvMsg "none"
+	  VectorMatrixConversionMsg "none"
+	  InvalidFcnCallConnMsg	  "error"
+	  FcnCallInpInsideContextMsg "EnableAllAsError"
+	  SignalLabelMismatchMsg  "none"
+	  UnconnectedInputMsg	  "warning"
+	  UnconnectedOutputMsg	  "warning"
+	  UnconnectedLineMsg	  "warning"
+	  SFcnCompatibilityMsg	  "none"
+	  FrameProcessingCompatibilityMsg "error"
+	  UniqueDataStoreMsg	  "none"
+	  BusObjectLabelMismatch  "warning"
+	  RootOutportRequireBusObject "warning"
+	  AssertControl		  "UseLocalSettings"
+	  AllowSymbolicDim	  off
+	  ModelReferenceIOMsg	  "none"
+	  ModelReferenceMultiInstanceNormalModeStructChecksumCheck "error"
+	  ModelReferenceVersionMismatchMessage "none"
+	  ModelReferenceIOMismatchMessage "none"
+	  UnknownTsInhSupMsg	  "warning"
+	  ModelReferenceDataLoggingMessage "warning"
+	  ModelReferenceSymbolNameMessage "warning"
+	  ModelReferenceExtraNoncontSigs "error"
+	  StateNameClashWarn	  "none"
+	  SimStateInterfaceChecksumMismatchMsg "warning"
+	  SimStateOlderReleaseMsg "error"
+	  InitInArrayFormatMsg	  "warning"
+	  StrictBusMsg		  "ErrorLevel1"
+	  BusNameAdapt		  "WarnAndRepair"
+	  NonBusSignalsTreatedAsBus "none"
+	  SymbolicDimMinMaxWarning "warning"
+	  BlockIODiagnostic	  "none"
+	  SFUnusedDataAndEventsDiag "warning"
+	  SFUnexpectedBacktrackingDiag "warning"
+	  SFInvalidInputDataAccessInChartInitDiag "warning"
+	  SFNoUnconditionalDefaultTransitionDiag "warning"
+	  SFTransitionOutsideNaturalParentDiag "warning"
+	  SFUnconditionalTransitionShadowingDiag "warning"
+	  SFUndirectedBroadcastEventsDiag "warning"
+	  SFTransitionActionBeforeConditionDiag	"warning"
+	  SFOutputUsedAsStateInMooreChartDiag "error"
+	  IntegerSaturationMsg	  "warning"
+	}
+	Simulink.HardwareCC {
+	  $ObjectID		  13
+	  Version		  "1.15.1"
+	  ProdBitPerChar	  8
+	  ProdBitPerShort	  16
+	  ProdBitPerInt		  32
+	  ProdBitPerLong	  32
+	  ProdBitPerLongLong	  64
+	  ProdBitPerFloat	  32
+	  ProdBitPerDouble	  64
+	  ProdBitPerPointer	  32
+	  ProdLargestAtomicInteger "Char"
+	  ProdLargestAtomicFloat  "None"
+	  ProdIntDivRoundTo	  "Zero"
+	  ProdEndianess		  "LittleEndian"
+	  ProdWordSize		  32
+	  ProdShiftRightIntArith  on
+	  ProdLongLongMode	  off
+	  ProdHWDeviceType	  "Generic->32-bit x86 compatible"
+	  TargetBitPerChar	  8
+	  TargetBitPerShort	  16
+	  TargetBitPerInt	  32
+	  TargetBitPerLong	  32
+	  TargetBitPerLongLong	  64
+	  TargetBitPerFloat	  32
+	  TargetBitPerDouble	  64
+	  TargetBitPerPointer	  32
+	  TargetLargestAtomicInteger "Char"
+	  TargetLargestAtomicFloat "None"
+	  TargetShiftRightIntArith on
+	  TargetLongLongMode	  off
+	  TargetIntDivRoundTo	  "Undefined"
+	  TargetEndianess	  "Unspecified"
+	  TargetWordSize	  32
+	  TargetPreprocMaxBitsSint 32
+	  TargetPreprocMaxBitsUint 32
+	  TargetHWDeviceType	  "Specified"
+	  TargetUnknown		  off
+	  ProdEqTarget		  on
+	}
+	Simulink.ModelReferenceCC {
+	  $ObjectID		  14
+	  Version		  "1.15.1"
+	  UpdateModelReferenceTargets "IfOutOfDateOrStructuralChange"
+	  EnableRefExpFcnMdlSchedulingChecks on
+	  CheckModelReferenceTargetMessage "error"
+	  EnableParallelModelReferenceBuilds off
+	  ParallelModelReferenceErrorOnInvalidPool on
+	  ParallelModelReferenceMATLABWorkerInit "None"
+	  ModelReferenceNumInstancesAllowed "Multi"
+	  PropagateVarSize	  "Infer from blocks in model"
+	  ModelReferencePassRootInputsByReference on
+	  ModelReferenceMinAlgLoopOccurrences off
+	  PropagateSignalLabelsOutOfModel off
+	  SupportModelReferenceSimTargetCustomCode off
+	}
+	Simulink.SFSimCC {
+	  $ObjectID		  15
+	  Version		  "1.15.1"
+	  SFSimEcho		  on
+	  SimCtrlC		  on
+	  SimIntegrity		  on
+	  SimUseLocalCustomCode	  off
+	  SimParseCustomCode	  on
+	  SimBuildMode		  "sf_incremental_build"
+	  SimGenImportedTypeDefs  off
+	}
+	Simulink.RTWCC {
+	  $BackupClass		  "Simulink.RTWCC"
+	  $ObjectID		  16
+	  Version		  "1.15.1"
+	  SystemTargetFile	  "rass.tlc"
+	  TLCOptions		  ""
+	  GenCodeOnly		  off
+	  MakeCommand		  "make_rtw"
+	  GenerateMakefile	  on
+	  PackageGeneratedCodeAndArtifacts off
+	  TemplateMakefile	  "rass_vc.tmf"
+	  PostCodeGenCommand	  ""
+	  Description		  "Rass Windows Target"
+	  GenerateReport	  off
+	  SaveLog		  off
+	  RTWVerbose		  off
+	  RetainRTWFile		  off
+	  ProfileTLC		  off
+	  TLCDebug		  off
+	  TLCCoverage		  off
+	  TLCAssert		  off
+	  RTWUseLocalCustomCode	  off
+	  RTWUseSimCustomCode	  off
+	  Toolchain		  "Automatically locate an installed toolchain"
+	  BuildConfiguration	  "Faster Builds"
+	  IncludeHyperlinkInReport off
+	  LaunchReport		  off
+	  PortableWordSizes	  off
+	  CreateSILPILBlock	  "None"
+	  CodeExecutionProfiling  off
+	  CodeExecutionProfileVariable "executionProfile"
+	  CodeProfilingSaveOptions "SummaryOnly"
+	  CodeProfilingInstrumentation off
+	  SILDebugging		  off
+	  TargetLang		  "C"
+	  IncludeBusHierarchyInRTWFileBlockHierarchyMap	off
+	  GenerateTraceInfo	  off
+	  GenerateTraceReport	  off
+	  GenerateTraceReportSl	  off
+	  GenerateTraceReportSf	  off
+	  GenerateTraceReportEml  off
+	  GenerateWebview	  off
+	  GenerateCodeMetricsReport off
+	  GenerateCodeReplacementReport	off
+	  GenerateMissedCodeReplacementReport off
+	  RTWCompilerOptimization "off"
+	  RTWCustomCompilerOptimizations ""
+	  CheckMdlBeforeBuild	  "Off"
+	  SharedConstantsCachingThreshold 1024
+	  Array {
+	    Type		    "Handle"
+	    Dimension		    2
+	    Simulink.CodeAppCC {
+	      $ObjectID		      17
+	      Version		      "1.15.1"
+	      ForceParamTrailComments off
+	      GenerateComments	      on
+	      CommentStyle	      "Auto"
+	      IgnoreCustomStorageClasses off
+	      IgnoreTestpoints	      off
+	      IncHierarchyInIds	      off
+	      MaxIdLength	      128
+	      PreserveName	      off
+	      PreserveNameWithParent  off
+	      ShowEliminatedStatement off
+	      OperatorAnnotations     off
+	      IncAutoGenComments      off
+	      SimulinkDataObjDesc     off
+	      SFDataObjDesc	      off
+	      MATLABFcnDesc	      off
+	      IncDataTypeInIds	      off
+	      MangleLength	      1
+	      CustomSymbolStrGlobalVar "$R$N$M"
+	      CustomSymbolStrType     "$N$R$M_T"
+	      CustomSymbolStrField    "$N$M"
+	      CustomSymbolStrFcn      "$R$N$M$F"
+	      CustomSymbolStrFcnArg   "rt$I$N$M"
+	      CustomSymbolStrBlkIO    "rtb_$N$M"
+	      CustomSymbolStrTmpVar   "$N$M"
+	      CustomSymbolStrMacro    "$R$N$M"
+	      CustomSymbolStrUtil     "$N$C"
+	      DefineNamingRule	      "None"
+	      ParamNamingRule	      "None"
+	      SignalNamingRule	      "None"
+	      InsertBlockDesc	      off
+	      InsertPolySpaceComments off
+	      SimulinkBlockComments   on
+	      MATLABSourceComments    off
+	      EnableCustomComments    off
+	      InternalIdentifier      "Shortened"
+	      InlinedPrmAccess	      "Literals"
+	      ReqsInCode	      off
+	      UseSimReservedNames     off
+	    }
+	    Simulink.STFCustomTargetCC {
+	      $BackupClass	      "Simulink.TargetCC"
+	      $ObjectID		      18
+	      Version		      "1.15.1"
+	      Array {
+		Type			"Cell"
+		Dimension		1
+		Cell			"ModelReferenceCompliant"
+		PropName		"DisabledProps"
+	      }
+	      TargetFcnLib	      "ansi_tfl_table_tmw.mat"
+	      TargetLibSuffix	      ""
+	      TargetPreCompLibLocation ""
+	      GenFloatMathFcnCalls    "NOT IN USE"
+	      TargetLangStandard      "C89/C90 (ANSI)"
+	      CodeReplacementLibrary  "None"
+	      UtilityFuncGeneration   "Auto"
+	      ERTMultiwordTypeDef     "System defined"
+	      ERTMultiwordLength      256
+	      MultiwordLength	      2048
+	      GenerateFullHeader      on
+	      InferredTypesCompatibility off
+	      GenerateSampleERTMain   off
+	      GenerateTestInterfaces  off
+	      ModelReferenceCompliant on
+	      ParMdlRefBuildCompliant off
+	      CompOptLevelCompliant   off
+	      ConcurrentExecutionCompliant off
+	      IncludeMdlTerminateFcn  on
+	      GeneratePreprocessorConditionals "Use local settings"
+	      CombineOutputUpdateFcns on
+	      CombineSignalStateStructs	off
+	      SuppressErrorStatus     off
+	      ERTFirstTimeCompliant   off
+	      IncludeFileDelimiter    "Auto"
+	      ERTCustomFileBanners    on
+	      SupportAbsoluteTime     on
+	      LogVarNameModifier      "rt_"
+	      MatFileLogging	      off
+	      MultiInstanceERTCode    off
+	      CodeInterfacePackaging  "Nonreusable function"
+	      SupportNonFinite	      on
+	      SupportComplex	      on
+	      PurelyIntegerCode	      off
+	      SupportContinuousTime   on
+	      SupportNonInlinedSFcns  on
+	      SupportVariableSizeSignals off
+	      ParenthesesLevel	      "Nominal"
+	      CastingMode	      "Nominal"
+	      MATLABClassNameForMDSCustomization "Simulink.SoftwareTarget.ERTCustomization"
+	      ModelStepFunctionPrototypeControlCompliant off
+	      CPPClassGenCompliant    off
+	      AutosarCompliant	      off
+	      GRTInterface	      off
+	      GenerateAllocFcn	      off
+	      UseToolchainInfoCompliant	off
+	      GenerateSharedConstants on
+	      SystemTargetFile	      "rass.tlc"
+	      DialogCategory	      0
+	      Array {
+		Type			"Handle"
+		Dimension		1
+		Simulink.ERTTargetCC {
+		  $BackupClass		  "Simulink.TargetCC"
+		  $ObjectID		  19
+		  Version		  "1.15.1"
+		  Array {
+		    Type		    "Cell"
+		    Dimension		    1
+		    Cell		    "ModelReferenceCompliant"
+		    PropName		    "DisabledProps"
+		  }
+		  TargetFcnLib		  "ansi_tfl_table_tmw.mat"
+		  TargetLibSuffix	  ""
+		  TargetPreCompLibLocation ""
+		  GenFloatMathFcnCalls	  "NOT IN USE"
+		  TargetLangStandard	  "C89/C90 (ANSI)"
+		  CodeReplacementLibrary  "None"
+		  UtilityFuncGeneration	  "Auto"
+		  ERTMultiwordTypeDef	  "System defined"
+		  ERTMultiwordLength	  256
+		  MultiwordLength	  2048
+		  GenerateFullHeader	  on
+		  InferredTypesCompatibility off
+		  GenerateSampleERTMain	  off
+		  GenerateTestInterfaces  off
+		  ModelReferenceCompliant on
+		  ParMdlRefBuildCompliant off
+		  CompOptLevelCompliant	  off
+		  ConcurrentExecutionCompliant off
+		  IncludeMdlTerminateFcn  on
+		  GeneratePreprocessorConditionals "Use local settings"
+		  CombineOutputUpdateFcns on
+		  CombineSignalStateStructs off
+		  SuppressErrorStatus	  off
+		  ERTFirstTimeCompliant	  off
+		  IncludeFileDelimiter	  "Auto"
+		  ERTCustomFileBanners	  on
+		  SupportAbsoluteTime	  on
+		  LogVarNameModifier	  "rt_"
+		  MatFileLogging	  off
+		  MultiInstanceERTCode	  off
+		  CodeInterfacePackaging  "Nonreusable function"
+		  SupportNonFinite	  on
+		  SupportComplex	  on
+		  PurelyIntegerCode	  off
+		  SupportContinuousTime	  on
+		  SupportNonInlinedSFcns  on
+		  SupportVariableSizeSignals off
+		  ParenthesesLevel	  "Nominal"
+		  CastingMode		  "Nominal"
+		  MATLABClassNameForMDSCustomization "Simulink.SoftwareTarget.ERTCustomization"
+		  ModelStepFunctionPrototypeControlCompliant off
+		  CPPClassGenCompliant	  off
+		  AutosarCompliant	  off
+		  GRTInterface		  off
+		  GenerateAllocFcn	  off
+		  UseToolchainInfoCompliant off
+		  GenerateSharedConstants on
+		  GenerateASAP2		  off
+		  ExtMode		  off
+		  ExtModeTransport	  0
+		  ExtModeStaticAlloc	  off
+		  ExtModeStaticAllocSize  1000000
+		  ExtModeTesting	  off
+		  ExtModeMexFile	  "ext_comm"
+		  ExtModeIntrfLevel	  "Level1"
+		  InlinedParameterPlacement "Hierarchical"
+		  TargetOS		  "BareBoardExample"
+		  MultiInstanceErrorCode  "Error"
+		  RateGroupingCode	  on
+		  RootIOFormat		  "Individual arguments"
+		  RTWCAPISignals	  on
+		  RTWCAPIParams		  on
+		  RTWCAPIStates		  on
+		  RTWCAPIRootIO		  off
+		  ERTSrcFileBannerTemplate "ert_code_template.cgt"
+		  ERTHdrFileBannerTemplate "ert_code_template.cgt"
+		  ERTDataSrcFileTemplate  "ert_code_template.cgt"
+		  ERTDataHdrFileTemplate  "ert_code_template.cgt"
+		  ERTCustomFileTemplate	  "example_file_process.tlc"
+		  EnableDataOwnership	  off
+		  SignalDisplayLevel	  10
+		  ParamTuneLevel	  10
+		  GlobalDataDefinition	  "Auto"
+		  DataDefinitionFile	  "global.c"
+		  GlobalDataReference	  "Auto"
+		  ERTFilePackagingFormat  "Modular"
+		  DataReferenceFile	  "global.h"
+		  PreserveExpressionOrder off
+		  PreserveIfCondition	  off
+		  ConvertIfToSwitch	  off
+		  PreserveExternInFcnDecls on
+		  SuppressUnreachableDefaultCases off
+		  EnableSignedLeftShifts  on
+		  HoistShortCircuitFcnCalls off
+		  EnableSignedRightShifts on
+		  IndentStyle		  "K&R"
+		  IndentSize		  "2"
+		  EnableUserReplacementTypes off
+		  Array {
+		    Type		    "Struct"
+		    Dimension		    1
+		    MATStruct {
+		    double		    ""
+		    single		    ""
+		    int32		    ""
+		    int16		    ""
+		    int8		    ""
+		    uint32		    ""
+		    uint16		    ""
+		    uint8		    ""
+		    boolean		    ""
+		    int			    ""
+		    uint		    ""
+		    char		    ""
+		    }
+		    PropName		    "ReplacementTypes"
+		  }
+		  MaxIdInt32		  "MAX_int32_T"
+		  MinIdInt32		  "MIN_int32_T"
+		  MaxIdUint32		  "MAX_uint32_T"
+		  MaxIdInt16		  "MAX_int16_T"
+		  MinIdInt16		  "MIN_int16_T"
+		  MaxIdUint16		  "MAX_uint16_T"
+		  MaxIdInt8		  "MAX_int8_T"
+		  MinIdInt8		  "MIN_int8_T"
+		  MaxIdUint8		  "MAX_uint8_T"
+		  BooleanTrueId		  "true"
+		  BooleanFalseId	  "false"
+		  MemSecPackage		  "--- None ---"
+		  MemSecDataConstants	  "Default"
+		  MemSecDataIO		  "Default"
+		  MemSecDataInternal	  "Default"
+		  MemSecDataParameters	  "Default"
+		  MemSecFuncInitTerm	  "Default"
+		  MemSecFuncExecute	  "Default"
+		  MemSecFuncSharedUtil	  "Default"
+		}
+		PropName		"Components"
+	      }
+	    }
+	    PropName		    "Components"
+	  }
+	}
+	SlCovCC.ConfigComp {
+	  $ObjectID		  20
+	  Version		  "1.15.1"
+	  Description		  "Simulink Coverage Configuration Component"
+	  Name			  "Simulink Coverage"
+	  RecordCoverage	  off
+	  CovPath		  "/"
+	  CovSaveName		  "covdata"
+	  CovMetricSettings	  "dw"
+	  CovNameIncrementing	  off
+	  CovHtmlReporting	  on
+	  CovForceBlockReductionOff on
+	  CovEnableCumulative	  on
+	  CovSaveCumulativeToWorkspaceVar on
+	  CovSaveSingleToWorkspaceVar on
+	  CovCumulativeVarName	  "covCumulativeData"
+	  CovCumulativeReport	  off
+	  CovReportOnPause	  on
+	  CovModelRefEnable	  "off"
+	  CovExternalEMLEnable	  off
+	  CovSFcnEnable		  on
+	  CovBoundaryAbsTol	  1e-05
+	  CovBoundaryRelTol	  0.01
+	  CovUseTimeInterval	  off
+	  CovStartTime		  0
+	  CovStopTime		  0
+	}
+	hdlcoderui.hdlcc {
+	  $ObjectID		  21
+	  Version		  "1.15.1"
+	  Description		  "HDL Coder custom configuration component"
+	  Name			  "HDL Coder"
+	  Array {
+	    Type		    "Cell"
+	    Dimension		    1
+	    Cell		    " "
+	    PropName		    "HDLConfigFile"
+	  }
+	  HDLCActiveTab		  "0"
+	}
+	PropName		"Components"
+      }
+      Name		      "Configuration"
+      ExtraOptions	      "-aGenerateTraceInfo=0 -aHostCAPINeeded=1 -aIgnoreTestpoints=0 "
+      CurrentDlgPage	      "Solver"
+      ConfigPrmDlgPosition     [ -1537, 150, -382, 908 ] 
+    }
+    PropName		    "ConfigurationSets"
+  }
+  Simulink.ConfigSet {
+    $PropName		    "ActiveConfigurationSet"
+    $ObjectID		    8
+  }
+  Object {
+    $PropName		    "DataTransfer"
+    $ObjectID		    22
+    $ClassName		    "Simulink.GlobalDataTransfer"
+    DefaultTransitionBetweenSyncTasks "Ensure deterministic transfer (maximum delay)"
+    DefaultTransitionBetweenAsyncTasks "Ensure data integrity only"
+    DefaultTransitionBetweenContTasks "Ensure deterministic transfer (minimum delay)"
+    DefaultExtrapolationMethodBetweenContTasks "None"
+    AutoInsertRateTranBlk   [0]
+  }
+  ExplicitPartitioning	  off
+  BlockDefaults {
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+    BlockRotation	    0
+    BlockMirror		    off
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  MaskDefaults {
+    SelfModifiable	    "off"
+    IconFrame		    "on"
+    IconOpaque		    "on"
+    RunInitForIconRedraw    "off"
+    IconRotate		    "none"
+    PortRotate		    "default"
+    IconUnits		    "autoscale"
+  }
+  MaskParameterDefaults {
+    Evaluate		    "on"
+    Tunable		    "on"
+    NeverSave		    "off"
+    Internal		    "off"
+    ReadOnly		    "off"
+    Enabled		    "on"
+    Visible		    "on"
+    ToolTip		    "on"
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      ActionPort
+      InitializeStates	      "held"
+      PropagateVarSize	      "Only when execution is resumed"
+      DisallowConstTsAndPrmTs off
+      ActionType	      "unset"
+    }
+    Block {
+      BlockType		      BusCreator
+      DisplayOption	      "none"
+      OutDataTypeStr	      "Inherit: auto"
+      NonVirtualBus	      off
+    }
+    Block {
+      BlockType		      BusSelector
+      OutputSignals	      "signal1,signal2,signal3"
+      OutputAsBus	      off
+    }
+    Block {
+      BlockType		      Constant
+      Value		      "1"
+      VectorParams1D	      on
+      SamplingMode	      "Sample based"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit from 'Constant value'"
+      LockScale		      off
+      SampleTime	      "inf"
+      FramePeriod	      "inf"
+      PreserveConstantTs      off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via back propagation"
+      LockScale		      off
+      ConvertRealWorld	      "Real World Value (RWV)"
+      RndMeth		      "Zero"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Demux
+      Outputs		      "4"
+      DisplayOption	      "none"
+      BusSelectionMode	      off
+    }
+    Block {
+      BlockType		      Derivative
+      CoefficientInTFapproximation "inf"
+    }
+    Block {
+      BlockType		      From
+      GotoTag		      "A"
+      IconDisplay	      "Tag"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      Gain
+      Gain		      "1"
+      Multiplication	      "Element-wise(K.*u)"
+      ParamMin		      "[]"
+      ParamMax		      "[]"
+      ParamDataTypeStr	      "Inherit: Same as input"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Goto
+      GotoTag		      "A"
+      IconDisplay	      "Tag"
+      TagVisibility	      "local"
+    }
+    Block {
+      BlockType		      If
+      NumInputs		      "1"
+      IfExpression	      "u1 > 0"
+      ShowElse		      on
+      ZeroCross		      on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Inport
+      Port		      "1"
+      OutputFunctionCall      off
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      LatchByDelayingOutsideSignal off
+      LatchInputForFeedbackSignals off
+      Interpolate	      on
+    }
+    Block {
+      BlockType		      Integrator
+      ExternalReset	      "none"
+      InitialConditionSource  "internal"
+      InitialCondition	      "0"
+      LimitOutput	      off
+      UpperSaturationLimit    "inf"
+      LowerSaturationLimit    "-inf"
+      WrapState		      off
+      WrappedStateUpperValue  "pi"
+      WrappedStateLowerValue  "-pi"
+      ShowSaturationPort      off
+      ShowStatePort	      off
+      AbsoluteTolerance	      "auto"
+      IgnoreLimit	      off
+      ZeroCross		      on
+      ContinuousStateAttributes	"''"
+    }
+    Block {
+      BlockType		      Interpolation_n-D
+      NumberOfTableDimensions "2"
+      TableSource	      "Dialog"
+      Table		      "sqrt([1:11]' * [1:11])"
+      InterpMethod	      "Linear"
+      ExtrapMethod	      "Linear"
+      DiagnosticForOutOfRangeInput "None"
+      RemoveProtectionIndex   off
+      ValidIndexMayReachLast  off
+      NumSelectionDims	      "0"
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit from 'Table data'"
+      InternalRulePriority    "Precision"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      TableMin		      "[]"
+      TableMax		      "[]"
+      TableDataTypeStr	      "Inherit: Same as output"
+      IntermediateResultsDataTypeStr "Inherit: Same as output"
+      LUTDesignTableMode      "Redesign Table"
+      LUTDesignDataSource     "Block Dialog"
+      LUTDesignFunctionName   "sqrt(x)"
+      LUTDesignUseExistingBP  on
+      LUTDesignRelError	      "0.01"
+      LUTDesignAbsError	      "1e-6"
+    }
+    Block {
+      BlockType		      Memory
+      X0		      "0"
+      InheritSampleTime	      off
+      LinearizeMemory	      off
+      LinearizeAsDelay	      off
+      StateMustResolveToSignalObject off
+      RTWStateStorageClass    "Auto"
+    }
+    Block {
+      BlockType		      Merge
+      Inputs		      "2"
+      InitialOutput	      "[]"
+      AllowUnequalInputPortWidths off
+      InputPortOffsets	      "[]"
+    }
+    Block {
+      BlockType		      Outport
+      Port		      "1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: auto"
+      LockScale		      off
+      BusOutputAsStruct	      off
+      PortDimensions	      "-1"
+      VarSizeSig	      "Inherit"
+      SampleTime	      "-1"
+      SignalType	      "auto"
+      SamplingMode	      "auto"
+      SourceOfInitialOutputValue "Dialog"
+      OutputWhenDisabled      "held"
+      InitialOutput	      "[]"
+    }
+    Block {
+      BlockType		      PreLookup
+      BreakpointsDataSource   "Dialog"
+      BreakpointsData	      "[10:10:100]"
+      BreakpointsSpecification "Explicit values"
+      BreakpointsNumPoints    "11"
+      BreakpointsFirstPoint   "10"
+      BreakpointsSpacing      "10"
+      IndexSearchMethod	      "Binary search"
+      BeginIndexSearchUsingPreviousIndexResult off
+      OutputOnlyTheIndex      off
+      ExtrapMethod	      "Clip"
+      UseLastBreakpoint	      off
+      RemoveProtectionInput   off
+      DiagnosticForOutOfRangeInput "None"
+      BreakpointMin	      "[]"
+      BreakpointMax	      "[]"
+      BreakpointDataTypeStr   "Inherit: Same as input"
+      IndexDataTypeStr	      "uint32"
+      FractionDataTypeStr     "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      S-Function
+      FunctionName	      "system"
+      SFunctionModules	      "''"
+      PortCounts	      "[]"
+    }
+    Block {
+      BlockType		      Saturate
+      UpperLimitSource	      "Dialog"
+      UpperLimit	      "0.5"
+      LowerLimitSource	      "Dialog"
+      LowerLimit	      "-0.5"
+      LinearizeAsGain	      on
+      ZeroCross		      on
+      SampleTime	      "-1"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as input"
+      LockScale		      off
+      RndMeth		      "Floor"
+    }
+    Block {
+      BlockType		      SubSystem
+      ShowPortLabels	      "FromPortIcon"
+      Permissions	      "ReadWrite"
+      PermitHierarchicalResolution "All"
+      TreatAsAtomicUnit	      off
+      MinAlgLoopOccurrences   off
+      PropExecContextOutsideSubsystem off
+      CheckFcnCallInpInsideContextMsg off
+      SystemSampleTime	      "-1"
+      RTWSystemCode	      "Auto"
+      RTWFcnNameOpts	      "Auto"
+      RTWFileNameOpts	      "Auto"
+      FunctionInterfaceSpec   "void_void"
+      FunctionWithSeparateData off
+      RTWMemSecFuncInitTerm   "Inherit from model"
+      RTWMemSecFuncExecute    "Inherit from model"
+      RTWMemSecDataConstants  "Inherit from model"
+      RTWMemSecDataInternal   "Inherit from model"
+      RTWMemSecDataParameters "Inherit from model"
+      SimViewingDevice	      off
+      DataTypeOverride	      "UseLocalSettings"
+      DataTypeOverrideAppliesTo	"AllNumericTypes"
+      MinMaxOverflowLogging   "UseLocalSettings"
+      Opaque		      off
+      MaskHideContents	      off
+      SFBlockType	      "NONE"
+      GeneratePreprocessorConditionals off
+      ContentPreviewEnabled   off
+      IsWebBlock	      off
+    }
+    Block {
+      BlockType		      Sum
+      IconShape		      "rectangular"
+      Inputs		      "++"
+      CollapseMode	      "All dimensions"
+      CollapseDim	      "1"
+      InputSameDT	      on
+      AccumDataTypeStr	      "Inherit: Inherit via internal rule"
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Same as first input"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      SampleTime	      "-1"
+    }
+    Block {
+      BlockType		      Switch
+      Criteria		      "u2 >= Threshold"
+      Threshold		      "0"
+      InputSameDT	      on
+      OutMin		      "[]"
+      OutMax		      "[]"
+      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+      LockScale		      off
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	on
+      ZeroCross		      on
+      SampleTime	      "-1"
+      AllowDiffInputSizes     off
+    }
+    Block {
+      BlockType		      Terminator
+    }
+    Block {
+      BlockType		      TransferFcn
+      Numerator		      "[1]"
+      Denominator	      "[1 2 1]"
+      AbsoluteTolerance	      "auto"
+      ContinuousStateAttributes	"''"
+      Realization	      "auto"
+    }
+  }
+  System {
+    Name		    "EcuModel"
+    Location		    [-1928, 0, 8, 1096]
+    Open		    on
+    ModelBrowserVisibility  off
+    ModelBrowserWidth	    200
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "A4"
+    PaperUnits		    "centimeters"
+    TiledPaperMargins	    [1.270000, 1.270000, 1.270000, 1.270000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "88"
+    ReportName		    "simulink-default.rpt"
+    SIDHighWatermark	    "1247"
+    Block {
+      BlockType		      Inport
+      Name		      "EngCmd"
+      SID		      "1097"
+      Position		      [635, 543, 665, 557]
+      ZOrder		      2438
+      BackgroundColor	      "green"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      IconDisplay	      "Port number"
+      OutDataTypeStr	      "Bus: BUS_ENG_CMD"
+    }
+    Block {
+      BlockType		      Inport
+      Name		      "EnginParam"
+      SID		      "1098"
+      Position		      [655, 1133, 685, 1147]
+      ZOrder		      2492
+      BackgroundColor	      "green"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Port		      "2"
+      IconDisplay	      "Port number"
+      OutDataTypeStr	      "Bus: BUS_AC_ACSTATE"
+    }
+    Block {
+      BlockType		      BusCreator
+      Name		      "Bus\nCreator1"
+      SID		      "1099"
+      Ports		      [11, 1]
+      Position		      [2485, 417, 2490, 963]
+      ZOrder		      2441
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Inputs		      "11"
+      DisplayOption	      "bar"
+      OutDataTypeStr	      "Bus:BUS_ECU"
+      NonVirtualBus	      on
+      InheritFromInputs	      on
+    }
+    Block {
+      BlockType		      BusCreator
+      Name		      "Bus\nCreator2"
+      SID		      "1100"
+      Ports		      [4, 1]
+      Position		      [2455, 1076, 2460, 1329]
+      ZOrder		      2480
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Inputs		      "4"
+      DisplayOption	      "bar"
+      OutDataTypeStr	      "Bus: BUS_ECU2ENG_CMD"
+      NonVirtualBus	      on
+      InheritFromInputs	      on
+    }
+    Block {
+      BlockType		      BusSelector
+      Name		      "Bus\nSelector2"
+      SID		      "1101"
+      Ports		      [1, 9]
+      Position		      [745, 328, 750, 772]
+      ZOrder		      2422
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutputSignals	      "eng_cmd_word,PwrRqrmnt,TempEnv,RRPM,alt_sns,inFlight,manual_thr_cmd,rpm_cmd,eng_ctrl_mode"
+      Port {
+	PortNumber		1
+	Name			"<eng_cmd_word>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		2
+	Name			"<PwrRqrmnt>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		3
+	Name			"<TempEnv>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		4
+	Name			"<RRPM>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		5
+	Name			"<alt_sns>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		6
+	Name			"<inFlight>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		7
+	Name			"<manual_thr_cmd>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		8
+	Name			"<rpm_cmd>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		9
+	Name			"<eng_ctrl_mode>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      BusSelector
+      Name		      "Bus\nSelector7"
+      SID		      "1102"
+      Ports		      [1, 7]
+      Position		      [745, 1003, 750, 1277]
+      ZOrder		      2484
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutputSignals	      "EngineParam.RPMOuput,EngineParam.cltch_state,EngineParam.IsRun,EngineParam.FuelMass,EngineP"
+      "aram.EngExTemp,EngineParam.EngGearTemp,EngineParam.EngGearPres"
+      Port {
+	PortNumber		1
+	Name			"<RPMOuput>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		2
+	Name			"<cltch_state>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		3
+	Name			"<IsRun>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		4
+	Name			"<FuelMass>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		5
+	Name			"<EngExTemp>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		6
+	Name			"<EngGearTemp>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+      Port {
+	PortNumber		7
+	Name			"<EngGearPres>"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion1"
+      SID		      "1103"
+      Position		      [815, 690, 870, 710]
+      ZOrder		      2425
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "double"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion10"
+      SID		      "1104"
+      Position		      [1680, 970, 1735, 990]
+      ZOrder		      2465
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "int8"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion11"
+      SID		      "1105"
+      Position		      [1680, 1010, 1735, 1030]
+      ZOrder		      2466
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "int8"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion12"
+      SID		      "1106"
+      Position		      [1680, 1170, 1735, 1190]
+      ZOrder		      2467
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "int8"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion13"
+      SID		      "1107"
+      Position		      [2265, 830, 2320, 850]
+      ZOrder		      2468
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "single"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      Port {
+	PortNumber		1
+	Name			"EngExTemp"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion14"
+      SID		      "1108"
+      Position		      [2265, 880, 2320, 900]
+      ZOrder		      2469
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "single"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      Port {
+	PortNumber		1
+	Name			"EngGearTemp"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion15"
+      SID		      "1109"
+      Position		      [2265, 930, 2320, 950]
+      ZOrder		      2470
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "single"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      Port {
+	PortNumber		1
+	Name			"EngGearPres"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion2"
+      SID		      "1110"
+      Position		      [815, 640, 870, 660]
+      ZOrder		      2434
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "double"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion3"
+      SID		      "1111"
+      Position		      [815, 390, 870, 410]
+      ZOrder		      2437
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "double"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion4"
+      SID		      "1112"
+      Position		      [815, 540, 870, 560]
+      ZOrder		      2439
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "double"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion5"
+      SID		      "1113"
+      Position		      [2265, 430, 2320, 450]
+      ZOrder		      2449
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "single"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      Port {
+	PortNumber		1
+	Name			"MassFuel"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion6"
+      SID		      "1114"
+      Position		      [2265, 530, 2320, 550]
+      ZOrder		      2450
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "single"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      Port {
+	PortNumber		1
+	Name			"auto_thr"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion7"
+      SID		      "1115"
+      Position		      [2265, 480, 2320, 500]
+      ZOrder		      2451
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "single"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+      Port {
+	PortNumber		1
+	Name			"ERPM"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion8"
+      SID		      "1116"
+      Position		      [1680, 1090, 1735, 1110]
+      ZOrder		      2463
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "uint8"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      DataTypeConversion
+      Name		      "Data Type Conversion9"
+      SID		      "1117"
+      Position		      [1680, 930, 1735, 950]
+      ZOrder		      2464
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "int8"
+      RndMeth		      "Floor"
+      SaturateOnIntegerOverflow	off
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "ECU auto ctrl"
+      SID		      "1118"
+      Ports		      [7, 1, 0, 0, 0, 0, 0, 1]
+      Position		      [1445, 438, 1575, 782]
+      ZOrder		      2429
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      TreatAsAtomicUnit	      on
+      RequestExecContextInheritance off
+      Variant		      off
+      System {
+	Name			"ECU auto ctrl"
+	Location		[-8, 0, 1928, 1056]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	TiledPaperMargins	[1.270000, 1.270000, 1.270000, 1.270000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"122"
+	Block {
+	  BlockType		  Inport
+	  Name			  "alt"
+	  SID			  "1119"
+	  Position		  [665, 158, 695, 172]
+	  ZOrder		  706
+	  BackgroundColor	  "green"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "rpm_cmd"
+	  SID			  "1120"
+	  Position		  [665, 208, 695, 222]
+	  ZOrder		  705
+	  BackgroundColor	  "green"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "rpm_sns"
+	  SID			  "1121"
+	  Position		  [140, 198, 170, 212]
+	  ZOrder		  704
+	  BackgroundColor	  "green"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "eng_state"
+	  SID			  "1122"
+	  Position		  [140, 538, 170, 552]
+	  ZOrder		  708
+	  BackgroundColor	  "green"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "cltch_state"
+	  SID			  "1123"
+	  Position		  [140, 273, 170, 287]
+	  ZOrder		  707
+	  BackgroundColor	  "green"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Port			  "5"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "PwrRqmt"
+	  SID			  "1124"
+	  Position		  [665, 308, 695, 322]
+	  ZOrder		  716
+	  BackgroundColor	  "green"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Port			  "6"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "nom_rate_cmd"
+	  SID			  "1125"
+	  Position		  [670, 458, 700, 472]
+	  ZOrder		  720
+	  BackgroundColor	  "green"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Port			  "7"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  ActionPort
+	  Name			  "Action Port"
+	  SID			  "1126"
+	  Position		  [170, 15, 229, 43]
+	  ZOrder		  -2
+	  ActionType		  "else"
+	}
+	Block {
+	  BlockType		  From
+	  Name			  "From_LLA1"
+	  SID			  "1127"
+	  Position		  [665, 256, 755, 274]
+	  ZOrder		  711
+	  BackgroundColor	  "yellow"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  GotoTag		  "rpm_sns"
+	}
+	Block {
+	  BlockType		  From
+	  Name			  "From_LLA2"
+	  SID			  "1128"
+	  Position		  [145, 96, 235, 114]
+	  ZOrder		  697
+	  BackgroundColor	  "yellow"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  GotoTag		  "cltch_state"
+	}
+	Block {
+	  BlockType		  From
+	  Name			  "From_LLA3"
+	  SID			  "1129"
+	  Position		  [140, 626, 230, 644]
+	  ZOrder		  702
+	  BackgroundColor	  "yellow"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  GotoTag		  "cltch_state"
+	}
+	Block {
+	  BlockType		  From
+	  Name			  "From_LLA4"
+	  SID			  "1130"
+	  Position		  [665, 356, 755, 374]
+	  ZOrder		  715
+	  BackgroundColor	  "yellow"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  GotoTag		  "cltch_state"
+	}
+	Block {
+	  BlockType		  Goto
+	  Name			  "Goto_FbEng1"
+	  SID			  "1131"
+	  Position		  [275, 271, 370, 289]
+	  ZOrder		  701
+	  BackgroundColor	  "yellow"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  GotoTag		  "cltch_state"
+	}
+	Block {
+	  BlockType		  Goto
+	  Name			  "Goto_Lat8"
+	  SID			  "1132"
+	  Position		  [275, 196, 370, 214]
+	  ZOrder		  703
+	  BackgroundColor	  "yellow"
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  GotoTag		  "rpm_sns"
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "If Action\nSubsystem"
+	  SID			  "1133"
+	  Ports			  [7, 1, 0, 0, 0, 0, 0, 1]
+	  Position		  [805, 137, 935, 493]
+	  ZOrder		  699
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  TreatAsAtomicUnit	  on
+	  RequestExecContextInheritance	off
+	  Variant		  off
+	  System {
+	    Name		    "If Action\nSubsystem"
+	    Location		    [-8, 0, 1928, 1056]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "A4"
+	    PaperUnits		    "centimeters"
+	    TiledPaperMargins	    [1.270000, 1.270000, 1.270000, 1.270000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "109"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "alt"
+	      SID		      "1134"
+	      Position		      [75, 393, 105, 407]
+	      ZOrder		      657
+	      BackgroundColor	      "green"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "rpm_cmd"
+	      SID		      "1135"
+	      Position		      [80, 583, 110, 597]
+	      ZOrder		      659
+	      BackgroundColor	      "green"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "rpm_sns"
+	      SID		      "1136"
+	      Position		      [75, 498, 105, 512]
+	      ZOrder		      669
+	      BackgroundColor	      "green"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Port		      "3"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "PwrRqmt"
+	      SID		      "1137"
+	      Position		      [75, 213, 105, 227]
+	      ZOrder		      660
+	      BackgroundColor	      "green"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Port		      "4"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "cltch_state"
+	      SID		      "1138"
+	      Position		      [80, 623, 110, 637]
+	      ZOrder		      680
+	      BackgroundColor	      "green"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Port		      "5"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "time"
+	      SID		      "1139"
+	      Position		      [80, 743, 110, 757]
+	      ZOrder		      684
+	      BackgroundColor	      "green"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Port		      "6"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "nom_rate_cmd"
+	      SID		      "1140"
+	      Position		      [80, 663, 110, 677]
+	      ZOrder		      685
+	      BackgroundColor	      "green"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Port		      "7"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      ActionPort
+	      Name		      "Action Port"
+	      SID		      "1141"
+	      Position		      [170, 15, 229, 43]
+	      ZOrder		      -2
+	      ActionType	      "then"
+	    }
+	    Block {
+	      BlockType		      Derivative
+	      Name		      "Derivative"
+	      SID		      "1142"
+	      Position		      [850, 600, 880, 630]
+	      ZOrder		      655
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "From_LLA1"
+	      SID		      "1143"
+	      Position		      [975, 606, 1065, 624]
+	      ZOrder		      653
+	      BackgroundColor	      "yellow"
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      GotoTag		      "thr_ff"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "From_LLA12"
+	      SID		      "1144"
+	      Position		      [445, 701, 535, 719]
+	      ZOrder		      670
+	      BackgroundColor	      "yellow"
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      GotoTag		      "rpm_sns"
+	    }
+	    Block {
+	      BlockType		      From
+	      Name		      "From_LLA4"
+	      SID		      "1145"
+	      Position		      [70, 701, 160, 719]
+	      ZOrder		      672
+	      BackgroundColor	      "yellow"
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      GotoTag		      "rpm_sns"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain1"
+	      SID		      "1146"
+	      Position		      [745, 655, 805, 685]
+	      ZOrder		      631
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Gain		      "0.2"
+	      ParamDataTypeStr	      "Inherit: Inherit via internal rule"
+	      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain2"
+	      SID		      "1147"
+	      Position		      [745, 702, 805, 728]
+	      ZOrder		      633
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Gain		      "0.08"
+	      ParamDataTypeStr	      "Inherit: Inherit via internal rule"
+	      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain3"
+	      SID		      "1148"
+	      Position		      [195, 202, 230, 238]
+	      ZOrder		      651
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Gain		      "0.001"
+	      ParamDataTypeStr	      "Inherit: Inherit via internal rule"
+	      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gain4"
+	      SID		      "1149"
+	      Position		      [745, 600, 810, 630]
+	      ZOrder		      656
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Gain		      "0.001"
+	      ParamDataTypeStr	      "Inherit: Inherit via internal rule"
+	      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gains"
+	      SID		      "1150"
+	      Position		      [1090, 244, 1125, 276]
+	      ZOrder		      677
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Gain		      "1.5"
+	    }
+	    Block {
+	      BlockType		      Gain
+	      Name		      "Gains1"
+	      SID		      "1151"
+	      Position		      [1075, 294, 1110, 326]
+	      ZOrder		      683
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Gain		      "0.5"
+	    }
+	    Block {
+	      BlockType		      Goto
+	      Name		      "Goto_Lat1"
+	      SID		      "1152"
+	      Position		      [1325, 301, 1420, 319]
+	      ZOrder		      679
+	      BackgroundColor	      "yellow"
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      GotoTag		      "thr_ff"
+	    }
+	    Block {
+	      BlockType		      Goto
+	      Name		      "Goto_Lat8"
+	      SID		      "1153"
+	      Position		      [160, 496, 255, 514]
+	      ZOrder		      661
+	      BackgroundColor	      "yellow"
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      GotoTag		      "rpm_sns"
+	    }
+	    Block {
+	      BlockType		      Integrator
+	      Name		      "Integrator"
+	      SID		      "1154"
+	      Ports		      [1, 1]
+	      Position		      [850, 700, 880, 730]
+	      ZOrder		      632
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      LimitOutput	      on
+	      UpperSaturationLimit    "50"
+	      LowerSaturationLimit    "-50"
+	    }
+	    Block {
+	      BlockType		      Interpolation_n-D
+	      Name		      "Interpolation\nUsing Prelookup3"
+	      SID		      "1155"
+	      Ports		      [6, 1]
+	      Position		      [630, 164, 775, 451]
+	      ZOrder		      641
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      InputPortMap	      "u0,u1,u2,u3,u4,u5"
+	      NumberOfTableDimensions "3"
+	      Table		      "eng_info.Thr_rpm_alt_pwr.data"
+	      ExtrapMethod	      "Clip"
+	      DiagnosticForOutOfRangeInput "Warning"
+	      IntermediateResultsDataTypeStr "Inherit: Inherit via internal rule"
+	    }
+	    Block {
+	      BlockType		      PreLookup
+	      Name		      "Prelookup"
+	      SID		      "1156"
+	      Ports		      [1, 2]
+	      Position		      [505, 261, 580, 354]
+	      ZOrder		      640
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      InputPortMap	      "u0"
+	      BreakpointsData	      "eng_info.Thr_rpm_alt_pwr.vy"
+	      BeginIndexSearchUsingPreviousIndexResult on
+	      ExtrapMethod	      "Linear"
+	      DiagnosticForOutOfRangeInput "Warning"
+	    }
+	    Block {
+	      BlockType		      PreLookup
+	      Name		      "Prelookup1"
+	      SID		      "1157"
+	      Ports		      [1, 2]
+	      Position		      [505, 351, 580, 444]
+	      ZOrder		      639
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      InputPortMap	      "u0"
+	      BreakpointsData	      "eng_info.Thr_rpm_alt_pwr.vz"
+	      BeginIndexSearchUsingPreviousIndexResult on
+	      DiagnosticForOutOfRangeInput "Warning"
+	    }
+	    Block {
+	      BlockType		      PreLookup
+	      Name		      "Prelookup2"
+	      SID		      "1158"
+	      Ports		      [1, 2]
+	      Position		      [505, 171, 580, 264]
+	      ZOrder		      644
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      InputPortMap	      "u0"
+	      BreakpointsData	      "eng_info.Thr_rpm_alt_pwr.vx"
+	      BeginIndexSearchUsingPreviousIndexResult on
+	      ExtrapMethod	      "Linear"
+	      DiagnosticForOutOfRangeInput "Warning"
+	    }
+	    Block {
+	      BlockType		      SubSystem
+	      Name		      "RpmCmdFunc"
+	      SID		      "1159"
+	      Ports		      [5, 1]
+	      Position		      [220, 567, 405, 773]
+	      ZOrder		      671
+	      LibraryVersion	      "1.32"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ErrorFcn		      "Stateflow.Translate.translate"
+	      PermitHierarchicalResolution "ExplicitOnly"
+	      TreatAsAtomicUnit	      on
+	      RequestExecContextInheritance off
+	      SFBlockType	      "MATLAB Function"
+	      Variant		      off
+	      System {
+		Name			"RpmCmdFunc"
+		Location		[223, 338, 826, 833]
+		Open			off
+		ModelBrowserVisibility	off
+		ModelBrowserWidth	200
+		ScreenColor		"white"
+		PaperOrientation	"landscape"
+		PaperPositionMode	"auto"
+		PaperType		"A4"
+		PaperUnits		"centimeters"
+		TiledPaperMargins	[1.270000, 1.270000, 1.270000, 1.270000]
+		TiledPageScale		1
+		ShowPageBoundaries	off
+		ZoomFactor		"100"
+		SIDHighWatermark	"22"
+		Block {
+		  BlockType		  Inport
+		  Name			  "rpm_cmd_f"
+		  SID			  "1159::1"
+		  Position		  [20, 101, 40, 119]
+		  ZOrder		  -1
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "cltch_state"
+		  SID			  "1159::19"
+		  Position		  [20, 136, 40, 154]
+		  ZOrder		  10
+		  Port			  "2"
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "nom_rate_cmd"
+		  SID			  "1159::22"
+		  Position		  [20, 171, 40, 189]
+		  ZOrder		  13
+		  Port			  "3"
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "rpm_sns"
+		  SID			  "1159::20"
+		  Position		  [20, 206, 40, 224]
+		  ZOrder		  11
+		  Port			  "4"
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Inport
+		  Name			  "time"
+		  SID			  "1159::21"
+		  Position		  [20, 246, 40, 264]
+		  ZOrder		  12
+		  Port			  "5"
+		  IconDisplay		  "Port number"
+		}
+		Block {
+		  BlockType		  Demux
+		  Name			  " Demux "
+		  SID			  "1159::17"
+		  Ports			  [1, 1]
+		  Position		  [270, 230, 320, 270]
+		  ZOrder		  8
+		  Outputs		  "1"
+		}
+		Block {
+		  BlockType		  S-Function
+		  Name			  " SFunction "
+		  SID			  "1159::16"
+		  Tag			  "Stateflow S-Function EcuModel 4"
+		  Ports			  [5, 2]
+		  Position		  [180, 105, 230, 225]
+		  ZOrder		  7
+		  FunctionName		  "sf_sfun"
+		  PortCounts		  "[5 2]"
+		  SFunctionDeploymentMode off
+		  EnableBusSupport	  on
+		  Port {
+		    PortNumber		    2
+		    Name		    "rpm_cmd"
+		    RTWStorageClass	    "Auto"
+		    DataLoggingNameMode	    "SignalName"
+		  }
+		}
+		Block {
+		  BlockType		  Terminator
+		  Name			  " Terminator "
+		  SID			  "1159::18"
+		  Position		  [460, 241, 480, 259]
+		  ZOrder		  9
+		}
+		Block {
+		  BlockType		  Outport
+		  Name			  "rpm_cmd"
+		  SID			  "1159::5"
+		  Position		  [460, 101, 480, 119]
+		  ZOrder		  -5
+		  IconDisplay		  "Port number"
+		}
+		Line {
+		  ZOrder		  1
+		  SrcBlock		  "rpm_cmd_f"
+		  SrcPort		  1
+		  DstBlock		  " SFunction "
+		  DstPort		  1
+		}
+		Line {
+		  ZOrder		  2
+		  SrcBlock		  "cltch_state"
+		  SrcPort		  1
+		  DstBlock		  " SFunction "
+		  DstPort		  2
+		}
+		Line {
+		  ZOrder		  3
+		  SrcBlock		  "nom_rate_cmd"
+		  SrcPort		  1
+		  DstBlock		  " SFunction "
+		  DstPort		  3
+		}
+		Line {
+		  ZOrder		  4
+		  SrcBlock		  "rpm_sns"
+		  SrcPort		  1
+		  DstBlock		  " SFunction "
+		  DstPort		  4
+		}
+		Line {
+		  ZOrder		  5
+		  SrcBlock		  "time"
+		  SrcPort		  1
+		  DstBlock		  " SFunction "
+		  DstPort		  5
+		}
+		Line {
+		  Name			  "rpm_cmd"
+		  ZOrder		  6
+		  Labels		  [0, 0]
+		  SrcBlock		  " SFunction "
+		  SrcPort		  2
+		  DstBlock		  "rpm_cmd"
+		  DstPort		  1
+		}
+		Line {
+		  ZOrder		  7
+		  SrcBlock		  " Demux "
+		  SrcPort		  1
+		  DstBlock		  " Terminator "
+		  DstPort		  1
+		}
+		Line {
+		  ZOrder		  8
+		  SrcBlock		  " SFunction "
+		  SrcPort		  1
+		  DstBlock		  " Demux "
+		  DstPort		  1
+		}
+	      }
+	    }
+	    Block {
+	      BlockType		      Saturate
+	      Name		      "Saturation"
+	      SID		      "1160"
+	      Ports		      [1, 1]
+	      Position		      [1280, 655, 1310, 685]
+	      ZOrder		      634
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      InputPortMap	      "u0"
+	      UpperLimit	      "100"
+	      LowerLimit	      "0"
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum"
+	      SID		      "1161"
+	      Ports		      [2, 1]
+	      Position		      [610, 660, 630, 680]
+	      ZOrder		      629
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      IconShape		      "round"
+	      Inputs		      "|+-"
+	      InputSameDT	      off
+	      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum1"
+	      SID		      "1162"
+	      Ports		      [3, 1]
+	      Position		      [925, 660, 945, 680]
+	      ZOrder		      630
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      IconShape		      "round"
+	      Inputs		      "+++"
+	      InputSameDT	      off
+	      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum2"
+	      SID		      "1163"
+	      Ports		      [2, 1]
+	      Position		      [1120, 660, 1140, 680]
+	      ZOrder		      654
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      IconShape		      "round"
+	      Inputs		      "++|"
+	      InputSameDT	      off
+	      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Sum
+	      Name		      "Sum3"
+	      SID		      "1164"
+	      Ports		      [2, 1]
+	      Position		      [1170, 300, 1190, 320]
+	      ZOrder		      678
+	      ShowName		      off
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      IconShape		      "round"
+	      Inputs		      "++|"
+	      InputSameDT	      off
+	      OutDataTypeStr	      "Inherit: Inherit via internal rule"
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      TransferFcn
+	      Name		      "Washout"
+	      SID		      "1165"
+	      Position		      [955, 238, 1055, 282]
+	      ZOrder		      676
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Numerator		      "[1 0]"
+	      Denominator	      "[1 1]"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "thr_cmd"
+	      SID		      "1166"
+	      Position		      [1400, 663, 1430, 677]
+	      ZOrder		      658
+	      BackgroundColor	      "orange"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      IconDisplay	      "Port number"
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      1
+	      SrcBlock		      "Gain2"
+	      SrcPort		      1
+	      DstBlock		      "Integrator"
+	      DstPort		      1
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      2
+	      SrcBlock		      "Sum"
+	      SrcPort		      1
+	      Points		      [83, 0]
+	      Branch {
+		ZOrder			3
+		Points			[0, -55]
+		DstBlock		"Gain4"
+		DstPort			1
+	      }
+	      Branch {
+		ZOrder			4
+		Points			[0, 45]
+		DstBlock		"Gain2"
+		DstPort			1
+	      }
+	      Branch {
+		ZOrder			5
+		DstBlock		"Gain1"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      6
+	      SrcBlock		      "Prelookup1"
+	      SrcPort		      1
+	      DstBlock		      "Interpolation\nUsing Prelookup3"
+	      DstPort		      5
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      7
+	      SrcBlock		      "Gain1"
+	      SrcPort		      1
+	      DstBlock		      "Sum1"
+	      DstPort		      2
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      8
+	      SrcBlock		      "Prelookup1"
+	      SrcPort		      2
+	      DstBlock		      "Interpolation\nUsing Prelookup3"
+	      DstPort		      6
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      9
+	      SrcBlock		      "Prelookup"
+	      SrcPort		      1
+	      DstBlock		      "Interpolation\nUsing Prelookup3"
+	      DstPort		      3
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      10
+	      SrcBlock		      "Prelookup"
+	      SrcPort		      2
+	      DstBlock		      "Interpolation\nUsing Prelookup3"
+	      DstPort		      4
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      11
+	      SrcBlock		      "Prelookup2"
+	      SrcPort		      1
+	      DstBlock		      "Interpolation\nUsing Prelookup3"
+	      DstPort		      1
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      12
+	      SrcBlock		      "Prelookup2"
+	      SrcPort		      2
+	      DstBlock		      "Interpolation\nUsing Prelookup3"
+	      DstPort		      2
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      13
+	      SrcBlock		      "alt"
+	      SrcPort		      1
+	      DstBlock		      "Prelookup1"
+	      DstPort		      1
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      14
+	      SrcBlock		      "Sum1"
+	      SrcPort		      1
+	      DstBlock		      "Sum2"
+	      DstPort		      2
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      15
+	      SrcBlock		      "Gain4"
+	      SrcPort		      1
+	      DstBlock		      "Derivative"
+	      DstPort		      1
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      16
+	      SrcBlock		      "From_LLA12"
+	      SrcPort		      1
+	      Points		      [80, 0]
+	      DstBlock		      "Sum"
+	      DstPort		      2
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      17
+	      SrcBlock		      "PwrRqmt"
+	      SrcPort		      1
+	      DstBlock		      "Gain3"
+	      DstPort		      1
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      18
+	      SrcBlock		      "rpm_sns"
+	      SrcPort		      1
+	      DstBlock		      "Goto_Lat8"
+	      DstPort		      1
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      19
+	      SrcBlock		      "From_LLA4"
+	      SrcPort		      1
+	      DstBlock		      "RpmCmdFunc"
+	      DstPort		      4
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      20
+	      SrcBlock		      "rpm_cmd"
+	      SrcPort		      1
+	      DstBlock		      "RpmCmdFunc"
+	      DstPort		      1
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      21
+	      SrcBlock		      "time"
+	      SrcPort		      1
+	      DstBlock		      "RpmCmdFunc"
+	      DstPort		      5
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      22
+	      SrcBlock		      "RpmCmdFunc"
+	      SrcPort		      1
+	      Points		      [18, 0]
+	      Branch {
+		ZOrder			23
+		Points			[0, -360]
+		DstBlock		"Prelookup"
+		DstPort			1
+	      }
+	      Branch {
+		ZOrder			24
+		DstBlock		"Sum"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      ZOrder		      25
+	      SrcBlock		      "Integrator"
+	      SrcPort		      1
+	      Points		      [50, 0]
+	      DstBlock		      "Sum1"
+	      DstPort		      3
+	    }
+	    Line {
+	      ZOrder		      26
+	      SrcBlock		      "Derivative"
+	      SrcPort		      1
+	      Points		      [50, 0]
+	      DstBlock		      "Sum1"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      27
+	      SrcBlock		      "Sum3"
+	      SrcPort		      1
+	      DstBlock		      "Goto_Lat1"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      28
+	      SrcBlock		      "Washout"
+	      SrcPort		      1
+	      DstBlock		      "Gains"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      29
+	      SrcBlock		      "Interpolation\nUsing Prelookup3"
+	      SrcPort		      1
+	      Points		      [135, 0]
+	      Branch {
+		ZOrder			30
+		DstBlock		"Gains1"
+		DstPort			1
+	      }
+	      Branch {
+		ZOrder			31
+		Points			[0, -50]
+		DstBlock		"Washout"
+		DstPort			1
+	      }
+	    }
+	    Line {
+	      ZOrder		      32
+	      SrcBlock		      "cltch_state"
+	      SrcPort		      1
+	      DstBlock		      "RpmCmdFunc"
+	      DstPort		      2
+	    }
+	    Line {
+	      ZOrder		      33
+	      SrcBlock		      "Gains"
+	      SrcPort		      1
+	      Points		      [50, 0]
+	      DstBlock		      "Sum3"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      34
+	      SrcBlock		      "Saturation"
+	      SrcPort		      1
+	      DstBlock		      "thr_cmd"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      35
+	      SrcBlock		      "Sum2"
+	      SrcPort		      1
+	      DstBlock		      "Saturation"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      36
+	      SrcBlock		      "Gains1"
+	      SrcPort		      1
+	      DstBlock		      "Sum3"
+	      DstPort		      2
+	    }
+	    Line {
+	      ZOrder		      37
+	      SrcBlock		      "Gain3"
+	      SrcPort		      1
+	      DstBlock		      "Prelookup2"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      38
+	      SrcBlock		      "From_LLA1"
+	      SrcPort		      1
+	      Points		      [60, 0]
+	      DstBlock		      "Sum2"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      39
+	      SrcBlock		      "nom_rate_cmd"
+	      SrcPort		      1
+	      DstBlock		      "RpmCmdFunc"
+	      DstPort		      3
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  SubSystem
+	  Name			  "If Action\nSubsystem1"
+	  SID			  "1167"
+	  Ports			  [2, 1, 0, 0, 0, 0, 0, 1]
+	  Position		  [415, 502, 505, 678]
+	  ZOrder		  700
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  TreatAsAtomicUnit	  on
+	  RequestExecContextInheritance	off
+	  Variant		  off
+	  System {
+	    Name		    "If Action\nSubsystem1"
+	    Location		    [-8, 0, 1928, 1056]
+	    Open		    off
+	    ModelBrowserVisibility  off
+	    ModelBrowserWidth	    200
+	    ScreenColor		    "white"
+	    PaperOrientation	    "landscape"
+	    PaperPositionMode	    "auto"
+	    PaperType		    "A4"
+	    PaperUnits		    "centimeters"
+	    TiledPaperMargins	    [1.270000, 1.270000, 1.270000, 1.270000]
+	    TiledPageScale	    1
+	    ShowPageBoundaries	    off
+	    ZoomFactor		    "100"
+	    Block {
+	      BlockType		      Inport
+	      Name		      "eng_state"
+	      SID		      "1168"
+	      Position		      [520, 433, 550, 447]
+	      ZOrder		      505
+	      BackgroundColor	      "green"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      Inport
+	      Name		      "cltch_state"
+	      SID		      "1169"
+	      Position		      [340, 383, 370, 397]
+	      ZOrder		      676
+	      BackgroundColor	      "green"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Port		      "2"
+	      IconDisplay	      "Port number"
+	    }
+	    Block {
+	      BlockType		      ActionPort
+	      Name		      "Action Port"
+	      SID		      "1170"
+	      Position		      [170, 15, 229, 43]
+	      ZOrder		      -2
+	      ActionType	      "else"
+	    }
+	    Block {
+	      BlockType		      Switch
+	      Name		      "Switch"
+	      SID		      "1171"
+	      Position		      [615, 365, 645, 515]
+	      ZOrder		      678
+	      Criteria		      "u2 > Threshold"
+	      InputSameDT	      off
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Switch
+	      Name		      "Switch1"
+	      SID		      "1172"
+	      Position		      [410, 315, 440, 465]
+	      ZOrder		      679
+	      Criteria		      "u2 > Threshold"
+	      InputSameDT	      off
+	      SaturateOnIntegerOverflow	off
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "thr0"
+	      SID		      "1173"
+	      Position		      [250, 329, 340, 351]
+	      ZOrder		      680
+	      BackgroundColor	      "red"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Value		      "5"
+	      OutDataTypeStr	      "double"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "thr1"
+	      SID		      "1174"
+	      Position		      [250, 429, 340, 451]
+	      ZOrder		      681
+	      BackgroundColor	      "red"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Value		      "3"
+	      OutDataTypeStr	      "double"
+	    }
+	    Block {
+	      BlockType		      Constant
+	      Name		      "thr2"
+	      SID		      "1175"
+	      Position		      [475, 479, 565, 501]
+	      ZOrder		      682
+	      BackgroundColor	      "red"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      Value		      "0"
+	      OutDataTypeStr	      "double"
+	    }
+	    Block {
+	      BlockType		      Outport
+	      Name		      "thr_cmd"
+	      SID		      "1176"
+	      Position		      [690, 433, 720, 447]
+	      ZOrder		      677
+	      BackgroundColor	      "orange"
+	      FontName		      "Arial"
+	      FontSize		      12
+	      FontWeight	      "bold"
+	      IconDisplay	      "Port number"
+	    }
+	    Line {
+	      ZOrder		      1
+	      SrcBlock		      "eng_state"
+	      SrcPort		      1
+	      DstBlock		      "Switch"
+	      DstPort		      2
+	    }
+	    Line {
+	      ZOrder		      2
+	      SrcBlock		      "cltch_state"
+	      SrcPort		      1
+	      DstBlock		      "Switch1"
+	      DstPort		      2
+	    }
+	    Line {
+	      ZOrder		      3
+	      SrcBlock		      "thr0"
+	      SrcPort		      1
+	      DstBlock		      "Switch1"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      4
+	      SrcBlock		      "thr1"
+	      SrcPort		      1
+	      DstBlock		      "Switch1"
+	      DstPort		      3
+	    }
+	    Line {
+	      ZOrder		      5
+	      SrcBlock		      "Switch1"
+	      SrcPort		      1
+	      DstBlock		      "Switch"
+	      DstPort		      1
+	    }
+	    Line {
+	      ZOrder		      6
+	      SrcBlock		      "thr2"
+	      SrcPort		      1
+	      DstBlock		      "Switch"
+	      DstPort		      3
+	    }
+	    Line {
+	      ZOrder		      7
+	      SrcBlock		      "Switch"
+	      SrcPort		      1
+	      DstBlock		      "thr_cmd"
+	      DstPort		      1
+	    }
+	  }
+	}
+	Block {
+	  BlockType		  If
+	  Name			  "If1"
+	  SID			  "1177"
+	  Ports			  [1, 2]
+	  Position		  [300, 75, 385, 130]
+	  ZOrder		  698
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	}
+	Block {
+	  BlockType		  Memory
+	  Name			  "Memory"
+	  SID			  "1178"
+	  Position		  [205, 265, 235, 295]
+	  ZOrder		  712
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Memory
+	  Name			  "Memory1"
+	  SID			  "1179"
+	  Position		  [205, 190, 235, 220]
+	  ZOrder		  713
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Memory
+	  Name			  "Memory2"
+	  SID			  "1180"
+	  Position		  [265, 530, 295, 560]
+	  ZOrder		  714
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Memory
+	  Name			  "Memory3"
+	  SID			  "1181"
+	  Position		  [695, 400, 725, 430]
+	  ZOrder		  717
+	  ShowName		  off
+	}
+	Block {
+	  BlockType		  Merge
+	  Name			  "Merge"
+	  SID			  "1182"
+	  Ports			  [2, 1]
+	  Position		  [1095, 560, 1135, 600]
+	  ZOrder		  709
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	}
+	Block {
+	  BlockType		  Sum
+	  Name			  "Sum2"
+	  SID			  "1183"
+	  Ports			  [2, 1]
+	  Position		  [650, 405, 670, 425]
+	  ZOrder		  719
+	  ShowName		  off
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconShape		  "round"
+	  Inputs		  "++|"
+	  InputSameDT		  off
+	  OutDataTypeStr	  "Inherit: Inherit via internal rule"
+	  SaturateOnIntegerOverflow off
+	}
+	Block {
+	  BlockType		  Constant
+	  Name			  "TsCtrl"
+	  SID			  "1184"
+	  Position		  [540, 369, 630, 391]
+	  ZOrder		  718
+	  BackgroundColor	  "red"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  Value			  "globals.Ts"
+	  OutDataTypeStr	  "double"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "thr_cmd"
+	  SID			  "1185"
+	  Position		  [1185, 573, 1215, 587]
+	  ZOrder		  710
+	  BackgroundColor	  "orange"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  1
+	  SrcBlock		  "From_LLA2"
+	  SrcPort		  1
+	  DstBlock		  "If1"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  2
+	  SrcBlock		  "If1"
+	  SrcPort		  1
+	  Points		  [480, 0]
+	  DstBlock		  "If Action\nSubsystem"
+	  DstPort		  ifaction
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  3
+	  SrcBlock		  "rpm_sns"
+	  SrcPort		  1
+	  DstBlock		  "Memory1"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  4
+	  SrcBlock		  "cltch_state"
+	  SrcPort		  1
+	  DstBlock		  "Memory"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  5
+	  SrcBlock		  "eng_state"
+	  SrcPort		  1
+	  DstBlock		  "Memory2"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  6
+	  SrcBlock		  "From_LLA3"
+	  SrcPort		  1
+	  DstBlock		  "If Action\nSubsystem1"
+	  DstPort		  2
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  7
+	  SrcBlock		  "If1"
+	  SrcPort		  2
+	  Points		  [70, 0]
+	  DstBlock		  "If Action\nSubsystem1"
+	  DstPort		  ifaction
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  8
+	  SrcBlock		  "If Action\nSubsystem"
+	  SrcPort		  1
+	  Points		  [55, 0; 0, 255]
+	  DstBlock		  "Merge"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  9
+	  SrcBlock		  "If Action\nSubsystem1"
+	  SrcPort		  1
+	  DstBlock		  "Merge"
+	  DstPort		  2
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  10
+	  SrcBlock		  "Merge"
+	  SrcPort		  1
+	  DstBlock		  "thr_cmd"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  11
+	  SrcBlock		  "rpm_cmd"
+	  SrcPort		  1
+	  DstBlock		  "If Action\nSubsystem"
+	  DstPort		  2
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  12
+	  SrcBlock		  "alt"
+	  SrcPort		  1
+	  DstBlock		  "If Action\nSubsystem"
+	  DstPort		  1
+	}
+	Line {
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  ZOrder		  13
+	  SrcBlock		  "From_LLA1"
+	  SrcPort		  1
+	  DstBlock		  "If Action\nSubsystem"
+	  DstPort		  3
+	}
+	Line {
+	  ZOrder		  14
+	  SrcBlock		  "Memory"
+	  SrcPort		  1
+	  DstBlock		  "Goto_FbEng1"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  15
+	  SrcBlock		  "Memory1"
+	  SrcPort		  1
+	  DstBlock		  "Goto_Lat8"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  16
+	  SrcBlock		  "Memory2"
+	  SrcPort		  1
+	  DstBlock		  "If Action\nSubsystem1"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  17
+	  SrcBlock		  "PwrRqmt"
+	  SrcPort		  1
+	  DstBlock		  "If Action\nSubsystem"
+	  DstPort		  4
+	}
+	Line {
+	  ZOrder		  18
+	  SrcBlock		  "From_LLA4"
+	  SrcPort		  1
+	  DstBlock		  "If Action\nSubsystem"
+	  DstPort		  5
+	}
+	Line {
+	  ZOrder		  19
+	  SrcBlock		  "TsCtrl"
+	  SrcPort		  1
+	  Points		  [25, 0]
+	  DstBlock		  "Sum2"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  20
+	  SrcBlock		  "Sum2"
+	  SrcPort		  1
+	  DstBlock		  "Memory3"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  21
+	  SrcBlock		  "Memory3"
+	  SrcPort		  1
+	  Points		  [18, 0]
+	  Branch {
+	    ZOrder		    22
+	    DstBlock		    "If Action\nSubsystem"
+	    DstPort		    6
+	  }
+	  Branch {
+	    ZOrder		    23
+	    Points		    [0, 32; -112, 0; 0, -32]
+	    DstBlock		    "Sum2"
+	    DstPort		    2
+	  }
+	}
+	Line {
+	  ZOrder		  24
+	  SrcBlock		  "nom_rate_cmd"
+	  SrcPort		  1
+	  DstBlock		  "If Action\nSubsystem"
+	  DstPort		  7
+	}
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "ECU direct Ctrl"
+      SID		      "1186"
+      Ports		      [1, 1, 0, 0, 0, 0, 0, 1]
+      Position		      [1645, 369, 1775, 411]
+      ZOrder		      2430
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      TreatAsAtomicUnit	      on
+      RequestExecContextInheritance off
+      Variant		      off
+      System {
+	Name			"ECU direct Ctrl"
+	Location		[-8, 0, 1928, 1056]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	TiledPaperMargins	[1.270000, 1.270000, 1.270000, 1.270000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"625"
+	Block {
+	  BlockType		  Inport
+	  Name			  "thr_cmd0"
+	  SID			  "1187"
+	  Position		  [175, 118, 205, 132]
+	  ZOrder		  683
+	  BackgroundColor	  "green"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  ActionPort
+	  Name			  "Action Port"
+	  SID			  "1188"
+	  Position		  [170, 15, 229, 43]
+	  ZOrder		  -2
+	  ActionType		  "then"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "thr_cmd"
+	  SID			  "1189"
+	  Position		  [265, 118, 295, 132]
+	  ZOrder		  684
+	  BackgroundColor	  "orange"
+	  FontName		  "Arial"
+	  FontSize		  12
+	  FontWeight		  "bold"
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  ZOrder		  1
+	  SrcBlock		  "thr_cmd0"
+	  SrcPort		  1
+	  DstBlock		  "thr_cmd"
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "ERPM_valid"
+      SID		      "1190"
+      Position		      [2115, 579, 2205, 601]
+      ZOrder		      2444
+      BackgroundColor	      "red"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "boolean"
+      Port {
+	PortNumber		1
+	Name			"ERPM_valid"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      SubSystem
+      Name		      "EngCmdLogic"
+      SID		      "1191"
+      Ports		      [2, 10]
+      Position		      [1410, 920, 1645, 1320]
+      ZOrder		      2457
+      LibraryVersion	      "1.32"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ErrorFcn		      "Stateflow.Translate.translate"
+      PermitHierarchicalResolution "ExplicitOnly"
+      TreatAsAtomicUnit	      on
+      RequestExecContextInheritance off
+      SFBlockType	      "MATLAB Function"
+      Variant		      off
+      System {
+	Name			"EngCmdLogic"
+	Location		[223, 338, 826, 833]
+	Open			off
+	ModelBrowserVisibility	off
+	ModelBrowserWidth	200
+	ScreenColor		"white"
+	PaperOrientation	"landscape"
+	PaperPositionMode	"auto"
+	PaperType		"A4"
+	PaperUnits		"centimeters"
+	TiledPaperMargins	[1.270000, 1.270000, 1.270000, 1.270000]
+	TiledPageScale		1
+	ShowPageBoundaries	off
+	ZoomFactor		"100"
+	SIDHighWatermark	"33"
+	Block {
+	  BlockType		  Inport
+	  Name			  "eng_cmd_wd"
+	  SID			  "1191::1"
+	  Position		  [20, 101, 40, 119]
+	  ZOrder		  -1
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Inport
+	  Name			  "eng_ctrl_mode"
+	  SID			  "1191::33"
+	  Position		  [20, 136, 40, 154]
+	  ZOrder		  24
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Demux
+	  Name			  " Demux "
+	  SID			  "1191::17"
+	  Ports			  [1, 1]
+	  Position		  [270, 495, 320, 535]
+	  ZOrder		  8
+	  Outputs		  "1"
+	}
+	Block {
+	  BlockType		  S-Function
+	  Name			  " SFunction "
+	  SID			  "1191::16"
+	  Tag			  "Stateflow S-Function EcuModel 1"
+	  Ports			  [2, 11]
+	  Position		  [180, 115, 230, 355]
+	  ZOrder		  7
+	  FunctionName		  "sf_sfun"
+	  PortCounts		  "[2 11]"
+	  SFunctionDeploymentMode off
+	  EnableBusSupport	  on
+	  Port {
+	    PortNumber		    2
+	    Name		    "eng_ig_cmd"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    3
+	    Name		    "eng_sd_cmd"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    4
+	    Name		    "cltch_on_cmd"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    5
+	    Name		    "cltch_off_cmd"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    6
+	    Name		    "eng_manual"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    7
+	    Name		    "eng_auto"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    8
+	    Name		    "nom_rpm_cmd"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    9
+	    Name		    "eng_idle_cmd"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    10
+	    Name		    "max_rpm_cmd"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	  Port {
+	    PortNumber		    11
+	    Name		    "em_eng_sd_cmd"
+	    RTWStorageClass	    "Auto"
+	    DataLoggingNameMode	    "SignalName"
+	  }
+	}
+	Block {
+	  BlockType		  Terminator
+	  Name			  " Terminator "
+	  SID			  "1191::18"
+	  Position		  [460, 506, 480, 524]
+	  ZOrder		  9
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "eng_ig_cmd"
+	  SID			  "1191::25"
+	  Position		  [460, 101, 480, 119]
+	  ZOrder		  16
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "eng_sd_cmd"
+	  SID			  "1191::5"
+	  Position		  [460, 136, 480, 154]
+	  ZOrder		  -5
+	  Port			  "2"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "cltch_on_cmd"
+	  SID			  "1191::22"
+	  Position		  [460, 171, 480, 189]
+	  ZOrder		  13
+	  Port			  "3"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "cltch_off_cmd"
+	  SID			  "1191::26"
+	  Position		  [460, 206, 480, 224]
+	  ZOrder		  17
+	  Port			  "4"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "eng_manual"
+	  SID			  "1191::23"
+	  Position		  [460, 246, 480, 264]
+	  ZOrder		  14
+	  Port			  "5"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "eng_auto"
+	  SID			  "1191::24"
+	  Position		  [460, 281, 480, 299]
+	  ZOrder		  15
+	  Port			  "6"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "nom_rpm_cmd"
+	  SID			  "1191::30"
+	  Position		  [460, 316, 480, 334]
+	  ZOrder		  21
+	  Port			  "7"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "eng_idle_cmd"
+	  SID			  "1191::28"
+	  Position		  [460, 351, 480, 369]
+	  ZOrder		  19
+	  Port			  "8"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "max_rpm_cmd"
+	  SID			  "1191::31"
+	  Position		  [460, 386, 480, 404]
+	  ZOrder		  22
+	  Port			  "9"
+	  IconDisplay		  "Port number"
+	}
+	Block {
+	  BlockType		  Outport
+	  Name			  "em_eng_sd_cmd"
+	  SID			  "1191::32"
+	  Position		  [460, 426, 480, 444]
+	  ZOrder		  23
+	  Port			  "10"
+	  IconDisplay		  "Port number"
+	}
+	Line {
+	  ZOrder		  1
+	  SrcBlock		  "eng_cmd_wd"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  2
+	  SrcBlock		  "eng_ctrl_mode"
+	  SrcPort		  1
+	  DstBlock		  " SFunction "
+	  DstPort		  2
+	}
+	Line {
+	  Name			  "eng_ig_cmd"
+	  ZOrder		  3
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  2
+	  DstBlock		  "eng_ig_cmd"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "eng_sd_cmd"
+	  ZOrder		  4
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  3
+	  DstBlock		  "eng_sd_cmd"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "cltch_on_cmd"
+	  ZOrder		  5
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  4
+	  DstBlock		  "cltch_on_cmd"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "cltch_off_cmd"
+	  ZOrder		  6
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  5
+	  DstBlock		  "cltch_off_cmd"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "eng_manual"
+	  ZOrder		  7
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  6
+	  DstBlock		  "eng_manual"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "eng_auto"
+	  ZOrder		  8
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  7
+	  DstBlock		  "eng_auto"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "nom_rpm_cmd"
+	  ZOrder		  9
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  8
+	  DstBlock		  "nom_rpm_cmd"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "eng_idle_cmd"
+	  ZOrder		  10
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  9
+	  DstBlock		  "eng_idle_cmd"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "max_rpm_cmd"
+	  ZOrder		  11
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  10
+	  DstBlock		  "max_rpm_cmd"
+	  DstPort		  1
+	}
+	Line {
+	  Name			  "em_eng_sd_cmd"
+	  ZOrder		  12
+	  Labels		  [0, 0]
+	  SrcBlock		  " SFunction "
+	  SrcPort		  11
+	  DstBlock		  "em_eng_sd_cmd"
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  13
+	  SrcBlock		  " Demux "
+	  SrcPort		  1
+	  DstBlock		  " Terminator "
+	  DstPort		  1
+	}
+	Line {
+	  ZOrder		  14
+	  SrcBlock		  " SFunction "
+	  SrcPort		  1
+	  DstBlock		  " Demux "
+	  DstPort		  1
+	}
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA1"
+      SID		      "1192"
+      Position		      [1235, 701, 1335, 719]
+      ZOrder		      2420
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "PwrRqmt"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA10"
+      SID		      "1193"
+      Position		      [1230, 1211, 1330, 1229]
+      ZOrder		      2474
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_ctrl_mode"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA11"
+      SID		      "1194"
+      Position		      [2295, 1226, 2395, 1244]
+      ZOrder		      2477
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "sd_cmd"
+      Port {
+	PortNumber		1
+	Name			"sd_cmd"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA12"
+      SID		      "1195"
+      Position		      [1230, 346, 1330, 364]
+      ZOrder		      2431
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_mode_cmd"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA13"
+      SID		      "1196"
+      Position		      [1520, 381, 1620, 399]
+      ZOrder		      2432
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "man_thr_cmd"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA14"
+      SID		      "1197"
+      Position		      [1235, 751, 1335, 769]
+      ZOrder		      2436
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "nom_rate_cmd"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA15"
+      SID		      "1198"
+      Position		      [2295, 1291, 2395, 1309]
+      ZOrder		      2478
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "clatch_cmd"
+      Port {
+	PortNumber		1
+	Name			"clatch_cmd"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA16"
+      SID		      "1199"
+      Position		      [2295, 1096, 2395, 1114]
+      ZOrder		      2475
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "ig_cmd"
+      Port {
+	PortNumber		1
+	Name			"ig_cmd"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA17"
+      SID		      "1200"
+      Position		      [2295, 1161, 2395, 1179]
+      ZOrder		      2476
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "auto_thr"
+      Port {
+	PortNumber		1
+	Name			"auto_thr"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA18"
+      SID		      "1201"
+      Position		      [1235, 551, 1335, 569]
+      ZOrder		      2493
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "ERPM"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA19"
+      SID		      "1202"
+      Position		      [1235, 601, 1335, 619]
+      ZOrder		      2494
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_state"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA2"
+      SID		      "1203"
+      Position		      [1235, 451, 1335, 469]
+      ZOrder		      2421
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "alt"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA20"
+      SID		      "1204"
+      Position		      [1235, 651, 1335, 669]
+      ZOrder		      2495
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "cltch_state"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA21"
+      SID		      "1205"
+      Position		      [2120, 831, 2210, 849]
+      ZOrder		      2496
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "EngExTemp"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA22"
+      SID		      "1206"
+      Position		      [2115, 431, 2215, 449]
+      ZOrder		      2499
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "MassFuel"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA24"
+      SID		      "1207"
+      Position		      [2120, 881, 2210, 899]
+      ZOrder		      2497
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "EngGearTemp"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA25"
+      SID		      "1208"
+      Position		      [2120, 931, 2210, 949]
+      ZOrder		      2498
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "EngGearPres"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA3"
+      SID		      "1209"
+      Position		      [2115, 781, 2215, 799]
+      ZOrder		      2440
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_mode_cmd"
+      Port {
+	PortNumber		1
+	Name			"eng_ctrl_mode"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA4"
+      SID		      "1210"
+      Position		      [2115, 531, 2215, 549]
+      ZOrder		      2443
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "auto_thr"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA5"
+      SID		      "1211"
+      Position		      [2115, 681, 2215, 699]
+      ZOrder		      2446
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_state"
+      Port {
+	PortNumber		1
+	Name			"eng_state"
+	PropagatedSignals	"IsRun"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA6"
+      SID		      "1212"
+      Position		      [2115, 731, 2215, 749]
+      ZOrder		      2447
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "cltch_state"
+      Port {
+	PortNumber		1
+	Name			"cltch_state"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA7"
+      SID		      "1213"
+      Position		      [2115, 481, 2215, 499]
+      ZOrder		      2448
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "ERPM"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA8"
+      SID		      "1214"
+      Position		      [1235, 501, 1335, 519]
+      ZOrder		      2424
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "rpm_cmd"
+    }
+    Block {
+      BlockType		      From
+      Name		      "From_LLA9"
+      SID		      "1215"
+      Position		      [1230, 1011, 1330, 1029]
+      ZOrder		      2462
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_cmd_word"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat1"
+      SID		      "1216"
+      Position		      [915, 541, 1015, 559]
+      ZOrder		      2419
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "alt"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat10"
+      SID		      "1217"
+      Position		      [915, 741, 1015, 759]
+      ZOrder		      2473
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_ctrl_mode"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat11"
+      SID		      "1218"
+      Position		      [915, 391, 1015, 409]
+      ZOrder		      2426
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "PwrRqmt"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat12"
+      SID		      "1219"
+      Position		      [1840, 931, 1940, 949]
+      ZOrder		      2481
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "ig_cmd"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat13"
+      SID		      "1220"
+      Position		      [1765, 1091, 1865, 1109]
+      ZOrder		      2435
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_mode_cmd"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat14"
+      SID		      "1221"
+      Position		      [1840, 971, 1940, 989]
+      ZOrder		      2482
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "sd_cmd"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat15"
+      SID		      "1222"
+      Position		      [1840, 1011, 1940, 1029]
+      ZOrder		      2483
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "clatch_cmd"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat16"
+      SID		      "1223"
+      Position		      [915, 1251, 1010, 1269]
+      ZOrder		      2491
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "EngGearPres"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat17"
+      SID		      "1224"
+      Position		      [915, 1131, 1010, 1149]
+      ZOrder		      2488
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "MassFuel"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat18"
+      SID		      "1225"
+      Position		      [915, 1051, 1010, 1069]
+      ZOrder		      2486
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "cltch_state"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat19"
+      SID		      "1226"
+      Position		      [915, 1091, 1010, 1109]
+      ZOrder		      2487
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_state"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat2"
+      SID		      "1227"
+      Position		      [1900, 591, 2000, 609]
+      ZOrder		      2442
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "auto_thr"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat20"
+      SID		      "1228"
+      Position		      [915, 1171, 1010, 1189]
+      ZOrder		      2489
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "EngExTemp"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat21"
+      SID		      "1229"
+      Position		      [915, 1211, 1010, 1229]
+      ZOrder		      2490
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "EngGearTemp"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat22"
+      SID		      "1230"
+      Position		      [915, 1011, 1010, 1029]
+      ZOrder		      2485
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "rpm_sns"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat5"
+      SID		      "1231"
+      Position		      [915, 691, 1015, 709]
+      ZOrder		      2423
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "rpm_cmd"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat6"
+      SID		      "1232"
+      Position		      [915, 641, 1015, 659]
+      ZOrder		      2427
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "man_thr_cmd"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat8"
+      SID		      "1233"
+      Position		      [915, 341, 1015, 359]
+      ZOrder		      2453
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "eng_cmd_word"
+    }
+    Block {
+      BlockType		      Goto
+      Name		      "Goto_Lat9"
+      SID		      "1234"
+      Position		      [1765, 1171, 1865, 1189]
+      ZOrder		      2460
+      BackgroundColor	      "yellow"
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      GotoTag		      "nom_rate_cmd"
+    }
+    Block {
+      BlockType		      If
+      Name		      "If1"
+      SID		      "1235"
+      Ports		      [1, 2]
+      Position		      [1365, 325, 1450, 380]
+      ZOrder		      2428
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Merge
+      Name		      "Merge"
+      SID		      "1236"
+      Ports		      [2, 1]
+      Position		      [1820, 580, 1860, 620]
+      ZOrder		      2433
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Terminator
+      Name		      "Terminator"
+      SID		      "1237"
+      Position		      [955, 440, 975, 460]
+      ZOrder		      2454
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Terminator
+      Name		      "Terminator1"
+      SID		      "1238"
+      Position		      [955, 490, 975, 510]
+      ZOrder		      2455
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Terminator
+      Name		      "Terminator2"
+      SID		      "1239"
+      Position		      [1695, 1050, 1715, 1070]
+      ZOrder		      2458
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Terminator
+      Name		      "Terminator3"
+      SID		      "1240"
+      Position		      [955, 590, 975, 610]
+      ZOrder		      2456
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Terminator
+      Name		      "Terminator4"
+      SID		      "1241"
+      Position		      [1695, 1130, 1715, 1150]
+      ZOrder		      2459
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Terminator
+      Name		      "Terminator5"
+      SID		      "1242"
+      Position		      [1715, 1210, 1735, 1230]
+      ZOrder		      2461
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Terminator
+      Name		      "Terminator6"
+      SID		      "1243"
+      Position		      [1715, 1250, 1735, 1270]
+      ZOrder		      2471
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Terminator
+      Name		      "Terminator7"
+      SID		      "1244"
+      Position		      [1715, 1290, 1735, 1310]
+      ZOrder		      2472
+      ShowName		      off
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+    }
+    Block {
+      BlockType		      Constant
+      Name		      "auto_thr_valid"
+      SID		      "1245"
+      Position		      [2115, 629, 2205, 651]
+      ZOrder		      2445
+      BackgroundColor	      "red"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      OutDataTypeStr	      "boolean"
+      Port {
+	PortNumber		1
+	Name			"auto_thr_valid"
+	RTWStorageClass		"Auto"
+	DataLoggingNameMode	"SignalName"
+      }
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "ENG_CMD"
+      SID		      "1246"
+      Position		      [2550, 1198, 2580, 1212]
+      ZOrder		      2479
+      BackgroundColor	      "orange"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      IconDisplay	      "Port number"
+      OutDataTypeStr	      "Bus: BUS_ECU2ENG_CMD"
+    }
+    Block {
+      BlockType		      Outport
+      Name		      "ECU_FDBK"
+      SID		      "1247"
+      Position		      [2570, 683, 2600, 697]
+      ZOrder		      2452
+      BackgroundColor	      "orange"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      Port		      "2"
+      IconDisplay	      "Port number"
+      OutDataTypeStr	      "Bus: BUS_ECU"
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      449
+      SrcBlock		      "EngCmd"
+      SrcPort		      1
+      DstBlock		      "Bus\nSelector2"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      450
+      SrcBlock		      "If1"
+      SrcPort		      2
+      Points		      [55, 0]
+      DstBlock		      "ECU auto ctrl"
+      DstPort		      ifaction
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      451
+      SrcBlock		      "From_LLA12"
+      SrcPort		      1
+      DstBlock		      "If1"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      452
+      SrcBlock		      "From_LLA8"
+      SrcPort		      1
+      DstBlock		      "ECU auto ctrl"
+      DstPort		      2
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      453
+      SrcBlock		      "If1"
+      SrcPort		      1
+      Points		      [255, 0]
+      DstBlock		      "ECU direct Ctrl"
+      DstPort		      ifaction
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      454
+      SrcBlock		      "From_LLA2"
+      SrcPort		      1
+      DstBlock		      "ECU auto ctrl"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      455
+      SrcBlock		      "From_LLA1"
+      SrcPort		      1
+      DstBlock		      "ECU auto ctrl"
+      DstPort		      6
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      456
+      SrcBlock		      "From_LLA13"
+      SrcPort		      1
+      DstBlock		      "ECU direct Ctrl"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      457
+      SrcBlock		      "Data Type Conversion1"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat5"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      458
+      SrcBlock		      "ECU direct Ctrl"
+      SrcPort		      1
+      Points		      [12, 0; 0, 200]
+      DstBlock		      "Merge"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      459
+      SrcBlock		      "ECU auto ctrl"
+      SrcPort		      1
+      DstBlock		      "Merge"
+      DstPort		      2
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      460
+      SrcBlock		      "Merge"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat2"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      461
+      SrcBlock		      "From_LLA14"
+      SrcPort		      1
+      DstBlock		      "ECU auto ctrl"
+      DstPort		      7
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      462
+      SrcBlock		      "Data Type Conversion3"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat11"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      463
+      SrcBlock		      "Data Type Conversion2"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat6"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      464
+      SrcBlock		      "Data Type Conversion4"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat1"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      465
+      SrcBlock		      "From_LLA22"
+      SrcPort		      1
+      DstBlock		      "Data Type Conversion5"
+      DstPort		      1
+    }
+    Line {
+      Name		      "cltch_state"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      466
+      Labels		      [-1, 0]
+      SrcBlock		      "From_LLA6"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      7
+    }
+    Line {
+      Name		      "eng_state"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      467
+      Labels		      [-1, 0]
+      SrcBlock		      "From_LLA5"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      6
+    }
+    Line {
+      Name		      "eng_ctrl_mode"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      468
+      Labels		      [-1, 0]
+      SrcBlock		      "From_LLA3"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      8
+    }
+    Line {
+      Name		      "auto_thr_valid"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      469
+      Labels		      [-1, 0]
+      SrcBlock		      "auto_thr_valid"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      5
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      470
+      SrcBlock		      "From_LLA4"
+      SrcPort		      1
+      DstBlock		      "Data Type Conversion6"
+      DstPort		      1
+    }
+    Line {
+      Name		      "ERPM_valid"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      471
+      Labels		      [-1, 0]
+      SrcBlock		      "ERPM_valid"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      4
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      472
+      SrcBlock		      "From_LLA7"
+      SrcPort		      1
+      DstBlock		      "Data Type Conversion7"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      473
+      SrcBlock		      "Bus\nCreator1"
+      SrcPort		      1
+      DstBlock		      "ECU_FDBK"
+      DstPort		      1
+    }
+    Line {
+      Name		      "MassFuel"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      474
+      Labels		      [1, 1]
+      SrcBlock		      "Data Type Conversion5"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      1
+    }
+    Line {
+      Name		      "auto_thr"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      475
+      Labels		      [1, 1]
+      SrcBlock		      "Data Type Conversion6"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      3
+    }
+    Line {
+      Name		      "ERPM"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      476
+      Labels		      [1, 1]
+      SrcBlock		      "Data Type Conversion7"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      2
+    }
+    Line {
+      Name		      "<eng_cmd_word>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      477
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector2"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat8"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<PwrRqrmnt>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      478
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector2"
+      SrcPort		      2
+      DstBlock		      "Data Type Conversion3"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<TempEnv>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      479
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector2"
+      SrcPort		      3
+      DstBlock		      "Terminator"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<RRPM>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      480
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector2"
+      SrcPort		      4
+      DstBlock		      "Terminator1"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<inFlight>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      481
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector2"
+      SrcPort		      6
+      DstBlock		      "Terminator3"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<manual_thr_cmd>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      482
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector2"
+      SrcPort		      7
+      DstBlock		      "Data Type Conversion2"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<rpm_cmd>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      483
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector2"
+      SrcPort		      8
+      DstBlock		      "Data Type Conversion1"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<alt_sns>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      484
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector2"
+      SrcPort		      5
+      DstBlock		      "Data Type Conversion4"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      485
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      1
+      DstBlock		      "Data Type Conversion9"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      486
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      2
+      DstBlock		      "Data Type Conversion10"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      487
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      3
+      DstBlock		      "Data Type Conversion11"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      488
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      4
+      DstBlock		      "Terminator2"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      489
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      5
+      DstBlock		      "Data Type Conversion8"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      490
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      6
+      DstBlock		      "Terminator4"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      491
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      7
+      DstBlock		      "Data Type Conversion12"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      492
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      8
+      DstBlock		      "Terminator5"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      493
+      SrcBlock		      "From_LLA9"
+      SrcPort		      1
+      DstBlock		      "EngCmdLogic"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      494
+      SrcBlock		      "Data Type Conversion8"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat13"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      495
+      SrcBlock		      "Data Type Conversion9"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat12"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      496
+      SrcBlock		      "Data Type Conversion10"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat14"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      497
+      SrcBlock		      "Data Type Conversion11"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat15"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      498
+      SrcBlock		      "Data Type Conversion12"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat9"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      499
+      SrcBlock		      "From_LLA25"
+      SrcPort		      1
+      DstBlock		      "Data Type Conversion15"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      500
+      SrcBlock		      "From_LLA24"
+      SrcPort		      1
+      DstBlock		      "Data Type Conversion14"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      501
+      SrcBlock		      "From_LLA21"
+      SrcPort		      1
+      DstBlock		      "Data Type Conversion13"
+      DstPort		      1
+    }
+    Line {
+      Name		      "EngExTemp"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      502
+      Labels		      [-1, 0]
+      SrcBlock		      "Data Type Conversion13"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      9
+    }
+    Line {
+      Name		      "EngGearTemp"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      503
+      Labels		      [-1, 0]
+      SrcBlock		      "Data Type Conversion14"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      10
+    }
+    Line {
+      Name		      "EngGearPres"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      504
+      Labels		      [-1, 0]
+      SrcBlock		      "Data Type Conversion15"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator1"
+      DstPort		      11
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      505
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      9
+      DstBlock		      "Terminator6"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      506
+      SrcBlock		      "EngCmdLogic"
+      SrcPort		      10
+      DstBlock		      "Terminator7"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<eng_ctrl_mode>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      507
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector2"
+      SrcPort		      9
+      DstBlock		      "Goto_Lat10"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      508
+      SrcBlock		      "From_LLA10"
+      SrcPort		      1
+      DstBlock		      "EngCmdLogic"
+      DstPort		      2
+    }
+    Line {
+      Name		      "ig_cmd"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      509
+      Labels		      [0, 0]
+      SrcBlock		      "From_LLA16"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator2"
+      DstPort		      1
+    }
+    Line {
+      Name		      "auto_thr"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      510
+      Labels		      [0, 0]
+      SrcBlock		      "From_LLA17"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator2"
+      DstPort		      2
+    }
+    Line {
+      Name		      "sd_cmd"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      511
+      Labels		      [0, 0]
+      SrcBlock		      "From_LLA11"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator2"
+      DstPort		      3
+    }
+    Line {
+      Name		      "clatch_cmd"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      512
+      Labels		      [0, 0]
+      SrcBlock		      "From_LLA15"
+      SrcPort		      1
+      DstBlock		      "Bus\nCreator2"
+      DstPort		      4
+    }
+    Line {
+      ZOrder		      513
+      SrcBlock		      "Bus\nCreator2"
+      SrcPort		      1
+      DstBlock		      "ENG_CMD"
+      DstPort		      1
+    }
+    Line {
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      514
+      SrcBlock		      "EnginParam"
+      SrcPort		      1
+      DstBlock		      "Bus\nSelector7"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<RPMOuput>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      515
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector7"
+      SrcPort		      1
+      DstBlock		      "Goto_Lat22"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<cltch_state>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      516
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector7"
+      SrcPort		      2
+      DstBlock		      "Goto_Lat18"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<IsRun>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      517
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector7"
+      SrcPort		      3
+      DstBlock		      "Goto_Lat19"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<FuelMass>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      518
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector7"
+      SrcPort		      4
+      DstBlock		      "Goto_Lat17"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<EngExTemp>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      519
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector7"
+      SrcPort		      5
+      DstBlock		      "Goto_Lat20"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<EngGearTemp>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      520
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector7"
+      SrcPort		      6
+      DstBlock		      "Goto_Lat21"
+      DstPort		      1
+    }
+    Line {
+      Name		      "<EngGearPres>"
+      FontName		      "Arial"
+      FontSize		      12
+      FontWeight	      "bold"
+      ZOrder		      521
+      Labels		      [0, 0]
+      SrcBlock		      "Bus\nSelector7"
+      SrcPort		      7
+      DstBlock		      "Goto_Lat16"
+      DstPort		      1
+    }
+    Line {
+      ZOrder		      522
+      SrcBlock		      "From_LLA20"
+      SrcPort		      1
+      DstBlock		      "ECU auto ctrl"
+      DstPort		      5
+    }
+    Line {
+      ZOrder		      523
+      SrcBlock		      "From_LLA18"
+      SrcPort		      1
+      DstBlock		      "ECU auto ctrl"
+      DstPort		      3
+    }
+    Line {
+      ZOrder		      524
+      SrcBlock		      "From_LLA19"
+      SrcPort		      1
+      DstBlock		      "ECU auto ctrl"
+      DstPort		      4
+    }
+  }
+}
+#Finite State Machines
+#
+#   Stateflow 80000006
+#
+#
+Stateflow {
+  machine {
+    id			    1
+    name		    "EcuModel"
+    created		    "17-Nov-2017 23:35:48"
+    isLibrary		    0
+    firstTarget		    30
+    sfVersion		    80000006
+  }
+  chart {
+    id			    2
+    name		    "EngCmdLogic"
+    windowPosition	    [422 539.941 189 413]
+    viewLimits		    [0 156.75 0 153.75]
+    screen		    [1 1 3600 1200 1.180555555555556]
+    treeNode		    [0 3 0 0]
+    firstTransition	    17
+    firstJunction	    16
+    viewObj		    2
+    machine		    1
+    subviewS {
+    }
+    ssIdHighWaterMark	    20
+    decomposition	    CLUSTER_CHART
+    type		    EML_CHART
+    firstData		    4
+    chartFileNumber	    1
+    disableImplicitCasting  1
+    eml {
+      name		      "EngCmdPrase"
+    }
+  }
+  state {
+    id			    3
+    labelString		    "eML_blk_kernel()"
+    position		    [18 64.5 118 66]
+    fontSize		    12
+    chart		    2
+    treeNode		    [2 0 0 0]
+    superState		    SUBCHART
+    subviewer		    2
+    ssIdNumber		    1
+    type		    FUNC_STATE
+    decomposition	    CLUSTER_STATE
+    eml {
+      isEML		      1
+      script		      "function [eng_ig_cmd,eng_sd_cmd,cltch_on_cmd,cltch_off_cmd,eng_manual,...\n          eng_auto,nom"
+      "_rpm_cmd,eng_idle_cmd,max_rpm_cmd,em_eng_sd_cmd] = EngCmdPrase(eng_cmd_wd,eng_ctrl_mode)\n%#codegen\npersistent "
+      "eng_ig_cmd0 eng_sd_cmd0 cltch_on_cmd0 \npersistent cltch_off_cmd0 eng_manual0 eng_auto0 \npersistent nom_rpm_cmd"
+      "0 eng_idle_cmd0 max_rpm_cmd0 em_eng_sd_cmd0\nif(isempty(eng_ig_cmd0))\n    eng_ig_cmd0     = 0;\n    eng_sd_cmd0"
+      "     = 0;\n    cltch_on_cmd0   = 0;\n    cltch_off_cmd0  = 0;\n    eng_manual0     = 0;\n    eng_auto0       = 0"
+      ";\n    nom_rpm_cmd0    = 0;\n    eng_idle_cmd0   = 0;\n    max_rpm_cmd0    = 0;\n    em_eng_sd_cmd0  = 0;\nend\n"
+      "\nif(eng_cmd_wd==1)%bitand(eng_cmd_wd,bitshift(1,0,'uint8'))>0\n    eng_ig_cmd0     = 1;\nend\nif(eng_cmd_wd==2)"
+      "\n    eng_sd_cmd0   	= 1;\nend\nif(eng_cmd_wd==3)\n    cltch_on_cmd0 	= 1;\nend\nif(eng_cmd_wd==4)\n    cltch_of"
+      "f_cmd0	= 1;\nend\nif(eng_cmd_wd==5 || eng_ctrl_mode>0)\n    eng_manual0    	= 1;\nend\nif(eng_cmd_wd==6)\n    en"
+      "g_auto0       = 1;\nend\nif(eng_cmd_wd==7)\n    nom_rpm_cmd0  	= 1;\nend\nif(eng_cmd_wd==8)\n    eng_idle_cmd0  "
+      " = 1;\nend\nif(eng_cmd_wd==9)\n    max_rpm_cmd0    = 1;\nend\nif(eng_cmd_wd==10)\n    em_eng_sd_cmd0    = 1;\nen"
+      "d\n%%\neng_ig_cmd     = eng_ig_cmd0;\neng_sd_cmd     = eng_sd_cmd0;\ncltch_on_cmd   = cltch_on_cmd0;\ncltch_off_"
+      "cmd  = cltch_off_cmd0;\neng_manual     = eng_manual0;\neng_auto       = eng_auto0;\nnom_rpm_cmd    = nom_rpm_cmd"
+      "0;\nmax_rpm_cmd    = max_rpm_cmd0;\neng_idle_cmd   = eng_idle_cmd0;\nem_eng_sd_cmd  = em_eng_sd_cmd0;"
+      editorLayout	      "100 M4x1[10 5 700 500]"
+    }
+  }
+  data {
+    id			    4
+    ssIdNumber		    12
+    name		    "eng_ig_cmd"
+    linkNode		    [2 0 5]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    5
+    ssIdNumber		    4
+    name		    "eng_cmd_wd"
+    linkNode		    [2 4 6]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+      }
+      complexity	      SF_COMPLEX_INHERITED
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    6
+    ssIdNumber		    5
+    name		    "eng_sd_cmd"
+    linkNode		    [2 5 7]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    7
+    ssIdNumber		    9
+    name		    "cltch_on_cmd"
+    linkNode		    [2 6 8]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    8
+    ssIdNumber		    13
+    name		    "cltch_off_cmd"
+    linkNode		    [2 7 9]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    9
+    ssIdNumber		    10
+    name		    "eng_manual"
+    linkNode		    [2 8 10]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    10
+    ssIdNumber		    11
+    name		    "eng_auto"
+    linkNode		    [2 9 11]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    11
+    ssIdNumber		    17
+    name		    "nom_rpm_cmd"
+    linkNode		    [2 10 12]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    12
+    ssIdNumber		    15
+    name		    "eng_idle_cmd"
+    linkNode		    [2 11 13]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    13
+    ssIdNumber		    18
+    name		    "max_rpm_cmd"
+    linkNode		    [2 12 14]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    14
+    ssIdNumber		    19
+    name		    "em_eng_sd_cmd"
+    linkNode		    [2 13 15]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    15
+    ssIdNumber		    20
+    name		    "eng_ctrl_mode"
+    linkNode		    [2 14 0]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_INHERITED
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  junction {
+    id			    16
+    position		    [23.5747 49.5747 7]
+    chart		    2
+    linkNode		    [2 0 0]
+    subviewer		    2
+    ssIdNumber		    3
+    type		    CONNECTIVE_JUNCTION
+  }
+  transition {
+    id			    17
+    labelString		    "{eML_blk_kernel();}"
+    labelPosition	    [28.125 13.875 102.544 14.964]
+    fontSize		    12
+    src {
+      intersection	      [0 0 1 0 23.5747 14.625 0 0]
+    }
+    dst {
+      id		      16
+      intersection	      [1 0 -1 0 23.5747 42.5747 0 0]
+    }
+    midPoint		    [23.5747 24.9468]
+    chart		    2
+    linkNode		    [2 0 0]
+    dataLimits		    [21.175 25.975 14.625 42.575]
+    subviewer		    2
+    drawStyle		    SMART
+    slide {
+      sticky		      BOTH_STICK
+    }
+    executionOrder	    1
+    ssIdNumber		    2
+  }
+  instance {
+    id			    18
+    name		    "EngCmdLogic"
+    machine		    1
+    chart		    2
+  }
+  chart {
+    id			    19
+    name		    "ECU auto ctrl/If Action\nSubsystem/RpmCmdFunc"
+    windowPosition	    [422 539.941 189 413]
+    viewLimits		    [0 156.75 0 153.75]
+    screen		    [1 1 3600 1200 1.180555555555556]
+    treeNode		    [0 20 0 0]
+    firstTransition	    28
+    firstJunction	    27
+    viewObj		    19
+    machine		    1
+    subviewS {
+    }
+    ssIdHighWaterMark	    9
+    decomposition	    CLUSTER_CHART
+    type		    EML_CHART
+    firstData		    21
+    chartFileNumber	    4
+    disableImplicitCasting  1
+    eml {
+      name		      "RpmCmdFunc"
+    }
+  }
+  state {
+    id			    20
+    labelString		    "eML_blk_kernel()"
+    position		    [18 64.5 118 66]
+    fontSize		    12
+    chart		    19
+    treeNode		    [19 0 0 0]
+    superState		    SUBCHART
+    subviewer		    19
+    ssIdNumber		    1
+    type		    FUNC_STATE
+    decomposition	    CLUSTER_STATE
+    eml {
+      isEML		      1
+      script		      "function rpm_cmd = RpmCmdFunc(rpm_cmd_f,cltch_state,nom_rate_cmd,rpm_sns,time)\n%#codegen\npersis"
+      "tent rpm_cmd0 time0\nif(isempty(rpm_cmd0))\n    rpm_cmd0    = rpm_sns;\n    time0       = time;\nend\nif(cltch_s"
+      "tate==0)\n    rpm_cmd0    = rpm_sns;\n    rpm_cmd     = rpm_cmd0;\nelse\n    if(nom_rate_cmd==1)\n        dt    "
+      "      = time - time0;\n        if(dt>0.001)\n            drpm  	= (rpm_cmd_f - rpm_cmd0)/dt;\n        else\n    "
+      "        drpm    = 0;\n        end\n        if(abs(drpm)>100)\n            drpm    = sign(drpm)*100;\n        end"
+      "\n        rpm_cmd     = rpm_cmd0 + drpm*dt;\n    else\n        rpm_cmd0    = rpm_sns;\n        rpm_cmd     = rpm"
+      "_cmd0;\n    end\nend\n%%\ntime0       = time;\nrpm_cmd0    = rpm_cmd;\n"
+      editorLayout	      "100 M4x1[10 5 700 500]"
+    }
+  }
+  data {
+    id			    21
+    ssIdNumber		    4
+    name		    "rpm_cmd_f"
+    linkNode		    [19 0 22]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+      }
+      complexity	      SF_COMPLEX_INHERITED
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    22
+    ssIdNumber		    5
+    name		    "rpm_cmd"
+    linkNode		    [19 21 23]
+    scope		    OUTPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_NO
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    23
+    ssIdNumber		    6
+    name		    "cltch_state"
+    linkNode		    [19 22 24]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_INHERITED
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    24
+    ssIdNumber		    9
+    name		    "nom_rate_cmd"
+    linkNode		    [19 23 25]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_INHERITED
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    25
+    ssIdNumber		    7
+    name		    "rpm_sns"
+    linkNode		    [19 24 26]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_INHERITED
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  data {
+    id			    26
+    ssIdNumber		    8
+    name		    "time"
+    linkNode		    [19 25 0]
+    scope		    INPUT_DATA
+    machine		    1
+    props {
+      array {
+	size			"-1"
+      }
+      type {
+	method			SF_INHERITED_TYPE
+	primitive		SF_DOUBLE_TYPE
+	isSigned		1
+	wordLength		"16"
+      }
+      complexity	      SF_COMPLEX_INHERITED
+      frame		      SF_FRAME_INHERITED
+    }
+    dataType		    "Inherit: Same as Simulink"
+  }
+  junction {
+    id			    27
+    position		    [23.5747 49.5747 7]
+    chart		    19
+    linkNode		    [19 0 0]
+    subviewer		    19
+    ssIdNumber		    3
+    type		    CONNECTIVE_JUNCTION
+  }
+  transition {
+    id			    28
+    labelString		    "{eML_blk_kernel();}"
+    labelPosition	    [28.125 13.875 102.544 14.964]
+    fontSize		    12
+    src {
+      intersection	      [0 0 1 0 23.5747 14.625 0 0]
+    }
+    dst {
+      id		      27
+      intersection	      [1 0 -1 0 23.5747 42.5747 0 0]
+    }
+    midPoint		    [23.5747 24.9468]
+    chart		    19
+    linkNode		    [19 0 0]
+    dataLimits		    [21.175 25.975 14.625 42.575]
+    subviewer		    19
+    drawStyle		    SMART
+    slide {
+      sticky		      BOTH_STICK
+    }
+    executionOrder	    1
+    ssIdNumber		    2
+  }
+  instance {
+    id			    29
+    name		    "ECU auto ctrl/If Action\nSubsystem/RpmCmdFunc"
+    machine		    1
+    chart		    19
+  }
+  target {
+    id			    30
+    name		    "sfun"
+    description		    "Default Simulink S-Function Target."
+    machine		    1
+    linkNode		    [1 0 31]
+  }
+  target {
+    id			    31
+    name		    "rtw"
+    machine		    1
+    linkNode		    [1 30 0]
+  }
+}

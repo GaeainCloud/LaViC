@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user
+          uri: lb://user
+          predicates:
+            - Path=/api/v1/lavic-user/**
+          Filters:
+            - StripPrefix=3
+        - id: core
+          uri: lb://core
+          predicates:
+            - Path=/api/v1/lavic-core/**
+          Filters:
+            - StripPrefix=3

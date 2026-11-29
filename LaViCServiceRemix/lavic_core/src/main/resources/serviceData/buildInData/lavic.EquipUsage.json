@@ -1,0 +1,90 @@
+[{
+  "id": "667bbf8bdb50327abd41e201",
+  "code": "A",
+  "description": "辅助装置"
+},
+{
+  "id": "66828dd934b48c720d396a20",
+  "code": "T",
+  "description": "发射"
+},
+{
+  "id": "6684bc2b58227201b354ee00",
+  "code": "B",
+  "description": "轰炸"
+},
+{
+  "id": "6684bc3058227201b354ee01",
+  "code": "C",
+  "description": "通信(发射和接受)"
+},
+{
+  "id": "6684bc3758227201b354ee02",
+  "code": "D",
+  "description": "测向侦查或警戒"
+},
+{
+  "id": "6684bc4058227201b354ee03",
+  "code": "E",
+  "description": "弹射或投掷"
+},
+{
+  "id": "6684bc4858227201b354ee04",
+  "code": "G",
+  "description": "火控或探照灯瞄准"
+},
+{
+  "id": "6684bc5158227201b354ee05",
+  "code": "H",
+  "description": "记录"
+},
+{
+  "id": "6684bc5858227201b354ee06",
+  "code": "K",
+  "description": "计算"
+},
+{
+  "id": "6684bc6458227201b354ee07",
+  "code": "M",
+  "description": "维修或测试工具"
+},
+{
+  "id": "6684bc6c58227201b354ee08",
+  "code": "N",
+  "description": "导航(测高,信标,罗盘,测深,进场)"
+},
+{
+  "id": "6684bc7358227201b354ee09",
+  "code": "Q",
+  "description": "专用或组合"
+},
+{
+  "id": "6684bc7a58227201b354ee0a",
+  "code": "R",
+  "description": "接收,无源探测"
+},
+{
+  "id": "6684bc8158227201b354ee0b",
+  "code": "S",
+  "description": "探测或测距,测向,搜索"
+},
+{
+  "id": "6684bc8d58227201b354ee0c",
+  "code": "W",
+  "description": "自动飞行或遥控"
+},
+{
+  "id": "6684bc9358227201b354ee0d",
+  "code": "X",
+  "description": "识别"
+},
+{
+  "id": "6684bc9b58227201b354ee0e",
+  "code": "Y",
+  "description": "监视和控制(火控和空中交通控制)"
+},
+{
+  "id": "66f121194e1876749e55f100",
+  "code": "test",
+  "description": "类型"
+}]

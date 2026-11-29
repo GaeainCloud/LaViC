@@ -1,0 +1,42 @@
+{
+    "pluginName" : "iagnt_dynamics_afsim_air_mover",
+    "pluginNote" : "AFSimAirMover",
+    "pluginNoteI18n" : "AFSimAirMover",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "dynamics_EZb09rYwIUNbM0fGn8hq",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {}
+    }
+}

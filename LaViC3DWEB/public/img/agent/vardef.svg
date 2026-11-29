@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="vardef" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke-width: 2px;
+      }
+
+      .cls-1, .cls-2 {
+        stroke: #fff;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-2 {
+        fill: #fff;
+        font-family: Gabriola, Gabriola;
+        font-size: 81.71px;
+      }
+    </style>
+  </defs>
+  <text class="cls-2" transform="translate(19.72 46.84)"><tspan x="0" y="0">v</tspan></text>
+  <circle class="cls-1" cx="32" cy="32" r="30.43"/>
+</svg>

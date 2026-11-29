@@ -1,0 +1,41 @@
+{
+    "pluginName" : "iagnt_pathplanner_foo",
+    "pluginNote" : "Foo",
+    "pluginNoteI18n" : "缺省",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "pathplanner_kmB99frltytQAcZPmVAP",
+    "pathplannerKeyword" : "Foo",
+    "pluginDefaultSettings" : {}
+}

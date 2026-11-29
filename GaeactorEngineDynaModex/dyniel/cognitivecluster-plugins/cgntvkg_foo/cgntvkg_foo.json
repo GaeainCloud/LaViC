@@ -1,0 +1,41 @@
+{
+    "pluginName" : "cgntvkg_foo",
+    "pluginNote" : "Foo",
+    "pluginNoteI18n" : "缺省",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "cgntvkg_egnH86kjPZy4YEL3FSyS",
+    "pluginDefaultSettings" : {
+    }
+}

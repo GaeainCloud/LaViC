@@ -1,0 +1,42 @@
+{
+    "pluginName" : "iagnt_dynamics_foo",
+    "pluginNote" : "Foo",
+    "pluginNoteI18n" : "缺省",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "dynamics_hMbHUfrlTUTQAcZPmvap",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {}
+    }
+}

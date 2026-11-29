@@ -1,0 +1,72 @@
+{
+    "pluginName": "iagnt_dynamics_sgp4",
+    "pluginNote": "SGP4",
+    "pluginNoteI18n": "SGP4(简化通用摄动4)",
+    "pluginDescription": {
+        "introduction": "SGP4插件是一个专业的轨道动力学分析工具，为用户提供全面的卫星轨道动力学模拟、仿真和分析能力。该插件采用先进的SGP4算法，支持多种动力学模型的模拟和求解。",
+        "coreFunctions": [
+            "轨道动力学模拟",
+            "轨道参数分析",
+            "轨道优化"
+        ],
+        "functions": [
+            "多卫星轨道模拟",
+            "轨道衰减分析",
+            "轨道调整设计",
+            "非线性系统线性化",
+            "时域响应计算",
+            "控制策略设计与优化"
+        ],
+        "applicationScenarios": [
+            "航天器轨道控制",
+            "卫星轨道分析",
+            "轨道系统设计"
+        ],
+        "application": [
+            "卫星发射前的轨道设计和验证",
+            "在轨卫星的轨道调整和控制",
+            "空间碎片的轨道预测和规避策略制定"
+        ],
+        "parameters": [],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何设置初始轨道参数？",
+                "solution": "使用内置的初始化工具或手动输入轨道参数即可。"
+            },
+            {
+                "question": "支持哪些轨道动力学模型？",
+                "solution": "支持SGP4模型，以及其他多种轨道动力学模型。"
+            },
+            {
+                "question": "如何进行轨道优化？",
+                "solution": "使用内置的优化工具，设置目标函数和约束条件。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_9M2UHMJw9iNhpzYUlbzu",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "satKeyedName": "",
+            "satTLE": [
+                "",
+                ""
+            ],
+            "orbitAbsPath": "delfi_c3_orbit_data.txt"
+        }
+    }
+}

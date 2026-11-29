@@ -1,0 +1,162 @@
+{
+    "pluginName": "iagnt_dynamics_evtol_simple",
+    "pluginNote": "EVTOL/Simple",
+    "pluginNoteI18n": "简单EVTOL模型",
+    "pluginDescription": {
+        "introduction": "简单EVTOL模型插件是一个专为电动垂直起降（eVTOL）飞行器设计的动力学模拟工具。该插件通过模拟eVTOL飞行器的飞行动力学，为用户提供了一个简单易用的模型来测试和评估飞行器的性能。插件支持多种飞行模式，包括垂直起飞、悬停、返航垂降平台等，以适应不同的飞行任务需求。通过这个插件，用户可以在模拟环境中对eVTOL飞行器进行详细的性能分析和飞行测试，从而优化飞行策略和控制算法。",
+        "coreFunctions": [
+            "多模式垂直起降控制",
+            "平台动态交互",
+            "运动约束建模"
+        ],
+        "functions": [
+            "从指定位置垂直起飞",
+            "自动返航并垂直降落到平台",
+            "空中悬停",
+            "从中断点继续执行任务",
+            "执行单一航点导航",
+            "执行航点序列导航",
+            "沿多边形路径巡航",
+            "动态调整垂降平台参数（位置/高度）"
+        ],
+        "applicationScenarios": [
+            "城市空中交通（UAM）",
+            "物流运输仿真",
+            "应急响应演练"
+        ],
+        "application": [
+            "垂直起飞与悬停测试",
+            "物流航点配送",
+            "动态平台返航"
+        ],
+        "parameters": [
+            {
+                "name": "速度范围",
+                "value": "200-270m/s"
+            },
+            {
+                "name": "最大加速度",
+                "value": "3m/s²"
+            },
+            {
+                "name": "最大角速度",
+                "value": "0.52rad/s"
+            },
+            {
+                "name": "减速距离",
+                "value": "800.0m"
+            },
+            {
+                "name": "着陆距离阈值",
+                "value": "50.0m"
+            }
+        ],
+        "usageGuide": [
+            "1. 初始化eVTOL飞行器参数",
+            "2. 选择飞行模式（垂直起飞/悬停/巡航/返航等）",
+            "3. 设置航点或路径（如适用）",
+            "4. 启动模拟并监控飞行状态",
+            "5. 可动态调整降落平台位置和高度参数"
+        ],
+        "callSteps": [
+            "1. 加载插件并初始化场景",
+            "2. 配置eVTOL初始状态",
+            "3. 调用相应功能API（如verticalTakeoff()、hover()等）",
+            "4. 实时获取飞行状态数据",
+            "5. 处理异常情况（如中断恢复）"
+        ],
+        "faq": [
+            {
+                "question": "如何设置垂直起飞高度？",
+                "solution": "通过setTakeoffAltitude(height)接口设置目标起飞高度"
+            },
+            {
+                "question": "悬停模式下如何调整位置？",
+                "solution": "调用adjustHoverPosition(x,y,z)接口实时调整悬停位置"
+            },
+            {
+                "question": "动态平台移动时如何保证降落精度？",
+                "solution": "系统会自动计算相对位置并调整降落轨迹，确保在阈值范围内精准降落"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_NOswxcfhq0j8ZnxkIMNU",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "V_max": 270.0,
+            "V_min": 200.0,
+            "a_max": 3,
+            "omega_max": 0.52,
+            "d_slow": 800.0,
+            "h_slow": 20.0,
+            "platform_lon": 117.98597037375748,
+            "platform_lat": 21.87409170824246,
+            "platform_alt": 0,
+            "modeSettings": [
+                {
+                    "modeIndex": 0,
+                    "modeName": "VerticalTakeOff",
+                    "modeNameI18n": "垂直起飞",
+                    "modeKeyword": "VerticalTakeOff",
+                    "modeParamType": "Location"
+                },
+                {
+                    "modeIndex": 1,
+                    "modeName": "ReturnPlatform",
+                    "modeNameI18n": "返航垂降平台",
+                    "modeKeyword": "ReturnPlatform",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 2,
+                    "modeName": "Hover",
+                    "modeNameI18n": "悬停",
+                    "modeKeyword": "Hover",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 3,
+                    "modeName": "Resume",
+                    "modeNameI18n": "继续任务",
+                    "modeKeyword": "Resume",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 20,
+                    "modeName": "NewHeading",
+                    "modeNameI18n": "执行航点",
+                    "modeKeyword": "NewHeading",
+                    "modeParamType": "Location"
+                },
+                {
+                    "modeIndex": 21,
+                    "modeName": "NewHeadings",
+                    "modeNameI18n": "执行航点列",
+                    "modeKeyword": "NewHeadings",
+                    "modeParamType": "Waypoints"
+                },
+                {
+                    "modeIndex": 22,
+                    "modeName": "PolygonHeadings",
+                    "modeNameI18n": "执行多边形航点",
+                    "modeKeyword": "PolygonHeadings",
+                    "modeParamType": "Waypoints"
+                },
+                {
+                    "modeIndex": 31,
+                    "modeName": "ChangePlatformParams",
+                    "modeNameI18n": "改变平台参数",
+                    "modeKeyword": "ChangePlatformParams",
+                    "modeParamType": "DoubleVector"
+                },
+                {
+                    "modeIndex": 41,
+                    "modeName": "SetWind",
+                    "modeNameI18n": "设置风速",
+                    "modeKeyword": "SetWind",
+                    "modeParamType": "DoubleVector"
+                }
+            ]
+        }
+    }
+}

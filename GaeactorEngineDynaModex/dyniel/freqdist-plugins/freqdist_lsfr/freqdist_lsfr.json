@@ -1,0 +1,43 @@
+{
+    "pluginName" : "freqdist_lsfr",
+    "pluginNote" : "Linear Feedback Shift Register(LSFR)",
+    "pluginNoteI18n" : "线性反馈移位寄存器（LFSR）",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "freqdist_2a0ZsSjUe9h0hWIADxBf",
+    "pluginDefaultSettings" : {
+    },
+    "pluginVariables" : [
+    ]
+}

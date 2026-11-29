@@ -1,0 +1,27 @@
+{
+  "missionGoalId": "assembly",
+  "objective": "本方实例到达指定集合区域",
+  "successCriteria": {
+    "op": "metric",
+    "metricId": "entities.in_region.v1",
+    "args": {
+      "instanceIds": [
+        "own-instance-example"
+      ],
+      "west": 119.9,
+      "east": 120.1,
+      "south": 29.9,
+      "north": 30.1
+    },
+    "compare": "gte",
+    "value": 1,
+    "maxEvidenceAgeMs": 5000
+  },
+  "planningBudget": {
+    "maxDepth": 6,
+    "maxActiveGoals": 100,
+    "maxNewGoalsPerRun": 12,
+    "maxReplansPerGoal": 10,
+    "maxPlanningRuns": 100
+  }
+}

@@ -1,0 +1,85 @@
+{
+    "pluginName": "iagnt_dynamics_simulink_type_i",
+    "pluginNote": "Simulink Type I(Small Closed-Loop)",
+    "pluginNoteI18n": "Simulink I型(小闭环)",
+    "pluginDescription": {
+        "introduction": "Simulink I型(小闭环)插件旨在帮助用户在Simulink中快速搭建和模拟小型闭环控制系统。这种控制系统通常用于需要精确控制和反馈的动力学应用，如机器人控制、汽车动力学模拟等。",
+        "coreFunctions": [
+            "Simulink模型无缝集成",
+            "快速闭环控制",
+            "参数动态注入"
+        ],
+        "functions": [
+            "模型导入",
+            "实时数据交互",
+            "步长同步",
+            "调试接口"
+        ],
+        "applicationScenarios": [
+            "工业自动化",
+            "机器人系统",
+            "航空航天",
+            "能源系统"
+        ],
+        "application": [
+            "无人机姿态控制",
+            "电机驱动测试",
+            "自适应巡航控制"
+        ],
+        "parameters": [
+            {
+                "name": "支持模型复杂度",
+                "value": "≤100个模块（推荐小型闭环系统）"
+            },
+            {
+                "name": "最大步长时间",
+                "value": "1ms(硬实时约束)"
+            },
+            {
+                "name": "数据接口带宽",
+                "value": "10Mbps(共享内存模式)"
+            },
+            {
+                "name": "兼容Simulink版本",
+                "value": "R2018b及以上（需Embedded Coder支持）"
+            },
+            {
+                "name": "通信协议",
+                "value": "TCP/IP、UDP、Shared Memory"
+            }
+        ],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何降低闭环延迟？",
+                "solution": "使用共享内存通信替代TCP/IP，并确保Simulink模型启用ert.tlc代码生成模板。"
+            },
+            {
+                "question": "模型复杂度超限如何处理？",
+                "solution": "分割大型模型为多个子系统，仅将关键闭环部分嵌入插件。"
+            },
+            {
+                "question": "是否支持变步长仿真？",
+                "solution": "仅支持固定步长模式以保障实时性，变步长需切换至非实时插件版本。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_mtovQdbBDLnfcV8J1pWq",
+    "pluginDefaultSettings": {
+        "dynSettings": {}
+    }
+}

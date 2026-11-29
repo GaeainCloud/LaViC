@@ -1,0 +1,25 @@
+{
+  "recordSig": "sr_231402972089597952",
+  "tickId": 1284,
+  "planId": "plan_1284_a",
+  "actions": [
+    {
+      "commandId": "cmd_1",
+      "type": "SET_TARGET",
+      "agentId": "A001",
+      "targetId": "T021",
+      "params": {},
+      "idempotencyKey": "sr_231402972089597952:1284:A001:SET_TARGET:T021"
+    },
+    {
+      "commandId": "cmd_2",
+      "type": "FIRE",
+      "agentId": "A001",
+      "targetId": "T021",
+      "params": {
+        "weaponId": "W03"
+      },
+      "idempotencyKey": "sr_231402972089597952:1284:A001:FIRE:T021:W03"
+    }
+  ]
+}

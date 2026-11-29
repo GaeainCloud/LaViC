@@ -1,0 +1,61 @@
+{
+    "pluginName" : "sensorfusionunit_simple_target_id_fusion",
+    "pluginNote" : "Simple Target ID Fusion",
+    "pluginNoteI18n" : "简单目标ID融合",
+    "pluginDescription": {
+        "introduction": "简单目标ID融合模块是一个轻量级数据融合插件，专注于整合多传感器采集的目标标识（ID）信息，消除冗余与冲突，生成统一的目标身份列表。其设计目标是简化复杂系统中的目标追踪流程，通过基础关联算法提升目标识别的可靠性与一致性。",
+        "coreFunctions": [
+            "目标ID匹配与关联",
+            "冲突消解机制",
+            "数据同步与缓存",
+            "轻量级计算"
+        ],
+        "functions": [
+            "多源ID输入",
+            "优先级配置",
+            "动态ID生命周期管理"
+        ],
+        "applicationScenarios": [
+            "智能安防监控",
+            "无人机编队飞行",
+            "智能交通管理"
+        ],
+        "application": [
+            "仓库机器人协作",
+            "机场行李处理"
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "多传感器ID匹配失败？",
+                "solution": "检查传感器时间戳同步精度，或调整坐标重叠率阈值（默认80%）。"
+            },
+            {
+                "question": "目标ID频繁跳变？",
+                "solution": "增大缓存窗口至 2秒，或启用卡尔曼滤波平滑轨迹。"
+            },
+            {
+                "question": "高负载场景下CPU占用过高？",
+                "solution": "限制输入目标数量（如每秒≤200个），或启用ID过滤规则（如仅处理特定区域目标）。"
+            }
+        ]
+    },
+    "pluginSignature" : "sensorfusionunit_7x0lAiGxu3gYd6qH2Awm",
+    "pluginDefaultSettings" : {
+    }
+}

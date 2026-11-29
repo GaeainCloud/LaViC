@@ -1,0 +1,146 @@
+{
+    "pluginName" : "freqhopping_freq_agile_radar",
+    "pluginNote" : "Freq.Agile.Radar",
+    "pluginNoteI18n" : "捷变频雷达跳频",
+    "pluginDescription": {
+        "introduction": "捷变频雷达跳频插件是一款专为高动态雷达系统设计的频率管理工具，支持快速伪随机频率切换（Frequency Agility），以提升雷达信号的抗干扰能力与低截获概率（LPI）。该插件基于线性反馈移位寄存器（LFSR）生成跳频序列，适用于军事侦察、电子对抗及气象雷达等场景，保障复杂电磁环境下的可靠探测性能。",
+        "coreFunctions": [
+            "快速频率捷变",
+            "抗干扰优化",
+            "LFSR序列生成",
+            "低截获概率（LPI）"
+        ],
+        "functions": [
+            "动态频点配置",
+            "多模式切换",
+            "实时频谱感知",
+            "硬件加速接口"
+        ],
+        "applicationScenarios": [
+            "军事雷达抗干扰",
+            "气象雷达多普勒检测",
+            "隐身目标探测",
+            "电子侦察与反侦察"
+        ],
+        "application": [
+            "机载火控雷达抗干扰",
+            "海面搜索雷达杂波抑制",
+            "电子战诱骗系统"
+        ],
+        "parameters": [
+            {
+                "name": "频点范围",
+                "value": "10.002GHz∼10.197GHz(默认37个频点)"
+            },
+            {
+                "name": "频率间隔",
+                "value": "3MHz（主模式）,5MHz（扩展模式）"
+            },
+            {
+                "name": "跳频速度",
+                "value": "1e4次/秒∼1e6次/秒(依赖FPGA性能)"
+            },
+            {
+                "name": "序列随机性",
+                "value": "通过NIST SP 800-22伪随机性测试"
+            },
+            {
+                "name": "兼容协议",
+                "value": "MIL-STD-461G（电磁兼容性）"
+            },
+            {
+                "name": "输出接口",
+                "value": "SPI、JESD204B、自定义二进制协议"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何扩展自定义频点？",
+                "solution": "在 FrqPnts 中添加符合雷达硬件支持的频点，重新生成LFSR序列。"
+            },
+            {
+                "question": "跳频序列周期性导致截获风险？",
+                "solution": "增加LFSR阶数（如32阶）或混合外部熵源（如硬件噪声）增强随机性。"
+            },
+            {
+                "question": "FPGA切换延迟过高？",
+                "solution": "优化FPGA逻辑设计，启用并行计算单元缩短切换时间至纳秒级。"
+            },
+            {
+                "question": "如何应对全频段阻塞干扰？",
+                "solution": "启用“频谱空洞探测”功能，聚焦低干扰子频段进行密集跳频。"
+            },
+            {
+                "question": "LFSR算法是否支持加密？",
+                "solution": "当前版本为伪随机序列，若需加密可集成AES算法生成跳频种子。"
+            }
+        ]
+    },
+    "pluginSignature" : "freqhopping_Cl9Dzye20A6b9N2YisUC",
+    "pluginDefaultSettings" : {
+        "freqdistPlugin" : "freqdist_lsfr",
+        "freqdistPluginSettings" : {}
+    },
+    "pluginIndex" : 1,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "FrqPnts",
+            "varType" : "IntVector",
+            "varUnit" : "MHz",
+            "varLimits" : "",
+            "varNameEn" : "Freq.Points",
+            "varNoteEn" : "Frequency Points",
+            "varNameI18n" : "频点",
+            "varNoteI18n" : "捷变频频点",
+            "varDefault" : [
+                   10002,
+                   10005,
+                   10008,
+                   10053,
+                   10056,
+                   10059,
+                   10062,
+                   10065,
+                   10113,
+                   10116,
+                   10119,
+                   10122,
+                   10125,
+                   10128,
+                   10131,
+                   10134,
+                   10137,
+                   10140,
+                   10143,
+                   10146,
+                   10149,
+                   10152,
+                   10155,
+                   10158,
+                   10161,
+                   10164,
+                   10167,
+                   10170,
+                   10173,
+                   10176,
+                   10179,
+                   10182,
+                   10185,
+                   10188,
+                   10191,
+                   10194,
+                   10197
+            ]
+        }
+    ]
+}

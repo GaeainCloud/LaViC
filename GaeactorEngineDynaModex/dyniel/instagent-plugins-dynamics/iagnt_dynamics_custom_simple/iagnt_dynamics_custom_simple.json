@@ -1,0 +1,84 @@
+{
+    "pluginName" : "iagnt_dynamics_custom_simple",
+    "pluginNote" : "Simple Position And Attitude Dynamics Client",
+    "pluginNoteI18n" : "简单经纬高姿态动力学客端接入",
+    "pluginDescription": {
+        "introduction": "简单经纬高姿态动力学客端接入插件是一个客户端工具，用于连接和交互动力学服务器，实现对模拟对象的位置和姿态的精确控制。该插件提供了一个简洁直观的接口，允许用户通过预设的服务器地址进行连接，并发送控制指令以模拟对象的动态行为。",
+        "coreFunctions": [
+            "外部数据实时接入",
+            "轻量化运动更新",
+            "低耦合设计"
+        ],
+        "functions": [
+            "外部数据接入",
+            "初始位置设置",
+            "6DoF运动支持",
+            "动态重连"
+        ],
+        "applicationScenarios": [
+            "第三方设备对接",
+            "快速原型开发",
+            "多系统协同仿真"
+        ],
+        "application": [
+            "无人机实时轨迹模拟",
+            "车载导航测试",
+            "多平台协同演练"
+        ],
+        "parameters": [
+            {
+                "name": "通信协议",
+                "value": "WebSocket"
+            },
+            {
+                "name": "初始位置格式",
+                "value": "[lon, lat, alt, pitch, roll, aziumth]"
+            },
+            {
+                "name": "数据单位",
+                "value": "lon/lat：°（WGS84）/ alt：m / attitude：deg"
+            }
+        ],
+        "usageGuide": [
+            "1. 配置服务地址",
+            "2. 定义初始状态",
+            "3. 启动数据监听",
+            "4. 驱动模型更新"
+        ],
+        "callSteps": [
+            "1. 创建插件实例并初始化",
+            "2. 设置WebSocket服务端地址",
+            "3. 配置初始位置和姿态参数",
+            "4. 启动数据接收线程",
+            "5. 注册数据更新回调函数"
+        ],
+        "faq": [
+            {
+                "question": "数据协议格式如何定义？",
+                "solution": "需与服务端约定字段顺序与单位（如经度在前、姿态角为弧度制）。"
+            },
+            {
+                "question": "连接中断如何处理？",
+                "solution": "启用WebSocket自动重连机制，并确保服务端具备心跳检测功能。"
+            },
+            {
+                "question": "是否支持多模型同步？",
+                "solution": "需为每个模型独立配置插件实例，并分配不同数据通道。"
+            }
+        ]
+    },
+    "pluginSignature" : "dynamics_mZeDSgC74AiB2I70ewwQ",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {
+            "serverUrl" : "ws://127.0.0.1:7994/ws",
+            "initpos" : [
+                119.80754659272247,
+                31.10664593989992,
+                500,
+                0,
+                0,
+                0
+            ]
+        }
+    }
+}

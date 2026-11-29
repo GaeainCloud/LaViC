@@ -1,0 +1,42 @@
+{
+    "pluginName" : "iagnt_rscheduler_foo",
+    "pluginNote" : "Foo",
+    "pluginNoteI18n" : "缺省",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "rscheduler_hMbHUfrlTUTQAcZPmvap",
+    "rSchedulerKeyword" : "Foo",
+    "rscType" : 0,
+    "pluginDefaultSettings":{}
+}

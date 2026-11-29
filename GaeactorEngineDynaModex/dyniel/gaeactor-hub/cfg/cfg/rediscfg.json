@@ -1,0 +1,6 @@
+{
+    "redis_ip":"0.0.0.0",
+    "redis_port":16379,
+    "redis_pwd":"",
+    "redis_user":"gaeactor"
+}

@@ -1,0 +1,15 @@
+[package]
+name = "gaeactor-replay"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+flate2.workspace = true
+gaeactor-transmit = { path = "../gaeactor-transmit" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

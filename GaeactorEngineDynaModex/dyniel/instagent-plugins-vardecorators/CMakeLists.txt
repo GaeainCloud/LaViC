@@ -1,0 +1,2 @@
+add_subdirectory(iagnt_vardecorator_foo)
+add_subdirectory(iagnt_vardecorator_value_directed)

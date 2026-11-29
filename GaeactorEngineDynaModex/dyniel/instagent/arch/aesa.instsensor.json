@@ -1,0 +1,81 @@
+{
+    "sensingMedias": [
+        {
+            "sensingMediaIndex": 0,
+            "settings": {
+                "azimuthAngle": 360,
+                "pitchAngle": 55.0,
+                "radius": 400000
+            },
+            "multiplier": 1,
+            "level": 6,
+            "featid": 0
+        },
+        {
+            "sensingMediaIndex": 1,
+            "settings": {
+                "azimuthAngle": 15,
+                "pitchAngle": 20.0,
+                "radius": 350000
+            },
+            "multiplier": 100,
+            "level": 6,
+            "featid": 1
+        },
+        {
+            "sensingMediaIndex": 101,
+            "settings": {
+                "azimuthAngle": 2,
+                "pitchAngle": 5.0,
+                "radius": 150000
+            },
+            "multiplier": 100,
+            "level": 8,
+            "featid": 2
+        }
+    ],
+    "majorIndexes": [
+        0
+    ],
+    "init": {
+        "sensingMediaIndex": 0,
+        "searchPlan": []
+    },
+    "feebacks": [
+        {
+            "sensingMediaIndexFilter": "index == 0",
+            "logics": [
+                "if (not(is_tracking(lon, lat))) {",
+                "   var ok := applyfor(1, 10, smdid, lon, lat);",
+                "   if (not(ok)) {",
+                "       broadcast(smdid, lon, lat);",
+                "   }",
+                "}"
+            ]
+        },
+        {
+            "sensingMediaIndexFilter": "index > 0 and index <= 100",
+            "logics": [
+                "var dur := track(smdid, lon, lat);",
+                "if (dur > 5000) {",
+                "       var ok := applyfor(2, 10, smdid, lon, lat);",
+                "       if (ok) {",
+                "           sleep(smdid);",
+                "       }",
+                "}"
+            ]
+        },
+        {
+            "sensingMediaIndexFilter": "index > 100 and index <= 200",
+            "logics": [
+                "track(smdid, lon, lat);"
+            ]
+        }
+    ],
+    "lostprocs": [
+        "var dur := updaterate(smdid);",
+        "if (dur > 15000) {",
+        "   sleep(smdid);",
+        "}"
+    ]
+}

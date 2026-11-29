@@ -1,0 +1,16 @@
+server:
+  port: 7983
+spring:
+  application:
+    name: gis
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+  profiles:
+    active: dev
+
+hgt:
+  file: D:\item\08.hgtfile\HGT\HGT

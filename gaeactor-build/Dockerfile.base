@@ -1,0 +1,52 @@
+FROM ubuntu:22.04
+
+ARG DEBIAN_FRONTEND=noninteractive
+ARG THIRD_TARBALL
+ARG EMPTY_TARBALL=assets/gaeactor_linux_amd64_empty.tar.gz
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        cmake \
+        file \
+        gfortran \
+        git \
+        pkg-config \
+        python3 \
+        python3-pip \
+        tar \
+        unzip \
+        wget \
+        libgl1-mesa-dev \
+        libx11-dev \
+        libxext-dev \
+        libxrender-dev \
+        libxrandr-dev \
+        libxkbcommon-dev \
+        libxkbcommon-x11-dev \
+        libpcre3 \
+        libpng16-16 \
+        libpng-dev \
+        libxcb1-dev \
+        libxcb-xinerama0-dev \
+        libxi-dev \
+        libxfixes-dev \
+        libxss1 \
+        libxinerama1 \
+        libxcursor1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python3 -m pip install --no-cache-dir aqtinstall==3.1.7
+RUN aqt install-qt linux desktop 5.15.2 gcc_64 -O /opt/Qt
+
+ENV QT_PATH=/opt/Qt/5.15.2/gcc_64/lib/cmake
+ENV PATH="/opt/Qt/5.15.2/gcc_64/bin:${PATH}"
+
+RUN mkdir -p /opt/gaeactor/assets
+COPY ${THIRD_TARBALL} /opt/gaeactor/assets/
+COPY ${EMPTY_TARBALL} /opt/gaeactor/assets/
+
+RUN mkdir -p /opt/gaeactor
+
+WORKDIR /workspace

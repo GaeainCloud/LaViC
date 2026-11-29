@@ -1,0 +1,42 @@
+{
+    "sensingMedias": [
+        {
+            "sensingMediaIndex": 0,
+            "settings": {
+                "azimuthAngle": 25,
+                "pitchAngle": 25.0,
+                "radius": 10
+            },
+            "multiplier": 1,
+            "level": 10,
+            "featid": 0
+        }
+    ],
+    "majorIndexes": [
+        0
+    ],
+    "init": {
+        "sensingMediaIndex": 0,
+        "searchPlan": []
+    },
+    "fromAgent": {},
+    "toAgent": {},
+    "feebacks": [
+        {
+            "sensingMediaIndexFilter": "index == 0",
+            "logics": [
+                "if (is_tracking(lon, lat)) {",
+                "   broadcast(smdid, lon, lat);",
+                "} else {",
+                "   track(smdid, lon, lat);",
+                "}"
+            ]
+        }
+    ],
+    "lostprocs": [
+        "var dur := updaterate(smdid);",
+        "if (dur > 15000) {",
+        "   search(0, 0);",
+        "}"
+    ]
+}

@@ -1,0 +1,48 @@
+.DS_Store
+LaViC3DWEB/.VSCodeCounter/
+
+# Root npm tooling caches created by ad-hoc validation commands
+/node_modules/
+
+# Frontend build outputs
+LaViC3DWEB/node_modules/
+LaViC3DWEB/dist/
+LaViC3DWEB/dist-ssr/
+LaViC3DWEB/logs/
+LaViC3DWEB/yarn.lock
+
+# Backend build outputs
+LaViCServiceRemix/**/target/
+LaViCServiceRemix/**/build/
+LaViCServiceRemix/gaeactor_linux_amd64/
+LaViCServiceRemix/gaeactor_linux_arm64/
+
+# Engine/package build outputs
+gaeactor-build/3rd/
+gaeactor-build/3rd_src/
+gaeactor-build/build_*/
+gaeactor-build/build_bin/
+gaeactor-build/deploy_bin/
+gaeactor-build/dist/
+gaeactor-build/assets/*.tar.gz
+
+# Local operator state
+LaViCDeploy/.env
+LaViCDeploy/.env.dev
+LaViCDeploy/.dev/
+
+# Local temporary logs
+.tmp-logs/
+.claude/
+.agents/
+.github/
+.git/
+
+3rd/
+DynaModex/
+build_win/
+deploy_bin/
+gaeactor/
+
+
+NUL

@@ -1,0 +1,69 @@
+{
+    "pluginName": "iagnt_dynamics_spline_trajectory",
+    "pluginNote": "Spline Trajectory",
+    "pluginNoteI18n": "样条线路径",
+    "pluginDescription": {
+        "introduction": "样条线路径插件是一个专业的轨迹规划和分析工具，为用户提供全面的样条线轨迹模拟、仿真和分析能力。该插件采用先进的样条线算法，支持多种轨迹模型的模拟和求解。",
+        "coreFunctions": [
+            "样条线轨迹规划",
+            "轨迹参数分析",
+            "轨迹优化"
+        ],
+        "functions": [
+            "多维度样条线轨迹生成",
+            "轨迹衰减分析",
+            "轨迹调整设计",
+            "非线性系统线性化",
+            "时域响应计算",
+            "控制策略设计与优化"
+        ],
+        "applicationScenarios": [
+            "机器人路径规划",
+            "无人机飞行轨迹设计",
+            "车辆自动驾驶路径规划"
+        ],
+        "application": [
+            "工业自动化中的机器人运动控制",
+            "无人机航拍和监控任务规划",
+            "智能车辆的自动驾驶和导航"
+        ],
+        "parameters": [],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何设置初始轨迹参数？",
+                "solution": "使用内置的初始化工具或手动输入轨迹参数即可。"
+            },
+            {
+                "question": "支持哪些轨迹模型？",
+                "solution": "支持样条线模型，以及其他多种轨迹模型。"
+            },
+            {
+                "question": "如何进行轨迹优化？",
+                "solution": "使用内置的优化工具，设置目标函数和约束条件。"
+            },
+            {
+                "question": "如何处理轨迹规划问题？",
+                "solution": "使用内置的规划工具，设置起点、终点和中间点。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_NthxrojgfndNybPXJFyB",
+    "pluginDefaultSettings": {
+        "dynSettings": {}
+    }
+}

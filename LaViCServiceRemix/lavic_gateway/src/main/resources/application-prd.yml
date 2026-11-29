@@ -1,0 +1,86 @@
+server:
+  port: ${GATEWAY_PORT:7980}
+#casbin初始化值
+org:
+  jcasbin:
+    # Default to the file copied into the image; override with MODEL_CONFIG_PATH if mounting your own
+    model-path: ${MODEL_CONFIG_PATH:/app/model.config}
+spring:
+  data:
+    mongodb:
+      host: "${MONGO_HOST:mongo}" #421指定MongoDB服务地址
+      port: ${MONGO_PORT:27017} #指定端口，默认就为27017
+      database: "${MONGO_DATABASE:lavic}" #指定使用的数据库(集合)
+      username: "${MONGO_APP_USERNAME:lavic}"
+      password: "${MONGO_APP_PASSWORD:}"
+      collectionName: Policy
+      authentication-database: "${MONGO_AUTH_DATABASE:lavic}" # 登录认证的逻辑库名，与创建用户的数据库一致
+  #swagger运行环境
+  main:
+    web-application-type: reactive
+  application:
+    name: gateway
+  cloud:
+    nacos:
+      server-addr: "${NACOS_SERVER_ADDR:nacos:8848}"
+
+
+    #网关的路由配置
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      #跨域处理
+      globalcors:
+        #声明开启同源代理
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            #允许那些地址可以请求
+            allowedOrigins:
+              - "*"
+            allowedMethods: "*" #允许的方法
+            allowedHeaders: "*" #允许的请求头
+            allowCredentials: false #是否允许携带cookie信息
+            maxAge: 360000 # 这次跨域检测的有效期
+      routes:
+        # core websocket
+        - id: core-ws
+          uri: lb:ws://core
+          predicates:
+            - Path=/api/v1/lavic-core/connect/**,/api/v1/lavic-core/review/**,/api/v1/lavic-core/log/**,/api/v1/lavic-core/rl/**
+          Filters:
+            - StripPrefix=3
+        # core websocket direct path
+        - id: core-ws-direct
+          uri: lb:ws://core
+          predicates:
+            - Path=/connect/**,/review/**,/log/**,/rl/**
+        #用户 7981
+        - id: user
+          uri: lb://user
+          predicates:
+            - Path=/api/v1/lavic-user/**
+          Filters:
+            - StripPrefix=3
+        #core  7982
+        - id: core
+          uri: lb://core
+          predicates:
+            - Path=/api/v1/lavic-core/**
+          Filters:
+            - StripPrefix=3
+        #core  7983
+        - id: gis
+          uri: lb://gis
+          predicates:
+            - Path=/api/v1/lavic-gis/**
+          Filters:
+            - StripPrefix=3
+        #check  7985
+        - id: check
+          uri: lb://check
+          predicates:
+            - Path=/api/v1/lavic-check/**
+          Filters:
+            - StripPrefix=3

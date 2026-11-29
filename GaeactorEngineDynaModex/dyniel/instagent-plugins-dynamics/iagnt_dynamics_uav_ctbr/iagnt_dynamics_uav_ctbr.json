@@ -1,0 +1,140 @@
+{
+    "pluginName": "iagnt_dynamics_uav_ctbr",
+    "pluginNote": "UAV CTBR",
+    "pluginNoteI18n": "无人机 CTBR 动力学",
+    "pluginDescription": {
+        "introduction": "面向无人机的准动力学插件，支持手动 CTBR 控制和自动飞行模式，并可接入环境服务中的风场影响。",
+        "coreFunctions": [
+            "CTBR 手动控制",
+            "垂起/垂降",
+            "航点与指点飞行",
+            "悬停/恢复",
+            "环境风场影响"
+        ],
+        "functions": [
+            "支持 CTBR 四通道同时设置",
+            "支持 C/T/B/R 单通道分别设置",
+            "除垂起垂降外自动模式也通过 CTBR 参与位姿计算",
+            "支持垂直起飞与垂直降落",
+            "支持单点飞行与多航点飞行",
+            "支持悬停及恢复上一个自动任务"
+        ]
+    },
+    "pluginSignature": "dynamics_uav_ctbr_1mS7Y2cV4kL8",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "cruise_speed": 15.0,
+            "max_forward_speed": 22.0,
+            "min_forward_speed": 0.0,
+            "max_roll_rate": 45.0,
+            "max_pitch_rate": 45.0,
+            "max_yaw_rate": 60.0,
+            "max_roll_deg": 25.0,
+            "max_pitch_deg": 20.0,
+            "max_climb_rate": 5.0,
+            "max_descend_rate": 3.0,
+            "max_vertical_accel": 3.0,
+            "manual_damping": 1.5,
+            "airframe_type": "fixed_wing",
+            "fixed_wing_power_loss_speed_decay": 1.5,
+            "fixed_wing_power_loss_min_forward_speed": 2.0,
+            "fixed_wing_power_loss_descend_rate": 2.0,
+            "rotor_power_loss_speed_decay": 20.0,
+            "rotor_power_loss_descend_rate": 15.0,
+            "thrust_zero_epsilon": 0.0001,
+            "auto_cruise_c": 0.7,
+            "hover_position_gain": 0.25,
+            "hover_velocity_gain": 0.8,
+            "waypoint_acceptance_radius": 8.0,
+            "vertical_takeoff_height": 30.0,
+            "vertical_landing_height": 0.0,
+            "env_query_interval_steps": 10,
+            "modeSettings": [
+                {
+                    "modeIndex": 0,
+                    "modeName": "VerticalTakeOff",
+                    "modeNameI18n": "垂直起飞",
+                    "modeKeyword": "VerticalTakeOff",
+                    "modeParamType": "DoubleVector"
+                },
+                {
+                    "modeIndex": 1,
+                    "modeName": "VerticalLanding",
+                    "modeNameI18n": "垂直降落",
+                    "modeKeyword": "VerticalLanding",
+                    "modeParamType": "DoubleVector"
+                },
+                {
+                    "modeIndex": 2,
+                    "modeName": "Hover",
+                    "modeNameI18n": "悬停",
+                    "modeKeyword": "Hover",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 3,
+                    "modeName": "Resume",
+                    "modeNameI18n": "恢复",
+                    "modeKeyword": "Resume",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 10,
+                    "modeName": "ManualCTBR",
+                    "modeNameI18n": "手动 CTBR",
+                    "modeKeyword": "ManualCTBR",
+                    "modeParamType": "DoubleVector"
+                },
+                {
+                    "modeIndex": 11,
+                    "modeName": "ManualC",
+                    "modeNameI18n": "手动推力",
+                    "modeKeyword": "ManualC",
+                    "modeParamType": "DoubleVector"
+                },
+                {
+                    "modeIndex": 12,
+                    "modeName": "ManualT",
+                    "modeNameI18n": "手动横滚角速度",
+                    "modeKeyword": "ManualT",
+                    "modeParamType": "DoubleVector"
+                },
+                {
+                    "modeIndex": 13,
+                    "modeName": "ManualB",
+                    "modeNameI18n": "手动俯仰角速度",
+                    "modeKeyword": "ManualB",
+                    "modeParamType": "DoubleVector"
+                },
+                {
+                    "modeIndex": 14,
+                    "modeName": "ManualR",
+                    "modeNameI18n": "手动偏航角速度",
+                    "modeKeyword": "ManualR",
+                    "modeParamType": "DoubleVector"
+                },
+                {
+                    "modeIndex": 20,
+                    "modeName": "PointFlight",
+                    "modeNameI18n": "指点飞行",
+                    "modeKeyword": "PointFlight",
+                    "modeParamType": "Waypoint"
+                },
+                {
+                    "modeIndex": 21,
+                    "modeName": "WaypointFlight",
+                    "modeNameI18n": "航点飞行",
+                    "modeKeyword": "WaypointFlight",
+                    "modeParamType": "Waypoints"
+                },
+                {
+                    "modeIndex": 999,
+                    "modeName": "Idle",
+                    "modeNameI18n": "待机",
+                    "modeKeyword": "Idle",
+                    "modeParamType": ""
+                }
+            ]
+        }
+    }
+}

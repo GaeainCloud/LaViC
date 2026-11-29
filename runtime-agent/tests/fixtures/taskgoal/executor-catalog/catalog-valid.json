@@ -1,0 +1,99 @@
+{
+  "catalogVersion": "v1.0.0-abc123",
+  "generatedAt": "2026-06-16T00:00:00Z",
+  "recordSig": "sig-valid-001",
+  "executors": [
+    {
+      "executorId": "air-strike-executor",
+      "engineAction": "POINT_FLY",
+      "description": "Executes air strike operations on targets",
+      "instanceSelector": { "instanceId": "strike-01", "instanceLabel": "Primary Strike" },
+      "paramSchema": {
+        "type": "object",
+        "required": ["targetId", "speed"],
+        "properties": {
+          "targetId": { "type": "string", "description": "Target entity ID" },
+          "speed": { "type": "number", "minimum": 0, "maximum": 1000 },
+          "mode": { "type": "string", "enum": ["cruise", "stealth", "intercept"] },
+          "payload": { "type": "string" }
+        }
+      },
+      "availability": "available",
+      "riskLevel": "medium",
+      "cliSchemaVersion": "2.0.0",
+      "catalogVersion": "v1.0.0-abc123",
+      "updatedAtTick": 0
+    },
+    {
+      "executorId": "target-binding-executor",
+      "engineAction": "SET_TARGET",
+      "description": "Binds sensors and weapons to a target",
+      "instanceSelector": { "instanceId": "target-binder-01" },
+      "paramSchema": {
+        "type": "object",
+        "required": ["targetId"],
+        "properties": {
+          "targetId": { "type": "string" },
+          "priority": { "type": "number", "minimum": 1, "maximum": 10 }
+        }
+      },
+      "availability": "available",
+      "riskLevel": "low",
+      "cliSchemaVersion": "2.0.0",
+      "catalogVersion": "v1.0.0-abc123",
+      "updatedAtTick": 0
+    },
+    {
+      "executorId": "flight-profile-executor",
+      "engineAction": "SET_ROUTE",
+      "description": "Configures flight profile and route",
+      "instanceSelector": { "instanceId": "flight-01" },
+      "paramSchema": {
+        "type": "object",
+        "required": ["routeName", "altitude"],
+        "properties": {
+          "routeName": { "type": "string" },
+          "altitude": { "type": "number", "minimum": 0, "maximum": 50000 },
+          "speed": { "type": "number" }
+        }
+      },
+      "availability": "available",
+      "riskLevel": "low",
+      "cliSchemaVersion": "2.0.0",
+      "catalogVersion": "v1.0.0-abc123",
+      "updatedAtTick": 0
+    },
+    {
+      "executorId": "high-risk-executor",
+      "engineAction": "FIRE",
+      "description": "High-risk weapon deployment",
+      "instanceSelector": { "instanceId": "weapon-01", "instanceLabel": "Primary Weapon" },
+      "paramSchema": {
+        "type": "object",
+        "required": ["targetId", "warhead"],
+        "properties": {
+          "targetId": { "type": "string" },
+          "warhead": { "type": "string", "enum": ["HE", "AP", "INCENDIARY"] },
+          "yield": { "type": "number", "minimum": 0, "maximum": 100 }
+        }
+      },
+      "availability": "available",
+      "riskLevel": "high",
+      "cliSchemaVersion": "2.0.0",
+      "catalogVersion": "v1.0.0-abc123",
+      "updatedAtTick": 0
+    },
+    {
+      "executorId": "disabled-executor",
+      "engineAction": "STOP",
+      "description": "A disabled executor for testing",
+      "instanceSelector": { "instanceId": "disabled-01" },
+      "paramSchema": {},
+      "availability": "disabled",
+      "riskLevel": "low",
+      "cliSchemaVersion": "2.0.0",
+      "catalogVersion": "v1.0.0-abc123",
+      "updatedAtTick": 0
+    }
+  ]
+}

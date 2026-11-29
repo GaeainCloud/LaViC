@@ -1,0 +1,102 @@
+{
+    "pluginName" : "propagator_fsppgtl_p2area",
+    "pluginNote" : "FreeSpacePropagationLoss(P2Area)",
+    "pluginNoteI18n" : "自由空间传播损耗(点对区域)",
+    "pluginDescription": {
+        "introduction": "自由空间传播损耗（点对区域）插件是一个基于 ITU-R P.525-3 标准的无线信号传播损耗计算工具，专用于评估全向发射源（如广播基站、卫星）在自由空间环境下对某一区域的覆盖能力。其核心功能是通过扩展的自由空间传播模型，计算区域内不同距离点的路径损耗，支持无线网络规划、覆盖范围分析与功率优化设计。",
+        "coreFunctions": [
+            "区域覆盖路径损耗计算",
+            "全向发射功率配置",
+            "标准兼容性"
+        ],
+        "functions": [
+            "区域覆盖可视化",
+            "动态功率调整",
+            "多单位支持",
+            "批量计算与导出"
+        ],
+        "applicationScenarios": [
+            "广播系统覆盖分析",
+            "卫星区域通信",
+            "物联网基站部署",
+            "应急通信车调度"
+        ],
+        "application": [
+            "5G小基站密集覆盖",
+            "无人机中继网络",
+            "智慧农业监测"
+        ],
+        "parameters": [
+            {
+                "name": "频率范围",
+                "value": "0.01GHz∼300GHz(ITU-R P.525-3 标准)"
+            },
+            {
+                "name": "功率范围（Pt）",
+                "value": "0.01kW∼100kW"
+            },
+            {
+                "name": "计算精度",
+                "value": "±0.1dB（双精度浮点运算）"
+            },
+            {
+                "name": "输出接口",
+                "value": "路径损耗热力图、数值矩阵、CSV报表"
+            },
+            {
+                "name": "兼容性",
+                "value": "MATLAB、Python"
+            },
+            {
+                "name": "响应时间",
+                "value": "<10ms（单点计算）,<1s（区域网格计算）"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "全向发射功率（Pt）如何转换为等效辐射功率（EIRP）？",
+                "solution": "EIRP = Pt（kW）× 1000（转换为瓦） + 天线增益（dBi） - 馈线损耗（dB）。"
+            },
+            {
+                "question": "实际覆盖范围小于理论值？",
+                "solution": "自由空间模型忽略地形遮挡与多径效应，需叠加实际环境修正模型（如ITU-R P.1546）。"
+            },
+            {
+                "question": "如何生成区域热力图？",
+                "solution": "输入区域边界坐标与分辨率，插件自动生成网格化路径损耗矩阵，并支持可视化工具渲染。"
+            },
+            {
+                "question": "高频段（如毫米波）的区域覆盖能力受限？",
+                "solution": "高频信号传播损耗大，需提高 Pt 或部署中继节点补偿覆盖盲区。"
+            }
+        ]
+    },
+    "pluginSignature" : "propagator_6aCldxanbEve1ipmZdWr",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 1,
+    "ITU_Standard_Code" : "ITU-R P.525-3",
+    "pluginVariables" : [
+        {
+            "varKeyword" : "Pt",
+            "varType" : "Double",
+            "varUnit" : "kW",
+            "varLimits" : "f>=0.01",
+            "varNameEn" : "Indir. Trans. Power(kW)",
+            "varNoteEn" : "Indir. Trans. Power(kW)",
+            "varNameI18n" : "全向发射功率(kW)",
+            "varNoteI18n" : "全向发射功率(kW)",
+            "varDefault" : 1.0
+        }
+    ]
+}

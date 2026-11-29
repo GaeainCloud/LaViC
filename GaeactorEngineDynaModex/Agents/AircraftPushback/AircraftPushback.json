@@ -1,0 +1,35 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "aircraftPushback",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "aircraftPushback",
+            "dynPluginName": "iagnt_dynamics_aircraft_pushback"
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [
+    ],
+    "varpool": [
+    ],
+    "waypoints": [
+    ]
+}

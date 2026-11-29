@@ -1,0 +1,12 @@
+{
+    "pluginName" : "iagnt_dynamics_simple_simulink_client",
+    "pluginNote" : "SimpleSimulink",
+    "pluginNoteI18n" : "Simulink客户端接入",
+    "pluginSignature" : "dynamics_vzyqFEcwnV2Pl8UUNm5D",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {
+            "tcpServer": "127.0.0.1",
+            "tcpPort": 12345
+        }
+    }
+}

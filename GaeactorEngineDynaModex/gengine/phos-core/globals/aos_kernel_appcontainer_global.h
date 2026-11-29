@@ -1,0 +1,12 @@
+﻿#ifndef AOS_KERNEL_APPCONTAINER_GLOBAL_H
+#define AOS_KERNEL_APPCONTAINER_GLOBAL_H
+
+#include <QString>
+
+namespace aos {
+
+DECLARE_CONSTANT_QSTRING(appdir , "appdir")
+
+}
+
+#endif // AOS_KERNEL_APPCONTAINER_GLOBAL_H

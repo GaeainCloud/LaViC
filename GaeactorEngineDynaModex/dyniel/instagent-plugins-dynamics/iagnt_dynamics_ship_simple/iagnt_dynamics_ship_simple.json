@@ -1,0 +1,162 @@
+{
+    "pluginName": "iagnt_dynamics_ship_simple",
+    "pluginNote": "SimpleShip",
+    "pluginNoteI18n": "简单船舶动力学",
+    "pluginDescription": {
+        "introduction": "简单船舶动力学插件通过模拟船舶在水面上的运动，为用户提供了一个平台来测试和优化船舶的航行策略。插件支持多种航行模式，包括启航、停止、返回港口等，以适应不同的航行任务需求。",
+        "coreFunctions": [
+            "多模式航行控制",
+            "港口协同交互",
+            "运动约束建模"
+        ],
+        "functions": [
+            "从港口启航",
+            "自动返航至绑定港口",
+            "紧急停止（锚定或保持当前位置）",
+            "从中断点继续执行任务",
+            "执行单一航点导航",
+            "执行航点序列导航",
+            "沿多边形路径巡航",
+            "动态调整港口参数"
+        ],
+        "applicationScenarios": [
+            "港口物流仿真",
+            "海上搜救训练",
+            "船舶驾驶培训"
+        ],
+        "application": [
+            "货轮自动靠泊",
+            "海上巡逻任务",
+            "动态港口适配"
+        ],
+        "parameters": [
+            {
+                "name": "速度范围",
+                "value": "0.0m/s∼15.0m/s(约0∼29节)"
+            },
+            {
+                "name": "最大加速度",
+                "value": "2.0m/s²(推进系统极限)"
+            },
+            {
+                "name": "最大角速度",
+                "value": "0.2rad/s(转向速率限制)"
+            },
+            {
+                "name": "减速距离",
+                "value": "1000.0m(全速至静止所需距离)"
+            },
+            {
+                "name": "怠速距离",
+                "value": "35.0m(靠泊时最小安全距离)"
+            },
+            {
+                "name": "港口参数",
+                "value": "经度:117.986°,纬度:21.874°航向角:12.0°,速度:0.0m/s"
+            }
+        ],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何提高靠泊精度？",
+                "solution": "缩短d_slow并降低末端速度，或启用高精度定位系统（需扩展插件）。"
+            },
+            {
+                "question": "船舶漂移如何处理？",
+                "solution": "检查水流/风力干扰模型是否启用，或增大omega_max提升转向响应。"
+            },
+            {
+                "question": "能否模拟多船协同？",
+                "solution": "需为每艘船独立配置插件实例，并通过外部系统同步港口数据。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_wYXUwfnJVoBbcHZax3QZ",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "V_max": 15.0,
+            "V_min": 0.0,
+            "a_max": 2.0,
+            "omega_max": 0.2,
+            "d_slow": 1000.0,
+            "dist_idle": 35.0,
+            "port_lon": 117.98597037375748,
+            "port_lat": 21.87409170824246,
+            "port_alt": 0,
+            "port_azimuth": 12.0,
+            "port_speed": 0.0,
+            "modeSettings": [
+                {
+                    "modeIndex": 0,
+                    "modeName": "SailOut",
+                    "modeNameI18n": "启航",
+                    "modeKeyword": "SailOut",
+                    "modeParamType": "Location"
+                },
+                {
+                    "modeIndex": 1,
+                    "modeName": "ReturnPort",
+                    "modeNameI18n": "返回港口",
+                    "modeKeyword": "ReturnPort",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 2,
+                    "modeName": "Hover",
+                    "modeNameI18n": "停止",
+                    "modeKeyword": "Hover",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 3,
+                    "modeName": "Resume",
+                    "modeNameI18n": "继续任务",
+                    "modeKeyword": "Resume",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 20,
+                    "modeName": "NewHeading",
+                    "modeNameI18n": "执行航点",
+                    "modeKeyword": "NewHeading",
+                    "modeParamType": "Waypoint"
+                },
+                {
+                    "modeIndex": 21,
+                    "modeName": "NewHeadings",
+                    "modeNameI18n": "执行航点列",
+                    "modeKeyword": "NewHeadings",
+                    "modeParamType": "Waypoints"
+                },
+                {
+                    "modeIndex": 22,
+                    "modeName": "PolygonHeadings",
+                    "modeNameI18n": "执行多边形航点",
+                    "modeKeyword": "PolygonHeadings",
+                    "modeParamType": "Waypoints"
+                },
+                {
+                    "modeIndex": 31,
+                    "modeName": "ChangePortParams",
+                    "modeNameI18n": "更改港口参数",
+                    "modeKeyword": "ChangePortParams",
+                    "modeParamType": "DoubleVector"
+                }
+            ]
+        }
+    }
+}

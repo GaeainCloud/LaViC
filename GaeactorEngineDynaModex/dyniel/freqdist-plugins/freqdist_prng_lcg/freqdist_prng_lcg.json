@@ -1,0 +1,76 @@
+{
+    "pluginName" : "freqdist_prng_lcg",
+    "pluginNote" : "LCG-FreqHop",
+    "pluginNoteI18n" : "线性同余生成器(LCG)跳频",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "freqdist_6vmxjJv2gQCKXsfCv3VE",
+    "pluginDefaultSettings" : {
+    },
+    "pluginVariables" : [
+        {
+            "varKeyword" : "a",
+            "varType" : "Integer",
+            "varUnit" : "",
+            "varLimits" : "",
+            "varNameEn" : "Multiplier",
+            "varNoteEn" : "Multiplier for PRGN Generation",
+            "varNameI18n" : "乘子",
+            "varNoteI18n" : "伪随机数生成乘子",
+            "varDefault" : 1664525
+        },
+        {
+            "varKeyword" : "c",
+            "varType" : "Integer",
+            "varUnit" : "",
+            "varLimits" : "",
+            "varNameEn" : "Increment",
+            "varNoteEn" : "Increment for PRNG Generation",
+            "varNameI18n" : "增量",
+            "varNoteI18n" : "伪随机数生成增量",
+            "varDefault" : 1013904223
+        },
+        {
+            "varKeyword" : "m",
+            "varType" : "Integer",
+            "varUnit" : "",
+            "varLimits" : "",
+            "varNameEn" : "Modulus",
+            "varNoteEn" : "Modulus for PRNG Generation",
+            "varNameI18n" : "模数",
+            "varNoteI18n" : "伪随机数生成模数",
+            "varDefault" : 2147483647
+        }
+    ]
+}

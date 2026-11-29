@@ -1,0 +1,9 @@
+// HelloWorld.idl
+module Timer
+{
+    struct Time
+    {
+        string timestamp;
+    };
+};
+

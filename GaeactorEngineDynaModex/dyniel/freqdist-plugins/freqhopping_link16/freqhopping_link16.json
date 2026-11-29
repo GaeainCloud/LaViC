@@ -1,0 +1,171 @@
+{
+    "pluginName" : "freqhopping_link16",
+    "pluginNote" : "Link16Freq.Hopping",
+    "pluginNoteI18n" : "Link16数据链跳频",
+    "pluginDescription": {
+        "introduction": "Link16数据链跳频插件是一款专为战术通信设计的跳频工具，严格遵循Link16（MIL-STD-6016/STANAG 5516）标准，提供高抗干扰、低截获概率的跳频通信能力。该插件通过预定义频点与伪随机跳频序列，保障战术网络中的可靠数据传输，适用于联合战场通信、多平台协同作战及电子对抗场景。",
+        "coreFunctions": [
+            "Link16标准兼容",
+            "跳频序列生成",
+            "抗干扰优化",
+            "多网络时隙管理"
+        ],
+        "functions": [
+            "频点动态配置",
+            "跳频模式切换",
+            "加密同步机制",
+            "实时频谱监控"
+        ],
+        "applicationScenarios": [
+            "联合战术通信",
+            "电子战对抗",
+            "无人机群协同",
+            "预警机数据中继"
+        ],
+        "application": [
+            "多军种协同作战",
+            "电子对抗环境通信",
+            "无人机中继网络"
+        ],
+        "parameters": [
+            {
+                "name": "频点范围",
+                "value": "969MHz∼1206MHz(默认51个频点，间隔3 MHz)"
+            },
+            {
+                "name": "频点带宽",
+                "value": "3MHz(可扩展至5 MHz)"
+            },
+            {
+                "name": "跳频速率",
+                "value": "769次/秒(标准模式),1538次/秒(抗干扰模式)"
+            },
+            {
+                "name": "加密标准",
+                "value": "AES−256(跳频种子加密)"
+            },
+            {
+                "name": "兼容协议",
+                "value": "MIL−STD−6016,STANAG5516,JTIDS/MIDS"
+            },
+            {
+                "name": "输出接口",
+                "value": "二进制流"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何扩展自定义频点？",
+                "solution": "在 FrqPnts 中添加符合Link16规范的频点（3 MHz间隔），需重新生成跳频序列。"
+            },
+            {
+                "question": "跳频序列不同步导致通信失败？",
+                "solution": "检查加密种子一致性，或启用时间同步协议（如GPS授时）。"
+            },
+            {
+                "question": "频点带宽能否调整？",
+                "solution": "默认3 MHz，可扩展至5 MHz，但需硬件支持宽频调制解调。"
+            },
+            {
+                "question": "如何应对全频段阻塞干扰？",
+                "solution": "启用静默模式，降低跳频速率并切换至低概率检测（LPD）调制方式。"
+            },
+            {
+                "question": "LCG算法的随机性是否足够？",
+                "solution": "LCG满足Link16标准，若需更高安全性可升级至加密哈希驱动生成器（需硬件支持）。"
+            }
+        ]
+    },
+    "pluginSignature" : "freqhopping_7h5zlKPc2SY8qMX0UVQ1",
+    "pluginDefaultSettings" : {
+        "freqdistPlugin" : "freqdist_prng_lcg",
+        "freqdistPluginSettings" : {}
+    },
+    "pluginIndex" : 0,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "FrqPnts",
+            "varType" : "IntVector",
+            "varUnit" : "MHz",
+            "varLimits" : "",
+            "varNameEn" : "Freq.Points",
+            "varNoteEn" : "51 Frequency Points",
+            "varNameI18n" : "频点",
+            "varNoteI18n" : "51个Link16数据链的频点",
+            "varDefault" : [
+                    969,
+                    972,
+                    975,
+                    978,
+                    981,
+                    984,
+                    987,
+                    990,
+                    993,
+                    996,
+                    999,
+                   1002,
+                   1005,
+                   1008,
+                   1053,
+                   1056,
+                   1059,
+                   1062,
+                   1065,
+                   1113,
+                   1116,
+                   1119,
+                   1122,
+                   1125,
+                   1128,
+                   1131,
+                   1134,
+                   1137,
+                   1140,
+                   1143,
+                   1146,
+                   1149,
+                   1152,
+                   1155,
+                   1158,
+                   1161,
+                   1164,
+                   1167,
+                   1170,
+                   1173,
+                   1176,
+                   1179,
+                   1182,
+                   1185,
+                   1188,
+                   1191,
+                   1194,
+                   1197,
+                   1200,
+                   1203,
+                   1206
+            ]
+        },
+        {
+            "varKeyword" : "FrqPntBndWdth",
+            "varType" : "Integer",
+            "varUnit" : "MHz",
+            "varLimits" : "",
+            "varNameEn" : "Frq.Pnts.BndWdth",
+            "varNoteEn" : "51 Frequency Point Bandwidth",
+            "varNameI18n" : "频点带宽",
+            "varNoteI18n" : "51个Link16数据链的频点带宽",
+            "varDefault" : "3"
+        }
+    ]
+}

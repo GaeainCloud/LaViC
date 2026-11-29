@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindowDynEditor</class>
+ <widget class="QMainWindow" name="MainWindowDynEditor">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1671</width>
+    <height>969</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindowDynEditor</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QGridLayout" name="gridLayout_3">
+    <property name="leftMargin">
+     <number>2</number>
+    </property>
+    <property name="topMargin">
+     <number>2</number>
+    </property>
+    <property name="rightMargin">
+     <number>2</number>
+    </property>
+    <property name="bottomMargin">
+     <number>2</number>
+    </property>
+    <item row="0" column="0">
+     <widget class="QWidget" name="widgetMain" native="true">
+      <layout class="QGridLayout" name="gridLayout_4">
+       <property name="leftMargin">
+        <number>2</number>
+       </property>
+       <property name="topMargin">
+        <number>2</number>
+       </property>
+       <property name="rightMargin">
+        <number>2</number>
+       </property>
+       <property name="bottomMargin">
+        <number>2</number>
+       </property>
+       <item row="0" column="0">
+        <widget class="QTabWidget" name="tabWidgetMain">
+         <property name="currentIndex">
+          <number>0</number>
+         </property>
+         <widget class="QWidget" name="tab">
+          <attribute name="title">
+           <string>Primary Model Test</string>
+          </attribute>
+          <layout class="QGridLayout" name="gridLayout_6">
+           <item row="0" column="0">
+            <layout class="QGridLayout" name="gridLayout_5" columnstretch="1,1,30,1,36,1,30">
+             <item row="1" column="0" colspan="4">
+              <widget class="QCustomPlot" name="widgetLonLat" native="true"/>
+             </item>
+             <item row="0" column="1" colspan="4">
+              <spacer name="horizontalSpacer">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>918</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item row="1" column="4">
+              <widget class="QCustomPlot" name="widgetHeight" native="true"/>
+             </item>
+             <item row="0" column="6">
+              <widget class="QLabel" name="label">
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="5">
+              <widget class="QPushButton" name="pushButtonLoadMonitorVars">
+               <property name="toolTip">
+                <string>Load Monitor Variables...</string>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="resources.qrc">
+                 <normaloff>:/Icons/icons/plot_64x64.png</normaloff>:/Icons/icons/plot_64x64.png</iconset>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="5" colspan="2">
+              <widget class="QTreeView" name="treeViewValuesPlay"/>
+             </item>
+             <item row="0" column="0">
+              <widget class="QPushButton" name="pushButtonClearRuntimeUpdate">
+               <property name="text">
+                <string/>
+               </property>
+               <property name="icon">
+                <iconset resource="resources.qrc">
+                 <normaloff>:/Icons/icons/purge_64x64.png</normaloff>:/Icons/icons/purge_64x64.png</iconset>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="tabModelMappings">
+          <attribute name="title">
+           <string>Model Mappings</string>
+          </attribute>
+         </widget>
+         <widget class="QWidget" name="tabWorkbench">
+          <attribute name="title">
+           <string>Workbench</string>
+          </attribute>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1671</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionNew"/>
+    <addaction name="actionOpen"/>
+    <addaction name="actionClose"/>
+    <addaction name="separator"/>
+    <addaction name="actionQuit"/>
+   </widget>
+   <widget class="QMenu" name="menuEdit">
+    <property name="title">
+     <string>Edit</string>
+    </property>
+    <addaction name="actionRefresh"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuEdit"/>
+  </widget>
+  <widget class="QToolBar" name="toolBar">
+   <property name="windowTitle">
+    <string>toolBar</string>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionOpen"/>
+   <addaction name="actionClose"/>
+   <addaction name="separator"/>
+   <addaction name="actionConnect_Dyniel_Raw_Server"/>
+   <addaction name="actionDisconnect_Dyniel_Raw_Server"/>
+   <addaction name="separator"/>
+   <addaction name="actionRawModelInit"/>
+   <addaction name="actionRawModelStart"/>
+   <addaction name="actionRawModelStop"/>
+   <addaction name="actionSet_Model_Vars"/>
+   <addaction name="separator"/>
+  </widget>
+  <widget class="QDockWidget" name="dockWidgetBottomLog">
+   <attribute name="dockWidgetArea">
+    <number>8</number>
+   </attribute>
+   <widget class="QWidget" name="dockWidgetContents_2">
+    <layout class="QGridLayout" name="gridLayout">
+     <property name="leftMargin">
+      <number>2</number>
+     </property>
+     <property name="topMargin">
+      <number>2</number>
+     </property>
+     <property name="rightMargin">
+      <number>2</number>
+     </property>
+     <property name="bottomMargin">
+      <number>2</number>
+     </property>
+     <item row="0" column="1">
+      <widget class="QPlainTextEdit" name="plainTextEditLog"/>
+     </item>
+     <item row="0" column="0">
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <item>
+        <widget class="QPushButton" name="pushButtonClearLog">
+         <property name="text">
+          <string/>
+         </property>
+         <property name="icon">
+          <iconset resource="resources.qrc">
+           <normaloff>:/Icons/icons/delete2_64x64.png</normaloff>:/Icons/icons/delete2_64x64.png</iconset>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButtonCopyLog">
+         <property name="text">
+          <string/>
+         </property>
+         <property name="icon">
+          <iconset resource="resources.qrc">
+           <normaloff>:/Icons/icons/copy_64x64.png</normaloff>:/Icons/icons/copy_64x64.png</iconset>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QDockWidget" name="dockWidgetLeft">
+   <attribute name="dockWidgetArea">
+    <number>1</number>
+   </attribute>
+   <widget class="QWidget" name="dockWidgetContents">
+    <property name="minimumSize">
+     <size>
+      <width>500</width>
+      <height>0</height>
+     </size>
+    </property>
+    <layout class="QGridLayout" name="gridLayout_2">
+     <property name="leftMargin">
+      <number>2</number>
+     </property>
+     <property name="topMargin">
+      <number>2</number>
+     </property>
+     <property name="rightMargin">
+      <number>2</number>
+     </property>
+     <property name="bottomMargin">
+      <number>2</number>
+     </property>
+     <item row="1" column="0">
+      <widget class="FormTreeViewDataPort" name="widgetTreeWidgetDataPort" native="true"/>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="actionNew">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/file-add.png</normaloff>:/Icons/icons/file-add.png</iconset>
+   </property>
+   <property name="text">
+    <string>New...</string>
+   </property>
+  </action>
+  <action name="actionOpen">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/folder-open.png</normaloff>:/Icons/icons/folder-open.png</iconset>
+   </property>
+   <property name="text">
+    <string>Open...</string>
+   </property>
+  </action>
+  <action name="actionClose">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/close.png</normaloff>:/Icons/icons/close.png</iconset>
+   </property>
+   <property name="text">
+    <string>Close</string>
+   </property>
+  </action>
+  <action name="actionQuit">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/poweroff.png</normaloff>:/Icons/icons/poweroff.png</iconset>
+   </property>
+   <property name="text">
+    <string>Quit</string>
+   </property>
+  </action>
+  <action name="actionRefresh">
+   <property name="text">
+    <string>Refresh</string>
+   </property>
+  </action>
+  <action name="actionConnect_Dyniel_Raw_Server">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/link_64x64.png.png</normaloff>:/Icons/icons/link_64x64.png.png</iconset>
+   </property>
+   <property name="text">
+    <string>Connect Dyniel Raw Server</string>
+   </property>
+  </action>
+  <action name="actionDisconnect_Dyniel_Raw_Server">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/unlink_64x64.png</normaloff>:/Icons/icons/unlink_64x64.png</iconset>
+   </property>
+   <property name="text">
+    <string>Disconnect Dyniel Raw Server</string>
+   </property>
+  </action>
+  <action name="actionRawModelInit">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/steam-lightenting_64x64.png</normaloff>:/Icons/icons/steam-lightenting_64x64.png</iconset>
+   </property>
+   <property name="text">
+    <string>RawModelInit</string>
+   </property>
+   <property name="toolTip">
+    <string>Raw Model Initialize</string>
+   </property>
+  </action>
+  <action name="actionRawModelStart">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/play_64x64.png</normaloff>:/Icons/icons/play_64x64.png</iconset>
+   </property>
+   <property name="text">
+    <string>RawModelStart</string>
+   </property>
+   <property name="toolTip">
+    <string>Raw Model Start</string>
+   </property>
+  </action>
+  <action name="actionRawModelStop">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/stop_64x64.png</normaloff>:/Icons/icons/stop_64x64.png</iconset>
+   </property>
+   <property name="text">
+    <string>RawModelStop</string>
+   </property>
+   <property name="toolTip">
+    <string>Raw Model Stop</string>
+   </property>
+  </action>
+  <action name="actionSet_Model_Vars">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/Icons/icons/golf-launch_64x64.png</normaloff>:/Icons/icons/golf-launch_64x64.png</iconset>
+   </property>
+   <property name="text">
+    <string>Set Model Vars</string>
+   </property>
+   <property name="toolTip">
+    <string>Set Raw Model Variables</string>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>FormTreeViewDataPort</class>
+   <extends>QWidget</extends>
+   <header location="global">FormTreeViewDataPort.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>QCustomPlot</class>
+   <extends>QWidget</extends>
+   <header location="global">qcustomplot.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

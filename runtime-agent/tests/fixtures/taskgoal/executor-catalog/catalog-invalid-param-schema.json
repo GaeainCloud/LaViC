@@ -1,0 +1,22 @@
+{
+  "catalogVersion": "v1.0.0-bad-schema",
+  "generatedAt": "2026-06-16T00:00:00Z",
+  "recordSig": "sig-invalid-params",
+  "executors": [
+    {
+      "executorId": "bad-schema-executor",
+      "engineAction": "SET_SPEED",
+      "description": "Executor with an invalid JSON schema in paramSchema",
+      "instanceSelector": {},
+      "paramSchema": {
+        "type": "object",
+        "required": ["speed"]
+      },
+      "availability": "available",
+      "riskLevel": "low",
+      "cliSchemaVersion": "2.0.0",
+      "catalogVersion": "v1.0.0-bad-schema",
+      "updatedAtTick": 0
+    }
+  ]
+}

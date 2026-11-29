@@ -1,0 +1,82 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "SimpleShip",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "SimpleShip",
+            "dynPluginName": "iagnt_dynamics_ship_simple",
+            "dynSettings": {
+                "V_max": 15.0,
+                "V_min": 0.0,
+                "a_max": 2.0,
+                "omega_max": 0.2,
+                "d_slow": 1000.0,
+                "dist_idle" : 35.0,
+                "port_lon": 117.98597037375748,
+                "port_lat": 21.87409170824246,
+                "port_alt": 0,
+                "port_azimuth": 12.0,
+                "port_speed": 0.0,
+                "modeSettings": [
+                    {
+                        "modeIndex": 0,
+                        "modeName": "SailOut",
+                        "modeNameI18n": "启航",
+                        "modeKeyword": "SailOut",
+                        "modeParamType": "Location"
+                    },
+                    {
+                        "modeIndex": 20,
+                        "modeName": "NewHeading",
+                        "modeNameI18n": "执行航点",
+                        "modeKeyword": "NewHeading",
+                        "modeParamType": "Waypoint"
+                    },
+                    {
+                        "modeIndex": 21,
+                        "modeName": "NewHeadings",
+                        "modeNameI18n": "执行航点列",
+                        "modeKeyword": "NewHeadings",
+                        "modeParamType": "Waypoints"
+                    },
+                    {
+                        "modeIndex": 22,
+                        "modeName": "PolygonHeadings",
+                        "modeNameI18n": "执行多边形航点",
+                        "modeKeyword": "PolygonHeadings",
+                        "modeParamType": "Waypoints"
+                    },
+                    {
+                        "modeIndex": 31,
+                        "modeName": "ChangePortParams",
+                        "modeNameI18n": "更改港口参数",
+                        "modeKeyword": "ChangePortParams",
+                        "modeParamType": "DoubleVector"
+                    }
+                ]
+            }
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [],
+    "varpool": [],
+    "waypoints": []
+}

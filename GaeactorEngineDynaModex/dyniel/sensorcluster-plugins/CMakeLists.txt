@@ -1,0 +1,8 @@
+add_subdirectory(sensorcluster_direct)
+add_subdirectory(sensorcluster_foo)
+add_subdirectory(sensorcluster_mpar_v1)
+add_subdirectory(sensorcluster_points_sar_v1)
+add_subdirectory(sensorcluster_simple_detection_v1)
+add_subdirectory(sensorfusionunit_foo)
+add_subdirectory(sensorfusionunit_loc_hgt_by_index_trace)
+add_subdirectory(sensorfusionunit_simple_target_id_fusion)

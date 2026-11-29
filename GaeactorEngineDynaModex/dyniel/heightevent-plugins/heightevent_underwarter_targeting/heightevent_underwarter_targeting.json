@@ -1,0 +1,44 @@
+{
+    "pluginName" : "heightevent_underwarter_targeting",
+    "pluginNote" : "OnFlight Underwater Target Detector",
+    "pluginNoteI18n" : "机载水下目标探测仪",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "heightevent_RrFiLajHjUpBxOvzJ7KP",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 1,
+    "pluginVariables" : [
+    ]
+}

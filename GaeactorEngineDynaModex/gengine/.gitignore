@@ -1,0 +1,14 @@
+
+*.zip
+rapidjson-*/
+libhv-*/
+cwalk-*/
+sigslot-*/
+tau-dev*/
+whereami-*/
+mavlink1*/
+protobuf-*/
+protoc-*/
+exprtk-*/
+!phos-core-3rd.zip
+!.gitignore

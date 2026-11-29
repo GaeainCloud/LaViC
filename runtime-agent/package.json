@@ -1,0 +1,44 @@
+{
+  "name": "runtime-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo:forest-fire": "tsx src/demo/forest-fire-timeline-demo.ts",
+    "demo:air-strike": "tsx src/demo/air-strike-timeline-demo.ts",
+    "demo:bench": "tsx src/demo/benchmark.ts",
+    "demo:restart-air-strike": "powershell -ExecutionPolicy Bypass -File scripts/restart-demo.ps1",
+    "demo:air-strike-live": "powershell -ExecutionPolicy Bypass -File scripts/run-lavic-live.ps1",
+    "start:all": "powershell -ExecutionPolicy Bypass -File scripts/start-all.ps1",
+    "start:all-live": "powershell -ExecutionPolicy Bypass -File scripts/run-lavic-live.ps1",
+    "daemon:start": "bash scripts/start-daemon.sh start",
+    "daemon:stop": "bash scripts/start-daemon.sh stop",
+    "daemon:restart": "bash scripts/start-daemon.sh restart",
+    "daemon:status": "bash scripts/start-daemon.sh status",
+    "daemon:health": "bash scripts/start-daemon.sh health",
+    "daemon:logs": "bash scripts/start-daemon.sh logs"
+  },
+  "dependencies": {
+    "fastify": "^5.6.1",
+    "gray-matter": "^4.0.3",
+    "json5": "^2.2.3",
+    "pino": "^9.9.4",
+    "protobufjs": "^7.3.0",
+    "ws": "^8.18.3",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.2",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

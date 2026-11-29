@@ -1,0 +1,182 @@
+Library {
+  Name			  "SerialBlocks"
+  Version		  7.0
+  MdlSubVersion		  0
+  SavedCharacterEncoding  "GBK"
+  LibraryType		  "BlockLibrary"
+  SaveDefaultBlockParams  on
+  SampleTimeColors	  off
+  LibraryLinkDisplay	  "none"
+  WideLines		  off
+  ShowLineDimensions	  off
+  ShowPortDataTypes	  off
+  ShowLoopsOnError	  on
+  IgnoreBidirectionalLines off
+  ShowStorageClass	  off
+  ShowTestPointIcons	  on
+  ShowViewerIcons	  on
+  SortedOrder		  off
+  ExecutionContextIcon	  off
+  ShowLinearizationAnnotations on
+  ScopeRefreshTime	  0.035000
+  OverrideScopeRefreshTime on
+  DisableAllScopes	  off
+  BlockNameDataTip	  off
+  BlockParametersDataTip  off
+  BlockDescriptionStringDataTip	off
+  ToolBar		  on
+  StatusBar		  on
+  BrowserShowLibraryLinks off
+  BrowserLookUnderMasks	  off
+  Created		  "Tue Feb 14 14:30:05 2012"
+  Creator		  "TERZARD"
+  UpdateHistory		  "UpdateHistoryNever"
+  ModifiedByFormat	  "%<Auto>"
+  LastModifiedBy	  "3768"
+  ModifiedDateFormat	  "%<Auto>"
+  LastModifiedDate	  "Thu Jun 08 09:47:36 2017"
+  RTWModifiedTimeStamp	  418816055
+  ModelVersionFormat	  "1.%<AutoIncrement:73>"
+  ConfigurationManager	  "None"
+  SimulationMode	  "normal"
+  LinearizationMsg	  "none"
+  Profile		  off
+  ParamWorkspaceSource	  "MATLABWorkspace"
+  CovSaveName		  "covdata"
+  CovMetricSettings	  "dw"
+  CovNameIncrementing	  off
+  CovHtmlReporting	  on
+  covSaveCumulativeToWorkspaceVar on
+  CovSaveSingleToWorkspaceVar on
+  CovCumulativeReport	  off
+  CovReportOnPause	  on
+  ExtModeBatchMode	  off
+  ExtModeEnableFloating	  on
+  ExtModeTrigType	  "manual"
+  ExtModeTrigMode	  "normal"
+  ExtModeTrigPort	  "1"
+  ExtModeTrigElement	  "any"
+  ExtModeTrigDuration	  1000
+  ExtModeTrigDurationFloating "auto"
+  ExtModeTrigHoldOff	  0
+  ExtModeTrigDelay	  0
+  ExtModeTrigDirection	  "rising"
+  ExtModeTrigLevel	  0
+  ExtModeArchiveMode	  "off"
+  ExtModeAutoIncOneShot	  off
+  ExtModeIncDirWhenArm	  off
+  ExtModeAddSuffixToVar	  off
+  ExtModeWriteAllDataToWs off
+  ExtModeArmWhenConnect	  on
+  ExtModeSkipDownloadWhenConnect off
+  ExtModeLogAll		  on
+  ExtModeAutoUpdateStatusClock on
+  ShowModelReferenceBlockVersion off
+  ShowModelReferenceBlockIO off
+  BlockDefaults {
+    Orientation		    "right"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    NamePlacement	    "normal"
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    ShowName		    on
+  }
+  BlockParameterDefaults {
+    Block {
+      BlockType		      "S-Function"
+      FunctionName	      "system"
+      SFunctionModules	      "''"
+      PortCounts	      "[]"
+    }
+  }
+  AnnotationDefaults {
+    HorizontalAlignment	    "center"
+    VerticalAlignment	    "middle"
+    ForegroundColor	    "black"
+    BackgroundColor	    "white"
+    DropShadow		    off
+    FontName		    "Helvetica"
+    FontSize		    10
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+    UseDisplayTextAsClickCallback off
+  }
+  LineDefaults {
+    FontName		    "Helvetica"
+    FontSize		    9
+    FontWeight		    "normal"
+    FontAngle		    "normal"
+  }
+  System {
+    Name		    "SerialBlocks"
+    Location		    [214, 75, 1910, 1019]
+    Open		    on
+    ModelBrowserVisibility  on
+    ModelBrowserWidth	    212
+    ScreenColor		    "white"
+    PaperOrientation	    "landscape"
+    PaperPositionMode	    "auto"
+    PaperType		    "A4"
+    PaperUnits		    "centimeters"
+    TiledPaperMargins	    [1.270000, 1.270000, 1.270000, 1.270000]
+    TiledPageScale	    1
+    ShowPageBoundaries	    off
+    ZoomFactor		    "195"
+    ReportName		    "simulink-default.rpt"
+    Block {
+      BlockType		      "S-Function"
+      Name		      "Serial_Recv"
+      Ports		      [2, 6]
+      Position		      [15, 45, 210, 140]
+      FunctionName	      "SerialRecv_SFUN"
+      Parameters	      "port,baud,databit,stopbit,parity,simpletime,width,framehead,check,stoffset"
+      MaskType		      "explain"
+      MaskPromptString	      "COM:|BAUD RATE:|DATA BIT:|STOP BIT:|PARITY:|FRAME HEAD|OUTPUT WIDTH (number of bytes):|CHECK SUM|SAMPLETIME:|Sample time offset:"
+      MaskStyleString	      "edit,popup(600|1200|2400|4800|9600|19200|38400|57600|115200|230400|460800|921600),popup(5|6|7|8),popup(1|2),popup(NONE|EVEN|ODD),edit,edit,popup(1-None|2-256's complement|3-8bit|4-16bit|5-crc16),edit,edit"
+      MaskTunableValueString  "on,on,on,on,on,on,on,on,on,on"
+      MaskCallbackString      "|||||||||"
+      MaskEnableString	      "on,on,on,on,on,on,on,on,on,on"
+      MaskVisibilityString    "on,on,on,on,on,on,on,on,on,on"
+      MaskToolTipString	      "on,on,on,on,on,on,on,on,on,on"
+      MaskVarAliasString      ",,,,,,,,,"
+      MaskVariables	      "port=@1;baud=@2;databit=@3;stopbit=@4;parity=@5;framehead=@6;width=@7;check=@8;simpletime=@9;stoffset=@10;"
+      MaskDisplay	      "disp('Serial Receive');port_label('output',1,'data');port_label('output',2,'new data flag');port_label('output',3,'checksum flag');port_label('output',4,'recv count');port_label('output',5,'err count');port_label('output',6,'log status');port_label('input',1,'reset count');port_label('input',2,'log enable');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      MaskValueString	      "0|115200|8|1|NONE|'0x10,0x99'|5|1-None|-1|0"
+      MaskTabNameString	      ",,,,,,,,,"
+    }
+    Block {
+      BlockType		      "S-Function"
+      Name		      "Serial_Send"
+      Ports		      [1]
+      Position		      [260, 43, 455, 137]
+      FunctionName	      "SerialSend_SFUN"
+      Parameters	      "port,baud,databit,stopbit,parity,simpletime,stoffset"
+      MaskType		      "explain"
+      MaskDescription	      "1, char 8bit, int 16bit, long 32bit, float 32bit,double 64bit\n2, unchar,char,unint,int,unlong,long,float,double"
+      MaskPromptString	      "COM:|BAUD RATE:|DATA BIT:|STOP BIT:|PARITY:|SAMPLETIME:|Sample time offset:"
+      MaskStyleString	      "edit,popup(600|1200|2400|4800|9600|19200|38400|57600|115200|230400|460800|921600),popup(5|6|7|8),popup(1|2),popup(NONE|EVEN|ODD),edit,edit"
+      MaskTunableValueString  "on,on,on,on,on,on,on"
+      MaskCallbackString      "||||||"
+      MaskEnableString	      "on,on,on,on,on,on,on"
+      MaskVisibilityString    "on,on,on,on,on,on,on"
+      MaskToolTipString	      "on,on,on,on,on,on,on"
+      MaskVarAliasString      ",,,,,,"
+      MaskVariables	      "port=@1;baud=@2;databit=@3;stopbit=@4;parity=@5;simpletime=@6;stoffset=@7;"
+      MaskDisplay	      "disp('Serial Send');"
+      MaskIconFrame	      on
+      MaskIconOpaque	      on
+      MaskIconRotate	      "none"
+      MaskIconUnits	      "autoscale"
+      MaskValueString	      "1|115200|8|1|NONE|-1|0"
+      MaskTabNameString	      ",,,,,,"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+{"type":"track_update","recordSig":"sr_231402972089597952","simTime":532.5,"payload":{"targetId":"T021","threatLevel":0.9}}
+{"type":"platform_update","recordSig":"sr_231402972089597952","simTime":532.6,"payload":{"agentId":"A001","missilesReady":2}}
+{"type":"event_summary","recordSig":"sr_231402972089597952","simTime":532.7,"payload":{"newEvents":1,"highPriorityTargets":["T021"]}}

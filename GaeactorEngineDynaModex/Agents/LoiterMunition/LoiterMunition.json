@@ -1,0 +1,102 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "LoiterMunition",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "LoiterMunition",
+            "dynPluginName": "iagnt_dynamics_loiter_munition",
+            "dynSettings": {
+                "V_max": 270.0,
+                "V_min": 200.0,
+                "a_max": 3,
+                "omega_max": 0.52,
+                "d_slow": 800.0,
+                "platform_lon": 117.98597037375748,
+                "platform_lat": 21.87409170824246,
+                "platform_alt": 0,
+                "platform_azimuth": 12.0,
+                "platform_speed": 15.0,
+                "modeSettings": [
+                    {
+                        "modeIndex": 0,
+                        "modeName": "LaunchTakeOff",
+                        "modeNameI18n": "发射起飞",
+                        "modeKeyword": "LaunchTakeOff",
+                        "modeParamType": "Location"
+                    },
+                    {
+                        "modeIndex": 1,
+                        "modeName": "ConfirmAttack",
+                        "modeNameI18n": "确认打击",
+                        "modeKeyword": "ConfirmAttack",
+                        "modeParamType": ""
+                    },
+                    {
+                        "modeIndex": 2,
+                        "modeName": "Form8Loitering",
+                        "modeNameI18n": "8字盘旋",
+                        "modeKeyword": "Form8Loitering",
+                        "modeParamType": ""
+                    },
+                    {
+                        "modeIndex": 3,
+                        "modeName": "CancelAttack",
+                        "modeNameI18n": "取消打击",
+                        "modeKeyword": "CancelAttack",
+                        "modeParamType": ""
+                    },
+                    {
+                        "modeIndex": 20,
+                        "modeName": "NewHeading",
+                        "modeNameI18n": "执行航点",
+                        "modeKeyword": "NewHeading",
+                        "modeParamType": "Waypoint"
+                    },
+                    {
+                        "modeIndex": 21,
+                        "modeName": "NewHeadings",
+                        "modeNameI18n": "执行航点列",
+                        "modeKeyword": "NewHeadings",
+                        "modeParamType": "Waypoints"
+                    },
+                    {
+                        "modeIndex": 22,
+                        "modeName": "PolygonHeadings",
+                        "modeNameI18n": "执行多边形航点",
+                        "modeKeyword": "PolygonHeadings",
+                        "modeParamType": "Waypoints"
+                    },
+                    {
+                        "modeIndex": 31,
+                        "modeName": "ChangeTargetParams",
+                        "modeNameI18n": "改变目标参数",
+                        "modeKeyword": "ChangeTargetParams",
+                        "modeParamType": "DoubleVector"
+                    }
+                ]
+            }
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [],
+    "varpool": [],
+    "waypoints": []
+}

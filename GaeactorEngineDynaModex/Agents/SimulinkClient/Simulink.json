@@ -1,0 +1,39 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "SimulinkClient",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "SimulinkClient",
+            "dynPluginName": "iagnt_dynamics_simple_simulink_client",
+            "dynSettings": {
+                "tcpServer": "127.0.0.1",
+                "tcpPort": 12345
+            }
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [
+    ],
+    "varpool": [
+    ],
+    "waypoints": [
+    ]
+}

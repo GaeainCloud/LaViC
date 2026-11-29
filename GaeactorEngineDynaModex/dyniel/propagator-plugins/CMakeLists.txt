@@ -1,0 +1,4 @@
+add_subdirectory(propagator_foo)
+add_subdirectory(propagator_fsppgtl_p2area)
+add_subdirectory(propagator_fsppgtl_p2p)
+add_subdirectory(propagator_fsppgtl_radar)

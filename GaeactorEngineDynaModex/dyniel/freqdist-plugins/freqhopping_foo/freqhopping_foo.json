@@ -1,0 +1,57 @@
+{
+    "pluginName" : "freqhopping_foo",
+    "pluginNote" : "Foo",
+    "pluginNoteI18n" : "缺省",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "freqhopping_Gh3KZCw3Z5pylJ6lO98G",
+    "pluginDefaultSettings" : {
+        "freqdistPlugin" : "freqdist_prng_lcg",
+        "freqdistPluginSettings" : {}
+    },
+    "pluginIndex" : 255,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "a",
+            "varType" : "Integer",
+            "varUnit" : "",
+            "varLimits" : "",
+            "varNameEn" : "Multiplier",
+            "varNoteEn" : "Multiplier for PRGN Generation",
+            "varNameI18n" : "乘子",
+            "varNoteI18n" : "伪随机数生成乘子",
+            "varDefault" : "1664525"
+        }
+    ]
+}

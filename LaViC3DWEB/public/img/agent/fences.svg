@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="fences" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+    </style>
+  </defs>
+  <polygon class="cls-1" points="37.17 54.06 26.83 54.06 26.83 14.74 32 9.94 37.17 14.74 37.17 54.06"/>
+  <polygon class="cls-1" points="17.74 54.06 7.4 54.06 7.4 14.74 12.57 9.94 17.74 14.74 17.74 54.06"/>
+  <polygon class="cls-1" points="56.04 54.06 45.7 54.06 45.7 14.74 50.87 9.94 56.04 14.74 56.04 54.06"/>
+  <line class="cls-1" x1="17.74" y1="24.73" x2="26.83" y2="24.73"/>
+  <line class="cls-1" x1="17.74" y1="44.1" x2="26.83" y2="44.1"/>
+  <line class="cls-1" x1="36.61" y1="24.73" x2="45.7" y2="24.73"/>
+  <line class="cls-1" x1="36.61" y1="44.1" x2="45.7" y2="44.1"/>
+  <line class="cls-1" x1="56.04" y1="24.73" x2="65.13" y2="24.73"/>
+  <line class="cls-1" x1="56.04" y1="44.1" x2="65.13" y2="44.1"/>
+  <line class="cls-1" x1="-1.69" y1="24.73" x2="7.4" y2="24.73"/>
+  <line class="cls-1" x1="-1.69" y1="44.1" x2="7.4" y2="44.1"/>
+</svg>

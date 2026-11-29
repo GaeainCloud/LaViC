@@ -1,0 +1,36 @@
+{
+    "localip":"0.0.0.0",
+    "heartbeatwebsocketport":31770,    
+    "heartbeatwebinterval":1000,
+    "commsnr_update_interval":-1,
+    "simparams_update_interval":100,
+    "refersh_edge_interval":100,
+    "sensorcluster_deal_interval":250,
+    "commphylar_deal_interval":500,
+
+    "gaeactor_hub_http_port":18087,
+	"gaeactor_hub_websocket_port":31769,
+
+    "gaeactor_hub_manager_http_port":18088,
+    "gaeactor_hub_manager_websocket_port":18092,
+
+    "enable_gaector_hub_return":true,
+
+    "LavicDesktop_log_port":18090,
+    "base_step_timeinterval":100,
+    "execute_agentpattern_url":"RuntimeData",
+    "execute_agentdata_url":"AgentData",
+    "execute_runningspeed_url":"RunningSpeed",
+    "execute_poicmd_url":"PoiCmd",
+    "get_runningspeed_url":"getRunningSpeed",
+
+    "max_cells":70,
+    "using_assign_res":false,
+    "using_res":14,
+    "iff_begin_timeinterval":1000,
+    "ooda_update_times":1,
+    "ooda_invalid_timeout":9000,
+    "ooda_update_period":3000,
+    "evaluate_process_timeinterval":1000,
+    "record_local_memory":false
+}

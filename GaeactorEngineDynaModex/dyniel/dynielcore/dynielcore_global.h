@@ -1,0 +1,12 @@
+#ifndef DYNIELCORE_GLOBAL_H
+#define DYNIELCORE_GLOBAL_H
+
+#include <QtCore/qglobal.h>
+
+#if defined(DYNIELCORE_LIBRARY)
+#  define DYNIELCORE_EXPORT Q_DECL_EXPORT
+#else
+#  define DYNIELCORE_EXPORT Q_DECL_IMPORT
+#endif
+
+#endif // DYNIELCORE_GLOBAL_H

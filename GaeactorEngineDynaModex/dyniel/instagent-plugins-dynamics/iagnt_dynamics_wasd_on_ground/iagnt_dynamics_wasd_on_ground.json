@@ -1,0 +1,86 @@
+{
+    "pluginName": "iagnt_dynamics_wasd_on_ground",
+    "pluginNote": "KeyboardWASD",
+    "pluginNoteI18n": "键盘WASD驱动",
+    "pluginDescription": {
+        "introduction": "键盘WASD驱动插件是一个模拟工具，允许用户通过键盘上的WASD键来控制模拟对象的运动。这种控制方式模拟了第一人称射击游戏中的移动控制，为用户提供直观的交互体验。",
+        "coreFunctions": [
+            "通过键盘WASD键控制模拟对象的移动",
+            "支持前后左右四个方向的速度控制",
+            "可配置的加速度和减速度参数"
+        ],
+        "functions": [
+            "实时速度调整",
+            "方向控制",
+            "加速度和减速度模拟",
+            "键盘输入监听"
+        ],
+        "applicationScenarios": [
+            "模拟环境中的用户交互测试",
+            "教育和培训软件中的运动控制模拟"
+        ],
+        "application": [
+            "在模拟软件中控制虚拟车辆或机器人",
+            "在教育软件中教授运动控制原理"
+        ],
+        "parameters": [
+            {
+                "name": "基础移动速度",
+                "value": "5.0 m/s（默认值）"
+            },
+            {
+                "name": "加速度",
+                "value": "2.0 m/s²（默认值）"
+            },
+            {
+                "name": "减速度",
+                "value": "3.0 m/s²（默认值）"
+            },
+            {
+                "name": "转向灵敏度",
+                "value": "1.0（默认值）"
+            },
+            {
+                "name": "最大速度",
+                "value": "10.0 m/s（默认值）"
+            }
+        ],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何配置键盘WASD驱动的参数？",
+                "solution": "通过插件的设置界面，用户可以自定义速度、加速度、减速度等参数。"
+            },
+            {
+                "question": "支持哪些键盘布局？",
+                "solution": "主要支持WASD布局，但可能允许用户自定义其他按键布局。"
+            },
+            {
+                "question": "如何开始和停止模拟？",
+                "solution": "通常可以通过按下特定的开始和停止键来控制模拟的启动和停止。"
+            },
+            {
+                "question": "如何处理键盘输入？",
+                "solution": "插件会监听键盘输入，并根据用户的按键操作实时调整模拟对象的运动状态。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_KIloobkhG0gov4h50pXn",
+    "pluginDefaultSettings": {
+        "dynSettings": {}
+    }
+}

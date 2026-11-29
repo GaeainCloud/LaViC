@@ -1,0 +1,616 @@
+{
+    "axns": [
+        {
+            "scriptId": "action_232593900001000000",
+            "axnKeyword": "uavctbr_vertical_takeoff",
+            "axnName": "垂直起飞",
+            "axnNameI18n": "vertical_takeoff",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [
+                {
+                    "varKeyword": "takeoff_height",
+                    "varName": "目标高度",
+                    "varSig": "Var_232593910001000001",
+                    "varNameI18n": "takeoff_height",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "35"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                }
+            ],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 0, Numbers([takeoff_height]), true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "切换到垂直起飞模式，并设置目标起飞高度。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000001",
+            "axnKeyword": "uavctbr_vertical_landing",
+            "axnName": "垂直降落",
+            "axnNameI18n": "vertical_landing",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [
+                {
+                    "varKeyword": "landing_height",
+                    "varName": "落地高度",
+                    "varSig": "Var_232593910001000002",
+                    "varNameI18n": "landing_height",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "0"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                }
+            ],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 1, Numbers([landing_height]), true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "切换到垂直降落模式，并设置目标落地高度。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000002",
+            "axnKeyword": "uavctbr_hover",
+            "axnName": "悬停",
+            "axnNameI18n": "hover",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 2, true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "切换到悬停模式。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000003",
+            "axnKeyword": "uavctbr_resume",
+            "axnName": "恢复",
+            "axnNameI18n": "resume",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 3, true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "恢复到动力学内部默认控制流程。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000004",
+            "axnKeyword": "uavctbr_manual_ctbr",
+            "axnName": "手动 CTBR",
+            "axnNameI18n": "manual_ctbr",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [
+                {
+                    "varKeyword": "manual_c",
+                    "varName": "推力指令",
+                    "varSig": "Var_232593910001000003",
+                    "varNameI18n": "manual_c",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "0"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                },
+                {
+                    "varKeyword": "manual_t",
+                    "varName": "横滚角速度",
+                    "varSig": "Var_232593910001000004",
+                    "varNameI18n": "manual_t",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "0"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                },
+                {
+                    "varKeyword": "manual_b",
+                    "varName": "俯仰角速度",
+                    "varSig": "Var_232593910001000005",
+                    "varNameI18n": "manual_b",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "0"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                },
+                {
+                    "varKeyword": "manual_r",
+                    "varName": "偏航角速度",
+                    "varSig": "Var_232593910001000006",
+                    "varNameI18n": "manual_r",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "0"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                }
+            ],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 10, Numbers([manual_c, manual_t, manual_b, manual_r]), true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "一次性下发 CTBR 四通道手动控制量。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000005",
+            "axnKeyword": "uavctbr_manual_c",
+            "axnName": "手动推力",
+            "axnNameI18n": "manual_c",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [
+                {
+                    "varKeyword": "manual_c",
+                    "varName": "推力指令",
+                    "varSig": "Var_232593910001000007",
+                    "varNameI18n": "manual_c",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "0"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                }
+            ],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 11, Numbers([manual_c]), true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "单独调整手动推力通道。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000006",
+            "axnKeyword": "uavctbr_manual_t",
+            "axnName": "手动横滚角速度",
+            "axnNameI18n": "manual_t",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [
+                {
+                    "varKeyword": "manual_t",
+                    "varName": "横滚角速度",
+                    "varSig": "Var_232593910001000008",
+                    "varNameI18n": "manual_t",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "0"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                }
+            ],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 12, Numbers([manual_t]), true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "单独调整手动横滚角速度通道。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000007",
+            "axnKeyword": "uavctbr_manual_b",
+            "axnName": "手动俯仰角速度",
+            "axnNameI18n": "manual_b",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [
+                {
+                    "varKeyword": "manual_b",
+                    "varName": "俯仰角速度",
+                    "varSig": "Var_232593910001000009",
+                    "varNameI18n": "manual_b",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "0"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                }
+            ],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 13, Numbers([manual_b]), true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "单独调整手动俯仰角速度通道。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000008",
+            "axnKeyword": "uavctbr_manual_r",
+            "axnName": "手动偏航角速度",
+            "axnNameI18n": "manual_r",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [
+                {
+                    "varKeyword": "manual_r",
+                    "varName": "偏航角速度",
+                    "varSig": "Var_232593910001000010",
+                    "varNameI18n": "manual_r",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "0"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                }
+            ],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 14, Numbers([manual_r]), true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "单独调整手动偏航角速度通道。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000009",
+            "axnKeyword": "uavctbr_point_flight",
+            "axnName": "指点飞行",
+            "axnNameI18n": "point_flight",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [
+                {
+                    "varKeyword": "point_lon",
+                    "varName": "目标经度",
+                    "varSig": "Var_232593910001000011",
+                    "varNameI18n": "point_lon",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "113.29280621763028"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                },
+                {
+                    "varKeyword": "point_lat",
+                    "varName": "目标纬度",
+                    "varSig": "Var_232593910001000012",
+                    "varNameI18n": "point_lat",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "23.38744933161063"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                },
+                {
+                    "varKeyword": "point_hgt",
+                    "varName": "目标高度",
+                    "varSig": "Var_232593910001000013",
+                    "varNameI18n": "point_hgt",
+                    "i18nLabels": [],
+                    "varType": "Number",
+                    "stdCode": "",
+                    "varSchema": {},
+                    "varDefault": [
+                        "35"
+                    ],
+                    "access": 0,
+                    "varDecorator": "",
+                    "varDecoratorSettings": {}
+                }
+            ],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 20, Numbers([point_lon, point_lat, point_hgt]), true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "切换到指点飞行模式，按经纬高直达目标点。",
+            "access": 0
+        },
+        {
+            "scriptId": "action_232593900001000010",
+            "axnKeyword": "uavctbr_waypoint_flight",
+            "axnName": "航点飞行",
+            "axnNameI18n": "waypoint_flight",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [],
+            "axnScript": [
+                "dyn_set_mode(Agent, \"UAVCTBR\", 21, true);"
+            ],
+            "axnViewDetails": [],
+            "scriptTalk": [],
+            "actionTypeOODA": "",
+            "axnDesc": "切换到航点飞行模式，复用当前绑定的 RunningWpk 航迹。",
+            "access": 0
+        }
+    ],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "UAVCTBR",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "UAVCTBR",
+            "dynPluginName": "iagnt_dynamics_uav_ctbr",
+            "dynSettings": {
+                "cruise_speed": 15.0,
+                "max_forward_speed": 22.0,
+                "min_forward_speed": 0.0,
+                "max_roll_rate": 45.0,
+                "max_pitch_rate": 45.0,
+                "max_yaw_rate": 60.0,
+                "max_roll_deg": 25.0,
+                "max_pitch_deg": 20.0,
+                "max_climb_rate": 5.0,
+                "max_descend_rate": 3.0,
+                "max_vertical_accel": 3.0,
+                "manual_damping": 1.5,
+                "airframe_type": "fixed_wing",
+                "fixed_wing_power_loss_speed_decay": 1.5,
+                "fixed_wing_power_loss_min_forward_speed": 2.0,
+                "fixed_wing_power_loss_descend_rate": 2.0,
+                "rotor_power_loss_speed_decay": 20.0,
+                "rotor_power_loss_descend_rate": 15.0,
+                "thrust_zero_epsilon": 0.0001,
+                "auto_cruise_c": 0.7,
+                "hover_position_gain": 0.25,
+                "hover_velocity_gain": 0.8,
+                "waypoint_acceptance_radius": 8.0,
+                "vertical_takeoff_height": 30.0,
+                "vertical_landing_height": 0.0,
+                "env_query_interval_steps": 10,
+                "modeSettings": [
+                    {
+                        "modeIndex": 0,
+                        "modeName": "VerticalTakeOff",
+                        "modeNameI18n": "垂直起飞",
+                        "modeKeyword": "VerticalTakeOff",
+                        "modeParamType": "DoubleVector"
+                    },
+                    {
+                        "modeIndex": 1,
+                        "modeName": "VerticalLanding",
+                        "modeNameI18n": "垂直降落",
+                        "modeKeyword": "VerticalLanding",
+                        "modeParamType": "DoubleVector"
+                    },
+                    {
+                        "modeIndex": 2,
+                        "modeName": "Hover",
+                        "modeNameI18n": "悬停",
+                        "modeKeyword": "Hover",
+                        "modeParamType": ""
+                    },
+                    {
+                        "modeIndex": 3,
+                        "modeName": "Resume",
+                        "modeNameI18n": "恢复",
+                        "modeKeyword": "Resume",
+                        "modeParamType": ""
+                    },
+                    {
+                        "modeIndex": 10,
+                        "modeName": "ManualCTBR",
+                        "modeNameI18n": "手动 CTBR",
+                        "modeKeyword": "ManualCTBR",
+                        "modeParamType": "DoubleVector"
+                    },
+                    {
+                        "modeIndex": 11,
+                        "modeName": "ManualC",
+                        "modeNameI18n": "手动推力",
+                        "modeKeyword": "ManualC",
+                        "modeParamType": "DoubleVector"
+                    },
+                    {
+                        "modeIndex": 12,
+                        "modeName": "ManualT",
+                        "modeNameI18n": "手动横滚角速度",
+                        "modeKeyword": "ManualT",
+                        "modeParamType": "DoubleVector"
+                    },
+                    {
+                        "modeIndex": 13,
+                        "modeName": "ManualB",
+                        "modeNameI18n": "手动俯仰角速度",
+                        "modeKeyword": "ManualB",
+                        "modeParamType": "DoubleVector"
+                    },
+                    {
+                        "modeIndex": 14,
+                        "modeName": "ManualR",
+                        "modeNameI18n": "手动偏航角速度",
+                        "modeKeyword": "ManualR",
+                        "modeParamType": "DoubleVector"
+                    },
+                    {
+                        "modeIndex": 20,
+                        "modeName": "PointFlight",
+                        "modeNameI18n": "指点飞行",
+                        "modeKeyword": "PointFlight",
+                        "modeParamType": "Waypoint"
+                    },
+                    {
+                        "modeIndex": 21,
+                        "modeName": "WaypointFlight",
+                        "modeNameI18n": "航点飞行",
+                        "modeKeyword": "WaypointFlight",
+                        "modeParamType": "Waypoints"
+                    },
+                    {
+                        "modeIndex": 999,
+                        "modeName": "Idle",
+                        "modeNameI18n": "待机",
+                        "modeKeyword": "Idle",
+                        "modeParamType": ""
+                    }
+                ]
+            }
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [],
+    "varpool": [],
+    "waypoints": []
+}

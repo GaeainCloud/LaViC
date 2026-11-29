@@ -1,0 +1,55 @@
+{
+    "pluginName" : "heightevent_foo",
+    "pluginNote" : "Foo",
+    "pluginNoteI18n" : "缺省",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "heightevent_c5myajLON2i0ix3pFWgu",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 255,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "NearFieldBlindDist",
+            "varType" : "Double",
+            "varUnit" : "m",
+            "varLimits" : "f>=0",
+            "varNameEn" : "Near Field Blind Dist.",
+            "varNoteEn" : "Near Field Blind Dist.",
+            "varNameI18n" : "近场盲区距离",
+            "varNoteI18n" : "近场盲区距离",
+            "varDefault" : "1000"
+        }
+    ]
+}

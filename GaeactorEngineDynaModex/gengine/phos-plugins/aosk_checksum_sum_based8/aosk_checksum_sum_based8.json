@@ -1,0 +1,12 @@
+﻿{
+    "settings" : {
+        "sumType" : 0
+    },
+    "notes" : [
+        {
+            "sumTypes" : [
+                "0:(sum ^ 0xff) + 1"
+            ]
+        }
+    ]
+}

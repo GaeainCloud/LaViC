@@ -1,0 +1,48 @@
+server:
+  port: 7981
+org:
+  jcasbin:
+    model-path: D:\javaSoftware\04.idea\workspace\lavic_service_V2.0\lavic_user\src\main\resources\model.config
+
+spring:
+  data:
+    mongodb:
+      host: "${MONGO_HOST:127.0.0.1}"
+      port: 27017 #指定端口，默认就为27017
+      database: lavicV16012 #指定使用的数据库(集合)
+      username: "${MONGO_APP_USERNAME:lavic}"  # 数据库账号 根据实际情况修改
+      password: "${MONGO_APP_PASSWORD:}"  #数据库密码 根据实际情况修改
+      collectionName: casbin
+      authentication-database: admin # 登录认证的逻辑库名
+  #      host: localhost #指定MongoDB服务地址
+  #      port: 27017 #指定端口，默认就为27017
+  #      database: lavic #指定使用的数据库(集合)
+  #      collectionName: Policy
+  #      authentication-database: admin
+  application:
+    name: user
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+  profiles:
+    active: dev
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  spring:
+    main:
+      web-application-type: reactive
+gitlab:
+  enable: ${GITLAB_ENABLE:false}
+  url: "${GITLAB_URL:http://127.0.0.1:8928/}"   # 必须以/结尾
+  accessToken: "${GITLAB_ACCESS_TOKEN:}"
+
+center:
+  enable: false  #是否启动中央服务器
+  sync: false #是否启动数据同步
+  url: http://localhost:9999/
+wechat:
+  appid: "${WECHAT_APPID:}"
+  secret: "${WECHAT_SECRET:}"
+  redirect_uri: http://userapi.lavic.cn/wechat/callback
+  redirect_uri2: "${WECHAT_REDIRECT_URI2:http://127.0.0.1:5173/#/login?token=}"

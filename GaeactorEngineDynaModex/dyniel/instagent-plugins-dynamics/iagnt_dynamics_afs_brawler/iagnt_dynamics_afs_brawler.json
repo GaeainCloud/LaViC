@@ -1,0 +1,9 @@
+{
+    "pluginName" : "iagnt_dynamics_afs_brawler",
+    "pluginNote" : "AFSBrawlerMover",
+    "pluginNoteI18n" : "AFSBrawlerMover",
+    "pluginSignature" : "dynamics_vqBIefrgtP8lo1CaGwi7",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {}
+    }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "LaViC Jar Deploy"
+  short_description: "上传 JAR 到服务器并校验/合并 Spring YML 配置差异"
+  default_prompt: "为当前 LaViC 服务执行 JAR 部署，上传到目标服务器，比较远端与本地 application*.yml 差异，并在保留服务器现有值的前提下补齐缺失配置。"

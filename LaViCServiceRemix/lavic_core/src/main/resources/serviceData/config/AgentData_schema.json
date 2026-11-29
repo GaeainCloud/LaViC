@@ -1,0 +1,1314 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "agents": {
+      "type": "array",
+      "items": [
+        {
+          "type": "object",
+          "properties": {
+            "agentKey": {
+              "type": "string",
+              "description": "The unique identifier for the agent.e.g. AGENTKEY_223473437856333824",
+              "pattern": "^AGENTKEY_[0-9]{15,25}$"
+            },
+            "agentDesc": {
+              "type": "string"
+            },
+            "agentName": {
+              "type": "string"
+            },
+            "agentNameI18n": {
+              "type": "string"
+            },
+            "agentPath": {
+              "type": "string"
+            },
+            "i18nLabels": {
+              "type": "array",
+              "items": {}
+            },
+            "agentKeyword": {
+              "type": "string"
+            },
+            "modelUrlSlim": {
+              "type": "string",
+              "description": "e.g. asset_224491797785444352",
+              "pattern": "^asset_[0-9]{15,25}$"
+            },
+            "modelUrlFat": {
+              "type": "string",
+              "anyOf": [
+                {
+                  "pattern": "^asset_[0-9]{15,25}$"
+                },
+                {
+                  "const": ""
+                }
+              ],
+              "description": "e.g. asset_224491797785444352"
+            },
+            "modelUrlMedium": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^asset_[0-9]{15,25}$"
+                },
+                {
+                  "type": "string",
+                  "const": ""
+                }
+              ],
+              "description": "e.g. asset_224491797785444352"
+            },
+            "modelUrlPAK": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^asset_[0-9]{15,25}$"
+                },
+                {
+                  "type": "string",
+                  "const": ""
+                }
+              ]
+            },
+            "modelUrlSymbols": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "symbolSeries": {
+                      "type": "integer"
+                    },
+                    "symbolName": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "symbolSeries",
+                    "symbolName"
+                  ]
+                }
+              ],
+              "minItems": 0
+            },
+            "modelAbstracted": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "abstProfileKeyword": {
+                      "type": "string"
+                    },
+                    "abstProfileFrame": {
+                      "type": "integer"
+                    },
+                    "abstProfileResolution": {
+                      "type": "integer"
+                    },
+                    "abstProfileLonLat": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "abstProfileCarteXY": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "abstHeights": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "abstHeightResolution": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "abstProfileKeyword",
+                    "abstProfileFrame",
+                    "abstProfileResolution",
+                    "abstProfileLonLat",
+                    "abstProfileCarteXY",
+                    "abstHeights",
+                    "abstHeightResolution"
+                  ]
+                }
+              ],
+              "minItems": 0
+            },
+            "clusterComms": {
+              "type": "object"
+            },
+            "subagents": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "asmKey": {
+                      "type": "string",
+                      "description": "e.g. asmkey_12346577956533213467",
+                      "pattern": "^asmkey_[0-9]{15,25}$"
+                    },
+                    "asmName": {
+                      "type": "string"
+                    },
+                    "asmNameI18n": {
+                      "type": "string"
+                    },
+                    "agentParent": {
+                      "type": "string",
+                      "anyOf": [
+                        {
+                          "description": "e.g. AGENTKEY_223473437856333824",
+                          "pattern": "^AGENTKEY_[0-9]{15,25}$"
+                        },
+                        {
+                          "const": ""
+                        }
+                      ]
+                    },
+                    "agentChild": {
+                      "type": "string",
+                      "description": "e.g. AGENTKEY_223473437856333824",
+                      "pattern": "^AGENTKEY_[0-9]{15,25}$"
+                    },
+                    "childVolume": {
+                      "type": "integer"
+                    },
+                    "childVolumeOffsets": {
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "subagentKeyword": {
+                              "type": "string"
+                            },
+                            "offsetName": {
+                              "type": "string",
+                              "description": "as an identifier",
+                              "pattern": "^[A-Za-z0-9_]+$"
+                            },
+                            "offsetNameI18n": {
+                              "type": "string"
+                            },
+                            "offsetKey": {
+                              "type": "string",
+                              "description": "e.g. offset_0zgolyigpt6gls1irqbd",
+                              "pattern": "^offset_[0-9a-z]{15,25}$"
+                            },
+                            "offsetx0": {
+                              "type": "number"
+                            },
+                            "offsety0": {
+                              "type": "number"
+                            },
+                            "offsetz0": {
+                              "type": "number"
+                            },
+                            "offsetroll0": {
+                              "type": "number",
+                              "description": "in degrees"
+                            },
+                            "offsetpitch0": {
+                              "type": "number",
+                              "description": "in degrees",
+                              "minimum": -90.0,
+                              "maximum": 90.0
+                            },
+                            "offsetyaw0": {
+                              "type": "number",
+                              "description": "in degrees",
+                              "minimum": -180.0,
+                              "maximum": 180.0
+                            },
+                            "movaxes": {
+                              "type": "array",
+                              "items": {}
+                            }
+                          },
+                          "required": [
+                            "subagentKeyword",
+                            "offsetName",
+                            "offsetNameI18n",
+                            "offsetKey",
+                            "offsetx0",
+                            "offsety0",
+                            "offsetz0",
+                            "offsetroll0",
+                            "offsetpitch0",
+                            "offsetyaw0",
+                            "movaxes"
+                          ]
+                        }
+                      ]
+                    },
+                    "detachable": {
+                      "type": "boolean"
+                    },
+                    "attachable": {
+                      "type": "boolean"
+                    },
+                    "byAssembled": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "asmKey",
+                    "asmName",
+                    "asmNameI18n",
+                    "agentParent",
+                    "agentChild",
+                    "childVolume",
+                    "childVolumeOffsets",
+                    "detachable",
+                    "attachable",
+                    "byAssembled"
+                  ]
+                }
+              ]
+            },
+            "freelanceable": {
+              "type": "boolean"
+            },
+            "freelanceableDynamics": {
+              "type": "array",
+              "items": {}
+            },
+            "locatable": {
+              "type": "boolean"
+            },
+            "locatableDynamics": {
+              "type": "array",
+              "items": {}
+            },
+            "navigatable": {
+              "type": "boolean"
+            },
+            "navigatableDynamics": {
+              "type": "array",
+              "items": {}
+            },
+            "missionable": {
+              "type": "boolean"
+            },
+            "missionableDynamics": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "dynPluginName": {
+                      "type": "string",
+                      "description": "e.g. iagnt_dynamics_linear_trajectory",
+                      "pattern": "^iagnt_dynamics_[a-z0-9_]+$"
+                    },
+                    "dynKeyword": {
+                      "type": "string",
+                      "description": "as an identifier",
+                      "pattern": "^[A-Za-z0-9_]+$"
+                    },
+                    "dynAsDefault": {
+                      "type": "boolean"
+                    },
+                    "dynSettings": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "dynPluginName",
+                    "dynKeyword",
+                    "dynAsDefault",
+                    "dynSettings"
+                  ]
+                }
+              ]
+            },
+            "operatable": {
+              "type": "boolean"
+            },
+            "useIb": {
+              "type": "boolean"
+            },
+            "cognitiveConfig": {
+              "type": "object",
+              "properties": {
+                "plugins": {
+                  "type": "array",
+                  "items": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "pluginKey": {
+                          "type": "string",
+                          "pattern": "^cgntv[a-zA-Z0-9]+_[a-zA-Z0-9]{20}$",
+                          "description": "e.g. e4txGzV5aOmesOCRvCZN"
+                        },
+                        "pluginName": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^cgntv[a-z]_[a-z0-9A-Z_]+$"
+                            },
+                            {
+                              "type": "string",
+                              "const": ""
+                            }
+                          ],
+                          "description": "e.g. cgntv*_foo"
+                        },
+                        "cgntvKeyword": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[a-z0-9A-Z_]+$"
+                            },
+                            {
+                              "type": "string",
+                              "const": ""
+                            }
+                          ],
+                          "description": "as an identifier"
+                        },
+                        "runningInterval": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "pluginKey",
+                        "pluginName",
+                        "cgntvKeyword",
+                        "runningInterval"
+                      ]
+                    }
+                  ],
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "plugins"
+              ]
+            },
+            "stopCond": {
+              "type": "object",
+              "properties": {
+                "stopCondType": {
+                  "type": "integer"
+                },
+                "vicinityDist": {
+                  "type": "integer"
+                },
+                "loopTimes": {
+                  "type": "integer"
+                },
+                "isStopped": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "stopCondType",
+                "vicinityDist",
+                "loopTimes",
+                "isStopped"
+              ]
+            },
+            "agentType": {
+              "type": "string"
+            },
+            "fldmds": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "fldmdName": {
+                      "type": "string"
+                    },
+                    "fldmdNameI18n": {
+                      "type": "string"
+                    },
+                    "i18nLabels": {
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "uuid": {
+                              "type": "string"
+                            },
+                            "transtgt": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "uuid",
+                            "transtgt"
+                          ]
+                        }
+                      ]
+                    },
+                    "fldmdkwd": {
+                      "type": "string"
+                    },
+                    "fldmdkey": {
+                      "type": "string"
+                    },
+                    "offsetx": {
+                      "type": "number"
+                    },
+                    "offsety": {
+                      "type": "number"
+                    },
+                    "offsetz": {
+                      "type": "number"
+                    },
+                    "orient": {
+                      "type": "integer"
+                    },
+                    "sensorFusionUnit": {
+                      "type": "string",
+                      "description": "e.g. sensorfusionunit_simple_target_id_fusion"
+                    },
+                    "sensorFusionUnitSettings": {
+                      "type": "string"
+                    },
+                    "smds": {
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "mode": {
+                              "type": "integer"
+                            },
+                            "pitch": {
+                              "type": "number"
+                            },
+                            "azimuth": {
+                              "type": "number"
+                            },
+                            "dpch": {
+                              "type": "number"
+                            },
+                            "dazm": {
+                              "type": "number"
+                            },
+                            "radius": {
+                              "type": "number"
+                            },
+                            "gaingraph": {
+                              "type": "integer"
+                            },
+                            "epsln": {
+                              "type": "number"
+                            },
+                            "emgwpty": {
+                              "type": "number"
+                            },
+                            "sndwpty": {
+                              "type": "number"
+                            },
+                            "frqmean": {
+                              "type": "number"
+                            },
+                            "frqvarn": {
+                              "type": "number"
+                            },
+                            "frqdist": {
+                              "type": "integer"
+                            },
+                            "wavescale": {
+                              "type": "number"
+                            },
+                            "frqusage": {
+                              "type": "integer"
+                            },
+                            "wavesndrcv": {
+                              "type": "integer"
+                            },
+                            "silencegap": {
+                              "type": "number"
+                            },
+                            "fldid": {
+                              "type": "string"
+                            },
+                            "modsig": {
+                              "type": "string",
+                              "description": "e.g. 223497525968338944",
+                              "pattern": "^[0-9]{15,25}$"
+                            },
+                            "stopSensingIn": {
+                              "type": "integer"
+                            },
+                            "multiplier": {
+                              "type": "integer"
+                            },
+                            "sensorCorePlugin": {
+                              "type": "string",
+                              "description": "e.g. sensorcluster_direct"
+                            },
+                            "sensorCorePluginSettings": {
+                              "type": "string"
+                            },
+                            "pwr_watts": {
+                              "type": "number"
+                            },
+                            "ppgt_mdl": {
+                              "type": "integer"
+                            },
+                            "wave_hgtdiff_model": {
+                              "type": "integer"
+                            },
+                            "wave_hgtdiff_param1": {
+                              "type": "integer"
+                            },
+                            "wave_hgtdiff_param2": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "mode",
+                            "pitch",
+                            "azimuth",
+                            "dpch",
+                            "dazm",
+                            "radius",
+                            "gaingraph",
+                            "epsln",
+                            "emgwpty",
+                            "sndwpty",
+                            "frqmean",
+                            "frqvarn",
+                            "frqdist",
+                            "wavescale",
+                            "frqusage",
+                            "wavesndrcv",
+                            "silencegap",
+                            "fldid",
+                            "modsig",
+                            "stopSensingIn",
+                            "multiplier",
+                            "pwr_watts",
+                            "ppgt_mdl",
+                            "wave_hgtdiff_model",
+                            "wave_hgtdiff_param1",
+                            "wave_hgtdiff_param2"
+                          ]
+                        }
+                      ],
+                      "minItems": 0
+                    },
+                    "passive": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "fldmdName",
+                    "fldmdNameI18n",
+                    "i18nLabels",
+                    "fldmdkwd",
+                    "fldmdkey",
+                    "offsetx",
+                    "offsety",
+                    "offsetz",
+                    "orient",
+                    "smds",
+                    "passive"
+                  ]
+                }
+              ]
+            },
+            "commStackConfig": {
+              "type": "object",
+              "properties": {
+                "refFrameEnginesSummary": {
+                  "type": "array",
+                  "items": [
+                    {
+                      "type": "string",
+                      "description": "e.g. FRAME_red_general_protocol__R1IDL",
+                      "pattern": "^FRAME_[a-z]+_[a-z]+_protocol__R[0-9]+IDL$"
+                    }
+                  ]
+                },
+                "commStacks": {
+                  "type": "array",
+                  "items": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "commStackKey": {
+                          "type": "string",
+                          "description": "e.g. cs_123456",
+                          "pattern": "^cs_[0-9]{15,25}$"
+                        },
+                        "physics": {
+                          "type": "object",
+                          "properties": {
+                            "emgwpty": {
+                              "type": "number"
+                            },
+                            "sndwpty": {
+                              "type": "number"
+                            },
+                            "frqmean": {
+                              "type": "number"
+                            },
+                            "frqvarn": {
+                              "type": "number"
+                            },
+                            "frqdist": {
+                              "type": "integer"
+                            },
+                            "wavescale": {
+                              "type": "number"
+                            },
+                            "frqusage": {
+                              "type": "integer"
+                            },
+                            "wavesndrcv": {
+                              "type": "integer"
+                            },
+                            "pwr_watts": {
+                              "type": "number",
+                              "description": "the power should be greater than 0",
+                              "minimum": 0
+                            },
+                            "ppgt_mdl": {
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "emgwpty",
+                            "sndwpty",
+                            "frqmean",
+                            "frqvarn",
+                            "frqdist",
+                            "wavescale",
+                            "frqusage",
+                            "wavesndrcv",
+                            "pwr_watts",
+                            "ppgt_mdl"
+                          ]
+                        },
+                        "usage": {
+                          "type": "string"
+                        },
+                        "refFrameMappings": {
+                          "type": "array",
+                          "items": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "refFrameEngine": {
+                                  "type": "string",
+                                  "description": "e.g. FRAME_red_general_protocol__R1IDL",
+                                  "pattern": "^(FRAME_|IFF)[a-z0-9_]+"
+                                },
+                                "refFrameMsgkey": {
+                                  "type": "string",
+                                  "description": "msgkey should be hex string, string size should be multiple of 2",
+                                  "pattern": "^[0-9a-fA-F]+$",
+                                  "minLength": 2
+                                },
+                                "mappings": {
+                                  "type": "array",
+                                  "items": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "varKeyword": {
+                                          "type": "string",
+                                          "description": "as an identifier",
+                                          "pattern": "^[A-Za-z0-9_]+$"
+                                        },
+                                        "frameParamName": {
+                                          "type": "string",
+                                          "description": "e.g. PARAM_lon",
+                                          "pattern": "^PARAM_[a-z]+$"
+                                        },
+                                        "varArrayIndex": {
+                                          "type": "integer",
+                                          "description": "the index should be greater than 0",
+                                          "minimum": 0
+                                        }
+                                      },
+                                      "required": [
+                                        "varKeyword",
+                                        "frameParamName",
+                                        "varArrayIndex"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "refFrameEngine",
+                                "refFrameMsgkey",
+                                "mappings"
+                              ]
+                            }
+                          ]
+                        },
+                        "bindActions": {
+                          "type": "array",
+                          "items": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "actionTriggerFrameEngine": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "description": "e.g. FRAME_red_general_protocol__R1IDL",
+                                      "pattern": "^FRAME_[a-z0-9_]+$"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "pattern": ""
+                                    }
+                                  ]
+                                },
+                                "actionTriggerMsgkey": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "description": "msgkey should be hex string, string size should be multiple of 2",
+                                      "pattern": "^[0-9a-fA-F]+$"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "pattern": ""
+                                    }
+                                  ]
+                                },
+                                "actionTriggerCondition": {
+                                  "type": "string"
+                                },
+                                "actionKeyword": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "description": "as an identifier",
+                                      "pattern": "^[A-Za-z0-9_]+$"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "pattern": ""
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "actionTriggerFrameEngine",
+                                "actionTriggerMsgkey",
+                                "actionTriggerCondition",
+                                "actionKeyword"
+                              ]
+                            }
+                          ]
+                        },
+                        "comStackLayers": {
+                          "type": "array",
+                          "items": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "layerSignature": {
+                                  "type": "string",
+                                  "description": "e.g. plugin_1",
+                                  "pattern": "^plugin_[0-9]+$"
+                                },
+                                "pluginName": {
+                                  "type": "string",
+                                  "description": "e.g. cmmstk*_codec_modem_default",
+                                  "pattern": "^cmmstk[a-z0-9A-Z_]+$"
+                                },
+                                "pluginSettings": {
+                                  "type": "object"
+                                }
+                              },
+                              "required": [
+                                "layerSignature",
+                                "pluginName",
+                                "pluginSettings"
+                              ]
+                            }
+                          ]
+                        },
+                        "layerMetrics": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "commStackKey",
+                        "physics",
+                        "usage",
+                        "refFrameMappings",
+                        "bindActions",
+                        "comStackLayers",
+                        "layerMetrics"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "refFrameEnginesSummary",
+                "commStacks"
+              ]
+            },
+            "waypoints": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "wpsKey": {
+                      "type": "string"
+                    },
+                    "wpsUsage": {
+                      "type": "string"
+                    },
+                    "wpsKeyword": {
+                      "type": "string"
+                    },
+                    "wpsFrame": {
+                      "type": "integer"
+                    },
+                    "wps": {
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "wpsCore": {
+                              "type": "array",
+                              "items": [
+                                {
+                                  "type": "number",
+                                  "description": "longitude",
+                                  "minimum": -180.0,
+                                  "maximum": 180.0
+                                },
+                                {
+                                  "type": "number",
+                                  "description": "latitude",
+                                  "minimum": -90.0,
+                                  "maximum": 90.0
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "number"
+                                },
+                                {
+                                  "type": "number"
+                                }
+                              ]
+                            },
+                            "useExt": {
+                              "type": "integer"
+                            },
+                            "speed": {
+                              "type": "number"
+                            },
+                            "roll": {
+                              "type": "number"
+                            },
+                            "pitch": {
+                              "type": "number"
+                            },
+                            "yaw": {
+                              "type": "number"
+                            },
+                            "yawEx": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "wpsCore",
+                            "useExt",
+                            "speed",
+                            "roll",
+                            "pitch",
+                            "yaw",
+                            "yawEx"
+                          ]
+                        }
+                      ]
+                    },
+                    "wpsGenPOIs": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "wpsPathPlanner": {
+                      "type": "string"
+                    },
+                    "wpsGenFences": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "wpsGenTimeConsumed": {
+                      "type": "integer"
+                    },
+                    "wpsTalk": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "wpsKey",
+                    "wpsUsage",
+                    "wpsKeyword",
+                    "wpsFrame",
+                    "wps",
+                    "wpsGenPOIs",
+                    "wpsPathPlanner",
+                    "wpsGenFences",
+                    "wpsGenTimeConsumed",
+                    "wpsTalk"
+                  ]
+                }
+              ]
+            },
+            "pois": {
+              "type": "array",
+              "items": {}
+            },
+            "fences": {
+              "type": "array",
+              "items": {}
+            },
+            "vardefs": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "varKeyword": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "as an identifier",
+                          "pattern": "^[A-Za-z0-9_]+$"
+                        },
+                        {
+                          "type": "string",
+                          "const": ""
+                        }
+                      ]
+                    },
+                    "varName": {
+                      "type": "string"
+                    },
+                    "varSig": {
+                      "type": "string"
+                    },
+                    "varNameI18n": {
+                      "type": "string"
+                    },
+                    "i18nLabels": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "varType": {
+                      "type": "string",
+                      "description": "enums Number, Integer, String, Bytes, Strings, Position, Location, Waypoints",
+                      "enum": [
+                        "Number",
+                        "Integer",
+                        "String",
+                        "Bytes",
+                        "Strings",
+                        "Position",
+                        "Location",
+                        "Waypoints"
+                      ]
+                    },
+                    "stdCode": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "description": "as an identifier",
+                          "pattern": "^[A-Za-z0-9_]+$"
+                        },
+                        {
+                          "type": "string",
+                          "const": ""
+                        }
+                      ]
+                    },
+                    "varSchema": {
+                      "type": "object"
+                    },
+                    "varDefault": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "access": {
+                      "type": "integer"
+                    },
+                    "varDecorator": {
+                      "type": "string"
+                    },
+                    "varDecoratorSettings": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "varKeyword",
+                    "varName",
+                    "varSig",
+                    "varNameI18n",
+                    "i18nLabels",
+                    "varType",
+                    "stdCode",
+                    "varSchema",
+                    "varDefault",
+                    "access",
+                    "varDecorator",
+                    "varDecoratorSettings"
+                  ]
+                }
+              ]
+            },
+            "varpool": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "varSig": {
+                      "type": "string"
+                    },
+                    "varData": {
+                      "type": "array",
+                      "items": {}
+                    }
+                  },
+                  "required": [
+                    "varSig",
+                    "varData"
+                  ]
+                }
+              ]
+            },
+            "axns": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "scriptId": {
+                      "type": "string",
+                      "description": "e.g. action_6406576415477093845",
+                      "pattern": "^action_[0-9]{15,25}$"
+                    },
+                    "axnKeyword": {
+                      "type": "string",
+                      "description": "as an identifier",
+                      "pattern": "^[A-Za-z0-9_]+$"
+                    },
+                    "axnName": {
+                      "type": "string"
+                    },
+                    "axnNameI18n": {
+                      "type": "string"
+                    },
+                    "i18nLabels": {
+                      "type": "array"
+                    },
+                    "axnIcon": {
+                      "type": "string"
+                    },
+                    "vardefs": {
+                      "type": "array"
+                    },
+                    "scriptLang": {
+                      "type": "integer"
+                    },
+                    "axnVersion": {
+                      "type": "integer",
+                      "description": "the version should be greater than 1",
+                      "minimum": 1
+                    },
+                    "axnActivated": {
+                      "type": "boolean"
+                    },
+                    "axnRunningPlan": {
+                      "type": "integer"
+                    },
+                    "axnAsync": {
+                      "type": "boolean"
+                    },
+                    "axnRunningConds": {
+                      "type": "array"
+                    },
+                    "axnScript": {
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "axnViewDetails": {
+                      "type": "array",
+                      "items": {}
+                    },
+                    "scriptTalk": {
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "scriptId",
+                    "axnKeyword",
+                    "axnName",
+                    "axnNameI18n",
+                    "i18nLabels",
+                    "axnIcon",
+                    "vardefs",
+                    "scriptLang",
+                    "axnVersion",
+                    "axnActivated",
+                    "axnRunningPlan",
+                    "axnAsync",
+                    "axnRunningConds",
+                    "axnScript",
+                    "axnViewDetails",
+                    "scriptTalk"
+                  ]
+                }
+              ]
+            },
+            "oodas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "scriptId": {
+                    "type": "string",
+                    "description": "e.g. ooda_224248920276124224",
+                    "pattern": "^ooda_[0-9]{15,25}$"
+                  },
+                  "scriptLang": {
+                    "type": "integer"
+                  },
+                  "oodaVersion": {
+                    "type": "integer",
+                    "description": "the version should be greater than 1",
+                    "minimum": 1
+                  },
+                  "oodaActivated": {
+                    "type": "boolean"
+                  },
+                  "oodaUsageFilter": {
+                    "type": "integer",
+                    "description": "ooda types like: 0,1,2,3,4,5,6,7,8,253,254,255",
+                    "enum": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4,
+                      5,
+                      6,
+                      7,
+                      8,
+                      9,
+                      253,
+                      254,
+                      255
+                    ]
+                  },
+                  "oodaScript": {
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "scriptTalk": {
+                    "type": "array",
+                    "items": [
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "scriptId",
+                  "scriptLang",
+                  "oodaVersion",
+                  "oodaActivated",
+                  "oodaUsageFilter",
+                  "oodaScript",
+                  "scriptTalk"
+                ]
+              }
+            },
+            "agentCamp": {
+              "type": "string",
+              "description": "e.g. camp_224979209634336768",
+              "pattern": "^camp_[0-9]{15,25}$"
+            },
+            "isDelete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "agentKey",
+            "agentDesc",
+            "agentName",
+            "agentPath",
+            "i18nLabels",
+            "agentKeyword",
+            "modelUrlSlim",
+            "modelUrlFat",
+            "modelUrlMedium",
+            "modelUrlPAK",
+            "modelUrlSymbols",
+            "modelAbstracted",
+            "clusterComms",
+            "subagents",
+            "freelanceable",
+            "freelanceableDynamics",
+            "locatable",
+            "locatableDynamics",
+            "navigatable",
+            "navigatableDynamics",
+            "missionable",
+            "missionableDynamics",
+            "operatable",
+            "useIb",
+            "cognitiveConfig",
+            "stopCond",
+            "agentType",
+            "fldmds",
+            "commStackConfig",
+            "waypoints",
+            "pois",
+            "fences",
+            "vardefs",
+            "varpool",
+            "axns",
+            "oodas",
+            "agentCamp",
+            "isDelete"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "agents"
+  ]
+}

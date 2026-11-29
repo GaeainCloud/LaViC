@@ -1,0 +1,8 @@
+{
+    "paramsObject": {
+        "thrust": 0.49,
+        "rollRate": 0.0,
+        "pitchRate": 0.0,
+        "yawRate": 0.6
+    }
+}

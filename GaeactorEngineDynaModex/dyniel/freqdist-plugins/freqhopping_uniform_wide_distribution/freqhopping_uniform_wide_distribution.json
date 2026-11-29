@@ -1,0 +1,120 @@
+{
+    "pluginName" : "freqhopping_uniform_wide_distribution",
+    "pluginNote" : "UniformFreq",
+    "pluginNoteI18n" : "均匀分布频率",
+    "pluginDescription": {
+        "introduction": "均匀分布频率跳频插件是一款基于均匀分布算法的动态频率跳频工具，用于在指定频段内生成均匀分布的跳频序列。其核心功能是通过随机化频率切换策略，提升通信系统的抗干扰能力与频谱利用率，适用于高安全性、高可靠性的无线通信场景。",
+        "coreFunctions": [
+            "均匀频率分布",
+            "动态参数配置",
+            "抗干扰优化",
+            "低延迟切换"
+        ],
+        "functions": [
+            "多模式切换",
+            "高精度地图适配",
+            "参数化配置",
+            "动态性能优化"
+        ],
+        "applicationScenarios": [
+            "军事抗干扰通信",
+            "工业物联网（IIoT）",
+            "雷达信号抗截获",
+            "民用无人机控制"
+        ],
+        "application": [
+            "智能交通系统（V2X通信）"
+        ],
+        "parameters": [
+            {
+                "name": "跳频范围",
+                "value": "958MHz∼1218MHz(默认中心1088 MHz, 半带宽130 MHz)"
+            },
+            {
+                "name": "跳频速度",
+                "value": "100次/秒∼106次/秒(依赖硬件性能)"
+            },
+            {
+                "name": "频率分辨率",
+                "value": "1MHz"
+            },
+            {
+                "name": "分布特性",
+                "value": "68%频率落在[FreqCenter−σ,FreqCenter+σ]范围内"
+            },
+            {
+                "name": "兼容协议",
+                "value": "MIL-STD-188-220D, 802.11 FHSS"
+            },
+            {
+                "name": "输出接口",
+                "value": "JSON频率序列、二进制流"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "跳频范围超出硬件支持频段？",
+                "solution": "检查设备射频前端规格，确保 FreqCenter ± FreqSemiBandwidth 在其工作范围内。"
+            },
+            {
+                "question": "跳频同步失败？",
+                "solution": "确认收发双方使用相同的伪随机种子（通过 freqdistPluginSettings 配置），并校准时钟同步误差。"
+            },
+            {
+                "question": "中心频率方差（FreqCenterVar）如何影响性能？",
+                "solution": "方差越大，跳频序列越分散，抗窄带干扰能力越强，但可能增加接收端解调复杂度。"
+            }
+        ]
+    },
+    "pluginSignature" : "freqhopping_QH6IjYtexJqnyBn10Lpx",
+    "pluginDefaultSettings" : {
+        "freqdistPlugin" : "freqdist_mt19337_0to1",
+        "freqdistPluginSettings" : {}
+    },
+    "pluginIndex" : 2,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "FreqCenter",
+            "varType" : "Integer",
+            "varUnit" : "MHz",
+            "varLimits" : "",
+            "varNameEn" : "Freq.Center",
+            "varNoteEn" : "Freq.Center",
+            "varNameI18n" : "中心频率",
+            "varNoteI18n" : "中心频率",
+            "varDefault" : "1088"
+        },
+        {
+            "varKeyword" : "FreqCenterVar",
+            "varType" : "Integer",
+            "varUnit" : "MHz",
+            "varLimits" : "",
+            "varNameEn" : "Freq.Center.Var",
+            "varNoteEn" : "Frequency Center Variance",
+            "varNameI18n" : "中心频率方差",
+            "varNoteI18n" : "中心频率方差",
+            "varDefault" : "3"
+        },
+        {
+            "varKeyword" : "FreqSemiBandwidth",
+            "varType" : "Integer",
+            "varUnit" : "MHz",
+            "varLimits" : "",
+            "varNameEn" : "Freq.SemiBandwidth",
+            "varNoteEn" : "Freq.SemiBandwidth",
+            "varNameI18n" : "频率半带宽",
+            "varNoteI18n" : "频率半带宽",
+            "varDefault" : "130"
+        }
+    ]
+}

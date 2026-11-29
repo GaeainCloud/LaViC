@@ -1,0 +1,9 @@
+Gaeactor:
+  privateIp: "${POD_IP:127.0.0.1}"
+  publicIp: "${LAVIC_PUBLIC_IP:127.0.0.1}"
+
+minio:
+  publicEndpoint: "${MINIO_PUBLIC_ENDPOINT:127.0.0.1:9000}"
+
+gitlab:
+  enable: false

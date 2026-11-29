@@ -1,0 +1,2 @@
+add_subdirectory(gaingraph_foo)
+add_subdirectory(gaingraph_surface_array)

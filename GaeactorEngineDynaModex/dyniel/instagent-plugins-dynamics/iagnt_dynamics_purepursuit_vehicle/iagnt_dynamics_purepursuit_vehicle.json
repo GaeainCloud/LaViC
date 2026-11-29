@@ -1,0 +1,85 @@
+{
+    "pluginName": "iagnt_dynamics_purepursuit_vehicle",
+    "pluginNote": "PurePursuitVehicle",
+    "pluginNoteI18n": "纯跟踪运载器",
+    "pluginDescription": {
+        "introduction": "纯跟踪运载器插件通过模拟车辆的纯跟踪行为，提供了一个平台来测试和优化车辆的路径跟踪性能。插件允许用户设置车辆的动力学参数和路径点，以模拟车辆在不同条件下的行驶情况。",
+        "coreFunctions": [
+            "路径跟踪控制",
+            "自适应速度调节",
+            "低延迟响应"
+        ],
+        "functions": [
+            "路径导入",
+            "前视距离调整",
+            "转向控制",
+            "动态路径更新"
+        ],
+        "applicationScenarios": [
+            "自动驾驶测试",
+            "农业机械导航",
+            "物流机器人",
+            "无人机地面站"
+        ],
+        "application": [
+            "园区无人接驳车",
+            "动态避障路径跟踪",
+            "农业机械闭环控制"
+        ],
+        "parameters": [
+            {
+                "name": "最大转向角",
+                "value": "用户自定义（依赖车辆物理限制）"
+            },
+            {
+                "name": "跟踪精度",
+                "value": "±0.1m(理想路面条件)"
+            },
+            {
+                "name": "前视距离范围",
+                "value": "1.0m∼20.0m(可动态调整)"
+            },
+            {
+                "name": "速度调节范围",
+                "value": "0m/s∼15m/s(默认，需绑定动力系统)"
+            },
+            {
+                "name": "路径输入格式",
+                "value": "CSV（经度,纬度）、GeoJSON、自定义脚本"
+            }
+        ],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何选择最优前视距离？",
+                "solution": "路径曲率较大时需缩短前视距离以提高精度，直道可增大以提升速度，建议公式：L=k⋅v+L0（v为速度，k为系数）。"
+            },
+            {
+                "question": "跟踪震荡如何解决？",
+                "solution": "检查转向响应延迟，或启用路径平滑滤波（如B样条插值）。"
+            },
+            {
+                "question": "是否支持非结构化道路？",
+                "solution": "需配合SLAM（即时定位与地图构建）系统生成实时路径，并输入至插件。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_0e1YRRzEP8mikE4oTZUw",
+    "pluginDefaultSettings": {
+        "dynSettings": {}
+    }
+}

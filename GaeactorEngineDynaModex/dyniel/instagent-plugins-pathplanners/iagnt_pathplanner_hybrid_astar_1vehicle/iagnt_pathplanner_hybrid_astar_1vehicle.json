@@ -1,0 +1,88 @@
+{
+    "pluginName" : "iagnt_pathplanner_hybrid_astar_1vehicle",
+    "pluginDescription": {
+        "introduction": "混合A*路径规划器是一款基于混合A*算法的智能路径规划工具，专为单体车辆（如乘用车、AGV、机器人等）设计。其核心功能是通过结合离散状态空间搜索与连续运动学约束，生成符合车辆动力学特性的可行路径，适用于复杂环境中的避障与高效导航。",
+        "coreFunctions": [
+            "混合A*算法优化",
+            "运动学约束建模",
+            "动态障碍物避让",
+            "路径平滑与优化"
+        ],
+        "functions": [
+            "多车辆类型适配",
+            "多分辨率地图兼容",
+            "参数化配置",
+            "实时规划与重规划"
+        ],
+        "applicationScenarios": [
+            "自动驾驶车辆",
+            "仓储物流机器人",
+            "农业机器人",
+            "工业机械臂协同作业"
+        ],
+        "application": [
+            "自动泊车系统",
+            "电商仓库AGV调度",
+            "户外巡检机器人"
+        ],
+        "parameters": [
+            {
+                "name": "最大规划距离",
+                "value": "500m（可扩展）"
+            },
+            {
+                "name": "最小转弯半径",
+                "value": "2m（默认值，可配置）"
+            },
+            {
+                "name": "规划周期",
+                "value": "50ms∼500ms（依赖地图分辨率）"
+            },
+            {
+                "name": "输出路径精度",
+                "value": "±0.5m（位置）,±1∘（航向）"
+            },
+            {
+                "name": "兼容接口",
+                "value": "MATLAB/Simulink"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "路径存在急转弯或不可执行段？",
+                "solution": "检查车辆运动学参数（如最小转弯半径）是否配置正确，或启用后处理平滑算法。"
+            },
+            {
+                "question": "规划时间随环境复杂度指数增长？",
+                "solution": "降低地图分辨率或限制搜索树深度，平衡实时性与路径质量。"
+            },
+            {
+                "question": "动态障碍物避让不及时？",
+                "solution": "缩短传感器数据更新周期，或集成预测模型（如卡尔曼滤波）预判障碍物运动。"
+            },
+            {
+                "question": "路径跟踪偏差累积？",
+                "solution": "结合闭环控制算法（如MPC、PID）实时校正轨迹偏差。"
+            },
+            {
+                "question": "如何适配非阿克曼转向车辆（如差速驱动机器人）？",
+                "solution": "在配置文件中修改运动学模型类型，并调整转向约束参数。"
+            }
+        ]
+    },
+    "pathplannerName" : "Hybrid A* Planning",
+    "pathplannerNameI18n" : "混合A*路径规划器",
+    "pathplannerKey" : "pathplanner_NwY3DNuTvLVnrYrpKFi5",
+    "pathplannerKeyword" : "Foo",
+    "pathplannerSettings" : {}
+}

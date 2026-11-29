@@ -1,0 +1,248 @@
+name: lavic-local
+
+services:
+  mongo:
+    image: lavic-local/mongo:latest
+    container_name: mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "${MONGO_INITDB_ROOT_USERNAME:-root}"
+      MONGO_INITDB_ROOT_PASSWORD: "${MONGO_INITDB_ROOT_PASSWORD:?Set MONGO_INITDB_ROOT_PASSWORD before deployment}"
+      MONGO_INITDB_DATABASE: lavic
+      MONGO_APP_USERNAME: "${MONGO_APP_USERNAME:-lavic}"
+      MONGO_APP_PASSWORD: "${MONGO_APP_PASSWORD:?Set MONGO_APP_PASSWORD before deployment}"
+    volumes:
+      - mongo_data:/data/db
+      - ./config/mongo/createUser.js:/docker-entrypoint-initdb.d/createUser.js:ro
+    ports:
+      - "27017:27017"
+    networks:
+      - lavic-net
+
+  nacos:
+    image: lavic-local/nacos-server:latest
+    container_name: nacos
+    hostname: nacos
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      MODE: standalone
+      # Keep the standalone Raft member identity stable when Docker assigns a
+      # different container IP after a host or daemon restart.
+      PREFER_HOST_MODE: hostname
+    volumes:
+      - nacos_data:/home/nacos/data
+    ports:
+      - "8848:8848"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8848/nacos/v1/console/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks:
+      - lavic-net
+
+  minio:
+    image: lavic-local/minio:latest
+    container_name: minio
+    restart: unless-stopped
+    depends_on:
+      - nacos
+    environment:
+      MINIO_ROOT_USER: "${MINIO_ROOT_USER:-root}"
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD before deployment}"
+    command: ["minio", "server", "/data"]
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+    networks:
+      - lavic-net
+
+  neo4j:
+    image: lavic-local/neo4j:latest
+    container_name: neo4j
+    restart: unless-stopped
+    depends_on:
+      - minio
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD before deployment}"
+    volumes:
+      - neo4j_data:/data
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    networks:
+      - lavic-net
+
+  lavic-gateway:
+    image: lavic-local/lavic-gateway:latest
+    container_name: lavic-gateway
+    restart: unless-stopped
+    depends_on:
+      nacos:
+        condition: service_healthy
+      neo4j:
+        condition: service_started
+    environment:
+      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET before deployment}"
+      SPRING_PROFILES_ACTIVE: "prd,local"
+      SPRING_CLOUD_NACOS_DISCOVERY_FAIL_FAST: "false"
+      SPRING_CLOUD_GATEWAY_HTTPCLIENT_WEBSOCKET_MAX_FRAME_PAYLOAD_LENGTH: "${GATEWAY_WEBSOCKET_MAX_FRAME_PAYLOAD_LENGTH:-4194304}"
+      GATEWAY_WEBSOCKET_MAX_FRAME_BYTES: "${GATEWAY_WEBSOCKET_MAX_FRAME_BYTES:-4194304}"
+      MONGO_APP_USERNAME: "${MONGO_APP_USERNAME:-lavic}"
+      MONGO_APP_PASSWORD: "${MONGO_APP_PASSWORD}"
+    ports:
+      - "7980:7980"
+    networks:
+      - lavic-net
+
+  lavic-user:
+    image: lavic-local/lavic-user:latest
+    container_name: lavic-user
+    restart: unless-stopped
+    depends_on:
+      - lavic-gateway
+    environment:
+      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET before deployment}"
+      SPRING_PROFILES_ACTIVE: "prd,local"
+      SPRING_CLOUD_NACOS_DISCOVERY_FAIL_FAST: "false"
+      MONGO_APP_USERNAME: "${MONGO_APP_USERNAME:-lavic}"
+      MONGO_APP_PASSWORD: "${MONGO_APP_PASSWORD}"
+      WECHAT_APPID: "${WECHAT_APPID:-}"
+      WECHAT_SECRET: "${WECHAT_SECRET:-}"
+      WECHAT_REDIRECT_URI: "${WECHAT_REDIRECT_URI:-}"
+      WECHAT_REDIRECT_URI2: "${WECHAT_REDIRECT_URI2:-}"
+    ports:
+      - "7981:7981"
+    networks:
+      - lavic-net
+
+  lavic-core:
+    image: lavic-local/lavic-core:latest
+    container_name: lavic-core
+    # Core launches dynamic Gaeactor children; an init process must reap them.
+    init: true
+    restart: unless-stopped
+    depends_on:
+      - lavic-user
+    environment:
+      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET before deployment}"
+      SPRING_PROFILES_ACTIVE: "prd,local"
+      SPRING_CLOUD_NACOS_DISCOVERY_FAIL_FAST: "false"
+      MONGO_APP_USERNAME: "${MONGO_APP_USERNAME:-lavic}"
+      MONGO_APP_PASSWORD: "${MONGO_APP_PASSWORD}"
+      MINIO_APP_USERNAME: "${MINIO_APP_USERNAME:-root}"
+      MINIO_APP_PASSWORD: "${MINIO_ROOT_PASSWORD}"
+      NEO4J_APP_USERNAME: "neo4j"
+      NEO4J_APP_PASSWORD: "${NEO4J_PASSWORD}"
+      REDIS_PASSWORD: "${REDIS_PASSWORD:?Set REDIS_PASSWORD before deployment}"
+      POD_IP: "${POD_IP:-127.0.0.1}"
+      LAVIC_PUBLIC_IP: "${LAVIC_PUBLIC_IP}"
+      MINIO_PUBLIC_ENDPOINT: "${MINIO_PUBLIC_ENDPOINT}"
+      GAEACTOR_ORIGINAL_DATA_ROOT: "/app/gaeactor_linux_amd64/gaeactor_linux/OriginalData"
+      GAEACTOR_ORIGINAL_DATA_RETENTION_ENABLED: "${GAEACTOR_ORIGINAL_DATA_RETENTION_ENABLED:-true}"
+      GAEACTOR_ORIGINAL_DATA_RETENTION_DAYS: "${GAEACTOR_ORIGINAL_DATA_RETENTION_DAYS:-30}"
+      GAEACTOR_ORIGINAL_DATA_RETENTION_DRY_RUN: "${GAEACTOR_ORIGINAL_DATA_RETENTION_DRY_RUN:-true}"
+      GAEACTOR_ORIGINAL_DATA_RETENTION_CRON: "${GAEACTOR_ORIGINAL_DATA_RETENTION_CRON:-0 0 2 * * ?}"
+    volumes:
+      - "${GAEACTOR_ORIGINAL_DATA_DIR:-./serviceData/original-data}:/app/gaeactor_linux_amd64/gaeactor_linux/OriginalData"
+    ports:
+      - "7982:7982"
+    networks:
+      - lavic-net
+
+  lavic-web:
+    image: lavic-local/lavic-web:latest
+    container_name: lavic-web
+    restart: unless-stopped
+    depends_on:
+      - lavic-core
+      - tacview-bridge
+    environment:
+      APP_ENV: "${APP_ENV:-local}"
+      BASE_URL: "${BASE_URL}"
+      WS_URL: "${WS_URL}"
+      REVIEW_URL: "${REVIEW_URL}"
+      NEO4J_URL: "${NEO4J_URL}"
+      LAVIC_WEB_CESIUM_ION_TOKEN: "${LAVIC_WEB_CESIUM_ION_TOKEN:-}"
+      LAVIC_WEB_CESIUM_ION_COMMON_MAP_TOKEN: "${LAVIC_WEB_CESIUM_ION_COMMON_MAP_TOKEN:-}"
+      LAVIC_WEB_CESIUM_ION_GEO_REGION_TOKEN: "${LAVIC_WEB_CESIUM_ION_GEO_REGION_TOKEN:-}"
+      LAVIC_WEB_MAPBOX_ACCESS_TOKEN: "${LAVIC_WEB_MAPBOX_ACCESS_TOKEN:-}"
+      LAVIC_WEB_MAPBOX_OODA_ACCESS_TOKEN: "${LAVIC_WEB_MAPBOX_OODA_ACCESS_TOKEN:-}"
+      TACVIEW_BRIDGE_CONTROL_URL: "${TACVIEW_BRIDGE_CONTROL_URL:-/tacview-bridge}"
+      TACVIEW_LISTEN_ADDRESS: "${TACVIEW_LISTEN_ADDRESS:-0.0.0.0:42674}"
+      TACVIEW_AUTO_CONNECT_ENABLED: "${TACVIEW_AUTO_CONNECT_ENABLED:-true}"
+    ports:
+      - "${LAVIC_WEB_PORT:-8080}:80"
+    networks:
+      - lavic-net
+
+  tacview-bridge:
+    build:
+      context: ./tools/tacview-bridge
+    image: lavic-local/tacview-bridge:latest
+    container_name: tacview-bridge
+    restart: unless-stopped
+    depends_on:
+      - lavic-gateway
+    environment:
+      LAVIC_BASE_URL: "${TACVIEW_LAVIC_BASE_URL:-http://lavic-gateway:7980/api/v1}"
+      TACVIEW_BRIDGE_CONTROL: "0.0.0.0:42673"
+      TACVIEW_LISTEN_ADDRESS: "0.0.0.0:42674"
+      TACVIEW_TRAIL_HISTORY_SECONDS: "${TACVIEW_TRAIL_HISTORY_SECONDS:-300}"
+      TACVIEW_SMOOTHING_FACTOR: "${TACVIEW_SMOOTHING_FACTOR:-0.45}"
+      TACVIEW_ATTACHED_WEAPON_SPACING_METERS: "${TACVIEW_ATTACHED_WEAPON_SPACING_METERS:-1.5}"
+      TACVIEW_CONTROL_ALLOWED_ORIGINS: "${TACVIEW_CONTROL_ALLOWED_ORIGINS:-}"
+      TACVIEW_ACMI_RETENTION_DAYS: "${TACVIEW_ACMI_RETENTION_DAYS:-14}"
+      TACVIEW_ACMI_MAX_TOTAL_GB: "${TACVIEW_ACMI_MAX_TOTAL_GB:-10}"
+      TACVIEW_ACMI_CLEANUP_INTERVAL_MINUTES: "${TACVIEW_ACMI_CLEANUP_INTERVAL_MINUTES:-60}"
+      TACVIEW_ACMI_CLEANUP_DRY_RUN: "${TACVIEW_ACMI_CLEANUP_DRY_RUN:-true}"
+    volumes:
+      - "${TACVIEW_RECORDS_DIR:-./serviceData/tacview-records}:/app/records"
+    ports:
+      - "42674:42674"
+    networks:
+      - lavic-net
+
+  gaeactor-hub:
+    image: lavic-local/gaeactor-hub:latest
+    container_name: gaeactor-hub
+    restart: unless-stopped
+    depends_on:
+      - lavic-web
+    command:
+      - ./run_group_cmd.sh
+      - static
+      - 0.0.0.0
+      - "19088"
+      - "31769"
+      - "31770"
+      - "31771"
+      - "19089"
+      - "19092"
+      - "19093"
+      - 127.0.0.1
+      - "16379"
+      - "${REDIS_PASSWORD:?Set REDIS_PASSWORD before deployment}"
+    volumes:
+      - "${LAVIC_HGT_DIR:-./serviceData/hgt}:/home/lavic/core/serviceData/hgt:ro"
+      - "${GAEACTOR_ORIGINAL_DATA_DIR:-./serviceData/original-data}:/gaeactor_linux/OriginalData"
+    ports:
+      - "19088:19088"
+      - "19089:19089"
+    networks:
+      - lavic-net
+
+networks:
+  lavic-net:
+    name: lavic-net
+    driver: bridge
+
+volumes:
+  mongo_data:
+  nacos_data:
+  minio_data:
+  neo4j_data:

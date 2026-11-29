@@ -1,0 +1,14 @@
+{
+  "recordSig": "sr_231402972089597952",
+  "tickId": 1284,
+  "results": [
+    {
+      "commandId": "cmd_1",
+      "status": "ACCEPTED"
+    },
+    {
+      "commandId": "cmd_2",
+      "status": "ACCEPTED"
+    }
+  ]
+}

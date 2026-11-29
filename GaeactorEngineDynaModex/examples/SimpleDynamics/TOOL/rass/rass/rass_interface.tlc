@@ -1,0 +1,181 @@
+﻿%%打开模型接口文件，作为输出
+
+%assign ModelName = CompiledModel.Name
+%assign period = CompiledModel.FundamentalStepSize 
+
+%%CompiledModel.SampleTime[0].PeriodAndOffset[0]
+
+%openfile rass_interface_head_file = "matlabModelInterface.h","w"
+%selectfile rass_interface_head_file
+
+/************************************************************************/
+/* 定义模型的各种接口元素                                               */
+/************************************************************************/
+#ifndef MATALB_MODEL_ERT_INTERFACE_H
+#define MATALB_MODEL_ERT_INTERFACE_H
+
+#include "rtw_modelmap.h"
+#include "stdlib.h"
+#include <string.h>
+
+#define MDS_MODEL_INTERFACE_VERSION     3   /*模型接口版本信息*/
+
+/*用户自定义变量描述结构*/
+typedef struct __UserVar {
+    char *              pPath;              /*变量所在路径*/
+    char *              pName;              /*变量名称*/
+
+    unsigned char       type;               /*用户变量的类型*/
+    void *              pData;              /*用户变量指针*/
+    unsigned int        dataItemCnt;        /*用于变量的维数*/
+    unsigned char       isSignal;           /*是否是信号，如果不是那么则是参数，参数可改，信号理论上不行*/
+    
+    unsigned char       isBelongToModel;    /*是否归属模型*/
+
+    struct __UserVar *  pNext;              /*指向下一个用户变量*/
+} UserVar;
+
+typedef void (*P_MODEL_INIT_FUNC) (void);
+typedef void (*P_MODEL_SETP_FUNC) (void);
+typedef void (*P_MODEL_STOP_FUNC) (void);
+typedef int  (*P_INSERT_USER_VARS_FUNC) (char * pPath, char * pName, unsigned char type, void * pData, unsigned int dataItemCnt, unsigned char isSignal);
+typedef void (*P_DELETE_ALL_USER_VARS_FUNC) ();
+typedef void (*P_SET_USER_VAR_ADD_ENABLE_FUNC) (unsigned int flag);
+
+typedef struct  {
+    P_MODEL_INIT_FUNC				pModelInitFunc;             /* 模型初始化函数               */
+    P_MODEL_SETP_FUNC               pModelSetpFunc;             /* 模型单步函数                 */
+    P_MODEL_STOP_FUNC				pModelTerminalFunc;         /* 模型结束函数                 */
+    double                          modelBaseTime;              /* 模型基础采样率               */
+    rtwCAPI_ModelMappingInfo *      pmmi;                       /* 模型CAPI接口函数指针         */
+    P_INSERT_USER_VARS_FUNC         pInserUserVarsFunc;         /* 指向用户插入变量描述的函数   */
+    P_DELETE_ALL_USER_VARS_FUNC     pDeleteAllUserVarsFunc;     /* 删除所有用户变量描述的函数   */
+    P_SET_USER_VAR_ADD_ENABLE_FUNC  pSetUserVarAddEnableFunc;   /* 使能用户变量插入函数         */
+    UserVar **                      ppUserVarDesList;           /* 用户描述变量的列表指针的指针 */
+}ModelInterface_t;
+
+typedef ModelInterface_t * (*P_MODEL_INTERFACE_FUNC) (void);
+typedef void (*P_GET_INTERFACE_VERSION_FUNC)(unsigned int * majorNo, unsigned int * minorNo);
+
+#endif
+
+%closefile rass_interface_head_file
+
+%openfile rass_interface_src_file = "%<ModelName>_interface.c"
+%selectfile rass_interface_src_file
+
+%%包含头
+#include "%<ModelName>.h"
+#include "matlabModelInterface.h"
+
+/*模型访问接口*/
+static ModelInterface_t %<ModelName>_modelInterface;
+
+/*全局的用户变量描述列表，在初始化的时候创建整个列表*/
+static UserVar * pUserVars = NULL;
+
+/*用户变量列表插入使能，缺省为不使能*/
+static unsigned int UserVarListEnable = 0;
+
+/*插入一个用于数据到可访问数据结构中去。*/
+%%/*因为Matlab的矩阵的排列方式很多种，而且是从右向左排列的，和编程上的二维数组存在差异*/
+%%/*所以这里不好描述二维数组，所以为了处于简化处理，不支持用户自定义的矩阵变量，只支持单变量访问*/
+int InsertUserVars(char * pPath, char * pName, unsigned char type, void * pData, unsigned int dataItemCnt, unsigned char isSignal)
+{
+    UserVar * p = pUserVars;
+    
+    if (0 == UserVarListEnable) {
+        return -1;
+    }
+
+    /*查看是否有已经添加过了相同的变量*/
+    while (NULL != p) {
+        if ((0 == strcmp(pPath, p->pPath)) && (0 == strcmp(pName, p->pName))) {
+            return -2;
+        }
+        p = p->pNext;
+    }
+
+    /*如果还没有添加过，那么添加之*/
+    p = (UserVar *)malloc(sizeof(UserVar));
+
+    p->pPath            = pPath;
+    p->pName            = pName;
+    p->type             = type;
+    p->pData            = pData;
+    p->dataItemCnt      = dataItemCnt;
+    p->isSignal         = isSignal;
+    p->isBelongToModel  = 1;
+
+    /*挂入队列*/
+    p->pNext = pUserVars;
+    pUserVars = p;
+
+    return 0;
+}
+
+/*删除所有的变量列表信息*/
+void DeleteAllUserVars() {
+    UserVar * p = pUserVars;
+    UserVar ** ppNextLink = &pUserVars;
+    
+    if (0 == UserVarListEnable) {
+        return -1;
+    }
+
+    while (NULL != p) {
+        UserVar * pItem = p;
+        p = p->pNext;
+
+        if (1 == pItem->isBelongToModel) {
+            /*连接前后连接*/
+            *ppNextLink = pItem->pNext;
+            free(pItem);
+        } else {
+            ppNextLink = &pItem->pNext;
+        }
+
+        if (NULL == p)
+        {
+            *ppNextLink = NULL;
+        }
+    }
+}
+
+/*设置插入列表的使能，由于初始化函数，在一个模型加载以后可能多次执行，而变量的信息添加一次就足够了，所以需要设置一个外部使能*/
+void SetUserVarAddEnable(unsigned int flag) {
+    if (flag == 1) {
+        UserVarListEnable = 1;
+    } else {
+        UserVarListEnable = 0;
+    }
+}
+
+#ifdef WIN32
+__declspec(dllexport) ModelInterface_t * %<ModelName>_GetModelInterface(void) {
+#else
+volatile ModelInterface_t * %<ModelName>_GetModelInterface(void) {
+#endif
+
+    %<ModelName>_modelInterface.pModelInitFunc              = %<ModelName>_initialize;
+    %<ModelName>_modelInterface.pModelSetpFunc              = %<ModelName>_step;
+    %<ModelName>_modelInterface.pModelTerminalFunc          = %<ModelName>_terminate;
+    %<ModelName>_modelInterface.modelBaseTime               = %<period>;
+    %<ModelName>_modelInterface.pmmi                        = &(%<ModelName>_M->DataMapInfo.mmi);
+    %<ModelName>_modelInterface.pInserUserVarsFunc          = InsertUserVars;
+    %<ModelName>_modelInterface.pDeleteAllUserVarsFunc      = DeleteAllUserVars;
+    %<ModelName>_modelInterface.pSetUserVarAddEnableFunc    = SetUserVarAddEnable;
+    %<ModelName>_modelInterface.ppUserVarDesList            = &pUserVars;
+
+    return &%<ModelName>_modelInterface;
+}
+
+#ifdef WIN32
+__declspec(dllexport) void %<ModelName>_GetInterfaceVersion(unsigned int * version) {
+#else
+volatile void %<ModelName>_GetInterfaceVersion(unsigned int * version) {
+#endif
+    *version = MDS_MODEL_INTERFACE_VERSION;
+}
+
+%closefile rass_interface_src_file

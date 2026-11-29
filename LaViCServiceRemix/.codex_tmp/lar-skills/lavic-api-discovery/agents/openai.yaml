@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "LaViC 接口发现"
+  short_description: "从 Java 或 OpenAPI 扫描接口并生成快照"
+  default_prompt: "请使用 lavic-api-regression 项目扫描 Java Controller 或 OpenAPI 文档，生成标准化接口快照，并输出 endpoints.json 文件。"

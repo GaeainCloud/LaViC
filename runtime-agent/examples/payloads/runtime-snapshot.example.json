@@ -1,0 +1,66 @@
+{
+  "recordSig": "sr_231402972089597952",
+  "tickTime": 1712345678.123,
+  "simTime": 532.4,
+  "stepFreq": 20.0,
+  "platforms": [
+    {
+      "agentId": "A001",
+      "group": "blue_force",
+      "role": "launcher",
+      "lon": 120.1234,
+      "lat": 31.4567,
+      "alt": 3500.0,
+      "speed": 220.0,
+      "heading": 92.0,
+      "status": "missionable"
+    }
+  ],
+  "tracks": [
+    {
+      "targetId": "T021",
+      "group": "red_force",
+      "confidence": 0.93,
+      "threatLevel": 0.88,
+      "lon": 120.4567,
+      "lat": 31.5678,
+      "alt": 7200.0,
+      "speed": 280.0,
+      "heading": 270.0
+    }
+  ],
+  "targets": [
+    {
+      "targetId": "T021",
+      "currentHandlers": [],
+      "currentAttackers": []
+    }
+  ],
+  "formations": [
+    {
+      "formationId": "F001",
+      "members": ["A001", "A002"]
+    }
+  ],
+  "resourceState": [
+    {
+      "agentId": "A001",
+      "missilesReady": 2,
+      "cooldownMs": 0
+    }
+  ],
+  "recentEvents": [
+    {
+      "eventType": "track_update",
+      "eventId": "E1001",
+      "simTime": 532.1,
+      "summary": "target T021 entered blue sector"
+    }
+  ],
+  "commandAcks": [],
+  "health": {
+    "gaeactor": "ready",
+    "connectWs": true,
+    "logWs": true
+  }
+}

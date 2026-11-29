@@ -1,0 +1,77 @@
+ARG BASE_IMAGE=ubuntu:22.04
+FROM ${BASE_IMAGE}
+
+ARG DEBIAN_FRONTEND=noninteractive
+ARG THIRD_TARBALL
+ARG EMPTY_TARBALL=assets/gaeactor_linux_arm64_empty.tar.gz
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        ca-certificates \
+        cmake \
+        file \
+        gfortran \
+        git \
+        pkg-config \
+        protobuf-compiler \
+        python3 \
+        python3-pip \
+        tar \
+        unzip \
+        wget \
+        libgl1-mesa-dev \
+        libx11-dev \
+        libxext-dev \
+        libxrender-dev \
+        libxrandr-dev \
+        libxkbcommon-dev \
+        libxkbcommon-x11-dev \
+        libpng16-16 \
+        libpng-dev \
+        libxcb1-dev \
+        libxcb-xinerama0-dev \
+        libxi-dev \
+        libxfixes-dev \
+        libxss1 \
+        libxinerama1 \
+        libxcursor1 \
+        libarmadillo-dev \
+        libblas-dev \
+        liblapack-dev \
+        libcurl4-openssl-dev \
+        libzip-dev \
+        libevent-dev \
+        libhdf5-dev \
+        libgdal-dev \
+        libgeos-dev \
+        libhiredis-dev \
+        libtinyxml2-dev \
+        libuv1-dev \
+        libssl-dev \
+        zlib1g-dev \
+        libtbb-dev \
+        libncurses-dev \
+        libfastcdr-dev \
+        libfastrtps-dev \
+        libfoonathan-memory-dev \
+        qtbase5-dev \
+        qtbase5-private-dev \
+        libqt5opengl5-dev \
+        libqt5websockets5-dev \
+        redis-server \
+        redis-tools \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV QT_PATH=/usr/lib/aarch64-linux-gnu/cmake/Qt5
+ENV QT_PATH_ARM64=/usr/lib/aarch64-linux-gnu/cmake/Qt5
+ENV TARGET_ARCH=arm64
+ENV BUILD_MODE=native
+
+RUN mkdir -p /opt/gaeactor/assets
+COPY ${THIRD_TARBALL} /opt/gaeactor/assets/
+COPY ${EMPTY_TARBALL} /opt/gaeactor/assets/
+
+RUN mkdir -p /opt/gaeactor
+
+WORKDIR /workspace

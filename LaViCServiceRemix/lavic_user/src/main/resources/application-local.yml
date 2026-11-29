@@ -1,0 +1,12 @@
+gitlab:
+  enable: false
+
+center:
+  enable: false
+  sync: false
+
+wechat:
+  appid: "${WECHAT_APPID:}"
+  secret: "${WECHAT_SECRET:}"
+  redirect_uri: "${WECHAT_REDIRECT_URI:}"
+  redirect_uri2: "${WECHAT_REDIRECT_URI2:}"

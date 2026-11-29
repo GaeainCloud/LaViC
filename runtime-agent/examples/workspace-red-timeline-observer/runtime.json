@@ -1,0 +1,31 @@
+{
+  "decisionArchitecture": "legacy",
+  "taskGoal": {
+    "decisionLoop": "task_goal",
+    "todoSourceMode": "task_goal_executor",
+    "globalPlanningEnabled": true,
+    "maxDecisionIntervalTicks": 160,
+    "decisionBackoffMultiplier": 2,
+    "maxDeterministicReplans": 2,
+    "recoveryModelTimeoutMs": 60000,
+    "recoveryMaxCompletionTokens": 4096,
+    "eventDriven": { "enabled": true },
+    "trackFusion": {
+      "enabled": true,
+      "confirmationMode": "ooda_update",
+      "maxAgeTicks": 30,
+      "requireOpposingIff": false
+    },
+    "stageGates": [
+      {
+        "id": "suppression-before-strike",
+        "prerequisiteContribution": "suppression_window",
+        "blockActionGoals": true
+      }
+    ]
+  },
+  "slowDecision": { "enabled": true, "todoEnabled": true, "llmAnalysisInterval": 20 },
+  "promptEnvelope": { "enabled": true },
+  "scenarioContextIndex": { "enabled": true },
+  "contextPolicy": { "enabled": true }
+}

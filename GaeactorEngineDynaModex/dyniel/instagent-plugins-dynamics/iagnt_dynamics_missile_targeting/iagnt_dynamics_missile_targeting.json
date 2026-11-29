@@ -1,0 +1,145 @@
+{
+    "pluginName": "iagnt_dynamics_missile_targeting",
+    "pluginNote": "MissileTargeting",
+    "pluginNoteI18n": "弹体跟踪目标",
+    "pluginDescription": {
+        "introduction": "弹体跟踪目标插件通过模拟导弹的飞行动力学和目标的移动特性，为用户提供了一个逼真的导弹交战环境。插件包括导弹和目标的详细配置参数，如速度、加速度、推力、燃料质量等，以及目标的初始位置和速度范围。用户可以通过这个插件来测试和评估导弹系统的性能，优化导弹的飞行路径和交战策略。",
+        "coreFunctions": [
+            "高精度导弹动力学建模",
+            "动态目标追踪",
+            "任务控制与安全机制"
+        ],
+        "functions": [
+            "从指定位置发射导弹",
+            "触发导弹自毁逻辑",
+            "动态调整目标坐标（经度/纬度/高度）"
+        ],
+        "applicationScenarios": [
+            "导弹拦截测试",
+            "武器系统验证",
+            "战术训练仿真"
+        ],
+        "application": [
+            "防空导弹拦截",
+            "反舰导弹攻击",
+            "自毁安全测试"
+        ],
+        "parameters": [
+            {
+                "name": "导弹型号",
+                "value": "HsiungFent3（雄风三型假设参数）"
+            },
+            {
+                "name": "最大速度",
+                "value": "2200m/s"
+            },
+            {
+                "name": "最大加速度",
+                "value": "80m/s²"
+            },
+            {
+                "name": "发动机推力",
+                "value": "1,200,000N"
+            },
+            {
+                "name": "燃烧时间",
+                "value": "180s"
+            },
+            {
+                "name": "燃料质量",
+                "value": "18,000kg（约100kg/s）"
+            },
+            {
+                "name": "总质量",
+                "value": "24,000kg"
+            },
+            {
+                "name": "气动参数",
+                "value": "阻力系数:0.6,升力系数:0.25,参考翼面积:2.5m²"
+            },
+            {
+                "name": "目标初始位置",
+                "value": "120.70°经度,30.15°纬度,50m高度"
+            }
+        ],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何提高拦截精度？",
+                "solution": "需优化升力系数与制导算法，或缩短传感器数据更新间隔。"
+            },
+            {
+                "question": "燃料耗尽后导弹如何运动？",
+                "solution": "进入惯性滑行阶段，仅受空气阻力与重力影响，轨迹逐渐衰减。"
+            },
+            {
+                "question": "能否模拟多弹协同攻击？",
+                "solution": "需为每枚导弹独立配置插件实例，并通过外部系统同步目标数据。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_dI5bgyxzBUZArdLJx3bR",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "missileConfigs": {
+                "missile_type": "HsiungFent3",
+                "max_speed": 2200,
+                "max_acceleration": 80,
+                "max_thrust": 1200000,
+                "burn_time": 180,
+                "fuel_mass": 18000,
+                "total_mass": 24000,
+                "drag_coefficient": 0.6,
+                "cross_section_area": 1.7,
+                "lift_coefficient": 0.25,
+                "wing_area": 2.5
+            },
+            "targetConfigs": {
+                "target_min_speed": 0.0,
+                "target_max_speed": 600.0
+            },
+            "targetState0": {
+                "target_latitude": 120.70,
+                "target_longitude": 30.15,
+                "target_altitude": 50.0
+            },
+            "modeSettings": [
+                {
+                    "modeIndex": 0,
+                    "modeName": "Launch",
+                    "modeNameI18n": "发射",
+                    "modeKeyword": "Launch",
+                    "modeParamType": "Location"
+                },
+                {
+                    "modeIndex": 1,
+                    "modeName": "SelfDestroy",
+                    "modeNameI18n": "自爆",
+                    "modeKeyword": "SelfDestroy",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 30,
+                    "modeName": "ChangeTargetLocation",
+                    "modeNameI18n": "改变目标位置",
+                    "modeKeyword": "ChangeTargetLocation",
+                    "modeParamType": "Location"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,89 @@
+{
+    "pluginName": "iagnt_dynamics_pronav",
+    "pluginNote": "Proportional Guidance",
+    "pluginNoteI18n": "比例导引",
+    "pluginDescription": {
+        "introduction": "比例导引插件通过模拟飞行器或导弹的导引过程，提供了一种方法来预测和调整飞行路径，以确保精确地击中目标。插件的核心是比例导引算法，该算法根据目标的相对位置和速度动态调整飞行器的航向和速度。",
+        "coreFunctions": [
+            "比例导引律（PN）实现",
+            "过载约束控制",
+            "动态目标适配"
+        ],
+        "functions": [
+            "导引算法核心",
+            "过载管理",
+            "目标交互",
+            "拦截效果评估"
+        ],
+        "applicationScenarios": [
+            "导弹拦截系统",
+            "无人机协同作战",
+            "游戏与仿真训练"
+        ],
+        "application": [
+            "空空导弹拦截",
+            "反舰导弹攻防",
+            "无人机目标跟踪"
+        ],
+        "parameters": [
+            {
+                "name": "导航常数",
+                "value": "N=5(默认值，可动态调整)"
+            },
+            {
+                "name": "最大过载",
+                "value": "100.0g(约980m/s²)"
+            },
+            {
+                "name": "计算频率",
+                "value": "100Hz(默认)"
+            },
+            {
+                "name": "输入接口",
+                "value": "目标位置、速度（需外部系统绑定）"
+            },
+            {
+                "name": "输出参数",
+                "value": "横向加速度指令、预测脱靶量、剩余拦截时间"
+            }
+        ],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何提高拦截高速目标的成功率？",
+                "solution": "增大N值可增强导引响应速度，但需同步提升max_g以避免指令超限。"
+            },
+            {
+                "question": "目标突然机动如何处理？",
+                "solution": "依赖高频率的目标状态更新（建议≥50Hz），并启用预测滤波算法（需扩展）。"
+            },
+            {
+                "question": "是否支持三维空间导引？",
+                "solution": "当前为二维平面模型，需扩展俯仰通道控制逻辑以实现三维比例导引。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_ZsOZdCGYpTltwDqOtBUh",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "max_g": 100.0,
+            "N": 5,
+            "max_internal_dt": 0.05,
+            "vicinity_distance": 3
+        }
+    }
+}

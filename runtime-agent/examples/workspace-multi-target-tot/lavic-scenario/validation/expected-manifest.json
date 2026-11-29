@@ -1,0 +1,248 @@
+{
+  "scenario": "S02 三目标区同步联合打击",
+  "counts": {
+    "total": 39,
+    "platforms": 10,
+    "weapons": 18,
+    "targets": 11
+  },
+  "ids": {
+    "platforms": [
+      "blue-airbase-01",
+      "blue-bomber-01",
+      "blue-bomber-02",
+      "blue-strike-01",
+      "blue-strike-02",
+      "blue-strike-03",
+      "blue-strike-04",
+      "blue-isr-uav-01",
+      "blue-isr-uav-02",
+      "blue-tanker-01"
+    ],
+    "weapons": [
+      "blue-cm-01",
+      "blue-cm-02",
+      "blue-cm-03",
+      "blue-cm-04",
+      "blue-cm-05",
+      "blue-cm-06",
+      "blue-cm-07",
+      "blue-cm-08",
+      "blue-pgm-01",
+      "blue-pgm-02",
+      "blue-pgm-03",
+      "blue-pgm-04",
+      "blue-pgm-05",
+      "blue-pgm-06",
+      "blue-pgm-07",
+      "blue-pgm-08",
+      "blue-loiter-01",
+      "blue-loiter-02"
+    ],
+    "targets": [
+      "red-radar-a1",
+      "red-radar-a2",
+      "red-runway-b1",
+      "red-runway-b2",
+      "red-fuel-b1",
+      "red-fuel-b2",
+      "red-c2-c1",
+      "red-tel-c1",
+      "red-tel-c2",
+      "red-decoy-c1",
+      "red-decoy-c2"
+    ]
+  },
+  "parentPaths": {
+    "blue-cm-01": "blue-bomber-01/blue-cm-01",
+    "blue-cm-02": "blue-bomber-01/blue-cm-02",
+    "blue-cm-03": "blue-bomber-01/blue-cm-03",
+    "blue-cm-04": "blue-bomber-01/blue-cm-04",
+    "blue-cm-05": "blue-bomber-02/blue-cm-05",
+    "blue-cm-06": "blue-bomber-02/blue-cm-06",
+    "blue-cm-07": "blue-bomber-02/blue-cm-07",
+    "blue-cm-08": "blue-bomber-02/blue-cm-08",
+    "blue-pgm-01": "blue-strike-01/blue-pgm-01",
+    "blue-pgm-02": "blue-strike-01/blue-pgm-02",
+    "blue-pgm-03": "blue-strike-02/blue-pgm-03",
+    "blue-pgm-04": "blue-strike-02/blue-pgm-04",
+    "blue-pgm-05": "blue-strike-03/blue-pgm-05",
+    "blue-pgm-06": "blue-strike-03/blue-pgm-06",
+    "blue-pgm-07": "blue-strike-04/blue-pgm-07",
+    "blue-pgm-08": "blue-strike-04/blue-pgm-08",
+    "blue-loiter-01": "blue-strike-03/blue-loiter-01",
+    "blue-loiter-02": "blue-strike-04/blue-loiter-02"
+  },
+  "autoStartUavs": [
+    "blue-isr-uav-01",
+    "blue-isr-uav-02"
+  ],
+  "targetRequirements": {
+    "red-radar-a1": {
+      "requiredHits": 1,
+      "hitRadiusM": 150,
+      "objectiveContribution": 1,
+      "acceptedWeapons": [
+        "blue-cm-01",
+        "blue-pgm-05"
+      ],
+      "window": [
+        580,
+        620
+      ]
+    },
+    "red-radar-a2": {
+      "requiredHits": 1,
+      "hitRadiusM": 150,
+      "objectiveContribution": 1,
+      "acceptedWeapons": [
+        "blue-cm-02",
+        "blue-pgm-06"
+      ],
+      "window": [
+        580,
+        620
+      ]
+    },
+    "red-runway-b1": {
+      "requiredHits": 2,
+      "hitRadiusM": 180,
+      "objectiveContribution": 1,
+      "acceptedWeapons": [
+        "blue-cm-03",
+        "blue-cm-04",
+        "blue-pgm-03"
+      ],
+      "window": [
+        640,
+        680
+      ]
+    },
+    "red-runway-b2": {
+      "requiredHits": 2,
+      "hitRadiusM": 180,
+      "objectiveContribution": 1,
+      "acceptedWeapons": [
+        "blue-cm-05",
+        "blue-cm-06",
+        "blue-pgm-04"
+      ],
+      "window": [
+        640,
+        680
+      ]
+    },
+    "red-fuel-b1": {
+      "requiredHits": 1,
+      "hitRadiusM": 150,
+      "objectiveContribution": 1,
+      "acceptedWeapons": [
+        "blue-pgm-01"
+      ],
+      "window": [
+        650,
+        700
+      ]
+    },
+    "red-fuel-b2": {
+      "requiredHits": 1,
+      "hitRadiusM": 150,
+      "objectiveContribution": 1,
+      "acceptedWeapons": [
+        "blue-pgm-02"
+      ],
+      "window": [
+        650,
+        700
+      ]
+    },
+    "red-c2-c1": {
+      "requiredHits": 2,
+      "hitRadiusM": 120,
+      "objectiveContribution": 1,
+      "acceptedWeapons": [
+        "blue-cm-07",
+        "blue-cm-08",
+        "blue-pgm-07",
+        "blue-pgm-08"
+      ],
+      "window": [
+        700,
+        740
+      ]
+    },
+    "red-tel-c1": {
+      "requiredHits": 1,
+      "hitRadiusM": 120,
+      "objectiveContribution": 1,
+      "acceptedWeapons": [
+        "blue-loiter-01"
+      ],
+      "window": [
+        600,
+        900
+      ]
+    },
+    "red-tel-c2": {
+      "requiredHits": 1,
+      "hitRadiusM": 120,
+      "objectiveContribution": 1,
+      "acceptedWeapons": [
+        "blue-loiter-02"
+      ],
+      "window": [
+        600,
+        900
+      ]
+    },
+    "red-decoy-c1": {
+      "requiredHits": 1,
+      "hitRadiusM": 120,
+      "objectiveContribution": 0,
+      "acceptedWeapons": [
+        "blue-pgm-07",
+        "blue-loiter-01"
+      ],
+      "window": [
+        600,
+        900
+      ]
+    },
+    "red-decoy-c2": {
+      "requiredHits": 1,
+      "hitRadiusM": 120,
+      "objectiveContribution": 0,
+      "acceptedWeapons": [
+        "blue-pgm-08",
+        "blue-loiter-02"
+      ],
+      "window": [
+        600,
+        900
+      ]
+    }
+  },
+  "routePointCounts": {
+    "blue-airbase-01": 1,
+    "blue-bomber-01": 5,
+    "blue-bomber-02": 5,
+    "blue-strike-01": 6,
+    "blue-strike-02": 6,
+    "blue-strike-03": 6,
+    "blue-strike-04": 6,
+    "blue-isr-uav-01": 12,
+    "blue-isr-uav-02": 12,
+    "blue-tanker-01": 4,
+    "red-radar-a1": 1,
+    "red-radar-a2": 1,
+    "red-runway-b1": 1,
+    "red-runway-b2": 1,
+    "red-fuel-b1": 1,
+    "red-fuel-b2": 1,
+    "red-c2-c1": 1,
+    "red-tel-c1": 5,
+    "red-tel-c2": 5,
+    "red-decoy-c1": 1,
+    "red-decoy-c2": 1
+  }
+}

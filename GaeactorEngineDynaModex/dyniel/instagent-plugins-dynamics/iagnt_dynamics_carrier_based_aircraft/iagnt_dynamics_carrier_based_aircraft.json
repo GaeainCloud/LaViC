@@ -1,0 +1,157 @@
+{
+    "pluginName" : "iagnt_dynamics_carrier_based_aircraft",
+    "pluginNote" : "CarrierBasedAircraft",
+    "pluginNoteI18n" : "舰载机",
+    "pluginDescription": {
+        "introduction": "模拟舰载机在航母起降、巡航、任务执行等复杂场景下的运动特性，支持弹射起飞、返航着舰、航点导航等典型行为。",
+        "coreFunctions": [
+            "多模式飞行控制",
+            "航母协同交互",
+            "物理约束建模"
+        ],
+        "functions": [
+            "弹射起飞",
+            "自动返航并着舰",
+            "8字形盘旋待机",
+            "着舰失败后复飞",
+            "执行单一航点导航",
+            "执行航点序列导航",
+            "沿多边形路径巡航",
+            "动态调整航母平台参数（更新航母位置及速度）"
+        ],
+        "applicationScenarios": [
+            "航母甲板操作仿真",
+            "战术任务演练",
+            "应急响应模拟"
+        ],
+        "application": [
+            "弹射起飞过程模拟",
+            "返航着舰引导",
+            "战术巡逻任务"
+        ],
+        "parameters": [
+            {
+                "name": "速度范围",
+                "value": "200-270m/s"
+            },
+            {
+                "name": "最大加速度",
+                "value": "3m/s²"
+            },
+            {
+                "name": "最大角速度",
+                "value": "0.52rad/s"
+            },
+            {
+                "name": "减速距离",
+                "value": "800.0m"
+            },
+            {
+                "name": "着陆距离阈值",
+                "value": "50.0m"
+            }
+        ],
+        "usageGuide": [
+            "1. 初始化舰载机和航母参数",
+            "2. 选择飞行模式（起飞/巡航/着舰等）",
+            "3. 设置航点或路径（如适用）",
+            "4. 启动模拟并监控飞行状态",
+            "5. 可动态调整航母位置和速度参数"
+        ],
+        "callSteps": [
+            "1. 加载插件并初始化场景",
+            "2. 配置舰载机初始状态",
+            "3. 调用相应功能API（如startTakeoff()、startLanding()等）",
+            "4. 实时获取飞行状态数据",
+            "5. 处理异常情况（如复飞决策）"
+        ],
+        "faq": [
+            {
+                "question": "着舰过程中如何判断是否成功？",
+                "solution": "系统会根据着陆距离阈值（50m）和姿态角度自动判定，可通过回调函数获取结果"
+            },
+            {
+                "question": "如何动态调整航母位置？",
+                "solution": "调用updateCarrierParameters(position, velocity)接口实时更新航母状态"
+            },
+            {
+                "question": "8字形盘旋的参数如何配置？",
+                "solution": "通过setHoldingPattern(radius, altitude, speed)设置盘旋半径、高度和速度"
+            }
+        ]
+    },
+    "pluginSignature" : "dynamics_idmYYQvtaaNfUlW1krZE",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {
+            "V_max" : 270.0,
+            "V_min" : 200.0,
+            "a_max" : 3,
+            "omega_max" : 0.52,
+            "d_slow" : 800.0,
+            "platform_lon" : 117.98597037375748,
+            "platform_lat" : 21.87409170824246,
+            "platform_alt" :     0,
+            "platform_azimuth" : 12.0,
+            "platform_speed" :   15.0,
+            "landing_distance":  50.0,
+            "modeSettings" : [
+                {
+                    "modeIndex" : 0,
+                    "modeName" : "EjectTakeOff",
+                    "modeNameI18n" : "弹射起飞",
+                    "modeKeyword" : "EjectTakeOff",
+                    "modeParamType" : "Location"
+                },
+                {
+                    "modeIndex" : 1,
+                    "modeName" : "ReturnCarrier",
+                    "modeNameI18n" : "返航母舰",
+                    "modeKeyword" : "ReturnCarrier",
+                    "modeParamType" : ""
+                },
+                {
+                    "modeIndex" : 2,
+                    "modeName" : "8FormLoitering",
+                    "modeNameI18n" : "8字盘旋",
+                    "modeKeyword" : "Loitering",
+                    "modeParamType" : ""
+                },
+                {
+                    "modeIndex" : 3,
+                    "modeName" : "GoAround",
+                    "modeNameI18n" : "复飞",
+                    "modeKeyword" : "GoAround",
+                    "modeParamType" : ""
+                },
+                {
+                    "modeIndex" : 20,
+                    "modeName" : "NewHeading",
+                    "modeNameI18n" : "执行航点",
+                    "modeKeyword" : "NewHeading",
+                    "modeParamType" : "Waypoint"
+                },
+                {
+                    "modeIndex" : 21,
+                    "modeName" : "NewHeadings",
+                    "modeNameI18n" : "执行航点列",
+                    "modeKeyword" : "NewHeadings",
+                    "modeParamType" : "Waypoints"
+                },
+                {
+                    "modeIndex" : 22,
+                    "modeName" : "PolygonHeadings",
+                    "modeNameI18n" : "执行多边形航点",
+                    "modeKeyword" : "PolygonHeadings",
+                    "modeParamType" : "Waypoints"
+                },
+                {
+                    "modeIndex" : 31,
+                    "modeName" : "ChangePlatformParams",
+                    "modeNameI18n" : "改变平台参数",
+                    "modeKeyword" : "ChangePlatformParams",
+                    "modeParamType" : "DoubleVector"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "pluginName": "iagnt_dynamics_linear_trajectory",
+    "pluginNote": "Linear Trajectory",
+    "pluginNoteI18n": "线性路径",
+    "pluginDescription": {
+        "introduction": "Moves an Instagent at its current speed along the active standard Gaeactor waypoint pack. The plugin has no plugin-specific dynSettings.",
+        "coreFunctions": [
+            "Point-to-point movement through the active waypoint pack",
+            "Position and heading updates along each straight segment"
+        ],
+        "usageGuide": [
+            "Select iagnt_dynamics_linear_trajectory as an Instagent dynamics plugin.",
+            "Set the runtime instance speed0 to a finite value greater than zero.",
+            "Provide one standard Gaeactor waypoint pack containing at least two wps entries; each wpsCore begins with longitude, latitude, and height.",
+            "The first waypoint pack is active unless waypointsIndexActive selects another existing pack."
+        ],
+        "limitations": [
+            "The plugin follows straight segments and does not smooth routes or model vehicle-specific motion."
+        ]
+    },
+    "pluginSignature": "dynamics_QZXnBGC0Y7HplUu2GuHl",
+    "pluginDefaultSettings": {
+        "dynSettings": {}
+    }
+}

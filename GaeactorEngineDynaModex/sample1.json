@@ -1,0 +1,83 @@
+{
+    "network": {
+        "protocol": "UDP",
+        "settings": {
+            "asReceiver": "udp://localhost:19001",
+            "asSender": "udp://localhost:19002"
+        }
+    },
+    "model": {
+        "source": "SimulinkCoder",
+        "path": "$<ModelStorageHouseRoot>/SomeModel",
+        "samples": [
+            {
+                "type": "",
+                "index": 12,
+                "refname": "",
+                "alias": "<SomeAlias>"
+            }
+        ]
+    },
+    "frameEngine": {
+        "receiverFrame": {
+            "parser": "tranditionalReceiverRassForFlight",
+            "modelSampleMappings": {
+                "head1": "",
+                "head2": "",
+                "cntcode": "",
+                "actscmd[16]": "",
+                "motscmd[16]": "",
+                "enginesvcmd[4]": "",
+                "enginesrpmcmd[4]": "",
+                "servoscmd[4]": "",
+                "throtscmd[4]": "",
+                "time": "",
+                "crc": ""
+            }
+        },
+        "senderFrame": {
+            "parser": "tranditionalSenderRassForFlight",
+            "modelSampleMappings": {
+                "head1": "",
+                "head2": "",
+                "cntcode": "",
+                "roll": "",
+                "pitch": "",
+                "yaw": "",
+                "q0": "",
+                "q1": "",
+                "q2": "",
+                "q3": "",
+                "gyrox": "",
+                "gyroy": "",
+                "gyroz": "",
+                "accx": "",
+                "accy": "",
+                "accz": "",
+                "lng": "",
+                "lat": "",
+                "alt": "",
+                "ve": "",
+                "vn": "",
+                "vu": "",
+                "rpx": "",
+                "rpy": "",
+                "rpz": "",
+                "rvx": "",
+                "rvy": "",
+                "rvz": "",
+                "hag": "",
+                "qc": "",
+                "ps": "",
+                "vc": "",
+                "vtas": "",
+                "mach": "",
+                "aoa": "",
+                "aos": "",
+                "unlocked": "",
+                "time": "",
+                "crc": ""
+            }
+        }
+    }
+}

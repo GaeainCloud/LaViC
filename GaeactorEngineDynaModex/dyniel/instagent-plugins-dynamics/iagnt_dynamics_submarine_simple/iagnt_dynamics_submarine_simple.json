@@ -1,0 +1,167 @@
+{
+    "pluginName": "iagnt_dynamics_submarine_simple",
+    "pluginNote": "SubmarineSimple",
+    "pluginNoteI18n": "简单潜航器动力学",
+    "pluginDescription": {
+        "introduction": "简单潜航器动力学插件是一个专业的潜航器动力学分析工具，为用户提供全面的潜航器运动模拟、仿真和分析能力。该插件采用先进的动力学模型，支持多种潜航器运动模式的模拟和求解。",
+        "coreFunctions": [
+            "潜航器运动模拟",
+            "动力学参数分析",
+            "运动模式切换"
+        ],
+        "functions": [
+            "潜航器速度和加速度控制",
+            "潜航器姿态和方向控制",
+            "多种运动模式的支持",
+            "动力学参数的实时监控和调整",
+            "潜航器路径规划和优化"
+        ],
+        "applicationScenarios": [
+            "潜航器设计和测试",
+            "水下探索和研究",
+            "军事和安全应用"
+        ],
+        "application": [
+            "潜航器的性能评估和优化",
+            "水下环境的监测和数据收集",
+            "潜航器的自动化控制和导航"
+        ],
+        "parameters": [
+            {
+                "name": "最大速度（V_max）",
+                "value": "15.0 m/s"
+            },
+            {
+                "name": "最小速度（V_min）",
+                "value": "0.0 m/s"
+            },
+            {
+                "name": "最大加速度（a_max）",
+                "value": "2.0 m/s²"
+            },
+            {
+                "name": "最大角速度（omega_max）",
+                "value": "0.2 rad/s"
+            },
+            {
+                "name": "慢速距离（d_slow）",
+                "value": "1000.0 m"
+            },
+            {
+                "name": "空闲距离（dist_idle）",
+                "value": "35.0 m"
+            },
+            {
+                "name": "港口经纬度（port_lon, port_lat）",
+                "value": "117.98597037375748, 21.87409170824246"
+            }
+        ],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何设置潜航器的初始参数？",
+                "solution": "使用内置的初始化工具或手动输入初始参数。"
+            },
+            {
+                "question": "支持哪些潜航器动力学模型？",
+                "solution": "支持简单潜航器动力学模型，以及其他多种动力学模型。"
+            },
+            {
+                "question": "如何进行潜航器路径规划？",
+                "solution": "使用内置的规划工具，设置起点、终点和中间点。"
+            },
+            {
+                "question": "如何处理潜航器动力学问题？",
+                "solution": "使用内置的动力学模型，设置参数和模型参数。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_nouChc5z0EJztmIuH3Ak",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "V_max": 15.0,
+            "V_min": 0.0,
+            "a_max": 2.0,
+            "omega_max": 0.2,
+            "d_slow": 1000.0,
+            "dist_idle": 35.0,
+            "port_lon": 117.98597037375748,
+            "port_lat": 21.87409170824246,
+            "port_alt": 0,
+            "port_azimuth": 12.0,
+            "port_speed": 0.0,
+            "modeSettings": [
+                {
+                    "modeIndex": 0,
+                    "modeName": "SailOut",
+                    "modeNameI18n": "启航",
+                    "modeKeyword": "SailOut",
+                    "modeParamType": "Location"
+                },
+                {
+                    "modeIndex": 1,
+                    "modeName": "ReturnPort",
+                    "modeNameI18n": "返回港口",
+                    "modeKeyword": "ReturnPort",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 2,
+                    "modeName": "Hover",
+                    "modeNameI18n": "停止",
+                    "modeKeyword": "Hover",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 3,
+                    "modeName": "Resume",
+                    "modeNameI18n": "继续任务",
+                    "modeKeyword": "Resume",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 20,
+                    "modeName": "NewHeading",
+                    "modeNameI18n": "执行航点",
+                    "modeKeyword": "NewHeading",
+                    "modeParamType": "Waypoint"
+                },
+                {
+                    "modeIndex": 21,
+                    "modeName": "NewHeadings",
+                    "modeNameI18n": "执行航点列",
+                    "modeKeyword": "NewHeadings",
+                    "modeParamType": "Waypoints"
+                },
+                {
+                    "modeIndex": 22,
+                    "modeName": "PolygonHeadings",
+                    "modeNameI18n": "执行多边形航点",
+                    "modeKeyword": "PolygonHeadings",
+                    "modeParamType": "Waypoints"
+                },
+                {
+                    "modeIndex": 31,
+                    "modeName": "ChangePortParams",
+                    "modeNameI18n": "更改港口参数",
+                    "modeKeyword": "ChangePortParams",
+                    "modeParamType": "DoubleVector"
+                }
+            ]
+        }
+    }
+}

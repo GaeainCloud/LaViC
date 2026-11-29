@@ -1,0 +1,39 @@
+*SOF
+
+%光电吊舱滚转通道舵机带宽，单位：Hz
+$ roll_freq
+20
+
+%光电吊舱俯仰通道舵机带宽，单位：Hz
+$ pitch_freq
+20
+
+%光电吊舱偏航通道舵机带宽，单位：Hz
+$ yaw_freq
+20
+
+%光电吊舱视场角变化带宽，单位：Hz
+$ zoom_freq
+20
+
+%光电吊舱扫描模式范围，单位：deg
+$ scan_range
+5
+
+%光电吊舱扫描模式扫描中心角度，单位：deg
+$ scan_center
+10
+
+%光电吊舱扫描模式扫描周期，单位：s
+$ scan_period
+10
+
+%光电吊舱俯仰安装角，单位：s
+$ pitch_mount_ang
+0
+
+%光电吊舱滚转安装角，单位：s
+$ roll_mount_ang
+0
+
+*EOF

@@ -1,0 +1,98 @@
+{
+  "recordSig": "sr_forest_fire_example",
+  "tickHz": 1,
+  "decisionArchitecture": "legacy",
+  "taskGoal": {
+    "decisionLoop": "task_goal",
+    "todoSourceMode": "task_goal_executor",
+    "globalPlanningEnabled": false,
+    "autoCompleteGlobalGoalOnChildSuccess": false,
+    "eventDriven": {
+      "enabled": true,
+      "defaultDebounceTicks": 2,
+      "defaultMaxBatchSize": 8,
+      "maxTriggersPerTick": 12,
+      "maxRunsPerAgentPerTick": 3,
+      "seenEventRetentionTicks": 600
+    }
+  },
+  "adaptiveTick": {
+    "enabled": true,
+    "idleTickHz": 0.25,
+    "activeTickHz": 1,
+    "activateOnEventTypes": [
+      "fire_source_detected"
+    ],
+    "activateOnKeywords": [
+      "fire_source_detected",
+      "fire-source-001",
+      "fire-source-002",
+      "forest_fire_extinguish",
+      "setAircraftSpeedHeadingHeight",
+      "releaseFireSuppressionBomb",
+      "fire-bomb-01",
+      "fire-bomb-02",
+      "fire-bomb-03",
+      "fire-bomb-04"
+    ]
+  },
+  "promptEnvelope": {
+    "enabled": false,
+    "cacheKeyMode": "stable-prefix-hash",
+    "debug": true
+  },
+  "scenarioContextIndex": {
+    "enabled": false,
+    "legacyAgentPromptCompat": true
+  },
+  "contextPolicy": {
+    "enabled": false,
+    "maxPlatforms": 6,
+    "maxTracks": 4,
+    "maxTargets": 4,
+    "maxEvents": 4,
+    "maxCommandAcks": 8,
+    "includeFailedAcksAlways": true,
+    "activePlanMode": "hash-and-goals"
+  },
+  "llmPolicy": {
+    "enabled": false,
+    "maxLlmCallsPerTick": 1,
+    "maxLlmCallsPerMinute": 4,
+    "maxUncachedPromptTokensPerMinute": 20000,
+    "idleSlowDecision": false
+  },
+  "decisionPlugins": {
+    "enabled": false,
+    "plugins": []
+  },
+  "phases": [
+    "observe",
+    "coordinate",
+    "command",
+    "review"
+  ],
+  "agents": [
+    "uav-fire-scene-observer",
+    "air-resource-coordinator",
+    "forest-fire-incident-commander",
+    "forest-fire-safety-reviewer"
+  ],
+  "slowDecision": {
+    "enabled": true,
+    "minIntervalMs": 60000,
+    "maxRuntimeMs": 120000,
+    "timeoutBackoffMs": 120000,
+    "todoEnabled": true,
+    "todoIntervalMs": 2000,
+    "todoMaxPerCycle": 2,
+    "llmAnalysisInterval": 10
+  },
+  "workflows": [
+    "default"
+  ],
+  "defaults": {
+    "proposalTimeoutMs": 300,
+    "reviewTimeoutMs": 150
+  }
+}

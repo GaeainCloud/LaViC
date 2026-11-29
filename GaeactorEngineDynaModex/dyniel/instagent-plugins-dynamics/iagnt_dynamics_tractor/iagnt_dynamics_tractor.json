@@ -1,0 +1,9 @@
+{
+    "pluginName" : "iagnt_dynamics_tractor",
+    "pluginNote" : "tractorPlanner",
+    "pluginNoteI18n" : "基于A*算法的避障路径规划",
+    "pluginSignature" : "dynamics_9kg7UmrFqhtvFeCZYD0N",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {}
+    }
+}

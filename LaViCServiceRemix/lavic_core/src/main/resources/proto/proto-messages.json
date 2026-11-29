@@ -1,0 +1,862 @@
+[
+  {
+    "fieldSig": "field_231717380053209088",
+    "proto": "AgentCommSnrInfo.proto",
+    "message": "msg.AgentCommSnrInfo.msg_AgentCommSnrInfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204484",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_TYPE_POLYGON_PT",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204480",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transdata_entityposinfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204488",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transdata_eventInfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204486",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transdata_param_seq_hexidx",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204485",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transdata_param_seq_hexidx_hgt",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204483",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transdata_sensorposinfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204493",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transdata_smd",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204487",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transentityhexidxdata",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204481",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transentityhexidxpostdata",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204482",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transentityhexidxpostdata_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204489",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transeventdata",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204490",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transeventlistdata",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204491",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transeventlistdatasimple",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204492",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transeventlistdatasimple_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380061204494",
+    "proto": "AgentPositionInfo.proto",
+    "message": "msg.AgentPositionInfo.msg_transprejusdgmentline",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380072083456",
+    "proto": "AgentRelationInfo.proto",
+    "message": "msg.AgentRelationInfo.msg_AgentInfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380072083457",
+    "proto": "AgentRelationInfo.proto",
+    "message": "msg.AgentRelationInfo.msg_AgentRelationInfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380082569217",
+    "proto": "CommStackFrameElement.proto",
+    "message": "msg.CommStackFrameElement.msg_CommStackFrameElement",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380082569218",
+    "proto": "CommStackFrameElement.proto",
+    "message": "msg.CommStackFrameElement.msg_CommStackFrameElement_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380082569216",
+    "proto": "CommStackFrameElement.proto",
+    "message": "msg.CommStackFrameElement.msg_toAgentId_toUsages",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380094365696",
+    "proto": "CommStackFrameResultElement.proto",
+    "message": "msg.CommStackFrameResultElement.msg_CommStackFrameResultElement",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327178",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Agent_Trans_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327176",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Agent_Trans_Two_Dimensional_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327174",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Detection_Target",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327175",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Detection_TargetList",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327179",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Trans_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327177",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Trans_Element",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327169",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Trans_One_Dimensional_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327168",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Trans_Target",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327172",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Trans_TargetIds_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327171",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Trans_TargetInfo_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327170",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Trans_Two_Dimensional_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380104327173",
+    "proto": "CustomTransInfo.proto",
+    "message": "msg.CustomTransInfo.msg_Trans_ppi_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584717",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Action_exec",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584711",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Agent_Pos",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584718",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Agent_attach_status",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584719",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Agent_info",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584714",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Agent_sensor",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584709",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Element",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584710",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Element_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584720",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Info",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584721",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Info_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584706",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Location",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584716",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_OODA",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584705",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Position",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584715",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_SensorParams",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584704",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_StringList",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584707",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Waypoints",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584708",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_Waypoints_val",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584712",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_Debug_sensorposinfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380112584713",
+    "proto": "DebugInfo.proto",
+    "message": "msg.DebugInfo.msg_transdata_param_seq_hexidx",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380128837632",
+    "proto": "MPARMotionInfo.proto",
+    "message": "msg.MPARMotionInfo.msg_MPARMotionInfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380128837633",
+    "proto": "MPARMotionInfo.proto",
+    "message": "msg.MPARMotionInfo.msg_MPARMotionInfo_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380120317952",
+    "proto": "MparFrame.proto",
+    "message": "msg.MparFrame.msg_MparFrame",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585544",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_AgentInfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585557",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_AgentInfo_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585545",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_AgentLocation",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585558",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_AgentLocation_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585559",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_Agent_Changed_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585560",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_Agent_Sensing_Changed_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585538",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_EdgeInformation",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585551",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_EdgeInformation_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585547",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_Iffcode",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585536",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_SensingConnection",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585549",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_SensingConnection_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585546",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_SimParams",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585541",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_agentdetct",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585554",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_agentdetct_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585543",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_cognitiveplugin",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585556",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_cognitiveplugin_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585539",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_content",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585552",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_content_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585542",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_followagent",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585555",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_followagent_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585540",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_threatstatus",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585553",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetHandingInformation_threatstatus_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585537",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetInformationBase",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585550",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_TargetInformationBase_array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380139585548",
+    "proto": "ProcessTransInfo.proto",
+    "message": "msg.ProcessTransInfo.msg_publish_info",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380148105216",
+    "proto": "SARMotionInfo.proto",
+    "message": "msg.SARMotionInfo.msg_SARMotionInfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380148105217",
+    "proto": "SARMotionInfo.proto",
+    "message": "msg.SARMotionInfo.msg_SARMotionResult",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380155052034",
+    "proto": "SimParamsInfo.proto",
+    "message": "msg.SimParamsInfo.msg_BinaryData",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380155052035",
+    "proto": "SimParamsInfo.proto",
+    "message": "msg.SimParamsInfo.msg_BinaryData_Array",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380155052033",
+    "proto": "SimParamsInfo.proto",
+    "message": "msg.SimParamsInfo.msg_SimParamsInfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  },
+  {
+    "fieldSig": "field_231717380155052032",
+    "proto": "SimParamsInfo.proto",
+    "message": "msg.SimParamsInfo.msg_SimTimestampInfo",
+    "field": "",
+    "fieldI18n": "",
+    "fieldType": "",
+    "desc": "",
+    "isBuiltIn": false
+  }
+]

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gaea">
+
+<head>
+    <meta charset="UTF-8" />
+    <!-- <link rel="icon" type="image/svg+xml" href="/logo.png" /> -->
+    <link rel="stylesheet" href="/Cesium/Widgets/widgets.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="title"></title>
+    <!-- <title>露天矿无人车数字孪生</title> -->
+</head>
+
+<body class="dark:bg-gray-900 text-gray-800 dark:text-white pt-8 pl-10">
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+    <script src="/Cesium/Cesium.js"></script>
+    <script src="/js/config/index.js"></script>
+    <script src="/js/config/tacview-runtime.js"></script>
+    <script src="/js/g2/g2.min.js"></script>
+    <script src="/js/g2/data-set.js"></script>
+    <script src="https://res.wx.qq.com/connect/zh_CN/htmledition/js/wxopensdk.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const titleElement = document.getElementById('title');
+            if (window.mine) {
+                // 如果标题元素存在，则更新它的文本
+                if (titleElement) {
+                    titleElement.textContent = '露天矿无人车数字孪生';
+                }
+            } else {
+                if (titleElement) {
+                    const shouldShowBrandedTitle = window.isShowLogo ?? window.isShowlogoAI;
+                    titleElement.textContent = shouldShowBrandedTitle ? 'GAEALaViC®智能联合仿真平台' : '智能联合仿真平台';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

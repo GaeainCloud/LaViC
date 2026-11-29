@@ -1,0 +1,202 @@
+{
+    "info": {},
+    "core": {
+        "states": {
+            "numbers": [
+                {
+                    "pack": "System",
+                    "vars": [
+                        "mode"
+                    ],
+                    "save" : false
+                },
+                {
+                    "pack": "TgtLoc",
+                    "vars": [
+                        "tgtLon",
+                        "tgtLat",
+                        "tgtHgt",
+                        "tgtRef"
+                    ],
+                    "save" : false
+                },
+                {
+                    "pack": "CurLoc",
+                    "vars": [
+                        "curLon",
+                        "curLat",
+                        "curHgt",
+                        "curRef"
+                    ],
+                    "save" : false
+                },
+                {
+                    "pack": "MissionInfo",
+                    "vars": [
+                        "curCourse",
+                        "curMpxIndex",
+                        "nxtCourse",
+                        "nxtMpxIndex"
+                    ],
+                    "save" : false
+                },
+                {
+                    "pack": "Course0Info",
+                    "vars": [
+                        "course0Size",
+                        "course0Valid"
+                    ],
+                    "save" : false
+                }
+            ],
+            "numberArrays": [
+                {
+                    "pack": "Course0",
+                    "vars": [
+                        "command",
+                        "longitude",
+                        "latitude",
+                        "height",
+                        "reference",
+                        "param0",
+                        "param1",
+                        "param2",
+                        "param3",
+                        "param4",
+                        "param5",
+                        "param6",
+                        "param7",
+                        "param8",
+                        "param9",
+                        "isReal"
+                    ],
+                    "dim": 1024,
+                    "save" : false
+                }
+            ],
+            "strings": []
+        },
+        "processingStepGrain": 0.05,
+        "cycles": []
+    },
+    "streamHub": {
+        "streams": {
+            "fxns": [
+                {
+                    "protocol": "FRAME_dyniel_streamhub_general_DKXR7",
+                    "topic": "systemInfo",
+                    "fxnStates": [
+                        {
+                            "rcv": {
+                                "msgkey": "",
+                                "mappings": [],
+                                "operations": {
+                                    "opStates": [],
+                                    "opExpressions": []
+                                }
+                            },
+                            "snd": {
+                                "msgkey": "",
+                                "mappings": [
+                                    {
+                                        "state": "",
+                                        "protocolParam": ""
+                                    }
+                                ]
+                            },
+                            "name": "idle",
+                            "jumpFxnStates": [],
+                            "onIdle": true
+                        }
+                    ],
+                    "type": "outcomingPlay",
+                    "workingModes": [],
+                    "cycles": 5
+                },
+                {
+                    "protocol": "FRAME_dyniel_streamhub_general_DKXR7",
+                    "topic": "setParameter",
+                    "fxnStates": [
+                        {
+                            "rcv": {
+                                "msgkey": "",
+                                "mappings": [
+                                    {
+                                        "state": "",
+                                        "protocolParam": ""
+                                    }
+                                ],
+                                "operations": {
+                                    "opStates": [],
+                                    "opExpressions": []
+                                }
+                            },
+                            "snd": {
+                                "msgkey": "",
+                                "mappings": [
+                                    {
+                                        "state": "",
+                                        "protocolParam": ""
+                                    }
+                                ]
+                            },
+                            "name": "idle",
+                            "jumpFxnStates": [
+                                {
+                                    "cond": "",
+                                    "toFxnState": ""
+                                },
+                                {
+                                    "cond": "",
+                                    "toFxnState": ""
+                                }
+                            ],
+                            "onIdle": true
+                        }
+                    ],
+                    "type": "incomingCall",
+                    "workingModes": [],
+                    "cycles": 1
+                }
+            ]
+        },
+        "missionSettings": {}
+    },
+    "modelHub": {
+        "dynielCoreName": "",
+        "fromModel": {
+            "stateMappings": [
+                {
+                    "dynielVarPath": "",
+                    "state": "longitude"
+                },
+                {
+                    "dynielVarPath": "",
+                    "state": "latitude"
+                },
+                {
+                    "dynielVarPath": "",
+                    "state": "height"
+                }
+            ],
+            "updates": []
+        },
+        "toModel": {
+            "stateMappings": [
+                {
+                    "dynielVarPath": "",
+                    "state": "longitude"
+                },
+                {
+                    "dynielVarPath": "",
+                    "state": "latitude"
+                },
+                {
+                    "dynielVarPath": "",
+                    "state": "height"
+                }
+            ]
+        }
+    },
+    "exFxns" : []
+}

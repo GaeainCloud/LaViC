@@ -1,0 +1,38 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "SGP4",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "SGP4",
+            "dynPluginName": "iagnt_dynamics_sgp4",
+            "dynSettings": {
+                "orbitAbsPath": "E:/Gaea/bin/win64/debug/delfi_c3_orbit_data.txt"
+            }
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [
+    ],
+    "varpool": [
+    ],
+    "waypoints": [
+    ]
+}

@@ -1,0 +1,66 @@
+{
+    "pluginName" : "rcs_swelling_series",
+    "pluginNote" : "Swelling Series",
+    "pluginNoteI18n" : "Swelling系列RCS",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "rcs_9qedY48qMmzOV4qPVRzw",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 0,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "RCSType",
+            "varType" : "Integer",
+            "varUnit" : "#1",
+            "varLimits" : "RCSType >=0 && RCSType <= 2",
+            "varNameEn" : "RCS Type",
+            "varNoteEn" : "RCS Type",
+            "varNameI18n" : "RCS类型",
+            "varNoteI18n" : "RCS类型",
+            "varDefault" : "2"
+        },
+        {
+            "varKeyword" : "RCS0",
+            "varType" : "Double",
+            "varUnit" : "dBsqm",
+            "varLimits" : "RCS0>=0.000001",
+            "varNameEn" : "RCS Reference",
+            "varNoteEn" : "RCS Reference",
+            "varNameI18n" : "参考RCS",
+            "varNoteI18n" : "参考RCS",
+            "varDefault" : "1.0"
+        }
+    ]
+}

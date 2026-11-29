@@ -1,0 +1,9 @@
+{
+    "pluginName" : "iagnt_dynamics_aircraft_pushback",
+    "pluginNote" : "aircraftPushback",
+    "pluginNoteI18n" : "牵引路线规划",
+    "pluginSignature" : "dynamics_JYyiwbgY6mmDXHU8YGwZ",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {}
+    }
+}

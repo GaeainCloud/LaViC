@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Guardrails"
+  short_description: "Legacy alias for monorepo branch and release guardrails"
+  default_prompt: "Use $superproject-guardrails as a legacy alias for monorepo release-governance guidance."

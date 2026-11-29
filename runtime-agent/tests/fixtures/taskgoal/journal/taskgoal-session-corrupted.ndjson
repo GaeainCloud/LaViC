@@ -1,0 +1,6 @@
+{"type":"session.started","sessionId":"session-001","recordSig":"sig-001","at":"2026-06-16T00:00:00Z"}
+{"type":"world.tick.synced","tickId":1,"worldSnapshotHash":"snap-001"}
+this is not valid json
+{"type":"world.tick.synced","tickId":2,"worldSnapshotHash":"snap-002"}
+{"no-type-field":"just data"}
+{"type":"executor.catalog.refreshed","tickId":3,"catalogVersion":"cat-v1"}

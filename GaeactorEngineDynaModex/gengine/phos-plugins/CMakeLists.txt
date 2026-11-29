@@ -1,0 +1,6 @@
+# gengine 配置
+add_subdirectory(aosk_checksum_ccitt_16)
+add_subdirectory(aosk_checksum_sum_based8)
+add_subdirectory(aosk_checksum_sum_lower8)
+add_subdirectory(aosk_checksum_tcpip_mac_fcs)
+add_subdirectory(aosk_checksum_xor_lower8)

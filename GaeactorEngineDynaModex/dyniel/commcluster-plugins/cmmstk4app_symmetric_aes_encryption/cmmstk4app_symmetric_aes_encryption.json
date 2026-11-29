@@ -1,0 +1,64 @@
+{
+    "pluginName" : "cmmstk4app_symmetric_aes_encryption",
+    "pluginNote" : "SymmAESEncrption",
+    "pluginNoteI18n" : "对称AES加密",
+    "pluginDescription": {
+        "introduction": "对称AES加密模块是一个基于高级加密标准（AES）的对称加密插件，用于实现高效的数据加密与解密功能。其核心设计目标是提供高安全性、高性能的对称加密能力，支持多种密钥长度与工作模式，适用于数据存储、网络通信、敏感信息传输等场景。",
+        "coreFunctions": [
+            "数据加密与解密",
+            "多种工作模式",
+            "填充方案适配",
+            "密钥安全管理",
+            "性能优化"
+        ],
+        "functions": [
+            "多模式选择",
+            "动态密钥生成",
+            "数据流分块处理",
+            "跨平台兼容性"
+        ],
+        "applicationScenarios": [
+            "网络通信加密",
+            "文件系统加密",
+            "智能交通管理",
+            "物联网设备通信"
+        ],
+        "application": [
+            "智能家居安全",
+            "云存储加密网关"
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "如何安全存储密钥？",
+                "solution": "使用密钥管理系统（KMS）或HSM，禁止硬编码或明文存储密钥。"
+            },
+            {
+                "question": "GCM模式认证失败？",
+                "solution": "检查认证标签是否完整传输，或确认加密/解密时使用的IV和密钥是否一致。"
+            },
+            {
+                "question": "加密性能不达预期？",
+                "solution": "启用硬件加速（如AES-NI），或切换至CTR/ECB等无填充模式。"
+            }
+        ]
+    },
+    "pluginSignature" : "cmmstk4app_FWxoB9kDT007GlWJaLk8",
+    "pluginDefaultSettings" : {
+    }
+}

@@ -1,0 +1,58 @@
+name: Build & Push Web
+
+on:
+  push:
+    branches:
+      - release_*
+    paths:
+      - LaViC3DWEB/**
+      - .github/workflows/build-web.yml
+  workflow_dispatch:
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: LaViC3DWEB/package-lock.json
+
+      - name: Build frontend assets
+        working-directory: LaViC3DWEB
+        run: |
+          npm ci
+          npm run build
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Compute image tag from ref
+        run: echo "IMAGE_TAG=${GITHUB_REF_NAME//\//-}" >> "$GITHUB_ENV"
+
+      - name: Log in to SWR
+        uses: docker/login-action@v3
+        with:
+          registry: swr.cn-southwest-2.myhuaweicloud.com
+          username: ${{ vars.SWR_USERNAME }}
+          password: ${{ secrets.SWR_PASSWORD }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v5
+        with:
+          context: LaViC3DWEB
+          file: LaViC3DWEB/Dockerfile
+          push: true
+          provenance: false
+          sbom: false
+          tags: |
+            swr.cn-southwest-2.myhuaweicloud.com/gaeaincloud/lavic-web:${{ env.IMAGE_TAG }}
+            swr.cn-southwest-2.myhuaweicloud.com/gaeaincloud/lavic-web:latest

@@ -1,0 +1,9 @@
+{
+    "pluginName" : "iagnt_dynamics_aircraft_taxi",
+    "pluginNote" : "aircraftTaxi",
+    "pluginNoteI18n" : "滑行轨迹路径计算",
+    "pluginSignature" : "dynamics_Aecj88qoDJRtxx6BGuar",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {}
+    }
+}

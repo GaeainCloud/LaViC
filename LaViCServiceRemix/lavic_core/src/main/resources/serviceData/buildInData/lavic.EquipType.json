@@ -1,0 +1,100 @@
+[{
+  "id": "667bbf79db50327abd41e200",
+  "code": "A",
+  "description": "不可见光,热辐射设备"
+},
+{
+  "id":  "66828dd034b48c720d396a1f",
+  "code": "W",
+  "description": "武器特有设备"
+},
+{
+  "id": "6684baf758227201b354edee",
+  "code": "C",
+  "description": "载波设备"
+},
+{
+  "id":  "6684baff58227201b354edef",
+  "code": "D",
+  "description": "放射性检测/指示/计算设备"
+},
+{
+  "id":"6684bb0558227201b354edf0",
+  "code": "E",
+  "description": "激光设备"
+},
+{
+  "id": "6684bb0d58227201b354edf1",
+  "code": "G",
+  "description": "电报，电传设备"
+},
+{
+  "id": "6684bb1758227201b354edf2",
+  "code": "I",
+  "description": "内部通信和有线广播"
+},
+{
+  "id": "6684bb2058227201b354edf3",
+  "code": "J",
+  "description": "机电设备"
+},
+{
+  "id": "6684bb2758227201b354edf4",
+  "code": "K",
+  "description": "遥测设备"
+},
+{
+  "id": "6684bb2e58227201b354edf5",
+  "code": "L",
+  "description": "电子对抗设备"
+},
+{
+  "id": "6684bb3b58227201b354edf6",
+  "code": "M",
+  "description": "气象设备"
+},
+{
+  "id": "6684bb4258227201b354edf7",
+  "code": "N",
+  "description": "空中声测设备"
+},
+{
+  "id": "6684bb5058227201b354edf8",
+  "code": "P",
+  "description": "雷达"
+},
+{
+  "id": "6684bb5858227201b354edf9",
+  "code": "Q",
+  "description": "声纳和水声设备"
+},
+{
+  "id": "6684bb5e58227201b354edfa",
+  "code": "R",
+  "description": "无线电设备"
+},
+{
+  "id": "6684bb6658227201b354edfb",
+  "code": "S",
+  "description": "专用设备,磁设备或组合设备"
+},
+{
+  "id": "6684bb6c58227201b354edfc",
+  "code": "T",
+  "description": "电话(有线)设备"
+},
+{
+  "id": "6684bb7458227201b354edfd",
+  "code": "V",
+  "description": "目视和可见光设备"
+},
+{
+  "id": "6684bb7c58227201b354edfe",
+  "code": "X",
+  "description": "传真和电视设备"
+},
+{
+  "id": "6684bb8558227201b354edff",
+  "code": "Y",
+  "description": "数据处理设备"
+}]

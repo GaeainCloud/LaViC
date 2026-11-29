@@ -1,0 +1,84 @@
+{
+  "scenario": "S01 争夺制空与防空压制",
+  "counts": {
+    "total": 35,
+    "platforms": 11,
+    "ground": 6,
+    "weapons": 18
+  },
+  "ids": {
+    "platforms": [
+      "blue-airbase-01",
+      "blue-awacs-01",
+      "blue-ew-01",
+      "blue-ucav-01",
+      "blue-ucav-02",
+      "blue-strike-01",
+      "blue-strike-02",
+      "blue-strike-03",
+      "blue-strike-04",
+      "red-interceptor-01",
+      "red-interceptor-02"
+    ],
+    "ground": [
+      "red-c2-01",
+      "red-ewr-01",
+      "red-sam-radar-01",
+      "red-sam-radar-02",
+      "red-sam-launcher-01",
+      "red-sam-launcher-02"
+    ],
+    "weapons": [
+      "blue-arm-01",
+      "blue-arm-02",
+      "blue-arm-03",
+      "blue-arm-04",
+      "blue-pgm-01",
+      "blue-pgm-02",
+      "blue-pgm-03",
+      "blue-pgm-04",
+      "blue-aam-01",
+      "blue-aam-02",
+      "blue-aam-03",
+      "blue-aam-04",
+      "red-aam-01",
+      "red-aam-02",
+      "red-sam-01",
+      "red-sam-02",
+      "red-sam-03",
+      "red-sam-04"
+    ]
+  },
+  "parentPaths": {
+    "blue-arm-01": "blue-strike-01/blue-arm-01",
+    "blue-arm-02": "blue-strike-02/blue-arm-02",
+    "blue-arm-03": "blue-strike-03/blue-arm-03",
+    "blue-arm-04": "blue-strike-04/blue-arm-04",
+    "blue-pgm-01": "blue-strike-01/blue-pgm-01",
+    "blue-pgm-02": "blue-strike-02/blue-pgm-02",
+    "blue-pgm-03": "blue-strike-03/blue-pgm-03",
+    "blue-pgm-04": "blue-strike-04/blue-pgm-04",
+    "blue-aam-01": "blue-strike-01/blue-aam-01",
+    "blue-aam-02": "blue-strike-02/blue-aam-02",
+    "blue-aam-03": "blue-strike-03/blue-aam-03",
+    "blue-aam-04": "blue-strike-04/blue-aam-04",
+    "red-aam-01": "red-interceptor-01/red-aam-01",
+    "red-aam-02": "red-interceptor-02/red-aam-02",
+    "red-sam-01": "red-sam-launcher-01/red-sam-01",
+    "red-sam-02": "red-sam-launcher-01/red-sam-02",
+    "red-sam-03": "red-sam-launcher-02/red-sam-03",
+    "red-sam-04": "red-sam-launcher-02/red-sam-04"
+  },
+  "autoStartUavs": [
+    "blue-ucav-01",
+    "blue-ucav-02"
+  ],
+  "radars": [
+    "red-ewr-01",
+    "red-sam-radar-01",
+    "red-sam-radar-02"
+  ],
+  "electronicWarfare": [
+    "blue-ew-01"
+  ]
+}

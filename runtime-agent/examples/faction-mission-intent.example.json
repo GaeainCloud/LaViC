@@ -1,0 +1,28 @@
+{
+  "missionGoalId": "relief-delivery-review",
+  "objective": "在既定路线和预算内完成安置点物资配送评估，明确需求覆盖、资源消耗和配送记录的可追溯性。",
+  "planningMode": "review_only",
+  "expectedOutcomes": [
+    "各安置点需求均有对应的配送结果",
+    "配送结果与接收记录可核查",
+    "未完成事项及原因可追溯"
+  ],
+  "guidanceConstraints": [
+    "遵守既定路线与资源预算",
+    "证据不足时保持待确认"
+  ],
+  "assessmentDimensions": [
+    {
+      "id": "coverage",
+      "title": "需求覆盖情况"
+    },
+    {
+      "id": "traceability",
+      "title": "配送结果可追溯性"
+    },
+    {
+      "id": "budget",
+      "title": "资源预算符合情况"
+    }
+  ]
+}

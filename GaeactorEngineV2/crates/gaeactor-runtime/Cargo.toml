@@ -1,0 +1,18 @@
+[package]
+name = "gaeactor-runtime"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+gaeactor-core = { path = "../gaeactor-core" }
+gaeactor-dynamics = { path = "../gaeactor-dynamics" }
+gaeactor-entity = { path = "../gaeactor-entity" }
+gaeactor-event = { path = "../gaeactor-event" }
+gaeactor-model-sdk = { path = "../gaeactor-model-sdk" }
+gaeactor-replay = { path = "../gaeactor-replay" }
+gaeactor-scene = { path = "../gaeactor-scene" }
+gaeactor-transmit = { path = "../gaeactor-transmit" }
+h3o.workspace = true
+serde_json.workspace = true
+tokio.workspace = true

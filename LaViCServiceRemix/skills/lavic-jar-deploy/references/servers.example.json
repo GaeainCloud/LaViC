@@ -1,0 +1,42 @@
+{
+  "servers": {
+    "prd-core-01": {
+      "host": "192.168.31.252",
+      "user": "deploy",
+      "port": 22,
+      "remote_os": "linux",
+      "deploy_mode": "systemd",
+      "upload_merged_config": true,
+      "modules": {
+        "lavic_core": {
+          "profile": "prd",
+          "remote_jar": "/opt/lavic/core/core.jar",
+          "remote_config": "/opt/lavic/core/application-prd.yml",
+          "service_name": "lavic-core",
+          "health_check_url": "http://192.168.31.252:7982/actuator/health"
+        },
+        "lavic_gateway": {
+          "profile": "prd",
+          "remote_jar": "/opt/lavic/gateway/gateway.jar",
+          "remote_config": "/opt/lavic/gateway/application-prd.yml",
+          "service_name": "lavic-gateway"
+        }
+      }
+    },
+    "uat-user-win": {
+      "host": "192.168.31.240",
+      "user": "administrator",
+      "port": 22,
+      "remote_os": "windows",
+      "deploy_mode": "windows-service",
+      "modules": {
+        "lavic_user": {
+          "profile": "uat",
+          "remote_jar": "D:/lavic/user/user.jar",
+          "remote_config": "D:/lavic/user/application.yml",
+          "service_name": "lavic-user"
+        }
+      }
+    }
+  }
+}

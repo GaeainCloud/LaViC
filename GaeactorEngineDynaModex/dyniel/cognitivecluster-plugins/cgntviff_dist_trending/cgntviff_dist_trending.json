@@ -1,0 +1,58 @@
+{
+    "pluginName" : "cgntviff_dist_trending",
+    "pluginNote" : "Distance Trending",
+    "pluginNoteI18n" : "距离趋势",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "cgntviff_jqy3P3mL1R0d8Dr8ofaf",
+    "pluginDefaultSettings" : {
+        "evidences" : [
+            {
+                "evdsig" : "evdsig_VGzSQiNTO88Xg6yemh01",
+                "evddesc" : "Distance Approaching",
+                "evddescI18n" : "距离接近中"
+            },
+            {
+                "evdsig" : "evdsig_1yaxy7WDffHCOMsXQSVB",
+                "evddesc" : "Predicted Traj. Mistargeting(%1) >= 5deg",
+                "evddescI18n" : "接近但预测轨迹偏离(%1)与当前偏差大于5度"
+            },
+            {
+                "evdsig" : "evdsig_wx7dUCqmvRftE4XskkPB",
+                "evddesc" : "Distance Leaving Away",
+                "evddescI18n" : "距离远离中"
+            }
+        ]
+    }
+}

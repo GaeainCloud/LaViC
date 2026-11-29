@@ -1,0 +1,21 @@
+{
+    "cognitivecluster_threads":5,
+    "commcluster_frame_threads":5,
+    "commcluster_ecal_sync_frame_threads":5,
+    "commphysicallayer_threads":5,
+    "doctrinecluster_threads":5,
+    "sensorcluster_route_theads":5,
+
+    "gaeactor_hub_data_frame_threads":5,
+    "gaeactor_hub_event_frame_threads":5,
+
+    "gaeactor_hub_action_event_threads":8,
+    "gaeactor_hub_http_event_threads":5,
+    "gaeactor_hub_heartbeat_event_threads":5,
+    "gaeactor_hub_data_commstacksendframe_threads":5,
+    "gaeactor_hub_data_ecal_sync_frame_threads":5,
+    "gaeactor_hub_data_custom_msg_frame_threads":5,
+    "gaeactor_hub_patterncreateinstance_threads":5,
+    "gaeactor_hub_detect_event_threads":8,
+    "gaeactor_hub_agent_step_threads":4
+}

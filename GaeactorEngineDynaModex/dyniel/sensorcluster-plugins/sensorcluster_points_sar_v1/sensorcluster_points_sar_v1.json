@@ -1,0 +1,64 @@
+{
+    "pluginName" : "sensorcluster_points_sar_v1",
+    "pluginNote" : "SAR(PointsSourcing)",
+    "pluginNoteI18n" : "合成孔径雷达(SAR,点源模型)",
+    "pluginDescription": {
+        "introduction": "合成孔径雷达（SAR,点源模型） 是一种基于点源目标反射模型的高分辨率成像雷达系统，通过移动平台（如卫星、飞机）合成虚拟大孔径天线，实现亚米级地表分辨率。该插件专为点源模型优化设计，支持快速成像与复杂场景分析，默认配置无需额外参数调整即可适配多平台部署。",
+        "coreFunctions": [
+            "高分辨率成像",
+            "全天候工作",
+            "多模式成像",
+            "地表穿透能力"
+        ],
+        "functions": [
+            "点源目标建模",
+            "实时运动补偿",
+            "多极化数据采集",
+            "数据压缩与加密"
+        ],
+        "applicationScenarios": [
+            "地形测绘与制图",
+            "灾害监测",
+            "军事侦察",
+            "农业监测"
+        ],
+        "application": [
+            "北极冰盖厚度监测",
+            "城市非法建筑检测",
+            "战场动态感知"
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "点源模型（PointsSourcing）是否影响成像精度？",
+                "solution": "  点源模型通过简化目标反射特性提升计算速度，适用于大范围测绘，但对密集目标（如城市建筑群）建议切换至分布式目标模型。"
+            },
+            {
+                "question": "数据率过高导致传输延迟？",
+                "solution": "启用实时压缩功能，或限制成像带宽至 50 km 以下。"
+            },
+            {
+                "question": "L波段穿透能力不足？",
+                "solution": "检查地表介质类型，潮湿土壤或厚植被需结合P波段（UHF）数据融合分析。"
+            }
+        ]
+    },
+    "pluginSignature" : "sensorcluster_WkWltvvcSAnHpU6tuOGj",
+    "pluginDefaultSettings" : {
+    }
+}

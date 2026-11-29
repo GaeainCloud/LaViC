@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>抗震救灾应急预案</title>
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Preline UI -->
+  <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&family=Fira+Code&family=Montserrat:wght@400;500;600;700&family=Caveat&display=swap" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- ApexCharts -->
+  <script src="https://fastly.jsdelivr.net/npm/apexcharts@3.45.1/dist/apexcharts.min.js"></script>
+  <!-- html2pdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Preline JS -->
+  <script src="https://fastly.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.js" defer></script>
+  <!-- Leaflet Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+  <!-- 然后加载热力图插件 -->
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: {
+                        50: "#e6f6ff",
+                        100: "#cceeff",
+                        200: "#99ddff",
+                        300: "#66ccff",
+                        400: "#33bbff",
+                        500: "#00aaff",
+                        600: "#0088cc",
+                        700: "#006699",
+                        800: "#004466",
+                        900: "#002233"
+                    },
+                    accent: {
+                        50: "#fff5e6",
+                        100: "#ffebcc",
+                        200: "#ffd699",
+                        300: "#ffc266",
+                        400: "#ffad33",
+                        500: "#ff9900",
+                        600: "#cc7a00",
+                        700: "#995c00",
+                        800: "#663d00",
+                        900: "#331f00"
+                    },
+                    neutral: {
+                        50: "#fafafa",
+                        100: "#f5f5f5",
+                        200: "#e5e5e5",
+                        300: "#d4d4d4",
+                        400: "#a3a3a3",
+                        500: "#737373",
+                        600: "#525252",
+                        700: "#404040",
+                        800: "#262626",
+                        900: "#171717"
+                    },
+                    success: {
+                        50: "#f0fdf4",
+                        100: "#dcfce7",
+                        200: "#bbf7d0",
+                        300: "#86efac",
+                        400: "#4ade80",
+                        500: "#22c55e",
+                        600: "#16a34a",
+                        700: "#15803d",
+                        800: "#166534",
+                        900: "#14532d"
+                    },
+                    warning: {
+                        50: "#fffbeb",
+                        100: "#fef3c7",
+                        200: "#fde68a",
+                        300: "#fcd34d",
+                        400: "#fbbf24",
+                        500: "#f59e0b",
+                        600: "#d97706",
+                        700: "#b45309",
+                        800: "#92400e",
+                        900: "#78350f"
+                    },
+                    danger: {
+                        50: "#fef2f2",
+                        100: "#fee2e2",
+                        200: "#fecaca",
+                        300: "#fca5a5",
+                        400: "#f87171",
+                        500: "#ef4444",
+                        600: "#dc2626",
+                        700: "#b91c1c",
+                        800: "#991b1b",
+                        900: "#7f1d1d"
+                    },
+                },
+                borderRadius: {
+                    DEFAULT: '12px',
+                    'xl': '16px',
+                    '2xl': '24px',
+                    '3xl': '32px',
+                },
+                fontFamily: {
+                    sans: ['Poppins', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+                    display: ['Montserrat', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+                    mono: ['Fira Code', 'monospace'],
+                },
+                animation: {
+                    'float': 'float 3s ease-in-out infinite',
+                    'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    'fade-in': 'fadeIn 0.8s ease-in-out',
+                    'slide-up': 'slideUp 0.8s ease-out',
+                    'slide-down': 'slideDown 0.8s ease-out',
+                    'slide-left': 'slideLeft 0.8s ease-out',
+                    'slide-right': 'slideRight 0.8s ease-out',
+                },
+                keyframes: {
+                    float: {
+                        '0%, 100%': { transform: 'translateY(0)' },
+                        '50%': { transform: 'translateY(-10px)' },
+                    },
+                    fadeIn: {
+                        '0%': { opacity: '0' },
+                        '100%': { opacity: '1' },
+                    },
+                    slideUp: {
+                        '0%': { transform: 'translateY(30px)', opacity: '0' },
+                        '100%': { transform: 'translateY(0)', opacity: '1' },
+                    },
+                    slideDown: {
+                        '0%': { transform: 'translateY(-30px)', opacity: '0' },
+                        '100%': { transform: 'translateY(0)', opacity: '1' },
+                    },
+                    slideLeft: {
+                        '0%': { transform: 'translateX(30px)', opacity: '0' },
+                        '100%': { transform: 'translateX(0)', opacity: '1' },
+                    },
+                    slideRight: {
+                        '0%': { transform: 'translateX(-30px)', opacity: '0' },
+                        '100%': { transform: 'translateX(0)', opacity: '1' },
+                    },
+                },
+                backgroundImage: {
+                    'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
+                }
+            }
+        },
+        darkMode: 'class',
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+    :root {
+        --water-color: rgba(0, 170, 255, 0.7);
+        --water-highlight: rgba(102, 204, 255, 0.8);
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+        transition: all 0.3s ease;
+        overflow-x: hidden;
+    }
+
+    .gradient-text {
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        background-image: linear-gradient(135deg, #0c89ed, #ff901a);
+    }
+    .dark .gradient-text {
+        background-image: linear-gradient(135deg, #36a6f6, #ffad4d);
+    }
+    .diagonal-box {
+        position: relative;
+        background: linear-gradient(45deg, #0088cc, #006699);
+        /* background: linear-gradient(45deg, #006ccb, #0c89ed); */
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    }
+    .wavy-divider {
+        position: relative;
+        height: 70px;
+        bottom: -1px;
+    }
+    .wavy-divider svg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+    /* .animate-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 40%);
+        border-radius: inherit;
+        z-index: 0;
+        opacity: 0;
+        transition: opacity 0.3s;
+    } */
+  </style>
+</head>
+<body class="bg-gradient-to-br from-neutral-50 to-primary-50 text-neutral-900 dark:from-neutral-900 dark:to-primary-900 dark:text-neutral-100 min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md dark:backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 transition-all duration-300">
+        <div class="bg-white/80 dark:bg-neutral-900/90">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="h-10 w-10 rounded-lg bg-primary-600 dark:bg-primary-500 flex items-center justify-center shadow-md transform">
+                        <i class="fas fa-shield-alt text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-primary-700 to-primary-500 dark:from-primary-400 dark:to-primary-300 bg-clip-text text-transparent">抗震救灾应急预案</h1>
+                        <div class="flex items-center text-xs text-neutral-500 dark:text-neutral-400">
+                            <i class="fas fa-clock mr-1"></i>
+                            <span id="current-date"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-full btn-glow text-white transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                    </button>
+                    <button onclick="window.print()" class="no-print btn-glow text-white px-4 py-2 rounded-lg transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>导出PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="diagonal-box py-20 mb-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                        科学高效的地震灾害<br>
+                        <span class="text-accent-300">应急响应体系  </span>
+                    </h2>
+                    <p class="text-white/90 text-lg mb-8 max-w-xl">
+                        建立完善的抗震救灾响应机制，最大限度减少灾害损失，保障人民生命财产安全。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center rounded-full bg-white/20 backdrop-blur-sm px-5 py-2 text-white border border-white/30">
+                            <i class="fas fa-users mr-2"></i>
+                            <span>覆盖人口: 245万</span>
+                        </div>
+                        <div class="flex items-center rounded-full bg-white/20 backdrop-blur-sm px-5 py-2 text-white border border-white/30">
+                            <i class="fas fa-map-marked-alt mr-2"></i>
+                            <span>影响区域: 1,250 km²</span>
+                        </div>
+                        <div class="flex items-center rounded-full bg-white/20 backdrop-blur-sm px-5 py-2 text-white border border-white/30">
+                            <i class="fas fa-shield-alt mr-2"></i>
+                            <span>预案评分: 92%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative" data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="300">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-accent-500/20 rounded-full filter blur-3xl animate-pulse-slow"></div>
+                    <div class="relative z-10 bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 overflow-hidden shadow-glass">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-primary-500/30 rounded-full filter blur-2xl"></div>
+                        <div class="p-8">
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center text-white">
+                                    <div class="text-4xl font-bold mb-1 animate-float">92<span class="text-lg">%</span></div>
+                                    <div class="text-xs opacity-80">可行性</div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center text-white">
+                                    <div class="text-4xl font-bold mb-1 animate-float" style="animation-delay: 0.5s">87<span class="text-lg">%</span></div>
+                                    <div class="text-xs opacity-80">资源匹配</div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center text-white">
+                                    <div class="text-4xl font-bold mb-1 animate-float" style="animation-delay: 1s">95<span class="text-lg">%</span></div>
+                                    <div class="text-xs opacity-80">指挥体系</div>
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <div class="mb-4">
+                                    <div class="flex justify-between text-xs text-white mb-1">
+                                        <span>关键指标完成率</span>
+                                        <span>90%</span>
+                                    </div>
+                                    <div class="w-full bg-white/20 rounded-full h-2">
+                                        <div class="bg-gradient-to-r from-blue-400 to-accent-400 h-2 rounded-full" style="width: 90%"></div>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <div class="flex justify-between text-xs text-white mb-1">
+                                        <span>资源准备率</span>
+                                        <span>85%</span>
+                                    </div>
+                                    <div class="w-full bg-white/20 rounded-full h-2">
+                                        <div class="bg-gradient-to-r from-blue-400 to-accent-400 h-2 rounded-full" style="width: 85%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs text-white mb-1">
+                                        <span>人员培训率</span>
+                                        <span>88%</span>
+                                    </div>
+                                    <div class="w-full bg-white/20 rounded-full h-2">
+                                        <div class="bg-gradient-to-r from-blue-400 to-accent-400 h-2 rounded-full" style="width: 88%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-primary-500/30 rounded-full filter blur-3xl"></div>
+                </div>
+            </div>
+        </div>
+        <div class="wavy-divider">
+            <!-- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#f9fafb" class="dark:fill-neutral-900" fill-opacity="1" d="M0,224L60,213.3C120,203,240,181,360,181.3C480,181,600,203,720,197.3C840,192,960,160,1080,165.3C1200,171,1320,213,1380,234.7L1440,256L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+            </svg> -->
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto max-w-6xl py-12 px-6 space-y-24">
+        <!-- Population Heatmap Section -->
+        <section id="population" class="fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+                <div>
+                    <p class="text-primary-600 dark:text-primary-400 font-semibold mb-2">数据分析</p>
+                    <h2 class="text-3xl md:text-4xl font-bold flex items-center">
+                        灾害区域人口分布
+                    </h2>
+                </div>
+                <button class="self-start sm:self-auto text-sm no-print btn-glow text-white px-4 py-2 rounded-lg transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20 flex items-center" onclick="downloadSection('population')">
+                    <i class="fas fa-download mr-2"></i>导出数据
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-map-marker-alt text-danger-500 mr-3"></i>
+                        人口密度热力图
+                    </h3>
+                    <div class="chart-container rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1577086664693-894d8405334a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="人口热力图" class="w-full h-full object-cover rounded-lg" loading="lazy">
+                    </div>
+                    <div class="mt-6 text-neutral-700 dark:text-neutral-300">
+                        <p>该热力图显示了灾害核心区及周边区域的人口密度分布情况。红色区域表示人口密集区，需优先安排救援资源。</p>
+                        
+                        <!-- <div class="mt-4 h-4 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 w-1/5 h-full"></div>
+                            <div class="bg-gradient-to-r from-yellow-500 via-green-500 to-blue-500 w-1/5 h-full"></div>
+                            <div class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 w-1/5 h-full"></div>
+                            <div class="bg-gradient-to-r from-purple-500 via-pink-500 to-red-500 w-1/5 h-full"></div>
+                            <div class="bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 w-1/5 h-full"></div>
+                        </div> -->
+                        <div class="mt-4 h-4 rounded-full bg-gradient-to-r from-red-500 via-orange-500 yellow-500 via-green-500 to-blue-500"></div>
+                        <div class="flex justify-between text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+                            <span>高密度</span>
+                            <span>低密度</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-chart-pie text-primary-500 mr-3"></i>
+                        人口统计概览
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                        <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg">
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">总人口</p>
+                            <p class="text-3xl font-bold mt-1">1,856,423</p>
+                            <div class="h-2 bg-neutral-200 dark:bg-neutral-600 rounded-full mt-2">
+                                <div class="h-2 bg-gradient-to-r from-primary-500 to-primary-400 rounded-full w-full"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg">
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400 uppercase tracking-wide">核心灾区人口</p>
+                            <p class="text-3xl font-bold mt-1 text-danger-600 dark:text-danger-500">687,245</p>
+                            <div class="h-2 bg-neutral-200 dark:bg-neutral-600 rounded-full mt-2">
+                                <div class="h-2 bg-gradient-to-r from-danger-500 to-danger-400 rounded-full w-[37%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-700 dark:text-neutral-300 font-medium">人口密度(人/km²)</span>
+                            <span class="font-semibold">1,856</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-700 dark:text-neutral-300 font-medium">老年人口比例</span>
+                            <div class="flex items-center">
+                                <div class="w-32 h-2 bg-neutral-200 dark:bg-neutral-600 rounded-full mr-3">
+                                    <div class="h-2 bg-warning-500 rounded-full" style="width: 21.3%"></div>
+                                </div>
+                                <span class="font-semibold">21.3%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-700 dark:text-neutral-300 font-medium">儿童人口比例</span>
+                            <div class="flex items-center">
+                                <div class="w-32 h-2 bg-neutral-200 dark:bg-neutral-600 rounded-full mr-3">
+                                    <div class="h-2 bg-primary-500 rounded-full" style="width: 14.7%"></div>
+                                </div>
+                                <span class="font-semibold">14.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">重点区域</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-danger-100 dark:bg-danger-900/50 text-danger-800 dark:text-danger-200 border border-danger-200 dark:border-danger-800">
+                                <i class="fas fa-hospital mr-1"></i> 医院周边
+                            </span>
+                            <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-warning-100 dark:bg-warning-900/50 text-warning-800 dark:text-warning-200 border border-warning-200 dark:border-warning-800">
+                                <i class="fas fa-school mr-1"></i> 学校区域
+                            </span>
+                            <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-primary-100 dark:bg-primary-900/50 text-primary-800 dark:text-primary-200 border border-primary-200 dark:border-primary-800">
+                                <i class="fas fa-tree mr-1"></i> 林区边缘地带
+                            </span>
+                            <span class="px-3 py-1.5 rounded-full text-sm font-medium bg-success-100 dark:bg-success-900/50 text-success-800 dark:text-success-200 border border-success-200 dark:border-success-800">
+                                <i class="fas fa-road mr-1"></i> 主要交通干道
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GIS Data Section -->
+        <section id="gis" class="fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+                <div>
+                    <p class="text-primary-600 dark:text-primary-400 font-semibold mb-2">空间信息</p>
+                    <h2 class="text-3xl md:text-4xl font-bold flex items-center">
+                        灾害区域地理信息
+                    </h2>
+                </div>
+                <button class="self-start sm:self-auto text-sm no-print btn-glow text-white px-4 py-2 rounded-lg transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20 flex items-center" onclick="downloadSection('gis')">
+                    <i class="fas fa-download mr-2"></i>导出数据
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl overflow-hidden animate-card col-span-1 lg:col-span-2 flex flex-col h-full glow-effect">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3 flex items-center">
+                            <i class="fas fa-mountain text-success-600 mr-3"></i>
+                            综合地理信息
+                        </h3>
+                    </div>
+                    <div class="flex-1 relative overflow-hidden">
+                        <div id="geoInfoChart" class="w-full h-full min-h-[300px]"></div>
+                        
+                        <!-- Map Legend -->
+                        <div class="absolute bottom-4 left-4 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm p-4 rounded-lg shadow-lg text-sm">
+                            <h4 class="font-semibold mb-2">图例</h4>
+                            <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
+                                    <span>低洼区域</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <span>高地</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-yellow-600 rounded-full mr-2"></div>
+                                    <span>警戒区域</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-green-600 rounded-full mr-2"></div>
+                                    <span>安全区域</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fas fa-shield-alt text-primary-500 mr-3"></i>
+                            地质构造图
+                        </h3>
+                        <div class="rounded-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="地质构造图" class="w-full h-auto object-cover rounded-lg" loading="lazy">
+                        </div>
+                        <div class="mt-4 text-neutral-700 dark:text-neutral-300 text-sm">
+                            <p>显示区域地质构造和断层分布，红色线条表示活跃断层，评估余震风险。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                        <h3 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-building text-warning-500 mr-3"></i>
+                            关键基础设施
+                        </h3>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg flex flex-col items-center">
+                                <div class="bg-primary-100 dark:bg-primary-900/50 w-12 h-12 flex items-center justify-center rounded-full mb-3">
+                                    <i class="fas fa-hospital text-primary-600 dark:text-primary-400 text-xl"></i>
+                                </div>
+                                <p class="font-semibold">医院</p>
+                                <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">15所（5所受影响）</p>
+                            </div>
+                            
+                            <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg flex flex-col items-center">
+                                <div class="bg-success-100 dark:bg-success-900/50 w-12 h-12 flex items-center justify-center rounded-full mb-3">
+                                    <i class="fas fa-school text-success-600 dark:text-success-400 text-xl"></i>
+                                </div>
+                                <p class="font-semibold">学校</p>
+                                <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">52所（12所受影响）</p>
+                            </div>
+                            
+                            <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg flex flex-col items-center">
+                                <div class="bg-warning-100 dark:bg-warning-900/50 w-12 h-12 flex items-center justify-center rounded-full mb-3">
+                                    <i class="fas fa-road text-warning-600 dark:text-warning-400 text-xl"></i>
+                                </div>
+                                <p class="font-semibold">主要道路</p>
+                                <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">11条（4条中断）</p>
+                            </div>
+                            
+                            <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg flex flex-col items-center">
+                                <div class="bg-danger-100 dark:bg-danger-900/50 w-12 h-12 flex items-center justify-center rounded-full mb-3">
+                                    <i class="fas fa-bridge text-danger-600 dark:text-danger-400 text-xl"></i>
+                                </div>
+                                <p class="font-semibold">桥梁</p>
+                                <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">18座（6座受损）</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diagonal section divider -->
+        <!-- <div  class="diagonal-divider bg-white dark:bg-neutral-800"></div> -->
+
+        <!-- Weather Data Section -->
+        <section id="weather" class="fade-in -mt-24 pt-24 relative pb-12">
+            <div class="container mx-auto max-w-6xl px-6">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+                    <div>
+                        <p class="text-primary-600 dark:text-primary-400 font-semibold mb-2">气象监测</p>
+                        <h2 class="text-3xl md:text-4xl font-bold flex items-center">
+                            灾害区域气象数据
+                        </h2>
+                    </div>
+                    <button class="self-start sm:self-auto text-sm no-print btn-glow text-white px-4 py-2 rounded-lg transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20 flex items-center" onclick="downloadSection('weather')">
+                        <i class="fas fa-download mr-2"></i>导出数据
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-neutral-50 dark:bg-neutral-700 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                        <h3 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-cloud-sun-rain text-primary-500 mr-3"></i>
+                            气象预报
+                        </h3>
+                        
+                        <div class="grid grid-cols-4 gap-3 mb-6">
+                            <div class="relative overflow-hidden bg-gradient-to-b from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-900/10 p-4 rounded-xl flex flex-col items-center border border-blue-200 dark:border-blue-800">
+                                <span class="absolute top-0 right-0 bg-primary-500 text-white text-xs px-1.5 py-0.5 rounded-bl-lg">现在</span>
+                                <i class="fas fa-cloud-sun text-4xl text-blue-500 mb-2"></i>
+                                <p class="font-medium text-center">晴</p>
+                                <p class="text-sm text-neutral-500 dark:text-neutral-400">23°C</p>
+                            </div>
+                            
+                            <div class="bg-gradient-to-b from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-900/10 p-4 rounded-xl flex flex-col items-center border border-blue-200 dark:border-blue-800">
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-1">2小时后</p>
+                                <i class="fas fa-cloud-sun text-4xl text-indigo-600 mb-2"></i>
+                                <p class="font-medium text-center">多云</p>
+                                <p class="text-sm text-neutral-500 dark:text-neutral-400">22°C</p>
+                            </div>
+                            
+                            <div class="bg-gradient-to-b from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-900/10 p-4 rounded-xl flex flex-col items-center border border-blue-200 dark:border-blue-800">
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-1">24小时后</p>
+                                <i class="fas fa-cloud-rain text-4xl text-blue-400 mb-2"></i>
+                                <p class="font-medium text-center">小雨</p>
+                                <p class="text-sm text-neutral-500 dark:text-neutral-400">21°C</p>
+                            </div>
+                            
+                            <div class="bg-gradient-to-b from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-900/10 p-4 rounded-xl flex flex-col items-center border border-blue-200 dark:border-blue-800">
+                                <p class="text-xs text-neutral-500 dark:text-neutral-400 mb-1">7天内</p>
+                                <i class="fas fa-bolt text-4xl text-blue-600 mb-2"></i>
+                                <p class="font-medium text-center">多变</p>
+                                <p class="text-sm text-neutral-500 dark:text-neutral-400">19-24°C</p>
+                            </div>
+                        </div>
+                        
+                        <div class="overflow-hidden rounded-lg">
+                            <!-- <canvas id="weatherChart" height="200"></canvas> -->
+                            <div id="weatherChart" class="w-full h-full"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-neutral-50 dark:bg-neutral-700 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                        <h3 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-wind text-primary-500 mr-3"></i>
+                            气象参数分析
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-medium">风廓线 (0-300m)</h4>
+                                    <span class="text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-200 dark:bg-neutral-600 px-2 py-1 rounded">实时数据</span>
+                                </div>
+                                <div class="h-32 rounded-lg overflow-hidden">
+                                    <img src="https://images.unsplash.com/photo-1517685352821-92cf88aee5a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8Nnx8d2VhdGhlciUyMGRhdGF8ZW58MHx8fHwxNjk5NjA4Nzk2fDA&ixlib=rb-4.0.3&q=80&w=500" alt="风廓线图" class="w-full h-full object-cover rounded-lg" loading="lazy">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-medium">温度梯度</h4>
+                                    <span class="text-xs text-neutral-500 dark:text-neutral-400 bg-neutral-200 dark:bg-neutral-600 px-2 py-1 rounded">30分钟前更新</span>
+                                </div>
+                                <!-- <div class="h-32 rounded-lg overflow-hidden">
+                                    <canvas id="temperatureChart" height="120"></canvas>
+                                </div> -->
+                                <div id="temperatureChart" class="w-full h-full"></div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white dark:bg-neutral-600 p-4 rounded-xl">
+                                    <h4 class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">虚位温</h4>
+                                    <p class="text-2xl font-bold">298.2 <span class="text-sm font-normal">K</span></p>
+                                </div>
+                                
+                                <div class="bg-white dark:bg-neutral-600 p-4 rounded-xl">
+                                    <h4 class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">压力梯度</h4>
+                                    <p class="text-2xl font-bold">3.1 <span class="text-sm font-normal">hPa/km</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-neutral-50 dark:bg-neutral-700 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                    <h3 class="text-xl font-bold mb-6 flex items-center">
+                        <i class="fas fa-tint text-primary-500 mr-3"></i>
+                        降水量统计
+                    </h3>
+                    
+                    <div class="overflow-hidden rounded-lg mb-8">
+                        <!-- <canvas id="rainfallChart" height="250"></canvas> -->
+                        <div id="rainfallChart" class="w-full h-full"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white dark:bg-neutral-600 p-4 rounded-xl">
+                            <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">过去24小时</p>
+                            <p class="text-3xl font-bold text-primary-600 dark:text-primary-400">12.4 <span class="text-lg font-normal">mm</span></p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-neutral-600 p-4 rounded-xl">
+                            <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">过去7天</p>
+                            <p class="text-3xl font-bold text-primary-600 dark:text-primary-400">45.7 <span class="text-lg font-normal">mm</span></p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-neutral-600 p-4 rounded-xl">
+                            <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">预计24小时</p>
+                            <p class="text-3xl font-bold text-primary-600 dark:text-primary-400">8-15 <span class="text-lg font-normal">mm</span></p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-neutral-600 p-4 rounded-xl">
+                            <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">预计7天</p>
+                            <p class="text-3xl font-bold text-primary-600 dark:text-primary-400">30-50 <span class="text-lg font-normal">mm</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diagonal section divider -->
+        <!-- <div class="diagonal-divider bg-neutral-50 dark:bg-neutral-900"></div> -->
+
+        <!-- Communication Section -->
+        <section id="communication" class="fade-in -mt-24 pt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+                <div>
+                    <p class="text-primary-600 dark:text-primary-400 font-semibold mb-2">通信网络</p>
+                    <h2 class="text-3xl md:text-4xl font-bold flex items-center">
+                        通信基站分布
+                    </h2>
+                </div>
+                <button class="self-start sm:self-auto text-sm no-print btn-glow text-white px-4 py-2 rounded-lg transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20 flex items-center" onclick="downloadSection('communication')">
+                    <i class="fas fa-download mr-2"></i>导出数据
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div class="md:col-span-7 bg-white dark:bg-neutral-800 rounded-xl shadow-xl overflow-hidden animate-card glow-effect flex flex-col">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fas fa-tower-cell text-primary-500 mr-3"></i>
+                            基站分布图
+                        </h3>
+                        <p class="text-neutral-600 dark:text-neutral-400 mb-4">显示通信基站的分布位置、类型与当前状态，帮助协调通信资源</p>
+                    </div>
+                    <div class="relative flex-1">
+                        <div id="stationDistributionChart" class="w-full h-full min-h-[300px]"></div>
+                        
+                        <!-- Map Legend -->
+                        <div class="absolute top-4 right-4 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm p-4 rounded-lg shadow-lg text-sm">
+                            <h4 class="font-semibold mb-2">基站状态</h4>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                                    <span>正常运行</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <span>信号弱</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <span>已损坏</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-blue-500 rounded-full mr-2"></div>
+                                    <span>应急基站</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 grid grid-cols-2 gap-6">
+                        <div class="bg-neutral-50 dark:bg-neutral-700 p-4 rounded-lg">
+                            <h4 class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">基站总数</h4>
+                            <div class="flex items-end">
+                                <p class="text-3xl font-bold">187</p>
+                                <p class="text-xs text-success-600 dark:text-success-400 ml-2 mb-1">全部接入监控</p>
+                            </div>
+                        </div>
+                        <div class="bg-neutral-50 dark:bg-neutral-700 p-4 rounded-lg">
+                            <h4 class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">受损基站</h4>
+                            <div class="flex items-end">
+                                <p class="text-3xl font-bold text-danger-600 dark:text-danger-400">23</p>
+                                <p class="text-xs text-danger-600 dark:text-danger-400 ml-2 mb-1">20.2% 已损坏</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-5 space-y-8">
+                    <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                        <h3 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-chart-pie text-primary-500 mr-3"></i>
+                            基站类型分布
+                        </h3>
+                        
+                        <!-- <div class="relative h-48 mb-6"> -->
+                            <div id="stationTypeChart" class="w-full h-full"></div>
+                        <!-- </div> -->
+                        
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 py-2 px-3 rounded-lg">
+                                <p class="text-xl font-bold">83</p>
+                                <p class="text-xs font-medium">4G基站</p>
+                            </div>
+                            <div class="bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-200 py-2 px-3 rounded-lg">
+                                <p class="text-xl font-bold">112</p>
+                                <p class="text-xs font-medium">5G基站</p>
+                            </div>
+                            <div class="bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-200 py-2 px-3 rounded-lg">
+                                <p class="text-xl font-bold">8</p>
+                                <p class="text-xs font-medium">卫星站</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                        <h3 class="text-xl font-bold mb-6 flex items-center">
+                            <i class="fas fa-signal text-primary-500 mr-3"></i>
+                            信号强度覆盖
+                        </h3>
+                        
+                        <div class="overflow-hidden rounded-lg mb-4">
+                            <img src="https://images.unsplash.com/photo-1639762681057-408e52192e55?w=600&auto=format&fit=crop&q=80" alt="信号覆盖热力图" class="w-full h-auto object-cover rounded-lg" loading="lazy">
+                        </div>
+                        
+                        <!-- <div class="flex justify-between">
+                            <div class="flex flex-col items-center">
+                                <div class="w-full h-2 bg-gradient-to-r from-red-500 via-yellow-500 to-green-500 rounded-full mb-2"></div>
+                                <div class="flex w-full justify-between text-xs text-neutral-500 dark:text-neutral-400">
+                                    <span>弱</span>
+                                    <span>强</span>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="mt-3 flex flex-wrap items-center justify-center gap-3">
+                            <div class="flex items-center bg-white dark:bg-neutral-700 px-3 py-1.5 rounded-full shadow-sm">
+                                <div class="w-4 h-4 bg-red-500 rounded-full mr-2"></div>
+                                <span class="text-xs font-medium">强信号区</span>
+                            </div>
+                            <div class="flex items-center bg-white dark:bg-neutral-700 px-3 py-1.5 rounded-full shadow-sm">
+                                <div class="w-4 h-4 bg-yellow-500 rounded-full mr-2"></div>
+                                <span class="text-xs font-medium">中等信号区</span>
+                            </div>
+                            <div class="flex items-center bg-white dark:bg-neutral-700 px-3 py-1.5 rounded-full shadow-sm">
+                                <div class="w-4 h-4 bg-green-500 rounded-full mr-2"></div>
+                                <span class="text-xs font-medium">弱信号区</span>
+                            </div>
+                            <div class="flex items-center bg-white dark:bg-neutral-700 px-3 py-1.5 rounded-full shadow-sm">
+                                <div class="w-4 h-4 bg-gray-500 rounded-full mr-2"></div>
+                                <span class="text-xs font-medium">无信号区</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aircraft Data Section -->
+        <section id="aircraft" class="fade-in mt-24 relative">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+                <div>
+                    <p class="text-primary-600 dark:text-primary-400 font-semibold mb-2">救援设备</p>
+                    <h2 class="text-3xl md:text-4xl font-bold flex items-center">
+                        异构飞行器性能数据
+                    </h2>
+                </div>
+                <button class="self-start sm:self-auto text-sm no-print btn-glow text-white px-4 py-2 rounded-lg transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20 flex items-center" onclick="downloadSection('aircraft')">
+                    <i class="fas fa-download mr-2"></i>导出数据
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Primary Aircraft Display -->
+                <div class="lg:col-span-3 bg-gradient-to-br from-primary-600 to-primary-800 rounded-xl shadow-xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 h-full">
+                        <div class="p-8 lg:col-span-1 flex flex-col justify-center">
+                            <div class="text-primary-100 text-sm font-medium mb-2">飞行器统计</div>
+                            <h3 class="text-3xl text-white font-bold mb-3">应急救援飞行编队</h3>
+                            <p class="text-primary-200 mb-6">配备多类型飞行器，提供物资运输、搜救、通信中继等全方位空中支援</p>
+                            
+                            <div class="space-y-6">
+                                <div class="space-y-2">
+                                    <p class="text-primary-100 text-sm">飞行器总数</p>
+                                    <div class="h-2 bg-primary-300/30 rounded-full">
+                                        <div class="h-2 bg-white rounded-full w-[58%]"></div>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-primary-100">总数: 58架</span>
+                                        <span class="text-white">待命: 48架</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-2">
+                                    <p class="text-primary-100 text-sm">任务完成率</p>
+                                    <div class="h-2 bg-primary-300/30 rounded-full">
+                                        <div class="h-2 bg-white rounded-full w-[67%]"></div>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-primary-100">已完成: 67%</span>
+                                        <span class="text-white">目标: 100%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="mt-8 no-print btn-glow text-white px-4 py-2 rounded-lg transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20 flex items-center">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                部署任务
+                            </button>
+                        </div>
+                        
+                        <div class="lg:col-span-2 bg-primary-800/30 backdrop-blur-sm relative">
+                            <div class="absolute inset-0">
+                                <img src="https://cdn.pixabay.com/photo/2017/08/06/12/06/people-2591874_1280.jpg" alt="救援直升机" class="w-full h-full object-cover mix-blend-overlay opacity-50" loading="lazy">
+                            </div>
+                            <div class="relative p-8 h-full flex flex-col">
+                                <div class="grid grid-cols-3 gap-4 text-center mb-auto">
+                                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                                        <p class="text-primary-200 text-sm">物资运输</p>
+                                        <p class="text-white text-2xl font-bold">18架</p>
+                                    </div>
+                                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                                        <p class="text-primary-200 text-sm">监测无人机</p>
+                                        <p class="text-white text-2xl font-bold">6架</p>
+                                    </div>
+                                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                                        <p class="text-primary-200 text-sm">通信中继</p>
+                                        <p class="text-white text-2xl font-bold">4架</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-8">
+                                    <!-- <canvas id="aircraftChart" height="250"></canvas> -->
+                                    <div id="aircraftChart" class="w-full h-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Aircraft Cards -->
+                <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-primary-100 dark:bg-primary-900/50 h-14 w-14 flex items-center justify-center rounded-xl text-primary-600 dark:text-primary-400 mr-4">
+                            <i class="fas fa-box-open text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">物资运输无人机</h3>
+                            <p class="text-neutral-500 dark:text-neutral-400 text-sm">中型货运无人机</p>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="status-indicator bg-success-100 dark:bg-success-900/50 text-success-800 dark:text-success-200 status-active">
+                                待命
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg">
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400 uppercase mb-1">载重量</p>
+                            <p class="text-xl font-bold">60 <span class="text-sm font-normal">kg</span></p>
+                        </div>
+                        <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg">
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400 uppercase mb-1">航程</p>
+                            <p class="text-xl font-bold">100 <span class="text-sm font-normal">km</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-600 dark:text-neutral-400">续航时间</span>
+                            <span class="font-medium">3小时</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-600 dark:text-neutral-400">可用数量</span>
+                            <div class="flex items-center">
+                                <div class="w-24 h-2 bg-neutral-200 dark:bg-neutral-600 rounded-full mr-3">
+                                    <div class="h-2 bg-success-500 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <span class="font-medium">18/18</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-primary-100 dark:bg-primary-900/50 h-14 w-14 flex items-center justify-center rounded-xl text-primary-600 dark:text-primary-400 mr-4">
+                            <i class="fas fa-eye text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">长航时监测无人机</h3>
+                            <p class="text-neutral-500 dark:text-neutral-400 text-sm">高空侦察监测</p>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="status-indicator bg-success-100 dark:bg-success-900/50 text-success-800 dark:text-success-200 status-active">
+                                待命
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg">
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400 uppercase mb-1">最大高度</p>
+                            <p class="text-xl font-bold">4,500 <span class="text-sm font-normal">m</span></p>
+                        </div>
+                        <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg">
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400 uppercase mb-1">航程</p>
+                            <p class="text-xl font-bold">250 <span class="text-sm font-normal">km</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-600 dark:text-neutral-400">续航时间</span>
+                            <span class="font-medium">10小时</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-600 dark:text-neutral-400">可用数量</span>
+                            <div class="flex items-center">
+                                <div class="w-24 h-2 bg-neutral-200 dark:bg-neutral-600 rounded-full mr-3">
+                                    <div class="h-2 bg-success-500 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <span class="font-medium">6/6</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl p-6 animate-card glow-effect">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-warning-100 dark:bg-warning-900/50 h-14 w-14 flex items-center justify-center rounded-xl text-warning-600 dark:text-warning-400 mr-4">
+                            <i class="fas fa-helicopter text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">抢险救援直升机</h3>
+                            <p class="text-neutral-500 dark:text-neutral-400 text-sm">重型运输与救援</p>
+                        </div>
+                        <div class="ml-auto">
+                            <span class="status-indicator bg-danger-100 dark:bg-danger-900/50 text-danger-800 dark:text-danger-200 status-danger">
+                                任务中
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg">
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400 uppercase mb-1">载客量</p>
+                            <p class="text-xl font-bold">15 <span class="text-sm font-normal">人</span></p>
+                        </div>
+                        <div class="bg-neutral-50 dark:bg-neutral-700/50 p-4 rounded-lg">
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400 uppercase mb-1">最大速度</p>
+                            <p class="text-xl font-bold">260 <span class="text-sm font-normal">km/h</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-600 dark:text-neutral-400">航程</span>
+                            <span class="font-medium">550 km</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-neutral-600 dark:text-neutral-400">可用数量</span>
+                            <div class="flex items-center">
+                                <div class="w-24 h-2 bg-neutral-200 dark:bg-neutral-600 rounded-full mr-3">
+                                    <div class="h-2 bg-danger-500 rounded-full" style="width: 40%"></div>
+                                </div>
+                                <span class="font-medium">2/5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Section -->
+        <section id="report" class="fade-in mt-24 relative">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+                <div>
+                    <p class="text-primary-600 dark:text-primary-400 font-semibold mb-2">实施计划</p>
+                    <h2 class="text-3xl md:text-4xl font-bold flex items-center">
+                        预案可行性报告
+                    </h2>
+                </div>
+                <div class="flex flex-wrap gap-3 self-start sm:self-auto">
+                    <button class="text-sm no-print btn-glow text-white px-4 py-2 rounded-lg transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20 flex items-center" onclick="downloadSection('report')">
+                        <i class="fas fa-download mr-2"></i>导出报告
+                    </button>
+                    <button class="text-sm no-print btn-glow text-white px-4 py-2 rounded-lg transition-all hover:scale-105 bg-gradient-to-r from-primary-600 to-primary-500 dark:from-primary-500 dark:to-primary-400 shadow-lg shadow-primary-500/20 dark:shadow-primary-600/20 flex items-center" onclick="window.print()">
+                        <i class="fas fa-file-pdf mr-2"></i>导出PDF
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-xl overflow-hidden">
+                <div class="bg-gradient-to-r from-primary-600 to-primary-700 text-white p-8">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="flex items-center mb-6">
+                            <div class="h-12 w-12 rounded-full bg-white/20 flex items-center justify-center mr-4">
+                                <i class="fas fa-file-alt text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold">抗震救灾综合预案</h3>
+                        </div>
+                        <p class="text-primary-100 max-w-3xl">本预案建立科学高效的地震灾害应急响应机制，确保生命财产安全最大化。</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-5 border border-white/20">
+                                <div class="flex items-center mb-4">
+                                    <div class="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center mr-3">
+                                        <i class="fas fa-check-circle text-lg"></i>
+                                    </div>
+                                    <h4 class="text-lg font-semibold">可执行率</h4>
+                                </div>
+                                <div class="flex items-baseline">
+                                    <span class="text-4xl font-bold mr-2">92%</span>
+                                    <span class="text-green-300">↑ 3%</span>
+                                </div>
+                                <div class="h-1 bg-white/20 rounded-full mt-3">
+                                    <div class="h-1 bg-white rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-5 border border-white/20">
+                                <div class="flex items-center mb-4">
+                                    <div class="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center mr-3">
+                                        <i class="fas fa-cogs text-lg"></i>
+                                    </div>
+                                    <h4 class="text-lg font-semibold">资源匹配率</h4>
+                                </div>
+                                <div class="flex items-baseline">
+                                    <span class="text-4xl font-bold mr-2">87%</span>
+                                    <span class="text-yellow-300">→ 0%</span>
+                                </div>
+                                <div class="h-1 bg-white/20 rounded-full mt-3">
+                                    <div class="h-1 bg-white rounded-full" style="width: 87%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-5 border border-white/20">
+                                <div class="flex items-center mb-4">
+                                    <div class="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center mr-3">
+                                        <i class="fas fa-exclamation-triangle text-lg"></i>
+                                    </div>
+                                    <h4 class="text-lg font-semibold">风险指数</h4>
+                                </div>
+                                <div class="flex items-baseline">
+                                    <span class="text-4xl font-bold mr-2">15%</span>
+                                    <span class="text-red-300">↑ 4%</span>
+                                </div>
+                                <div class="h-1 bg-white/20 rounded-full mt-3">
+                                    <div class="h-1 bg-danger-500 rounded-full" style="width: 15%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-8">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="mb-12">
+                            <h3 class="text-2xl font-bold mb-6">预案内容</h3>
+                            <div class="prose dark:prose-invert max-w-none">
+                                <p class="text-neutral-700 dark:text-neutral-300">本预案针对地震灾害特点，整合多部门资源，建立快速响应机制，确保灾后72小时黄金救援期内高效开展救援工作。预案分为四个阶段：</p>
+                                
+                                <div class="mt-8 space-y-8">
+                                    <div class="bg-neutral-50 dark:bg-neutral-700/50 p-6 rounded-xl border-l-4 border-primary-500 shadow-sm">
+                                        <h4 class="text-xl font-bold mb-4 flex items-center">
+                                            <div class="bg-primary-500 text-white h-8 w-8 rounded-full flex items-center justify-center mr-3">1</div>
+                                            应急响应阶段 <span class="text-sm font-normal text-neutral-500 dark:text-neutral-400 ml-2">(0-6小时)</span>
+                                        </h4>
+                                        <ul class="list-none space-y-3">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-primary-500 mt-1 mr-3"></i>
+                                                <span>启动防汛应急指挥中心，成立现场指挥部</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-primary-500 mt-1 mr-3"></i>
+                                                <span>派出先遣侦察队评估灾情</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-primary-500 mt-1 mr-3"></i>
+                                                <span>开通应急通信网络</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-primary-500 mt-1 mr-3"></i>
+                                                <span>疏散高危区域群众</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-neutral-50 dark:bg-neutral-700/50 p-6 rounded-xl border-l-4 border-warning-500 shadow-sm">
+                                        <h4 class="text-xl font-bold mb-4 flex items-center">
+                                            <div class="bg-warning-500 text-white h-8 w-8 rounded-full flex items-center justify-center mr-3">2</div>
+                                            紧急救援阶段 <span class="text-sm font-normal text-neutral-500 dark:text-neutral-400 ml-2">(6-24小时)</span>
+                                        </h4>
+                                        <ul class="list-none space-y-3">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-warning-500 mt-1 mr-3"></i>
+                                                <span>全面展开生命搜救</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-warning-500 mt-1 mr-3"></i>
+                                                <span>建立临时医疗点</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-warning-500 mt-1 mr-3"></i>
+                                                <span>开通主要救援通道</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-warning-500 mt-1 mr-3"></i>
+                                                <span>发放应急物资</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-neutral-50 dark:bg-neutral-700/50 p-6 rounded-xl border-l-4 border-success-500 shadow-sm">
+                                        <h4 class="text-xl font-bold mb-4 flex items-center">
+                                            <div class="bg-success-500 text-white h-8 w-8 rounded-full flex items-center justify-center mr-3">3</div>
+                                            全面救援阶段 <span class="text-sm font-normal text-neutral-500 dark:text-neutral-400 ml-2">(24-72小时)</span>
+                                        </h4>
+                                        <ul class="list-none space-y-3">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-success-500 mt-1 mr-3"></i>
+                                                <span>扩大搜救范围</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-success-500 mt-1 mr-3"></i>
+                                                <span>建立更多临时安置点</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-success-500 mt-1 mr-3"></i>
+                                                <span>恢复基础设施</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-success-500 mt-1 mr-3"></i>
+                                                <span>开展心理干预</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="bg-neutral-50 dark:bg-neutral-700/50 p-6 rounded-xl border-l-4 border-neutral-500 shadow-sm">
+                                        <h4 class="text-xl font-bold mb-4 flex items-center">
+                                            <div class="bg-neutral-500 text-white h-8 w-8 rounded-full flex items-center justify-center mr-3">4</div>
+                                            恢复重建阶段 <span class="text-sm font-normal text-neutral-500 dark:text-neutral-400 ml-2">(72小时后)</span>
+                                        </h4>
+                                        <ul class="list-none space-y-3">
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-neutral-500 mt-1 mr-3"></i>
+                                                <span>全面评估灾害损失</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-neutral-500 mt-1 mr-3"></i>
+                                                <span>制定灾后重建计划</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-neutral-500 mt-1 mr-3"></i>
+                                                <span>恢复生产生活秩序</span>
+                                            </li>
+                                            <li class="flex items-start">
+                                                <i class="fas fa-check-circle text-neutral-500 mt-1 mr-3"></i>
+                                                <span>总结经验教训，完善预案</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-12">
+                            <h3 class="text-2xl font-bold mb-6">突发情况应对策略</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-white dark:bg-neutral-700 shadow-lg rounded-xl overflow-hidden">
+                                     <div class="bg-red-500 h-2"></div>
+                                     <div class="p-6">
+                                        <div class="flex items-start mb-3">
+                                            <div class="bg-red-100 dark:bg-red-900/30 p-3 rounded-lg mr-4 text-red-500">
+                                                <i class="fas fa-exclamation-triangle text-xl"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-lg font-semibold mb-1">余震风险</h4>
+                                                <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">建立余震预警机制，救援人员配备安全装备，设置安全撤离路线</p>
+                                            </div>
+                                        </div>
+                                        <div class="ml-14 mt-3">
+                                            <button class="text-sm bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-700/50 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 px-3 py-1.5 rounded-lg transition-colors flex items-center">
+                                                <i class="fas fa-map-marked-alt mr-2 text-red-500"></i>查看撤离路线
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                                
+                                <div class="bg-white dark:bg-neutral-700 shadow-lg rounded-xl overflow-hidden">
+                                    <div class="bg-orange-500 h-2"></div>
+                                    <div class="p-6">
+                                        <div class="flex items-start mb-3">
+                                            <div class="bg-blue-100 dark:bg-blue-900/30 p-3 rounded-lg mr-4 text-blue-500">
+                                                <i class="fas fa-cloud-showers-heavy text-xl"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-lg font-semibold mb-1">恶劣天气</h4>
+                                                <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">准备备用方案，调整飞行器使用计划，加强地面救援力量</p>
+                                            </div>
+                                        </div>
+                                        <div class="ml-14 mt-3">
+                                            <button class="text-sm bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-700/50 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 px-3 py-1.5 rounded-lg transition-colors flex items-center">
+                                                <i class="fas fa-clipboard-list mr-2 text-blue-500"></i>查看备用方案
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white dark:bg-neutral-700 shadow-lg rounded-xl overflow-hidden">
+                                    <div class="bg-blue-500 h-2"></div>
+                                    <div class="p-6">
+                                        <div class="flex items-start mb-3">
+                                            <div class="bg-blue-100 dark:bg-blue-900/30 p-3 rounded-lg mr-4 text-blue-500">
+                                                <i class="fas fa-broadcast-tower text-xl"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-lg font-semibold mb-1">通信中断</h4>
+                                                <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">部署应急通信设备，建立中继站，使用卫星通信备用方案</p>
+                                            </div>
+                                        </div>
+                                        <div class="ml-14 mt-3">
+                                            <button class="text-sm bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-700/50 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 px-3 py-1.5 rounded-lg transition-colors flex items-center">
+                                                <i class="fas fa-satellite-dish mr-2 text-blue-500"></i>查看通信方案
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white dark:bg-neutral-700 shadow-lg rounded-xl overflow-hidden">
+                                    <div class="bg-purple-500 h-2"></div>
+                                    <div class="p-6">
+                                        <div class="flex items-start mb-3">
+                                            <div class="bg-purple-100 dark:bg-purple-900/30 p-3 rounded-lg mr-4 text-purple-500">
+                                                <i class="fas fa-road text-xl"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-lg font-semibold mb-1">交通受阻</h4>
+                                                <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">启用空中运输通道，组织工程队伍抢修道路，使用无人机运输</p>
+                                            </div>
+                                        </div>
+                                        <div class="ml-14 mt-3">
+                                            <button class="text-sm bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-700/50 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-300 px-3 py-1.5 rounded-lg transition-colors flex items-center">
+                                                <i class="fas fa-route mr-2 text-purple-500"></i>查看运输方案
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">资源分配计划</h3>
+                            <div class="bg-white dark:bg-neutral-700 rounded-xl shadow-lg overflow-hidden">
+                                <div class="overflow-x-auto">
+                                    <table class="min-w-full">
+                                        <thead class="bg-neutral-50 dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
+                                            <tr>
+                                                <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-neutral-600 dark:text-neutral-300">资源类型</th>
+                                                <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-neutral-600 dark:text-neutral-300">数量</th>
+                                                <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-neutral-600 dark:text-neutral-300">部署区域</th>
+                                                <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-neutral-600 dark:text-neutral-300">负责人</th>
+                                                <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-neutral-600 dark:text-neutral-300">状态</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-neutral-200 dark:divide-neutral-700">
+                                            <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">医疗队</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">15支</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">核心灾区</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">张医生</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300">
+                                                        <span class="w-2 h-2 bg-green-500 rounded-full mr-1.5"></span>
+                                                        已部署
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">救援物资</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">80吨</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">临时仓库</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">李主任</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300">
+                                                        <span class="w-2 h-2 bg-yellow-500 rounded-full mr-1.5"></span>
+                                                        运输中
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">工程机械</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">8台</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">道路抢修点</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">王工程师</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300">
+                                                        <span class="w-2 h-2 bg-green-500 rounded-full mr-1.5"></span>
+                                                        已部署
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/50 transition-colors">
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">通信设备</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">30套</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">信号盲区</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">赵技术员</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300">
+                                                        <span class="w-2 h-2 bg-blue-500 rounded-full mr-1.5"></span>
+                                                        准备中
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="h-12 w-12 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center mr-3">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-display font-bold">抗震救灾应急预案</h3>
+                            <p class="text-primary-200 text-sm">可视化分析系统</p>
+                        </div>
+                    </div>
+                    <p class="text-primary-200 mb-6">
+                        建立完善的抗震救灾响应机制，最大限度减少灾害损失，保障人民生命财产安全。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" title="公众号：云中盖娅GaeaInCloud" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="http://www.gaeaincloud.com" target="_blank" title="官网：http://www.gaeaincloud.com" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <i class="fas fa-globe"></i>
+                        </a>
+                        <a href="#" title="邮箱：guanwenjing@gaeaincloud.com" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-colors">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">快速链接</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#population" class="text-primary-200 hover:text-white transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2"></i> 人口热力图</a></li>
+                        <li><a href="#gis" class="text-primary-200 hover:text-white transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2"></i> GIS地理数据</a></li>
+                        <li><a href="#weather" class="text-primary-200 hover:text-white transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2"></i> 气象数据监测</a></li>
+                        <li><a href="#communication" class="text-primary-200 hover:text-white transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2"></i> 通信基站分布</a></li>
+                        <li><a href="#aircraft" class="text-primary-200 hover:text-white transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2"></i> 飞行器性能数据</a></li>
+                        <li><a href="#report" class="text-primary-200 hover:text-white transition-colors flex items-center"><i class="fas fa-chevron-right text-xs mr-2"></i> 可行性报告</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">联系我们</h3>
+                    <p class="text-primary-200 mb-4">
+                        如有任何问题或建议，请随时联系我们，我们将竭诚为您服务。
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary-400"></i>
+                            <span class="text-primary-200">北京市大兴区亦庄经济技术开发区中和街9号院4层405室</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt mt-1 mr-3 text-primary-400"></i>
+                            <span class="text-primary-200">64568226</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary-400"></i>
+                            <span class="text-primary-200">guanwenjing@gaeaincloud.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-primary-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="text-primary-300 text-sm mb-4 md:mb-0">
+                    <p>低空出行起降点选址评估系统</p>
+                    <p>云中盖娅版权所有</p>
+                </div>
+                <div>
+                    <a href="http://www.gaeaincloud.com" target="_blank" rel="noopener noreferrer" class="text-primary-300 hover:text-white transition-colors">www.gaeaincloud.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Scripts -->
+    <script>
+        // 主应用控制器
+        const DashboardApp = (() => {
+            // 私有变量
+            let charts = {};
+            const RISK_LEVELS = {
+                SAFE: { min: 0, max: 30, color: '#16A34A', name: '安全区域' },
+                WARNING: { min: 31, max: 70, color: '#FBBF24', name: '警戒区域' },
+                DANGER: { min: 71, max: 100, color: '#EF4444', name: '淹没区域' }
+            };
+            
+            // 私有方法
+            const updateCurrentDate = () => {
+                const now = new Date();
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                document.getElementById('current-date').textContent = now.toLocaleDateString('zh-CN', options);
+            };
+            
+            const setupThemeToggle = () => {
+                const themeToggle = document.getElementById('theme-toggle');
+                if (themeToggle) {
+                    themeToggle.addEventListener('click', toggleTheme);
+                }
+            };
+            
+            const toggleTheme = () => {
+                document.documentElement.classList.toggle('dark');
+                const isDark = document.documentElement.classList.contains('dark');
+                localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+                updateAllChartsTheme();
+            };
+            
+            const getThemeOptions = (isDark) => ({
+                chart: {
+                    // background: isDark ? '#27272a' : '#ffffff',
+                    foreColor: isDark ? '#e5e7eb' : '#4b5563'
+                },
+                title: {
+                    style: {
+                        color: isDark ? '#f1f5f9' : '#1e293b'
+                    }
+                },
+                grid: {
+                    borderColor: isDark ? '#52525b' : '#e5e7eb'
+                },
+                theme: {
+                    mode: isDark ? 'dark' : 'light'
+                },
+                tooltip: {
+                    theme: isDark ? 'dark' : 'light'
+                }
+            });
+            
+            const updateAllChartsTheme = () => {
+                const isDark = document.documentElement.classList.contains('dark');
+                const themeOptions = getThemeOptions(isDark);
+                
+                Object.values(charts).forEach(chart => {
+                    if (chart && chart.updateOptions) {
+                        chart.updateOptions(themeOptions);
+                    }
+                });
+            };
+            
+            const safeChartInit = (elementId, initFunction) => {
+                try {
+                    const element = document.getElementById(elementId);
+                    if (!element) {
+                        console.warn(`Element #${elementId} not found`);
+                        return null;
+                    }
+                    return initFunction(element);
+                } catch (error) {
+                    console.error(`Failed to initialize chart ${elementId}:`, error);
+                    return null;
+                }
+            };
+            
+            // 图表初始化方法
+            const initWeatherChart = () => {
+                return new ApexCharts(document.getElementById('weatherChart'), {
+                    series: [
+                    {
+                        name: '降雨量 (mm)',
+                        type: 'column',
+                        data: [0, 0, 0, 0, 5, 15, 8, 3, 0, 0, 0, 0], // 模拟救灾期间降雨数据
+                        color: '#3b82f6'
+                    },
+                    {
+                        name: '温度 (°C)',
+                        type: 'line',
+                        data: [23, 22, 22, 21, 20, 21, 22, 23, 24, 25, 24, 23], // 救灾期间温度变化
+                        color: '#ef4444'
+                    }
+                    ],
+                    chart: {
+                        type: 'line',
+                        toolbar: { show: false },
+                        foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+                    },
+                    markers: { size: 4 },
+                    dataLabels: { enabled: false },
+                    stroke: { curve: 'smooth', width: 3 },
+                    xaxis: {
+                        categories: ['现在', '+2h', '+4h', '+6h', '+8h', '+10h', '+12h', '+14h', '+16h', '+18h', '+20h', '+22h'],
+                    },
+                    yaxis: {
+                        title: {
+                            text: '数值',
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+                        y: {
+                            formatter: function(value, { series, seriesIndex, dataPointIndex, w }) {
+                                return seriesIndex === 0 ? 
+                                    `降雨量: ${value} mm` :
+                                    `温度: ${value}°C`;
+                            }
+                        }
+                    }
+                });
+            };
+            
+            const initTemperatureChart = () => {
+                return new ApexCharts(document.getElementById('temperatureChart'),{
+                    series: [{
+                        name: '温度梯度 (°C)',
+                        data: [24, 23, 21, 20, 19, 18, 17]
+                    }],
+                    chart: {
+                        type: 'line',
+                        height: '100%',
+                        toolbar: {
+                            show: false
+                        },
+                        animations: {
+                            enabled: true,
+                            easing: 'easeinout'
+                        }
+                    },
+                    colors: ['#f97316'],
+                    stroke: {
+                        width: 2,
+                        curve: 'smooth'
+                    },
+                    fill: {
+                        type: 'solid', // 使用纯色填充
+                        opacity: 0.5,  // 设置透明度
+                        colors: ['#f97316'] // 填充颜色
+                    },
+                    markers: {
+                        size: 4,
+                        hover: {
+                            size: 6
+                        }
+                    },
+                    xaxis: {
+                        categories: ['0m', '50m', '100m', '150m', '200m', '250m', '300m'],
+                        labels: {
+                            style: {
+                                fontSize: '12px'
+                            }
+                        }
+                    },
+                    yaxis: {
+                        title: {
+                            text: '温度 (°C)'
+                        },
+                        min: 15,
+                        max: 25,
+                        labels: {
+                            formatter: function(val) {
+                                return val.toFixed(0);
+                            }
+                        }
+                    },
+                    grid: {
+                        borderColor: 'rgba(0, 0, 0, 0.05)',
+                        strokeDashArray: 4
+                    },
+                    tooltip: {
+                        enabled: true,
+                        y: {
+                            formatter: function(val) {
+                                return val + ' °C';
+                            }
+                        }
+                    }
+                })
+            };
+            
+            const initRainfallChart = () => {
+                return new ApexCharts(document.getElementById('rainfallChart'), {
+                    series: [
+                        {
+                            name: '实际降雨量 (mm)',
+                            data: [12.4, 8.2, 6.5, 9.3, 5.1, 3.2, 1.0]
+                        },
+                        {
+                            name: '预测降雨量 (mm)',
+                            data: [null, null, null, null, 6.2, 7.5, 5.5]
+                        }
+                    ],
+                    chart: {
+                        type: 'bar',
+                        height: 600,
+                        toolbar: { 
+                            show: false 
+                        },
+                        fontFamily: 'Inter, sans-serif',
+                        foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+                    },
+                    // colors: ['#3b82f6', '#ef4444'], // 蓝色和红色
+                    plotOptions: {
+                        bar: {
+                            borderRadius: 5,
+                            columnWidth: '50%',
+                            // 移除distributed: true以启用分组柱状图
+                            dataLabels: {
+                                position: 'top' // 数据标签位置
+                            }
+                        }
+                    },
+                    dataLabels: {
+                        enabled: true,
+                        formatter: function(val) {
+                            return val ? val : ''; // 只显示有值的标签
+                        },
+                        style: {
+                            fontSize: '12px',
+                            colors: [document.documentElement.classList.contains('dark') ? '#fff' : '#000']
+                        },
+                        offsetY: -20 // 向上偏移
+                    },
+                    legend: {
+                        show: true,
+                        position: 'top',
+                        markers: {
+                            width: 12,
+                            height: 12,
+                            radius: 12
+                        }
+                    },
+                    xaxis: {
+                        categories: ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Day 7'],
+                        labels: {
+                            style: {
+                                fontSize: '12px'
+                            }
+                        }
+                    },
+                    yaxis: {
+                        title: {
+                            text: '降雨量 (mm)',
+                            style: {
+                                fontSize: '12px'
+                            }
+                        }
+                    },
+                    tooltip: { 
+                        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+                        y: {
+                            formatter: function(value, { series, seriesIndex, dataPointIndex, w }) {
+                                return seriesIndex === 0 ? `${value}% ` : `${value} mm`;
+                            }
+                        }
+                    },
+                    grid: {
+                        borderColor: document.documentElement.classList.contains('dark') ? '#334155' : '#e2e8f0',
+                        strokeDashArray: 4
+                    }
+                });
+
+            };
+            
+            const initStationTypeChart = () => {
+                return new ApexCharts(document.getElementById('stationTypeChart'), {
+                    series: [83, 112, 8],
+                    chart: {
+                    type: 'donut',
+                    // height: 600,
+                    toolbar: { show: false },
+                    fontFamily: 'Inter, sans-serif',
+                    foreColor: document.documentElement.classList.contains('dark') ? '#cbd5e1' : '#475569'
+                    },
+                    labels: ['4G基站', '5G基站', '卫星通信'],
+                    colors: ['rgba(59, 130, 246, 0.8)', 'rgba(16, 185, 129, 0.8)', 'rgba(139, 92, 246, 0.8)'],
+                    legend: {
+                    position: 'bottom',
+                    fontSize: '12px'
+                    },
+                    dataLabels: {
+                    enabled: false
+                    },
+                    tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+                });
+
+
+            };
+            
+            const initAircraftChart = () => {
+                return new ApexCharts(document.getElementById('aircraftChart'), {
+                    series: [
+                        {
+                            name: '物资运输无人机',
+                            data: [60, 90, 45, 50, 60, 75],
+                            color: '#fff',
+                            pointBorderColor: '#fff',
+                            pointBackgroundColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: '#fff'
+                        },
+                        {
+                            name: '长航时监测无人机',
+                            data: [85, 30, 95, 65, 75, 80],
+                            color: '#16b981',
+                            pointBorderColor: '#16b981',
+                            pointBackgroundColor: '#16b981',
+                            pointHoverBackgroundColor: '#16b981',
+                            pointHoverBorderColor: '#16b981'
+                        },
+                        {
+                            name: '抢险救援直升机',
+                            data: [75, 85, 60, 90, 80, 65],
+                            color: '#f97316',
+                            pointBorderColor: '#f97316',
+                            pointBackgroundColor: '#f97316',
+                            pointHoverBackgroundColor: '#f97316',
+                            pointHoverBorderColor: '#f97316'
+                        },
+                        
+                    ],
+                    chart: {
+                        type: 'radar',
+                        height: 600,
+                        toolbar: { show: false },
+                        fontFamily: 'Inter, sans-serif',
+                        foreColor: document.documentElement.classList.contains('dark') ? '#f1f5f9' : '#1e293b'
+                    },
+                    colors: ['rgba(255, 255, 255, 0.2)','rgba(16, 185, 129, 0.2)','rgba(245, 158, 11, 0.2)'],
+                    fill: {
+                        opacity: 0.4
+                    },
+                    markers: {
+                        size: 4
+                    },
+                    xaxis: {
+                        categories: ['航程', '载重', '续航', '速度', '机动性', '环境适应性'],
+                        labels: {
+                            style: {
+                            fontFamily: 'Inter, system-ui, sans-serif',
+                            colors: ['#fff', '#fff', '#fff', '#fff', '#fff', '#fff']
+                            }
+                        }
+                    },
+                    yaxis: {
+                        show: true,
+                        color: '#fff',
+                        labels: {
+                            style: {
+                                fontFamily: 'Inter, system-ui, sans-serif',
+                                colors: ['#fff', '#fff', '#fff', '#fff', '#fff', '#fff']
+                            }
+                        }
+                    },
+                    tooltip: { enabled: true,theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' }
+                });
+
+            };
+            
+            const initGeoInfoChart = () => {
+                return safeChartInit('geoInfoChart', (element) => {
+                    const options = {
+                        series: [{
+                            name: '淹没风险',
+                            data: generateHeatmapData(15, 15)
+                        }],
+                        chart: {
+                            height: '100%',
+                            type: 'heatmap',
+                            toolbar: {
+                                show: false
+                            },
+                            background: 'transparent',
+                            animations: {
+                                enabled: true,
+                                easing: 'easeinout',
+                                speed: 800
+                            },
+                            fontFamily: 'Poppins, Noto Sans SC, sans-serif',
+                            foreColor: document.querySelector('html').classList.contains('dark') ? '#e2e8f0' : '#525252'
+                        },
+                        dataLabels: {
+                            enabled: false
+                        },
+                        colors: ["#008FFB"],
+                        title: {
+                            text: '区域余震风险热力图',
+                            align: 'left',
+                            style: {
+                                fontSize: '14px',
+                                fontWeight: 'bold',
+                                fontFamily: 'Inter, Noto Sans SC, sans-serif',
+                                color: document.querySelector('html').classList.contains('dark') ? '#f1f5f9' : '#1e293b'
+                            }
+                        },
+                        tooltip: {
+                            custom: function({series, seriesIndex, dataPointIndex, w}) {
+                                const value = series[seriesIndex][dataPointIndex];
+                                let riskLevel, riskColor;
+                                
+                                if (value < RISK_LEVELS.SAFE.max) {
+                                    riskLevel = '低风险';
+                                    riskColor = 'text-green-500';
+                                } else if (value < RISK_LEVELS.WARNING.max) {
+                                    riskLevel = '中风险';
+                                    riskColor = 'text-yellow-500';
+                                } else {
+                                    riskLevel = '高风险';
+                                    riskColor = 'text-red-500';
+                                }
+                                
+                                return `<div class="p-2 bg-white dark:bg-neutral-800 rounded shadow-lg">
+                                    <div class="text-sm font-semibold">区域: X${dataPointIndex+1}-Y${seriesIndex+1}</div>
+                                    <div class="text-xs mt-1">风险值: <span class="${riskColor} font-bold">${value}</span></div>
+                                    <div class="text-xs">评估: <span class="${riskColor} font-bold">${riskLevel}</span></div>
+                                </div>`;
+                            }
+                        },
+                        plotOptions: {
+                            heatmap: {
+                                enableShades: true,
+                                shadeIntensity: 0.5,
+                                radius: 3,
+                                colorScale: {
+                                    ranges: [
+                                        {
+                                            from: RISK_LEVELS.SAFE.min,
+                                            to: RISK_LEVELS.SAFE.max,
+                                            color: RISK_LEVELS.SAFE.color,
+                                            name: RISK_LEVELS.SAFE.name
+                                        },
+                                        {
+                                            from: RISK_LEVELS.WARNING.min,
+                                            to: RISK_LEVELS.WARNING.max,
+                                            color: RISK_LEVELS.WARNING.color,
+                                            name: RISK_LEVELS.WARNING.name
+                                        },
+                                        {
+                                            from: RISK_LEVELS.DANGER.min,
+                                            to: RISK_LEVELS.DANGER.max,
+                                            color: RISK_LEVELS.DANGER.color,
+                                            name: RISK_LEVELS.DANGER.name
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        xaxis: {
+                            labels: {
+                                show: false
+                            },
+                            axisBorder: {
+                                show: false
+                            },
+                            axisTicks: {
+                                show: false
+                            }
+                        },
+                        yaxis: {
+                            labels: {
+                                show: false
+                            }
+                        }
+                    };
+                    
+                    return new ApexCharts(element, options);
+                });
+            };
+            
+            const initStationDistributionChart = () => {
+                return safeChartInit('stationDistributionChart', (element) => {
+                    const options = {
+                        series: [{
+                            name: '正常运行',
+                            data: generateRandomPoints(30, 'normal')
+                        }, {
+                            name: '信号弱',
+                            data: generateRandomPoints(20, 'weak')
+                        }, {
+                            name: '已损坏',
+                            data: generateRandomPoints(15, 'damaged')
+                        }, {
+                            name: '应急基站',
+                            data: generateRandomPoints(8, 'emergency')
+                        }],
+                        chart: {
+                            height: '100%',
+                            type: 'scatter',
+                            zoom: {
+                                enabled: true,
+                                type: 'xy'
+                            },
+                            toolbar: {
+                                show: false
+                            },
+                            background: 'transparent',
+                            animations: {
+                                enabled: true,
+                                easing: 'easeinout',
+                                speed: 800,
+                                animateGradually: {
+                                    enabled: true,
+                                    delay: 150
+                                }
+                            },
+                            fontFamily: 'Poppins, Noto Sans SC, sans-serif',
+                            foreColor: document.querySelector('html').classList.contains('dark') ? '#e2e8f0' : '#525252'
+                        },
+                        xaxis: {
+                            tickAmount: 10,
+                            min: 0,
+                            max: 100,
+                            labels: {
+                                formatter: function(val) {
+                                    return parseInt(val);
+                                }
+                            }
+                        },
+                        yaxis: {
+                            tickAmount: 10,
+                            min: 0,
+                            max: 100
+                        },
+                        colors: ['#22C55E', '#F59E0B', '#EF4444', '#3B82F6'],
+                        fill: {
+                            opacity: 0.8
+                        },
+                        grid: {
+                            borderColor: document.querySelector('html').classList.contains('dark') ? '#334155' : '#e2e8f0',
+                            strokeDashArray: 4,
+                            xaxis: {
+                                lines: {
+                                    show: true
+                                }
+                            },
+                            yaxis: {
+                                lines: {
+                                    show: true
+                                }
+                            }
+                        },
+                        markers: {
+                            size: [8, 8, 8, 10],
+                            strokeWidth: 0
+                        },
+                        tooltip: {
+                            custom: function({series, seriesIndex, dataPointIndex, w}) {
+                                const point = w.config.series[seriesIndex].data[dataPointIndex];
+                                const statusMap = {
+                                    'normal': '正常运行',
+                                    'weak': '信号弱',
+                                    'damaged': '已损坏',
+                                    'emergency': '应急基站'
+                                };
+                                const statusColor = {
+                                    'normal': 'text-green-500',
+                                    'weak': 'text-yellow-500',
+                                    'damaged': 'text-red-500',
+                                    'emergency': 'text-blue-500'
+                                };
+                                
+                                return `<div class="p-2 bg-white dark:bg-neutral-800 rounded shadow-lg">
+                                    <div class="text-sm font-semibold">基站 ID: BS-${point.z}</div>
+                                    <div class="text-xs mt-1">位置: (${point.x.toFixed(1)}, ${point.y.toFixed(1)})</div>
+                                    <div class="text-xs">状态: <span class="${statusColor[point.status]} font-bold">${statusMap[point.status]}</span></div>
+                                    <div class="text-xs">信号强度: ${point.signal}%</div>
+                                </div>`;
+                            }
+                        }
+                    };
+                    
+                    return new ApexCharts(element, options);
+                });
+            };
+            
+            // 辅助函数
+            const generateHeatmapData = (rows, cols) => {
+                const result = [];
+                const centerRow = Math.floor(rows / 2);
+                
+                for (let i = 0; i < rows; i++) {
+                    const rowData = [];
+                    for (let j = 0; j < cols; j++) {
+                        if (i === centerRow || i === centerRow - 1 || i === centerRow + 1) {
+                            rowData.push(85 + Math.floor(Math.random() * 15));
+                        } else if (i >= centerRow - 3 && i <= centerRow + 3) {
+                            rowData.push(50 + Math.floor(Math.random() * 30));
+                        } else {
+                            rowData.push(10 + Math.floor(Math.random() * 20));
+                        }
+                    }
+                    result.push(rowData);
+                }
+                return result;
+            };
+            
+            const generateRandomPoints = (count, status, areaSize = 100) => {
+                if (count <= 0 || !['normal', 'weak', 'damaged', 'emergency'].includes(status)) {
+                    return [];
+                }
+        
+                return Array.from({ length: count }, (_, i) => {
+                    const idPrefix = Math.floor(Math.random() * 1000);
+                    const x = Math.random() * areaSize;
+                    const y = Math.random() * areaSize;
+                    
+                    const signalRanges = {
+                        normal: [85, 100],
+                        weak: [40, 75],
+                        damaged: [0, 20],
+                        emergency: [75, 100]
+                    };
+                    
+                    const [min, max] = signalRanges[status];
+                    const signal = min + Math.floor(Math.random() * (max - min));
+                    
+                    return { x, y, z: `${idPrefix}-${i}`, status, signal };
+                });
+            };
+            
+            // 公共接口
+            return {
+                init: function() {
+                    updateCurrentDate();
+                    setupThemeToggle();
+                    
+                    // 默认使用暗黑模式
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                    
+                    // 初始化所有图表
+                    charts.weatherChart = initWeatherChart();
+                    charts.temperatureChart = initTemperatureChart();
+                    charts.rainfallChart = initRainfallChart();
+                    charts.stationTypeChart = initStationTypeChart();
+                    charts.aircraftChart = initAircraftChart();
+                    charts.geoInfoChart = initGeoInfoChart();
+                    charts.stationDistributionChart = initStationDistributionChart();
+                    
+                    // 渲染所有ApexCharts
+                    Object.values(charts).forEach(chart => {
+                        if (chart && chart.render) {
+                            chart.render();
+                        }
+                    });
+                    
+                    // 初始化后应用当前主题到所有图表
+                    updateAllChartsTheme();
+                },
+                
+                updateTheme: function() {
+                    updateAllChartsTheme();
+                }
+            };
+        })();
+        
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', function() {
+            DashboardApp.init();
+        });
+        </script>
+
+
+</body>
+</html>

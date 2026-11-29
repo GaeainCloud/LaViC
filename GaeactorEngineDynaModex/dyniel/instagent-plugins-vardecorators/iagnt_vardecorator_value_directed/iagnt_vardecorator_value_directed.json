@@ -1,0 +1,70 @@
+{
+    "pluginName" : "iagnt_vardecorator_value_directed",
+    "pluginDescription": {
+        "introduction": "与方向关联参数修饰器是一个动态参数管理工具，用于在路径规划或导航过程中，根据运动方向（如前进、后退、转向）动态调整关联参数的值。其核心目标是通过方向感知的变量修饰，优化系统行为（如速度、转向角、控制增益），提升复杂场景下的运动控制精度与效率。",
+        "coreFunctions": [
+            "方向依赖参数绑定",
+            "实时参数调整",
+            "上下文感知优化",
+            "多模式兼容性"
+        ],
+        "functions": [
+            "参数动态映射",
+            "条件触发逻辑",
+            "优先级管理",
+            "历史记录与回滚",
+            "安全边界限制"
+        ],
+        "applicationScenarios": [
+            "自动驾驶方向控制",
+            "仓储AGV调度",
+            "农业机械转向优化",
+            "特种车辆作业"
+        ],
+        "application": [
+            "物流机器人窄道倒车",
+            "无人矿卡坡道作业",
+            "服务机器人室内导航"
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "参数调整导致系统震荡？",
+                "solution": "检查控制回路频率是否匹配参数变化速率，或增加参数变化平滑滤波。"
+            },
+            {
+                "question": "方向检测延迟影响参数生效？",
+                "solution": "优化方向传感器数据采集周期，或启用预测模型补偿延迟。"
+            },
+            {
+                "question": "多方向参数优先级冲突？",
+                "solution": "在配置文件中明确定义优先级规则（如 紧急制动 > 转向 > 前进/后退）。"
+            },
+            {
+                "question": "如何扩展自定义方向类型？",
+                "solution": "在方向枚举列表中添加新类型（如 斜向移动），并绑定对应参数逻辑。"
+            }
+        ]
+    },
+    "varDecoratorName" : "Value Directed",
+    "varDecoratorNameI18n" : "与方向关联参数",
+    "varDecoratorKey" : "vardecorator_K6AuAK9SenxkSTU5cO2c",
+    "varDecoratorKeyword" : "Foo",
+    "varDecoratorSettings" : {
+    }
+}

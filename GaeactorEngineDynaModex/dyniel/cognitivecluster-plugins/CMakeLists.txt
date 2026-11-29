@@ -1,0 +1,8 @@
+add_subdirectory(cgntvemsigf_foo)
+add_subdirectory(cgntviff_foo)
+add_subdirectory(cgntvkg_foo)
+add_subdirectory(cgntvswsigf_foo)
+add_subdirectory(cgntviff_dist_trending)
+add_subdirectory(cgntviff_prejudgment)
+add_subdirectory(cgntviff_transponder)
+add_subdirectory(cgntviff_rcrt)

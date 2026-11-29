@@ -1,0 +1,24 @@
+{
+  "recordSig": "sr_231402972089597952",
+  "tickHz": 1,
+  "phases": [
+    "detect",
+    "evaluate",
+    "assign",
+    "engage",
+    "preserve"
+  ],
+  "agents": [
+    "blue-air-defense-1",
+    "blue-air-defense-2",
+    "blue-strike-coordinator",
+    "global-reviewer"
+  ],
+  "workflows": [
+    "battle-loop.prose.md"
+  ],
+  "defaults": {
+    "proposalTimeoutMs": 300,
+    "reviewTimeoutMs": 150
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "recordSig": "sr_joint_island_operation_s04",
+  "tickHz": 1,
+  "decisionArchitecture": "hybrid",
+  "taskGoal": {
+    "decisionLoop": "task_goal",
+    "todoSourceMode": "task_goal_executor",
+    "globalPlanningEnabled": true,
+    "autoCompleteGlobalGoalOnChildSuccess": false
+  },
+  "adaptiveTick": {
+    "enabled": true,
+    "idleTickHz": 0.2,
+    "activeTickHz": 2,
+    "activateOnEventTypes": [
+      "target_detected",
+      "target_updated",
+      "command_rejected",
+      "weapon_impact",
+      "zone_status_changed"
+    ],
+    "activateOnKeywords": [
+      "landing_gate_state",
+      "deployChildVehicle",
+      "zone-beach",
+      "obj-alpha",
+      "obj-bravo",
+      "secured"
+    ]
+  },
+  "phases": ["observe", "shape", "land", "maneuver", "assess", "review"],
+  "agents": [
+    "objective-zone-assessor",
+    "joint-force-commander",
+    "joint-fires-coordinator",
+    "landing-force-commander",
+    "joint-roe-reviewer"
+  ],
+  "workflows": ["default"],
+  "defaults": {
+    "proposalTimeoutMs": 350,
+    "reviewTimeoutMs": 175
+  }
+}

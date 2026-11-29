@@ -1,0 +1,144 @@
+server:
+  port: ${CORE_PORT:7982}
+  tomcat:
+    max-http-form-post-size: 65536
+    connection-timeout: 180000
+
+logging:
+  level:
+    root: INFO
+    net.schmizz.sshj: WARN
+
+spring:
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+  main:
+    allow-bean-definition-overriding: true
+  data:
+    # MongoDB connection configuration.
+    mongodb:
+      host: "${MONGO_HOST:mongo}"
+      port: ${MONGO_PORT:27017}
+      database: "${MONGO_DATABASE:lavic}"
+      username: "${MONGO_APP_USERNAME:lavic}"
+      password: "${MONGO_APP_PASSWORD:}"
+      authentication-database: "${MONGO_AUTH_DATABASE:lavic}"
+    neo4j:
+      uri: "${NEO4J_URI:bolt://neo4j:7687}"
+      username: "${NEO4J_APP_USERNAME:neo4j}"
+      password: "${NEO4J_APP_PASSWORD:}"
+  application:
+    name: core
+  mvc:
+    async:
+      request-timeout: 6000000
+    pathmatch:
+      matching-strategy: ant_path_matcher
+    static-path-pattern: /**
+  cloud:
+    nacos:
+      discovery:
+        server-addr: "${NACOS_SERVER_ADDR:nacos:8848}"
+
+# springfox:
+#   documentation:
+#     swagger-ui:
+#       enabled: true
+#     swagger:
+#       v2:
+#         path: /v2/api-docs
+#     auto-startup: true
+#     enabled: true
+
+# Gaeactor runtime configuration. Script paths remain overrideable for each environment.
+Gaeactor:
+  maxPort: ${GAEACTOR_MAX_PORT:30000}
+  getPlugins: "${GAEACTOR_GET_PLUGINS_URL:http://gaeactor-hub:19089/getPlugins}"
+  reviewUrl: "${GAEACTOR_REVIEW_URL:http://gaeactor-hub:19088}"
+  shellCommand: "${GAEACTOR_SHELL_COMMAND:bash}"
+  shellOption: "${GAEACTOR_SHELL_OPTION:-c}"
+  workDir: "${GAEACTOR_WORK_DIR:/app/gaeactor_linux_amd64/gaeactor_linux}"
+  pidDir: "${GAEACTOR_PID_DIR:/tmp/gaeactor-pids}"
+  startScript: "${GAEACTOR_START_SCRIPT:/app/gaeactor_linux_amd64/gaeactor_linux/run_group_cmd.sh}"
+  stopScript: "${GAEACTOR_STOP_SCRIPT:${GAEACTOR_KILL_SCRIPT:/app/gaeactor_linux_amd64/gaeactor_linux/kill_process1.sh}}"
+  killScript: "${GAEACTOR_KILL_SCRIPT:/app/gaeactor_linux_amd64/gaeactor_linux/kill_process1.sh}"
+  gracefulStopSeconds: "${GAEACTOR_GRACEFUL_STOP_SECONDS:10}"
+  stopTimeoutSeconds: "${GAEACTOR_STOP_TIMEOUT_SECONDS:20}"
+  redisPwd: "${REDIS_PASSWORD:}"
+  privateIp: "${POD_IP:127.0.0.1}"
+  publicIp: "${LAVIC_PUBLIC_IP:api.lavic.cn}"
+  service: "${GAEACTOR_SERVICE_LIST:gaeactor_hub_http_port,gaeactor_hub_websocket_port,gaeactor_hub_heartbeat_port,review,gaeactor_hub_manager_http_port,gaeactor_hub_manager_websocket_port,gaeactor_process_monitor_http_port,redis_port}"
+  sourcePorts: "${GAEACTOR_SOURCE_PORTS:18087,31769,31770,31771,18088,18092,16379}"
+  ports: "${GAEACTOR_PORTS:18087,31769,31770,31771,18088,18092,16379}"
+  imageName: "${GAEACTOR_IMAGE_NAME:gaeactor:1.0}"
+  redis:
+    authentication: "${REDIS_PASSWORD:}"
+  logDir: "${GAEACTOR_LOG_DIR:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/logs}"
+  originalData:
+    rootDir: "${GAEACTOR_ORIGINAL_DATA_ROOT:/app/gaeactor_linux_amd64/gaeactor_linux/OriginalData}"
+    retention:
+      enabled: ${GAEACTOR_ORIGINAL_DATA_RETENTION_ENABLED:true}
+      days: ${GAEACTOR_ORIGINAL_DATA_RETENTION_DAYS:30}
+      dryRun: ${GAEACTOR_ORIGINAL_DATA_RETENTION_DRY_RUN:true}
+      cron: "${GAEACTOR_ORIGINAL_DATA_RETENTION_CRON:0 0 2 * * ?}"
+
+minio:
+  endpoint: "${MINIO_HOST:minio}"
+  publicEndpoint: "${MINIO_PUBLIC_ENDPOINT:minio.lavic.cn}"
+  port: ${MINIO_PORT:9000}
+  accessKey: "${MINIO_APP_USERNAME:}"
+  secretKey: "${MINIO_APP_PASSWORD:}"
+  bucketName: lavic
+  logPath: "${MINIO_LOG_PATH:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/minio/logs}"
+  campUrl: "${MINIO_CAMP_URL:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/minio/导调方.jpg}"
+
+gitlab:
+  enable: ${GITLAB_ENABLE:false}
+  url: "${GITLAB_URL:http://127.0.0.1:8928/}"
+  accessToken: "${GITLAB_ACCESS_TOKEN:}"
+  localPath: "${GITLAB_LOCAL_PATH:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/gitlab}"
+
+schema:
+  agent: "${SCHEMA_AGENT_PATH:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/schema/AgentData_schema.json}"
+  enableCheck: ${SCHEMA_ENABLE_CHECK:false}
+  agentPattern: "${SCHEMA_AGENT_PATTERN_PATH:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/schema/patterndata_schema.json}"
+  doctrine: "${SCHEMA_DOCTRINE_PATH:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/schema/doctrine_schema.json}"
+  doe: "${SCHEMA_DOE_PATH:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/schema/doe_schema.json}"
+
+agent:
+  exportUrl: "${AGENT_EXPORT_DIR:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/agent/}"
+
+elevation:
+  rootPath: "${ELEVATION_ROOT_DIR:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/hgt}"
+
+doe:
+  dataUrl: "${DOE_DATA_DIR:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/doe/data}"
+  resultUrl: "${DOE_RESULT_DIR:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/doe/result}"
+  doeDir: "${DOE_WORK_DIR:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/doe/doe}"
+
+ai:
+  markitdown: "${MARKITDOWN_DIR:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/coze/markitdown}"
+
+dllPath: "${DLL_PATH:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/dll}"
+
+center:
+  enable: ${CENTER_ENABLE:false}
+  sync: ${CENTER_SYNC:false}
+  url: "${CENTER_URL:http://127.0.0.1:9999/}"
+
+model:
+  zipPath: "${MODEL_ZIP_DIR:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/coze/model/zip/}"
+  tempPath: "${MODEL_TEMP_DIR:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/coze/model/temp/}"
+
+coze:
+  configFilePath: "${COZE_CONFIG_FILE:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/config/coze_oauth_config.json}"
+  uId: 2821777799781259
+
+version:
+  versionPath: "${VERSION_PROPERTIES_PATH:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/config/version.properties}"
+
+file:
+  excelSavePath: "${EXCEL_SAVE_PATH:${LAVIC_SERVICE_DATA_DIR:/app/serviceData}/excel/航班信息.xlsx}"

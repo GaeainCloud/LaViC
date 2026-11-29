@@ -1,0 +1,48 @@
+{
+  server: {
+    host: "127.0.0.1",
+    port: 8096
+  },
+  controlPlane: {
+    // SimulationGateway v1 endpoint exposed by gaeactor-cli.
+    mode: "v1",
+    baseUrl: "http://127.0.0.1:3013",
+    requestTimeoutMs: 5000,
+    reconnectDelayMs: 1000
+  },
+  lavic: {
+    apiBase: "http://lavic-gateway:7980",
+    wsBase: "ws://lavic-core:8080"
+  },
+  runtime: {
+    defaultTickHz: 1,
+    maxConcurrentSessions: 32,
+    snapshotCacheMs: 300,
+    proposalTimeoutMs: 300,
+    coordinationTimeoutMs: 200,
+    reviewTimeoutMs: 150
+  },
+  models: {
+    defaults: {
+      planner: "gpt-5-mini",
+      reviewer: "gpt-5-mini",
+      extractor: "gpt-5-mini"
+    }
+  },
+  llm: {
+    provider: "mock",
+    baseUrl: "https://api.openai.com/v1",
+    apiKeyEnv: "OPENAI_API_KEY",
+    temperature: 0.2,
+    // Known providers may receive a capability-gated non-thinking request.
+    // Set to "provider-default" to preserve the provider's default behavior.
+    thinkingMode: "auto"
+  },
+  logging: {
+    level: "warn",
+    auditFilePath: "/tmp/runtime-agent.audit.ndjson"
+  },
+  workspaces: {
+    root: "examples"
+  }
+}

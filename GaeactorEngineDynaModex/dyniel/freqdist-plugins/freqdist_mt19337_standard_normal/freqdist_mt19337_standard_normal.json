@@ -1,0 +1,43 @@
+{
+    "pluginName" : "freqdist_mt19337_standard_normal",
+    "pluginNote" : "Std.Normal.Dist",
+    "pluginNoteI18n" : "标准正态分布",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "freqdist_3ZK0v8Ec4JhfnMhvP9si",
+    "pluginDefaultSettings" : {
+    },
+    "pluginVariables" : [
+    ]
+}

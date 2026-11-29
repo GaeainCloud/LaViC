@@ -1,0 +1,330 @@
+{
+  "name": "Scenario 1 Simple Strike",
+  "description": "Single target appears after flight profile convergence, then assign and strike complete.",
+  "tickCount": 6,
+  "workspace": "workspace-air-strike",
+  "frames": [
+    {
+      "tickId": 1,
+      "simTime": 1,
+      "phase": "search",
+      "hasTarget": false,
+      "platforms": [
+        {
+          "id": "SWE",
+          "agentId": "SWE",
+          "label": "SWE",
+          "role": "strike_platform",
+          "group": "red_force",
+          "status": "searching",
+          "capabilities": ["observe", "strike"],
+          "position": { "lon": 120.2, "lat": 30.28, "alt": 2800 },
+          "speed": 280,
+          "heading": 100,
+          "health": 1
+        },
+        {
+          "id": "UYK",
+          "agentId": "UYK",
+          "label": "UYK",
+          "role": "mounted_asset",
+          "group": "red_force",
+          "status": "ready",
+          "capabilities": ["precision_strike", "wTWpSCUl"],
+          "position": { "lon": 120.2, "lat": 30.28, "alt": 2800 },
+          "speed": 280,
+          "heading": 100,
+          "health": 1
+        }
+      ],
+      "targets": [],
+      "events": [
+        {
+          "eventId": "s1_evt_pos_1",
+          "type": "platform_status",
+          "entityId": "SWE",
+          "speed": 280,
+          "heading": 100
+        }
+      ],
+      "resourceState": [
+        { "agentId": "SWE", "fuel": 0.9, "ammunition": { "strike": 1 }, "status": "operational" },
+        { "agentId": "UYK", "ammunition": { "precision_strike": 1 }, "status": "ready" }
+      ]
+    },
+    {
+      "tickId": 2,
+      "simTime": 2,
+      "phase": "transit",
+      "hasTarget": false,
+      "platforms": [
+        {
+          "id": "SWE",
+          "agentId": "SWE",
+          "label": "SWE",
+          "role": "strike_platform",
+          "group": "red_force",
+          "status": "transit",
+          "capabilities": ["observe", "strike"],
+          "position": { "lon": 120.24, "lat": 30.26, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        },
+        {
+          "id": "UYK",
+          "agentId": "UYK",
+          "label": "UYK",
+          "role": "mounted_asset",
+          "group": "red_force",
+          "status": "ready",
+          "capabilities": ["precision_strike", "wTWpSCUl"],
+          "position": { "lon": 120.24, "lat": 30.26, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        }
+      ],
+      "targets": [],
+      "events": [
+        {
+          "eventId": "s1_evt_pos_2",
+          "type": "platform_status",
+          "entityId": "SWE",
+          "speed": 300,
+          "heading": 110
+        }
+      ],
+      "resourceState": [
+        { "agentId": "SWE", "fuel": 0.86, "ammunition": { "strike": 1 }, "status": "operational" },
+        { "agentId": "UYK", "ammunition": { "precision_strike": 1 }, "status": "ready" }
+      ]
+    },
+    {
+      "tickId": 3,
+      "simTime": 3,
+      "phase": "detect",
+      "hasTarget": true,
+      "platforms": [
+        {
+          "id": "SWE",
+          "agentId": "SWE",
+          "label": "SWE",
+          "role": "strike_platform",
+          "group": "red_force",
+          "status": "target_acquired",
+          "capabilities": ["observe", "strike"],
+          "position": { "lon": 120.28, "lat": 30.24, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        },
+        {
+          "id": "UYK",
+          "agentId": "UYK",
+          "label": "UYK",
+          "role": "mounted_asset",
+          "group": "red_force",
+          "status": "ready",
+          "capabilities": ["precision_strike", "wTWpSCUl"],
+          "position": { "lon": 120.28, "lat": 30.24, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        }
+      ],
+      "targets": [
+        {
+          "targetId": "target-alpha",
+          "targetName": "Target Alpha",
+          "targetType": "bunker",
+          "sourceAgentId": "SWE",
+          "handleAgentIds": ["UYK"],
+          "location": { "lon": 120.55, "lat": 30.18, "hgt": 50 },
+          "confidence": 0.95
+        }
+      ],
+      "events": [
+        {
+          "eventId": "s1_evt_detect_1",
+          "type": "target_detected",
+          "targetId": "target-alpha",
+          "targetName": "Target Alpha",
+          "targetType": "bunker",
+          "sourceAgentId": "SWE",
+          "handleAgentIds": ["UYK"],
+          "location": { "lon": 120.55, "lat": 30.18, "hgt": 50 },
+          "confidence": 0.95
+        }
+      ],
+      "resourceState": [
+        { "agentId": "SWE", "fuel": 0.82, "ammunition": { "strike": 1 }, "status": "target_acquired" },
+        { "agentId": "UYK", "ammunition": { "precision_strike": 1 }, "status": "ready" }
+      ]
+    },
+    {
+      "tickId": 4,
+      "simTime": 4,
+      "phase": "assign",
+      "hasTarget": true,
+      "platforms": [
+        {
+          "id": "SWE",
+          "agentId": "SWE",
+          "label": "SWE",
+          "role": "strike_platform",
+          "group": "red_force",
+          "status": "target_bound",
+          "capabilities": ["observe", "strike"],
+          "position": { "lon": 120.32, "lat": 30.22, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        },
+        {
+          "id": "UYK",
+          "agentId": "UYK",
+          "label": "UYK",
+          "role": "mounted_asset",
+          "group": "red_force",
+          "status": "ready",
+          "capabilities": ["precision_strike", "wTWpSCUl"],
+          "position": { "lon": 120.32, "lat": 30.22, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        }
+      ],
+      "targets": [
+        {
+          "targetId": "target-alpha",
+          "targetName": "Target Alpha",
+          "targetType": "bunker",
+          "sourceAgentId": "SWE",
+          "handleAgentIds": ["UYK"],
+          "location": { "lon": 120.55, "lat": 30.18, "hgt": 50 },
+          "confidence": 0.95
+        }
+      ],
+      "events": [
+        {
+          "eventId": "s1_evt_pos_4",
+          "type": "platform_status",
+          "entityId": "SWE",
+          "speed": 300,
+          "heading": 110
+        }
+      ],
+      "resourceState": [
+        { "agentId": "SWE", "fuel": 0.78, "ammunition": { "strike": 1 }, "status": "target_bound" },
+        { "agentId": "UYK", "ammunition": { "precision_strike": 1 }, "status": "ready" }
+      ]
+    },
+    {
+      "tickId": 5,
+      "simTime": 5,
+      "phase": "strike",
+      "hasTarget": true,
+      "platforms": [
+        {
+          "id": "SWE",
+          "agentId": "SWE",
+          "label": "SWE",
+          "role": "strike_platform",
+          "group": "red_force",
+          "status": "egress",
+          "capabilities": ["observe", "strike"],
+          "position": { "lon": 120.36, "lat": 30.2, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        },
+        {
+          "id": "UYK",
+          "agentId": "UYK",
+          "label": "UYK",
+          "role": "mounted_asset",
+          "group": "red_force",
+          "status": "expended",
+          "capabilities": ["precision_strike", "wTWpSCUl"],
+          "position": { "lon": 120.36, "lat": 30.2, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        }
+      ],
+      "targets": [
+        {
+          "targetId": "target-alpha",
+          "targetName": "Target Alpha",
+          "targetType": "bunker",
+          "sourceAgentId": "SWE",
+          "handleAgentIds": ["UYK"],
+          "location": { "lon": 120.55, "lat": 30.18, "hgt": 50 },
+          "confidence": 0.95
+        }
+      ],
+      "events": [
+        {
+          "eventId": "s1_evt_bda_1",
+          "type": "battle_damage_assessment",
+          "targetId": "target-alpha",
+          "result": "destroyed",
+          "confidence": 0.92
+        }
+      ],
+      "resourceState": [
+        { "agentId": "SWE", "fuel": 0.74, "ammunition": { "strike": 0 }, "status": "egress" },
+        { "agentId": "UYK", "ammunition": { "precision_strike": 0 }, "status": "expended" }
+      ]
+    },
+    {
+      "tickId": 6,
+      "simTime": 6,
+      "phase": "assess",
+      "hasTarget": false,
+      "platforms": [
+        {
+          "id": "SWE",
+          "agentId": "SWE",
+          "label": "SWE",
+          "role": "strike_platform",
+          "group": "red_force",
+          "status": "mission_complete",
+          "capabilities": ["observe", "strike"],
+          "position": { "lon": 120.4, "lat": 30.18, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        },
+        {
+          "id": "UYK",
+          "agentId": "UYK",
+          "label": "UYK",
+          "role": "mounted_asset",
+          "group": "red_force",
+          "status": "expended",
+          "capabilities": ["precision_strike", "wTWpSCUl"],
+          "position": { "lon": 120.4, "lat": 30.18, "alt": 3000 },
+          "speed": 300,
+          "heading": 110,
+          "health": 1
+        }
+      ],
+      "targets": [],
+      "events": [
+        {
+          "eventId": "s1_evt_pos_6",
+          "type": "platform_status",
+          "entityId": "SWE",
+          "speed": 300,
+          "heading": 110
+        }
+      ],
+      "resourceState": [
+        { "agentId": "SWE", "fuel": 0.7, "ammunition": { "strike": 0 }, "status": "mission_complete" },
+        { "agentId": "UYK", "ammunition": { "precision_strike": 0 }, "status": "expended" }
+      ]
+    }
+  ]
+}

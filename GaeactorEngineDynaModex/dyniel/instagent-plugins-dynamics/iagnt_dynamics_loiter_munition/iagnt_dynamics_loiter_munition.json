@@ -1,0 +1,152 @@
+{
+    "pluginName": "iagnt_dynamics_loiter_munition",
+    "pluginNote": "LoiterMunition",
+    "pluginNoteI18n": "巡飞游荡弹药",
+    "pluginDescription": {
+        "introduction": "巡飞游荡弹药插件通过模拟巡飞弹药的飞行动力学，使用户能够在虚拟环境中测试和评估弹药的性能。插件支持多种飞行模式，包括8字盘旋、航点导航等，以适应不同的战术需求。",
+        "coreFunctions": [
+            "多模式战术机动",
+            "高速打击能力",
+            "目标平台协同"
+        ],
+        "functions": [
+            "从指定平台位置发射起飞",
+            "锁定目标并执行打击",
+            "8字形盘旋侦察目标区域",
+            "终止当前打击任务并进入待机状态",
+            "执行单一航点导航",
+            "执行航点序列导航",
+            "沿多边形路径巡航",
+            "动态调整目标参数（坐标/速度）"
+        ],
+        "applicationScenarios": [
+            "战术侦察与打击",
+            "反恐作战仿真",
+            "蜂群协同作战"
+        ],
+        "application": [
+            "战场快速部署",
+            "动态目标追踪",
+            "任务紧急终止"
+        ],
+        "parameters": [
+            {
+                "name": "速度范围",
+                "value": "200-290m/s"
+            },
+            {
+                "name": "最大加速度",
+                "value": "3m/s²"
+            },
+            {
+                "name": "最大角速度",
+                "value": "0.52rad/s"
+            },
+            {
+                "name": "减速距离",
+                "value": "800.0m"
+            }
+        ],
+        "usageGuide": [
+            "1. 初始化弹药参数",
+            "2. 设置目标信息",
+            "3. 选择飞行模式",
+            "4. 启动模拟运行",
+            "5. 监控打击效果"
+        ],
+        "callSteps": [
+            "1. 创建弹药实例",
+            "2. 配置动力学参数",
+            "3. 设置导航路径",
+            "4. 启动飞行模拟",
+            "5. 获取状态反馈"
+        ],
+        "faq": [
+            {
+                "question": "如何实现俯冲打击的精准控制？",
+                "solution": "需结合a_max参数优化俯冲轨迹，并配置末端制导逻辑（需扩展插件）。"
+            },
+            {
+                "question": "多目标优先级如何设定？",
+                "solution": "通过ChangeTargetParams传递目标权重向量，需自定义决策算法。"
+            },
+            {
+                "question": "是否支持复杂电磁干扰场景？",
+                "solution": "需集成外部通信干扰模型，当前版本需手动模拟链路中断。"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_WzN4HIGWjxIpJlIs56bq",
+    "pluginDefaultSettings": {
+        "dynSettings": {
+            "V_max": 270.0,
+            "V_min": 200.0,
+            "a_max": 20.0,
+            "omega_max": 0.52,
+            "d_slow": 800.0,
+            "platform_lon": 117.98597037375748,
+            "platform_lat": 21.87409170824246,
+            "platform_alt": 0,
+            "platform_azimuth": 12.0,
+            "platform_speed": 15.0,
+            "modeSettings": [
+                {
+                    "modeIndex": 0,
+                    "modeName": "LaunchTakeOff",
+                    "modeNameI18n": "发射起飞",
+                    "modeKeyword": "LaunchTakeOff",
+                    "modeParamType": "Location"
+                },
+                {
+                    "modeIndex": 1,
+                    "modeName": "ConfirmAttack",
+                    "modeNameI18n": "确认打击",
+                    "modeKeyword": "ConfirmAttack",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 2,
+                    "modeName": "Form8Loitering",
+                    "modeNameI18n": "8字盘旋",
+                    "modeKeyword": "Form8Loitering",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 3,
+                    "modeName": "CancelAttack",
+                    "modeNameI18n": "取消打击",
+                    "modeKeyword": "CancelAttack",
+                    "modeParamType": ""
+                },
+                {
+                    "modeIndex": 20,
+                    "modeName": "NewHeading",
+                    "modeNameI18n": "执行航点",
+                    "modeKeyword": "NewHeading",
+                    "modeParamType": "Waypoint"
+                },
+                {
+                    "modeIndex": 21,
+                    "modeName": "NewHeadings",
+                    "modeNameI18n": "执行航点列",
+                    "modeKeyword": "NewHeadings",
+                    "modeParamType": "Waypoints"
+                },
+                {
+                    "modeIndex": 22,
+                    "modeName": "PolygonHeadings",
+                    "modeNameI18n": "执行多边形航点",
+                    "modeKeyword": "PolygonHeadings",
+                    "modeParamType": "Waypoints"
+                },
+                {
+                    "modeIndex": 31,
+                    "modeName": "ChangeTargetParams",
+                    "modeNameI18n": "改变目标参数",
+                    "modeKeyword": "ChangeTargetParams",
+                    "modeParamType": "DoubleVector"
+                }
+            ]
+        }
+    }
+}

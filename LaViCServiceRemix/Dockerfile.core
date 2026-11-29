@@ -1,0 +1,38 @@
+FROM eclipse-temurin:11-jre-jammy
+ARG GAEACTOR_PACKAGE_DIR=gaeactor_linux_amd64
+ARG APT_IGNORE_DATE_VALIDITY=0
+RUN apt_opts="" \
+    && if [ "${APT_IGNORE_DATE_VALIDITY}" = "1" ]; then \
+         apt_opts="-o Acquire::Check-Valid-Until=false -o Acquire::Check-Date=false"; \
+       fi \
+    && apt-get ${apt_opts} update \
+    && apt-get install -y --no-install-recommends \
+        lsof \
+        tcpdump \
+        iproute2 \
+        netcat-openbsd \
+        iputils-ping \
+        dnsutils \
+        curl \
+        procps \
+        jq \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY lavic_core/target/core.jar /app/app.jar
+
+# Copy serviceData for runtime configuration and schemas
+COPY lavic_core/src/main/resources/serviceData /app/serviceData
+RUN mkdir -p /app/serviceData/agent
+
+# Copy the staged gaeactor package directory. CI keeps the default amd64
+# package name; local arm64 validation can override GAEACTOR_PACKAGE_DIR.
+COPY ${GAEACTOR_PACKAGE_DIR} /app/gaeactor_linux_amd64
+RUN chmod +x /app/gaeactor_linux_amd64/gaeactor_linux/run_group_cmd.sh \
+    && chmod +x /app/gaeactor_linux_amd64/gaeactor_linux/kill_process1.sh
+
+EXPOSE 7982
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+ENV JAVA_OPTS="-Xms1g -Xmx1g"
+ENV JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8"
+ENTRYPOINT ["sh","-c","java ${JAVA_OPTS} -jar /app/app.jar"]

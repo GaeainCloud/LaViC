@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>通信基站布设评估报告</title>
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Preline UI -->
+  <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&family=Fira+Code&family=Montserrat:wght@400;500;600;700&family=Caveat&display=swap" rel="stylesheet">
+  <!-- ApexCharts -->
+  <script src="https://fastly.jsdelivr.net/npm/apexcharts@3.45.1/dist/apexcharts.min.js"></script>
+  <!-- html2pdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Preline JS -->
+  <script src="https://fastly.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.js" defer></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: "#eff6ff",
+              100: "#dbeafe",
+              200: "#bfdbfe",
+              300: "#93c5fd",
+              400: "#60a5fa",
+              500: "#3b82f6",
+              600: "#2563eb",
+              700: "#1d4ed8",
+              800: "#1e40af",
+              900: "#1e3a8a"
+            },
+            secondary: {
+              50: "#f8fafc",
+              100: "#f1f5f9",
+              200: "#e2e8f0",
+              300: "#cbd5e1",
+              400: "#94a3b8",
+              500: "#64748b",
+              600: "#475569",
+              700: "#334155",
+              800: "#1e293b",
+              900: "#0f172a"
+            },
+            neutral: {
+              50: "#fafafa",
+              100: "#f4f4f5",
+              200: "#e4e4e7",
+              300: "#d4d4d8",
+              400: "#a1a1aa",
+              500: "#71717a",
+              600: "#52525b",
+              700: "#3f3f46",
+              800: "#27272a",
+              900: "#18181b"
+            }
+          },
+          borderRadius: {
+            DEFAULT: '8px',
+          },
+          typography: {
+            DEFAULT: {
+              css: {
+                fontSize: '16px',
+                lineHeight: 1.5,
+              }
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            mono: ['Fira Code', 'monospace'],
+            display: ['Montserrat', 'system-ui', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    .chart-container {
+      height: 300px;
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hover-scale {
+      transition: transform 0.2s ease-in-out;
+    }
+    .hover-scale:hover {
+      transform: scale(1.02);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      border-color: var(--color-primary-300);
+    }
+    .dark .card-hover:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+      border-color: var(--color-primary-700);
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 transition-colors duration-300">
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-50 bg-white dark:bg-neutral-800 shadow-sm">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <h1 class="text-xl md:text-2xl font-display font-bold text-primary-700 dark:text-primary-400">
+        <i class="fas fa-broadcast-tower mr-2"></i>通信基站布设评估报告
+      </h1>
+      <div class="flex items-center space-x-4">
+        <button id="downloadPdf" class="no-print bg-primary-600 hover:bg-primary-700 text-white px-3 py-1.5 rounded-md text-sm flex items-center transition-all">
+          <i class="fas fa-file-pdf mr-2"></i>导出PDF
+        </button>
+        <button id="darkModeToggle" class="no-print p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors">
+          <i class="fas fa-moon dark:hidden"></i>
+          <i class="fas fa-sun hidden dark:block"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <!-- 主要内容 -->
+  <main class="container mx-auto px-4 py-8 max-w-7xl" id="report-content">
+    <!-- 报告标题 -->
+    <div class="text-center mb-12 fade-in">
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-neutral-900 dark:text-white">《通信基站布设评估报告》</h1>
+      <p class="text-neutral-600 dark:text-neutral-300 max-w-3xl mx-auto">
+        面向空天地一体化智慧城市的新一代通信网络评估分析与优化建议
+      </p>
+      <div class="mt-6 inline-flex">
+        <span class="px-3 py-1 text-xs font-medium bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200 rounded-full mr-2">
+          <i class="fas fa-calendar-alt mr-1"></i> 报告日期: 2024年6月15日
+        </span>
+        <span class="px-3 py-1 text-xs font-medium bg-secondary-100 text-secondary-800 dark:bg-secondary-900 dark:text-secondary-200 rounded-full">
+          <i class="fas fa-chart-line mr-1"></i> 数据更新: 实时
+        </span>
+      </div>
+    </div>
+    
+    <!-- 数据概览 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-database mr-2 text-primary-600 dark:text-primary-400"></i>通信设施概览
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 数据卡片 1 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-neutral-500 dark:text-neutral-400 text-sm font-medium">信号覆盖率</p>
+                <h3 class="text-2xl font-bold mt-1 text-neutral-900 dark:text-white">99%</h3>
+              </div>
+              <div class="p-2 bg-green-100 dark:bg-green-900/50 rounded-md">
+                <i class="fas fa-signal text-green-600 dark:text-green-400"></i>
+              </div>
+            </div>
+            <div class="mt-4">
+              <div class="flex items-center">
+                <span class="text-green-500 text-sm font-medium flex items-center">
+                  <i class="fas fa-arrow-up mr-1"></i> 2.3%
+                </span>
+                <span class="text-neutral-500 dark:text-neutral-400 text-sm ml-2">较上季度</span>
+              </div>
+            </div>
+        </div>
+        
+        <!-- 数据卡片 2 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-neutral-500 dark:text-neutral-400 text-sm font-medium">平均信号强度</p>
+                <h3 class="text-2xl font-bold mt-1 text-neutral-900 dark:text-white">-72</h3>
+              </div>
+              <div class="p-2 bg-primary-100 dark:bg-primary-900/50 rounded-md">
+                <i class="fas fa-tower-cell text-primary-600 dark:text-primary-400"></i>
+              </div>
+            </div>
+            <div class="mt-4">
+              <div class="flex items-center">
+                <span class="text-green-500 text-sm font-medium flex items-center">
+                  <i class="fas fa-arrow-up mr-1"></i> 5%
+                </span>
+                <span class="text-neutral-500 dark:text-neutral-400 text-sm ml-2">优质信号区域</span>
+              </div>
+            </div>
+        </div>
+
+        <!-- 数据卡片 3 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-neutral-500 dark:text-neutral-400 text-sm font-medium">平均传输速率</p>
+              <h3 class="text-2xl font-bold mt-1 text-neutral-900 dark:text-white">842</h3>
+            </div>
+            <div class="p-2 bg-yellow-100 dark:bg-yellow-900/50 rounded-md">
+              <i class="fas fa-tachometer-alt text-yellow-600 dark:text-yellow-400"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-center">
+              <span class="text-green-500 text-sm font-medium flex items-center">
+                <!-- <i class="fas fa-arrow-down mr-1"></i>  -->
+                ±76Mbps
+              </span>
+              <span class="text-neutral-500 dark:text-neutral-400 text-sm ml-2">标准偏差</span>
+            </div>
+          </div>
+        </div>
+        <!-- 数据卡片 4 -->
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-neutral-500 dark:text-neutral-400 text-sm font-medium">综合评级</p>
+              <h3 class="text-2xl font-bold mt-1 text-neutral-900 dark:text-white">A</h3>
+            </div>
+            <div class="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-md">
+              <i class="fas fa-star text-blue-600 dark:text-blue-400"></i>
+            </div>
+          </div>
+          <div class="mt-4">
+            <div class="flex items-center">
+              <span class="text-neutral-500 dark:text-neutral-400 text-sm">满足高要求场景部署</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 通信网络地图 -->
+    <section class="mb-16 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-map-location-dot mr-2 text-primary-600 dark:text-primary-400"></i>三维交通数据可视化
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+                物流无人机运输路线图
+              </h3>
+              <div class="relative rounded-xl overflow-hidden h-72 bg-gradient-to-r from-neutral-100 to-neutral-200 dark:from-neutral-800 dark:to-neutral-700">
+                <img src="https://images.pexels.com/photos/4218883/pexels-photo-4218883.jpeg" alt="物流无人机运输路线图" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                  <p class="text-white text-sm">展示区域内物流无人机的常用运输路线和热点区域，为基站布设提供参考。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- eVTOL航线图 -->
+          <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+                eVTOL航线图
+              </h3>
+              <div class="relative rounded-xl overflow-hidden h-72 bg-gradient-to-r from-neutral-100 to-neutral-200 dark:from-neutral-800 dark:to-neutral-700">
+                <img src="https://images.unsplash.com/photo-1508615070457-7baeba4003ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="eVTOL航线图" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                  <p class="text-white text-sm">展示eVTOL飞行器的常用航线和高频飞行区域，优化空中交通管理。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- GIS地理环境信息分布 -->
+          <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+                GIS地理环境信息分布
+              </h3>
+              <div class="relative rounded-xl overflow-hidden h-72 bg-gradient-to-r from-neutral-100 to-neutral-200 dark:from-neutral-800 dark:to-neutral-700">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="GIS地理环境信息分布" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                  <p class="text-white text-sm">整合地理信息系统数据，展示地形、建筑高度等影响无人机飞行的环境因素。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 监管无人机巡逻路线图 -->
+          <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+            <div class="p-5">
+              <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+                监管无人机巡逻路线图
+              </h3>
+              <div class="relative rounded-xl overflow-hidden h-72 bg-gradient-to-r from-neutral-100 to-neutral-200 dark:from-neutral-800 dark:to-neutral-700">
+                <img src="https://images.unsplash.com/photo-1579829366248-204fe8413f31?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="监管无人机巡逻路线图" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                  <p class="text-white text-sm">展示监管无人机的常规巡逻路线和重点监控区域，提高监管效率。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+    
+    <!-- 基站分析图表 -->
+    <section class="mb-12 fade-in">
+        <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+            <i class="fas fa-chart-line mr-2 text-primary-600 dark:text-primary-400"></i>评估指标
+        </h2>
+        <div  class="grid grid-cols-1 lg:grid-cols-2 gap-8" >
+            <!-- 信号覆盖范围 -->
+            <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-broadcast-tower text-primary-600 dark:text-primary-400 mr-3"></i>
+                    信号覆盖范围
+                </h3>
+                <div class="chart-container" id="station-type-chart"></div>
+                <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+                    <p>评估区域内各基站信号覆盖范围及重叠情况，红色区域表示信号弱点区域。</p>
+                    <div class="mt-2 grid grid-cols-2 gap-2">
+                        <div>
+                          <p class="font-medium mb-1">覆盖范围:</p>
+                          <ul class="list-disc list-inside">
+                            <li>优秀覆盖: 45%</li>
+                            <li>良好覆盖: 30%</li>
+                            <li>一般覆盖: 15%</li>
+                            <li>弱覆盖: 8%</li>
+                            <li>无覆盖: 2%</li>
+                          </ul>
+                        </div>
+                        <!-- <div>
+                          <p class="font-medium mb-1">风险等级:</p>
+                          <ul class="list-disc list-inside">
+                            <li>高风险(红色): 15%</li>
+                            <li>中风险(黄色): 35%</li>
+                            <li>低风险(蓝色): 50%</li>
+                          </ul>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <!-- 信号强度分布 -->
+            <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-signal text-primary-600 dark:text-primary-400 mr-3"></i>
+                    信号强度分布</h3>
+                <div class="chart-container" id="network-performance-chart"></div>
+                <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+                    <p>展示区域内不同位置的信号强度分布情况，绿色区域表示满足通信要求的范围。</p>
+                    <div class="mt-2 grid grid-cols-2 gap-2">
+                        <div>
+                          <p class="font-medium mb-1">信号分布:</p>
+                          <ul class="list-disc list-inside">
+                            <li><-90dBm: 5%</li>
+                            <li>-90~-80dBm: 15%</li>
+                            <li>-80~-70dBm: 35%</li>
+                            <li>-70~-60dBm: 30%</li>
+                            <li>>-60dBm: 15%</li>
+                          </ul>
+                        </div>
+                        <!-- <div>
+                          <p class="font-medium mb-1">风险等级:</p>
+                          <ul class="list-disc list-inside">
+                            <li>高风险(红色): 15%</li>
+                            <li>中风险(黄色): 35%</li>
+                            <li>低风险(蓝色): 50%</li>
+                          </ul>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <!-- 信噪比分析 -->
+            <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-wave-square text-primary-600 dark:text-primary-400 mr-3"></i>
+                    信噪比分析
+                </h3>
+                <div class="chart-container" id="coverage-analysis-chart"></div>
+                <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+                    评估区域内通信信噪比情况，反映通信质量，数值越高代表通信质量越好。
+                </div>
+            </div>
+            <!-- 干扰分析 -->
+            <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-ban text-primary-600 dark:text-primary-400 mr-3"></i>干扰分析
+                </h3>
+                <div class="chart-container" id="signal-heatmap"></div>
+                <div class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
+                    识别并评估区域内潜在的通信干扰源及其影响程度，便于干扰源管控。
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 综合评级 -->
+    <section class="mb-12 fade-in">
+        <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+            <i class="fas fa-star mr-2 text-primary-600 dark:text-primary-400"></i>综合评级
+        </h2>
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+        <div class="p-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- 四维分布图 -->
+            <div>
+                <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4 flex items-center">
+                <i class="fas fa-chart-pie mr-2 text-purple-500"></i>
+                四维分布图
+                </h3>
+                <div class="relative h-80 rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-700/50">
+                <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                    alt="四维分布图" 
+                    class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                    <p class="text-white text-sm">基于信号强度、覆盖范围、稳定性和延迟四个维度的综合分析图</p>
+                </div>
+                </div>
+            </div>
+            
+            <!-- 各区域评级 -->
+            <div>
+                <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4">
+                各区域评级
+                </h3>
+                <div class="space-y-6">
+                <!-- 中心商务区 -->
+                <div>
+                    <div class="flex justify-between mb-2">
+                    <span class="font-medium text-neutral-800 dark:text-neutral-200">中心商务区</span>
+                    <div class="font-bold text-primary-600 dark:text-primary-400 flex items-center">
+                        <span class="mr-1">A+</span>
+                        <i class="fas fa-trophy text-amber-500 text-sm"></i>
+                    </div>
+                    </div>
+                    <div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-2.5">
+                    <div class="bg-gradient-to-r from-primary-600 to-primary-400 h-2.5 rounded-full" style="width: 95%"></div>
+                    </div>
+                    <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">该区域基站密度高，信号覆盖优秀，可支持高密度通信需求</p>
+                </div>
+                
+                <!-- 住宅区 -->
+                <div>
+                    <div class="flex justify-between mb-2">
+                    <span class="font-medium text-neutral-800 dark:text-neutral-200">住宅区</span>
+                    <div class="font-bold text-primary-600 dark:text-primary-400 flex items-center">
+                        <span class="mr-1">A</span>
+                        <i class="fas fa-medal text-zinc-400 text-sm"></i>
+                    </div>
+                    </div>
+                    <div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-2.5">
+                    <div class="bg-gradient-to-r from-primary-600 to-primary-400 h-2.5 rounded-full" style="width: 85%"></div>
+                    </div>
+                    <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">覆盖范围广泛，信号强度良好，但高楼间有部分弱信号区域</p>
+                </div>
+                
+                <!-- 工业区 -->
+                <div>
+                    <div class="flex justify-between mb-2">
+                    <span class="font-medium text-neutral-800 dark:text-neutral-200">工业区</span>
+                    <div class="font-bold text-primary-600 dark:text-primary-400">B+</div>
+                    </div>
+                    <div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-2.5">
+                    <div class="bg-gradient-to-r from-primary-600 to-primary-400 h-2.5 rounded-full" style="width: 75%"></div>
+                    </div>
+                    <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">大型设备干扰较明显，但整体通信质量符合工业需求</p>
+                </div>
+                
+                <!-- 郊区 -->
+                <div>
+                    <div class="flex justify-between mb-2">
+                    <span class="font-medium text-neutral-800 dark:text-neutral-200">郊区</span>
+                    <div class="font-bold text-primary-600 dark:text-primary-400">B</div>
+                    </div>
+                    <div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-2.5">
+                    <div class="bg-gradient-to-r from-primary-600 to-primary-400 h-2.5 rounded-full" style="width: 65%"></div>
+                    </div>
+                    <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">基站密度较低，部分区域信号弱，建议补充微型基站</p>
+                </div>
+                </div>
+                
+                <!-- 通信稳定性评分 -->
+                <div class="mt-8">
+                <h4 class="font-semibold text-neutral-800 dark:text-neutral-100 mb-3">通信稳定性评分</h4>
+                <div class="flex items-center">
+                    <div class="w-3/4 mr-4">
+                    <div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-2.5">
+                        <div class="bg-gradient-to-r from-[#089162] to-[#36ca8c] h-2.5 rounded-full" style="width: 88%"></div>
+                    </div>
+                    </div>
+                    <div class="flex items-baseline">
+                    <span class="font-bold text-2xl text-accent-600 dark:text-accent-400">8.8</span>
+                    <span class="text-neutral-600 dark:text-neutral-400 ml-1">/10</span>
+                    </div>
+                </div>
+                <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">综合评估通信网络的稳定性，包含抗干扰能力、连接成功率、通信时延等因素</p>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    
+    <!-- 优化建议 -->
+    <section class="mb-12 fade-in">
+        <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-lightbulb mr-2 text-primary-600 dark:text-primary-400"></i>建议与愿景
+        </h2>
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+        <div class="p-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- 新增基站建议 -->
+            <div>
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4 flex items-center">
+              <span class="flex items-center justify-center w-8 h-8 bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 rounded-full mr-2">
+                <i class="fas fa-plus-circle"></i>
+              </span>
+              新增基站建议
+            </h3>
+            <ul class="space-y-3 text-sm text-neutral-600 dark:text-neutral-400">
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>在工业区西北部增设1个基站</span>
+              </li>
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>在郊区东南部增设2个微型基站</span>
+              </li>
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>在物流无人机集散中心增设专用基站</span>
+              </li>
+            </ul>
+            <div class="mt-3">
+              <span class="bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 text-xs font-medium px-2.5 py-0.5 rounded-full">高优先级</span>
+            </div>
+          </div>
+  
+          <!-- 现有基站优化 -->
+          <div>
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4 flex items-center">
+              <span class="flex items-center justify-center w-8 h-8 bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 rounded-full mr-2">
+                <i class="fas fa-tools"></i>
+              </span>
+              现有基站优化
+            </h3>
+            <ul class="space-y-3 text-sm text-neutral-600 dark:text-neutral-400">
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>调整中心商务区3号基站天线角度</span>
+              </li>
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>升级住宅区老旧基站设备</span>
+              </li>
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>优化工业区基站功率设置</span>
+              </li>
+            </ul>
+            <div class="mt-3">
+              <span class="bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 text-xs font-medium px-2.5 py-0.5 rounded-full">中优先级</span>
+            </div>
+          </div>
+  
+          <!-- 干扰源处理 -->
+          <div>
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4 flex items-center">
+              <span class="flex items-center justify-center w-8 h-8 bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 rounded-full mr-2">
+                <i class="fas fa-bolt"></i>
+              </span>
+              干扰源处理
+            </h3>
+            <ul class="space-y-3 text-sm text-neutral-600 dark:text-neutral-400">
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>排查工业区高频设备干扰</span>
+              </li>
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>协调解决无人机控制频段冲突</span>
+              </li>
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>优化eVTOL通信频段分配</span>
+              </li>
+            </ul>
+            <div class="mt-3">
+              <span class="bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 text-xs font-medium px-2.5 py-0.5 rounded-full">中优先级</span>
+            </div>
+          </div>
+  
+          <!-- 长期规划 -->
+          <div>
+            <h3 class="text-lg font-semibold text-neutral-800 dark:text-neutral-100 mb-4 flex items-center">
+              <span class="flex items-center justify-center w-8 h-8 bg-orange-100 dark:bg-orange-900 text-orange-600 dark:text-orange-300 rounded-full mr-2">
+                <i class="fas fa-chart-line"></i>
+              </span>
+              长期规划
+            </h3>
+            <ul class="space-y-3 text-sm text-neutral-600 dark:text-neutral-400">
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>建立动态基站资源调配系统</span>
+              </li>
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>规划5G-A/6G基站升级路线</span>
+              </li>
+              <li class="flex">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                <span>构建空天地一体化通信网络</span>
+              </li>
+            </ul>
+            <div class="mt-3">
+              <span class="bg-orange-100 dark:bg-orange-900 text-orange-600 dark:text-orange-300 text-xs font-medium px-2.5 py-0.5 rounded-full">长期计划</span>
+            </div>
+          </div>
+        </div>
+  
+        <!-- 未来网络愿景 -->
+        <div class="mt-8 p-4 bg-primary-50 dark:bg-primary-900/30 rounded-lg border border-primary-100 dark:border-primary-800">
+          <h3 class="text-lg font-semibold text-primary-800 dark:text-primary-300 mb-2">未来网络愿景</h3>
+          <p class="text-sm text-primary-700 dark:text-primary-400">通过实施上述优化建议，预期在未来12个月内：</p>
+          <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-primary-700 dark:text-primary-400">
+            <div class="flex items-start">
+              <i class="fas fa-arrow-trend-up mt-1 mr-2"></i>
+              <span>将信号覆盖率提升至99.8%</span>
+            </div>
+            <div class="flex items-start">
+              <i class="fas fa-arrow-trend-up mt-1 mr-2"></i>
+              <span>提高平均传输速率10%</span>
+            </div>
+            <div class="flex items-start">
+              <i class="fas fa-arrow-trend-down mt-1 mr-2"></i>
+              <span>降低通信延迟15%</span>
+            </div>
+            <div class="flex items-start">
+              <i class="fas fa-arrows-to-dot mt-1 mr-2"></i>
+              <span>实现低空通信全覆盖</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  
+  <!-- 页脚 -->
+  <footer class="bg-neutral-100 dark:bg-neutral-800 py-8 border-t border-neutral-200 dark:border-neutral-700">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <h3 class="text-lg font-display font-semibold text-neutral-800 dark:text-neutral-100">GAEAINCLOUD</h3>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">异构飞行器航线检测专家</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="#" title="公众号：云中盖娅GaeaInCloud" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <i class="fab fa-weixin text-xl"></i>
+          </a>
+          <a href="http://www.gaeaincloud.com" target="_blank" title="官网：http://www.gaeaincloud.com" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <i class="fas fa-globe text-xl"></i>
+          </a>
+          
+          <a href="#" title="邮箱：guanwenjing@gaeaincloud.com" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <i class="fas fa-envelope text-xl"></i>
+          </a>
+        </div>
+      </div>
+      <div class="mt-6 pt-6 border-t border-neutral-200 dark:border-neutral-700 text-center text-sm text-neutral-600 dark:text-neutral-400">
+        <p>云中盖娅版权所有</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- 图表初始化脚本 -->
+  <script>
+    // 默认使用暗黑模式
+    document.documentElement.classList.add('dark');
+    localStorage.setItem('darkMode', 'true');
+    
+    // 切换暗黑模式
+    document.getElementById('darkModeToggle').addEventListener('click', function() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+      updateCharts(); // 切换模式时更新图表
+    });
+    
+    // 更新图表的函数
+    function updateCharts() {
+      // 获取当前主题
+      const isDark = document.documentElement.classList.contains('dark');
+      
+      // 所有图表共享的暗色模式配置
+      const darkModeColors = {
+        background: '#27272a',
+        foreColor: '#e5e7eb',
+        grid: {
+          borderColor: '#52525b'
+        },
+        theme: {
+          mode: 'dark'
+        }
+      };
+      
+      const lightModeColors = {
+        background: '#ffffff',
+        foreColor: '#4b5563',
+        grid: {
+          borderColor: '#e5e7eb'
+        },
+        theme: {
+          mode: 'light'
+        }
+      };
+      
+      // 更新每个图表
+      if (window.stationTypeChart) {
+        window.stationTypeChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+      
+      if (window.performanceChart) {
+        window.performanceChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+      
+      if (window.coverageChart) {
+        window.coverageChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+      
+      if (window.heatmapChart) {
+        window.heatmapChart.updateOptions(isDark ? darkModeColors : lightModeColors);
+      }
+    }
+    
+    // PDF导出功能
+    document.getElementById('downloadPdf').addEventListener('click', function() {
+      const element = document.getElementById('report-content');
+      const opt = {
+        margin: 10,
+        filename: '通信基站布设评估报告.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+      
+      // 保存前隐藏不需要打印的元素
+      const printElements = document.querySelectorAll('.no-print');
+      printElements.forEach(el => el.style.display = 'none');
+      
+      html2pdf().set(opt).from(element).save().then(() => {
+        // 恢复不需要打印的元素
+        printElements.forEach(el => el.style.display = '');
+      });
+    });
+    
+    // 页面加载完成后初始化图表
+    document.addEventListener('DOMContentLoaded', function() {
+      // 基站类型分布图表
+      const stationTypeOptions = {
+        series: [45, 30, 15, 8, 2],
+        chart: {
+          type: 'donut',
+          height: 300,
+          fontFamily: 'Inter, sans-serif',
+        },
+        colors: ['rgba(0, 114, 245, 0.8)', 'rgba(54, 202, 140, 0.8)', 'rgba(22, 119, 255, 0.8)', 'rgba(251, 191, 36, 0.8)','rgba(239, 68, 68, 0.8)'],
+        labels: ['优秀覆盖', '良好覆盖', '一般覆盖', '弱覆盖', '无覆盖'],
+        legend: {
+          position: 'bottom'
+        },
+        dataLabels: {
+          enabled: true,
+          formatter: function(val) {
+            return val.toFixed(1) + '%';
+          }
+        },
+        responsive: [{
+          breakpoint: 480,
+          options: {
+            chart: {
+              height: 250
+            },
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }]
+      };
+      const stationTypeChart = new ApexCharts(document.querySelector("#station-type-chart"), stationTypeOptions);
+      stationTypeChart.render();
+      window.stationTypeChart = stationTypeChart; // 保存到window对象
+      
+      // 网络性能指标图表
+      const performanceOptions = {
+        series: [{
+          name: '信号强度分布',
+          data: [5, 15, 35, 30, 15]
+        }],
+        chart: {
+          type: 'bar',
+          height: 300,
+          fontFamily: 'Inter, sans-serif',
+        },
+        colors: ['#3b82f6', '#f59e0b'],
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            columnWidth: '55%',
+            endingShape: 'rounded'
+          },
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          show: true,
+          width: 2,
+          colors: ['transparent']
+        },
+        xaxis: {
+          categories: ['<-90dBm', '-90~-80dBm', '-80~-70dBm', '-70~-60dBm', '>-60dBm'],
+        },
+        fill: {
+          opacity: 1
+        },
+        tooltip: {
+          enabled: true,
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+          
+        }
+      };
+      const performanceChart = new ApexCharts(document.querySelector("#network-performance-chart"), performanceOptions);
+      performanceChart.render();
+      window.performanceChart = performanceChart; // 保存到window对象
+      
+      // 信号强度分布图表
+      const coverageOptions = {
+        series: [{
+          name: '平均信噪比(dB)',
+          data: [18, 19, 17, 20, 22, 21, 19, 20, 21, 23, 22, 24]
+        }],
+        chart: {
+          type: 'area',
+          height: 300,
+          fontFamily: 'Inter, sans-serif',
+        },
+        colors: ['#3b82f6'],
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'smooth'
+        },
+        fill: {
+          type: 'gradient',
+          gradient: {
+            shadeIntensity: 1,
+            opacityFrom: 0.3,
+            opacityTo: 0.1,
+            stops: [0, 100]
+          }
+        },
+        xaxis: {
+          categories: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+        },
+        tooltip: {
+          enabled: true,
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+         
+        }
+      };
+      const coverageChart = new ApexCharts(document.querySelector("#coverage-analysis-chart"), coverageOptions);
+      coverageChart.render();
+      window.coverageChart = coverageChart; // 保存到window对象
+      
+      // 信号强度热力图
+      const heatmapOptions = {
+        series: [{
+            name: '干扰程度',
+            data: [65, 40, 35, 25, 30, 45]  // 注意数据格式变化，去掉了二维数组结构
+        }],
+        chart: {
+            type: 'radar',
+            height: 300,
+            fontFamily: 'Inter, sans-serif',
+        },
+        colors: ['#3b82f6'],
+        title: {
+            text: '干扰程度',
+            align: 'center'
+        },
+        yaxis: {
+            stepSize: 10,  // 设置Y轴刻度间隔
+        },
+        xaxis: {
+            categories: ['工业设备', '无人机信号', 'eVTOL通信', '其他基站', '天气影响', '建筑物遮挡'],
+        },
+        tooltip: {
+            enabled: true,
+            theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+        }
+      };
+      const heatmapChart = new ApexCharts(document.querySelector("#signal-heatmap"), heatmapOptions);
+      heatmapChart.render();
+      window.heatmapChart = heatmapChart; // 保存到window对象
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,93 @@
+{
+    "pluginName" : "iagnt_pathplanner_trailercar_v1",
+    "pluginDescription": {
+        "introduction": "混合A*带挂车规划器是一款基于混合A*算法的路径规划工具，专为带有挂车的车辆（如卡车、拖车、农业机械等）设计。其核心目标是通过结合启发式搜索与车辆运动学约束，在复杂环境中生成平滑、可执行的路径，同时考虑挂车的转向动力学特性，避免碰撞并优化行驶效率。",
+        "coreFunctions": [
+            "混合A*算法优化",
+            "挂车动力学建模",
+            "障碍物避让",
+            "路径平滑处理"
+        ],
+        "functions": [
+            "多场景适配",
+            "实时规划与重规划",
+            "多分辨率地图兼容",
+            "参数化配置",
+            "可视化调试"
+        ],
+        "applicationScenarios": [
+            "物流仓储自动化",
+            "农业机械自主作业",
+            "港口集装箱运输",
+            "特种车辆救援"
+        ],
+        "application": [
+            "无人卡车倒车入库",
+            "机场行李拖车调度",
+            "智能农机编队"
+        ],
+        "parameters": [
+            {
+                "name": "最大规划距离",
+                "value": "1km（可扩展）"
+            },
+            {
+                "name": "支持车辆类型",
+                "value": "单牵引车+单挂车（铰接式）"
+            },
+            {
+                "name": "最小转弯半径",
+                "value": "5m（默认值，可配置）"
+            },
+            {
+                "name": "规划周期",
+                "value": "50ms∼500ms（依赖地图分辨率）"
+            },
+            {
+                "name": "输出路径精度",
+                "value": "±0.1m（位置）,±1∘（航向）"
+            },
+            {
+                "name": "兼容接口",
+                "value": "MATLAB/Simulink"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "规划路径存在抖动或不连续？",
+                "solution": "启用后处理平滑算法（如B样条插值），或调整搜索算法的分辨率参数。"
+            },
+            {
+                "question": "挂车与牵引车轨迹偏差过大？",
+                "solution": "检查挂车动力学模型参数（如铰接点位置、最大转向角），确保与实际车辆匹配。"
+            },
+            {
+                "question": "复杂障碍物环境下规划超时？",
+                "solution": "降低地图分辨率，或限制搜索树的扩展深度以平衡实时性与路径质量。"
+            },
+            {
+                "question": "如何支持多挂车场景？",
+                "solution": "当前版本仅支持单挂车，多挂车需定制扩展运动学模型与搜索策略。"
+            },
+            {
+                "question": "路径执行时与实际位置偏差累积？",
+                "solution": "集成实时定位（如GPS/IMU）与闭环控制（如MPC），动态校正轨迹跟踪误差。"
+            }
+        ]
+    },
+    "pathplannerName" : "Hybrid A* w. Trailor Planning",
+    "pathplannerNameI18n" : "混合A*带挂车规划器",
+    "pathplannerKey" : "pathplanner_fYOHTCVMQmu7LRumajF7",
+    "pathplannerKeyword" : "Foo",
+    "pathplannerSettings" : {}
+}

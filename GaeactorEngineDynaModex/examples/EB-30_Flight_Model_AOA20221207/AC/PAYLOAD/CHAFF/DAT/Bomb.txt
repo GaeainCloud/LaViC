@@ -1,0 +1,152 @@
+*SOF	
+% Reference wing area(m^2)																	
+$	SRef																
+1.08	
+% Reference wing chord (m)																	
+$	LRef																
+0.3	
+% Reference wing span(m)																	
+$	BRef																
+3.6	
+% Reference center of gravity position on the x-axis(m)																	
+$	XcgRef																
+0	
+% Reference center of gravity position on the y-axis(m)																	
+$	YcgRef																
+1.115	
+% Reference center of gravity position on the z-axis(m)																	
+$	ZcgRef																
+-0.006
+% Velocity(m/s)																	
+$	Velocity																
+45	
+% The velocity of the pitching moment coefficient versus the dimensionsless pitching angular velocity																
+$	Cmq																
+-55.2
+% Speed of the pitching moment coefficient versus rate of chang of dimensionsless angle of attack																
+$	Cma																
+-27.1	
+% The velocity of the rolling moment coefficient versus the dimensionsless rolling angular velocity																	
+$	Clp																
+-0.3	
+% The velocity of the yawing moment coefficient versus the dimensionsless yawing angular velocity																	
+$	Cnr																
+-0.196																																	
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%C_Body_Alpha_Beta_Rocket%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%		
+@   C_Body_Alpha_Beta_CFX_Rocket
+2
+&   Alpha
+5
+-6  -2  2   6   10  
+&   Beta
+5
+-10 -5 0   5   10  
+=========================================================
+-0.037279   -0.042857   -0.043798   -0.042857   -0.037279   
+-0.048665   -0.052566   -0.0535     -0.052566   -0.048665   
+-0.018786   -0.022374   -0.023235   -0.022374   -0.018786   
+0.040489    0.043603    0.045676    0.043603    0.040489    
+0.125296    0.128405    0.139444    0.128405    0.125296    
+
+
+@   C_Body_Alpha_Beta_CFY_Rocket
+2
+&   Alpha
+5
+-6  -2  2   6   10  
+&   Beta
+5
+-10 -5 0   5   10  
+==================================================
+0.064411    0.032197    0.0 -0.032197   -0.064411   
+0.063401    0.030217    0.0 -0.030217   -0.063401   
+0.074548    0.037667    0.0 -0.037667   -0.074548   
+0.080556    0.045134    0.0 -0.045134   -0.080556   
+0.082758    0.045674    0.0 -0.045674   -0.082758   
+
+
+@   C_Body_Alpha_Beta_CFZ_Rocket
+2
+&   Alpha
+5
+-6  -2  2   6   10  
+&   Beta
+5
+-10 -5 0   5   10  
+=========================================================
+-0.024649   -0.055432   -0.057981   -0.055432   -0.024649   
+-0.424649   -0.453801   -0.4557     -0.453801   -0.424649   
+-0.812136   -0.831118   -0.838085   -0.831118   -0.812136   
+-1.149573   -1.186515   -1.206073   -1.186515   -1.149573   
+-1.443514   -1.466454   -1.503275   -1.466454   -1.443514   
+
+
+@   C_Body_Alpha_Beta_CMX_Rocket
+2
+&   Alpha
+5
+-6  -2  2   6   10  
+&   Beta
+5
+-10 -5 0   5   10  
+==================================
+-0.003402	-0.002219	0	0.002219	0.003402
+-0.002931	-0.001673	0	0.001673	0.002931
+-0.002733	-0.001467	0	0.001467	0.002733
+-0.001712	-0.001884	0	0.001884	0.001712
+0.000002	-0.000805	0	0.000805	-2.00E-06
+
+
+
+@   C_Body_Alpha_Beta_CMY_Rocket
+2
+&   Alpha
+5
+-6  -2  2   6   10  
+&   Beta
+5
+-10 -5 0   5   10  
+==================================
+0.063373	-0.108266	-0.119529	-0.108266	0.063373
+-1.575467	-1.735792	-1.737173	-1.735792	-1.575467
+-3.170536	-3.272887	-3.306716	-3.272887	-3.170536
+-4.551182	-4.77688	-4.857699	-4.77688	-4.551182
+-5.77682	-5.976431	-6.155561	-5.976431	-5.77682
+
+
+@   C_Body_Alpha_Beta_CMZ_Rocket
+2
+&   Alpha
+5
+-6  -2  2   6   10  
+&   Beta
+5
+-10 -5 0   5   10  
+==================================
+-0.026042	-0.01339	0	0.01339     0.026042
+-0.02661	-0.012877	0	0.012877    0.02661
+-0.033943	-0.01795	0	0.01795     0.033943
+-0.035849	-0.02297	0	0.02297     0.035849
+-0.035762	-0.02257	0	0.02257     3.58E-02
+
+																	
+*	EQUATION																
+CX																	
+C_Body_Alpha_Beta_CFX+CX_DEO+CX_DALO+CX_DEI+CX_DALI																	
+*	EQUATION																
+CY																	
+C_Body_Alpha_Beta_CFY+CY_DEO+CY_DALO+CY_DEI+CY_DALI																	
+*	EQUATION																
+CZ																	
+C_Body_Alpha_Beta_CFZ+CZ_DEO+CZ_DALO+CZ_DEI+CZ_DALI																	
+*	EQUATION																
+CR																	
+C_Body_Alpha_Beta_CMX+CR_DEO+CR_DALO+CR_DEI+CR_DALI																	
+*	EQUATION																
+CM																	
+C_Body_Alpha_Beta_CMY+CN_DEO+CM_DALO+CM_DEI+CM_DALI																	
+*	EQUATION																
+CN																	
+C_Body_Alpha_Beta_CMZ+CN_DEO+CN_DALO+CN_DEI+CN_DALI																		
+*EOF																	

@@ -1,0 +1,9 @@
+{
+    "pluginName" : "iagnt_dynamics_vehicle_simple",
+    "pluginNote" : "vehicleSimple",
+    "pluginNoteI18n" : "简单车辆动力学",
+    "pluginSignature" : "dynamics_yxWRSGOD8hjzxNLWvumD",
+    "pluginDefaultSettings" : {
+        "dynSettings" : {}
+    }
+}

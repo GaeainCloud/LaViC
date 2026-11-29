@@ -1,0 +1,35 @@
+{
+  "global": {
+    "headers": {
+      "X-Request-Source": "lavic-api-regression"
+    },
+    "query": {
+      "pageNum": 1,
+      "pageSize": 10
+    }
+  },
+  "endpoints": {
+    "POST /login": {
+      "body": {
+        "userName": "admin",
+        "password": "admin123",
+        "tenantId": "default"
+      }
+    },
+    "GET /findAllTenant": {
+      "query": {
+        "pageNum": 1,
+        "pageSize": 20,
+        "name": "demo"
+      }
+    },
+    "POST /saveConversation": {
+      "query": {
+        "botId": "bot-demo"
+      },
+      "headers": {
+        "X-UserId": "debug-user"
+      }
+    }
+  }
+}

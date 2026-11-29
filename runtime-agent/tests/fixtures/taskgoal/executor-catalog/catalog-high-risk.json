@@ -1,0 +1,42 @@
+{
+  "catalogVersion": "v1.0.0-high-risk-001",
+  "generatedAt": "2026-06-16T00:00:00Z",
+  "recordSig": "sig-high-risk-001",
+  "executors": [
+    {
+      "executorId": "high-risk-weapon",
+      "engineAction": "FIRE",
+      "description": "High-risk weapon system",
+      "instanceSelector": { "instanceId": "high-risk-01" },
+      "paramSchema": {
+        "type": "object",
+        "required": ["targetId"],
+        "properties": {
+          "targetId": { "type": "string" }
+        }
+      },
+      "availability": "available",
+      "riskLevel": "high",
+      "cliSchemaVersion": "2.0.0",
+      "catalogVersion": "v1.0.0-high-risk-001",
+      "updatedAtTick": 0
+    },
+    {
+      "executorId": "low-risk-scout",
+      "engineAction": "SET_ROUTE",
+      "description": "Low-risk scouting operation",
+      "instanceSelector": { "instanceId": "scout-01" },
+      "paramSchema": {
+        "type": "object",
+        "properties": {
+          "routeName": { "type": "string" }
+        }
+      },
+      "availability": "available",
+      "riskLevel": "low",
+      "cliSchemaVersion": "2.0.0",
+      "catalogVersion": "v1.0.0-high-risk-001",
+      "updatedAtTick": 0
+    }
+  ]
+}

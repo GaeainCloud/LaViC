@@ -1,0 +1,285 @@
+{
+  "agentData": {
+    "agents": [
+      {
+        "locatable": true,
+        "missionable": true,
+        "operatable": true,
+        "agentType": "Instagent",
+        "freelanceable": false,
+        "freelanceableDynamics": [],
+        "locatableDynamics": [],
+        "navigatableDynamics": [],
+        "navigatable": false,
+        "missionableDynamics": [
+          {
+            "dynPluginName": "iagnt_dynamics_refined_aircraft",
+            "dynKeyword": "refinedAircraftDynamics",
+            "dynAsDefault": true,
+            "dynSettings": {
+              "pluginName": "iagnt_dynamics_refined_aircraft",
+              "pluginNote": "Refined Aircraft",
+              "pluginNoteI18n": "精细化飞行器控制",
+              "pluginSignature": "dynamics_pQYhN8Jqna8gKprp5CII",
+              "pluginDefaultSettings": "{\"freqdistPlugin\":null,\"freqdistPluginSettings\":null,\"dynSettings\":{\"maxSpeed\":160,\"minSpeed\":0,\"maxRollRate\":4.5,\"maxPitchRate\":3.5,\"maxYawRate\":10.5,\"maxAccel\":20,\"modeSettings\":[{\"modeIndex\":0,\"modeKeyword\":\"Idle\",\"modeName\":\"Idle\",\"modeNameI18n\":\"空闲\",\"modeParamType\":\"\"},{\"modeIndex\":1,\"modeKeyword\":\"ManualControl\",\"modeName\":\"ManualControl\",\"modeNameI18n\":\"速度航向高度统一控制\",\"modeParamType\":\"DoubleVector\"},{\"modeIndex\":2,\"modeKeyword\":\"AutomaticNavigation\",\"modeName\":\"AutomaticNavigation\",\"modeNameI18n\":\"自动航点飞行\",\"modeParamType\":\"DoubleVector\"}]},\"evidences\":null,\"prejudgmentModels\":null,\"paramsfilter\":null}"
+            }
+          }
+        ],
+        "ncycles": 1,
+        "agentKey": "runtime-neutral-vehicle",
+        "agentName": "Neutral test vehicle",
+        "agentNameI18n": "Neutral test vehicle",
+        "agentKeyword": "neutralVehicle",
+        "agentDesc": "Neutral motion fixture for faction isolation",
+        "entitySignature": "runtime-neutral-fixture",
+        "agentCamp": "",
+        "isDelete": false,
+        "subagents": [],
+        "modelAbstracted": [],
+        "clusterComms": {},
+        "fldmds": [],
+        "waypoints": [],
+        "pois": [],
+        "fences": [],
+        "vardefs": [],
+        "varpool": [],
+        "oodas": [],
+        "bts": [],
+        "tsmarks": [],
+        "doctrines": [],
+        "evalIndexes": [],
+        "axns": [
+          {
+            "scriptId": "action_airtanker_01_manual_control",
+            "axnKeyword": "setAircraftSpeedHeadingHeight",
+            "axnName": "Set motion",
+            "axnNameI18n": "Set motion",
+            "i18nLabels": [],
+            "axnIcon": "",
+            "vardefs": [
+              {
+                "varKeyword": "CommandSpeedMps",
+                "varName": "CommandSpeedMps",
+                "varSig": "CommandSpeedMps",
+                "varNameI18n": "目标速度",
+                "i18nLabels": [],
+                "varType": "Number",
+                "stdCode": "",
+                "varSchema": {},
+                "varDefault": [
+                  "120"
+                ],
+                "access": 1,
+                "varDecorator": "",
+                "varDecoratorSettings": {},
+                "varIndexCode": 0,
+                "varUnit": null
+              },
+              {
+                "varKeyword": "CommandHeadingDeg",
+                "varName": "CommandHeadingDeg",
+                "varSig": "CommandHeadingDeg",
+                "varNameI18n": "目标航向",
+                "i18nLabels": [],
+                "varType": "Number",
+                "stdCode": "",
+                "varSchema": {},
+                "varDefault": [
+                  "0"
+                ],
+                "access": 1,
+                "varDecorator": "",
+                "varDecoratorSettings": {},
+                "varIndexCode": 0,
+                "varUnit": null
+              },
+              {
+                "varKeyword": "CommandHeightM",
+                "varName": "CommandHeightM",
+                "varSig": "CommandHeightM",
+                "varNameI18n": "目标高度",
+                "i18nLabels": [],
+                "varType": "Number",
+                "stdCode": "",
+                "varSchema": {},
+                "varDefault": [
+                  "200"
+                ],
+                "access": 1,
+                "varDecorator": "",
+                "varDecoratorSettings": {},
+                "varIndexCode": 0,
+                "varUnit": null
+              }
+            ],
+            "scriptLang": 0,
+            "axnVersion": 1,
+            "axnActivated": true,
+            "axnRunningPlan": 0,
+            "axnAsync": false,
+            "axnRunningConds": [
+              "return true;"
+            ],
+            "axnScript": [],
+            "axnViewDetails": [
+              {
+                "axnViewName": "",
+                "axnViewKeyword": ""
+              }
+            ],
+            "scriptTalk": [],
+            "actionTypeOODA": "Control",
+            "axnDesc": "Set heading, altitude and speed for a neutral test vehicle",
+            "access": 1
+          }
+        ]
+      }
+    ]
+  },
+  "runtimeData": {
+    "patternSig": "runtime-faction-neutral",
+    "patternAgents": [
+      {
+        "agentKey": "runtime-neutral-vehicle",
+        "agentId": "900001",
+        "agentInstId": "900001",
+        "agentEntityId": "900001",
+        "agentLabel": "neutral-R",
+        "agentNote": "",
+        "agentIcon": "",
+        "asmParentPath": "900001",
+        "azimuth": 90,
+        "speed0": 0,
+        "iffcode": "R",
+        "ncycles": 1,
+        "order": 1,
+        "waypointsIndexActive": 0,
+        "waypoints": [
+          {
+            "wpsKey": "initial-900001",
+            "wpsKeyword": "initial",
+            "wpsUsage": "",
+            "wpsFrame": 0,
+            "wps": [
+              {
+                "wpsCore": [
+                  10,
+                  10,
+                  100,
+                  0,
+                  0
+                ],
+                "useExt": 0,
+                "speed": 0,
+                "roll": 0,
+                "pitch": 0,
+                "yaw": 90,
+                "yawEx": 0
+              },
+              {
+                "wpsCore": [
+                  10,
+                  10,
+                  100,
+                  0,
+                  0
+                ],
+                "useExt": 0,
+                "speed": 0,
+                "roll": 0,
+                "pitch": 0,
+                "yaw": 90,
+                "yawEx": 0
+              }
+            ],
+            "wpsGenPOIs": [],
+            "wpsPathPlanner": "",
+            "wpsGenFences": [],
+            "wpsGenTimeConsumed": 0,
+            "wpsTalk": []
+          }
+        ]
+      },
+      {
+        "agentKey": "runtime-neutral-vehicle",
+        "agentId": "900002",
+        "agentInstId": "900002",
+        "agentEntityId": "900002",
+        "agentLabel": "neutral-B",
+        "agentNote": "",
+        "agentIcon": "",
+        "asmParentPath": "900002",
+        "azimuth": 90,
+        "speed0": 0,
+        "iffcode": "B",
+        "ncycles": 1,
+        "order": 1,
+        "waypointsIndexActive": 0,
+        "waypoints": [
+          {
+            "wpsKey": "initial-900002",
+            "wpsKeyword": "initial",
+            "wpsUsage": "",
+            "wpsFrame": 0,
+            "wps": [
+              {
+                "wpsCore": [
+                  11,
+                  10,
+                  100,
+                  0,
+                  0
+                ],
+                "useExt": 0,
+                "speed": 0,
+                "roll": 0,
+                "pitch": 0,
+                "yaw": 90,
+                "yawEx": 0
+              },
+              {
+                "wpsCore": [
+                  11,
+                  10,
+                  100,
+                  0,
+                  0
+                ],
+                "useExt": 0,
+                "speed": 0,
+                "roll": 0,
+                "pitch": 0,
+                "yaw": 90,
+                "yawEx": 0
+              }
+            ],
+            "wpsGenPOIs": [],
+            "wpsPathPlanner": "",
+            "wpsGenFences": [],
+            "wpsGenTimeConsumed": 0,
+            "wpsTalk": []
+          }
+        ]
+      }
+    ],
+    "timelines": []
+  },
+  "experimentConfig": {
+    "doeConfigSig": "runtime-neutral",
+    "attachedScenarioSig": "runtime-neutral",
+    "runningInstanceNumMax": 1,
+    "varSelections": [],
+    "scenarioLifecycleCtrls": {
+      "sostepSig": "runtime-neutral",
+      "criterions": {
+        "enteringCriterions": [],
+        "exitingCriterions": []
+      }
+    },
+    "doeInstance": {
+      "doeInstSignature": "runtime-neutral-1",
+      "attachedDoEConfigSig": "runtime-neutral",
+      "varSamples": []
+    }
+  }
+}

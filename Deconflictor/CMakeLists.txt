@@ -1,0 +1,10 @@
+# 添加子项目
+IF (MSVC)
+    add_subdirectory(Deconflictor)
+    add_subdirectory(Deconflictor-gui)
+    add_dependencies(Deconflictor-gui gaeactor-presentation gaeactor-environment-ex)
+    add_dependencies(Deconflictor gaeactor-environment-ex)
+ELSE()
+    add_subdirectory(Deconflictor)
+    add_dependencies(Deconflictor gaeactor-environment-ex)
+ENDIF (MSVC)

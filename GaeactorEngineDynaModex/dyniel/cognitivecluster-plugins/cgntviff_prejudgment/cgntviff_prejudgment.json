@@ -1,0 +1,49 @@
+{
+    "pluginName": "cgntviff_prejudgment",
+    "pluginNote": "Prejudement",
+    "pluginNoteI18n": "预判模型",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature": "cgntviff_6xEHPdtlO3iIpnPK6ldj",
+    "pluginDefaultSettings": {
+        "prejudgmentModels": [
+            {
+                "modelName": "model1",
+                "modelHttpurl": "http://127.0.0.1:31792/model1",
+                "filtercode":"rrrr",
+                "filterType":"unskip"
+            }
+        ]
+    }
+}

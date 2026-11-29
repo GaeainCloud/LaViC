@@ -1,0 +1,89 @@
+{
+    "pluginName" : "cmmstk4app_asymmetric_rsa_encryption",
+    "pluginNote" : "AsymmRSAEncyption",
+    "pluginNoteI18n" : "非对称加密RSA算法",
+    "pluginDescription": {
+        "introduction": "非对称加密RSA算法模块是一个基于RSA（Rivest-Shamir-Adleman）非对称加密协议的插件，用于实现数据加密、数字签名及密钥交换功能。其核心是通过公钥与私钥的配对机制，保障通信的机密性、完整性与身份认证。该插件支持标准加密规范，可灵活集成至安全通信系统、证书管理平台等场景。",
+        "coreFunctions": [
+            "数据加密与解密",
+            "数字签名与验证",
+            "密钥对生成",
+            "密钥安全存储",
+            "跨平台兼容性"
+        ],
+        "functions": [
+            "多填充模式",
+            "密钥导入/导出",
+            "性能优化"
+        ],
+        "applicationScenarios": [
+            "HTTPS/TLS通信",
+            "数字证书颁发",
+            "区块链身份管理",
+            "文件加密存储",
+            "物联网设备认证"
+        ],
+        "application": [
+            "软件代码签名",
+            "移动支付安全",
+            "智能合约授权"
+        ],
+        "parameters": [
+            {
+                "name": "密钥长度",
+                "value": "2048位（默认）,3072位,4096位"
+            },
+            {
+                "name": "加密性能",
+                "value": "2048位密钥加密速度≈1000次/秒（单线程）"
+            },
+            {
+                "name": "签名速度",
+                "value": "SHA-256+RSA2048≈5000次/秒"
+            },
+            {
+                "name": "最大明文长度",
+                "value": "OAEP模式：密钥长度/8 - 42字节（如2048位支持245字节）"
+            },
+            {
+                "name": "兼容标准",
+                "value": "RFC 8017, NIST SP 800-56B"
+            },
+            {
+                "name": "接口协议",
+                "value": "OpenSSL API"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "RSA密钥生成耗时过长？",
+                "solution": "升级硬件性能（如使用支持AES-NI的CPU），或选择较小密钥长度（如2048位）。"
+            },
+            {
+                "question": "加密明文长度超限？",
+                "solution": "启用分段加密，或切换至混合加密方案（如RSA+AES）。"
+            },
+            {
+                "question": "签名验证失败？",
+                "solution": "检查哈希算法是否一致，或确认公钥与私钥是否配对。"
+            },
+            {
+                "question": "如何防范侧信道攻击？",
+                "solution": "启用恒定时间算法（Constant-Time Implementation），禁用内存交换文件。"
+            }
+        ]
+    },
+    "pluginSignature" : "cmmstk4app_fC8FZmc6LdF9mKt40Ekr",
+    "pluginDefaultSettings" : {
+    }
+}

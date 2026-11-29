@@ -1,0 +1,55 @@
+{
+    "pluginName" : "rcs_foo",
+    "pluginNote" : "Foo",
+    "pluginNoteI18n" : "缺省",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "rcs_bagmGRG4u5cDjFI5oDfU",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 255,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "RCS0",
+            "varType" : "Double",
+            "varUnit" : "dBsqm",
+            "varLimits" : "RCS0>=0.000001",
+            "varNameEn" : "RCS Reference",
+            "varNoteEn" : "RCS Reference",
+            "varNameI18n" : "参考RCS",
+            "varNoteI18n" : "参考RCS",
+            "varDefault" : "1.0"
+        }
+    ]
+}

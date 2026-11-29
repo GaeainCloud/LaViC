@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindowMPARWorkbench</class>
+ <widget class="QMainWindow" name="MainWindowMPARWorkbench">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1433</width>
+    <height>836</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindowMPARWorkbench</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QGridLayout" name="gridLayout_4">
+    <item row="0" column="0">
+     <widget class="QSplitter" name="splitter">
+      <property name="orientation">
+       <enum>Qt::Orientation::Horizontal</enum>
+      </property>
+      <widget class="QTreeWidget" name="treeWidgetTargets">
+       <column>
+        <property name="text">
+         <string notr="true">1</string>
+        </property>
+       </column>
+      </widget>
+      <widget class="QWidget" name="layoutWidget">
+       <layout class="QGridLayout" name="gridLayout_3" rowstretch="1,1">
+        <item row="0" column="0">
+         <widget class="QGroupBox" name="groupBox">
+          <property name="title">
+           <string>MPAR Performance</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_2">
+           <item row="0" column="0">
+            <widget class="QCustomPlot" name="widgetMPARDisplay" native="true"/>
+           </item>
+           <item row="0" column="1">
+            <widget class="QCustomPlot" name="widgetPPIDisplay" native="true"/>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QGroupBox" name="groupBoxDataShow">
+          <property name="title">
+           <string>Target Parameters and Evaluations</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout" rowstretch="1,30">
+           <property name="leftMargin">
+            <number>2</number>
+           </property>
+           <property name="topMargin">
+            <number>6</number>
+           </property>
+           <property name="rightMargin">
+            <number>2</number>
+           </property>
+           <property name="bottomMargin">
+            <number>2</number>
+           </property>
+           <item row="1" column="0">
+            <widget class="QCustomPlot" name="widgetParamsShow" native="true"/>
+           </item>
+           <item row="1" column="1">
+            <widget class="QCustomPlot" name="widgetEvaluationShow" native="true"/>
+           </item>
+           <item row="0" column="0" colspan="2">
+            <layout class="QFormLayout" name="formLayout">
+             <item row="0" column="0">
+              <widget class="QLabel" name="labelTargetIDTitle">
+               <property name="text">
+                <string>Target ID</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QLabel" name="labelTargetIDDisplay">
+               <property name="text">
+                <string>TargetIDDisplay</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1433</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionNew_MPAR"/>
+    <addaction name="actionOpen_MPAR"/>
+    <addaction name="actionClose_MPAR"/>
+    <addaction name="separator"/>
+    <addaction name="actionQuit"/>
+   </widget>
+   <widget class="QMenu" name="menuRun">
+    <property name="title">
+     <string>Run</string>
+    </property>
+    <addaction name="actionStart"/>
+    <addaction name="actionPause"/>
+    <addaction name="actionStop"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuRun"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QToolBar" name="toolBar">
+   <property name="windowTitle">
+    <string>toolBar</string>
+   </property>
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionOpen_MPAR"/>
+   <addaction name="actionClose_MPAR"/>
+   <addaction name="actionQuit"/>
+   <addaction name="separator"/>
+   <addaction name="actionStart"/>
+   <addaction name="actionPause"/>
+   <addaction name="actionStop"/>
+   <addaction name="actionLink"/>
+  </widget>
+  <action name="actionOpen_MPAR">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/mpar/resources/common_icons/open.png</normaloff>:/mpar/resources/common_icons/open.png</iconset>
+   </property>
+   <property name="text">
+    <string>Open MPAR</string>
+   </property>
+  </action>
+  <action name="actionQuit">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/mpar/resources/common_icons/quit.png</normaloff>:/mpar/resources/common_icons/quit.png</iconset>
+   </property>
+   <property name="text">
+    <string>Quit</string>
+   </property>
+  </action>
+  <action name="actionClose_MPAR">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/mpar/resources/common_icons/close.png</normaloff>:/mpar/resources/common_icons/close.png</iconset>
+   </property>
+   <property name="text">
+    <string>Close MPAR</string>
+   </property>
+  </action>
+  <action name="actionStart">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/mpar/resources/common_icons/play.png</normaloff>:/mpar/resources/common_icons/play.png</iconset>
+   </property>
+   <property name="text">
+    <string>Start</string>
+   </property>
+  </action>
+  <action name="actionPause">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/mpar/resources/common_icons/pause.png</normaloff>:/mpar/resources/common_icons/pause.png</iconset>
+   </property>
+   <property name="text">
+    <string>Pause</string>
+   </property>
+  </action>
+  <action name="actionStop">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/mpar/resources/common_icons/stop-square.png</normaloff>:/mpar/resources/common_icons/stop-square.png</iconset>
+   </property>
+   <property name="text">
+    <string>Stop</string>
+   </property>
+  </action>
+  <action name="actionNew_MPAR">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/mpar/resources/common_icons/new.png</normaloff>:/mpar/resources/common_icons/new.png</iconset>
+   </property>
+   <property name="text">
+    <string>New MPAR</string>
+   </property>
+  </action>
+  <action name="actionLink">
+   <property name="icon">
+    <iconset resource="resources.qrc">
+     <normaloff>:/mpar/resources/common_icons/link-32.png</normaloff>:/mpar/resources/common_icons/link-32.png</iconset>
+   </property>
+   <property name="text">
+    <string>Link</string>
+   </property>
+   <property name="toolTip">
+    <string>Link Proto</string>
+   </property>
+   <property name="menuRole">
+    <enum>QAction::MenuRole::TextHeuristicRole</enum>
+   </property>
+  </action>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>QCustomPlot</class>
+   <extends>QWidget</extends>
+   <header location="global">qcustomplot.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
+ <connections/>
+</ui>

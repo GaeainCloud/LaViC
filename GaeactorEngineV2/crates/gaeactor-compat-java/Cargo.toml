@@ -1,0 +1,14 @@
+[package]
+name = "gaeactor-compat-java"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+axum.workspace = true
+gaeactor-core = { path = "../gaeactor-core" }
+gaeactor-entity = { path = "../gaeactor-entity" }
+gaeactor-runtime = { path = "../gaeactor-runtime" }
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true

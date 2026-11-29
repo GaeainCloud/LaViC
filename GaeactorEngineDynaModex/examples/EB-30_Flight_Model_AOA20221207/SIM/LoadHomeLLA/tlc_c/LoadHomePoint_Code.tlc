@@ -1,0 +1,72 @@
+%% File : LoadHomePoint_Code_Code.tlc
+%% Created:  2020.11
+%% author: zwj
+%implements  LoadHomePoint_Code "C"
+%% =================================================
+%% Function: BlockTypeSetup 
+%%
+%% =================================================
+%function BlockTypeSetup(block, system) void
+    %% Include the sim_mq_cpu head file for gnc function block.
+    %if !EXISTS(::cpuIncludeFile)
+		%assign ::cpuIncludeFile = 1
+        %<LibAddToCommonIncludes("LoadHomePoint_Code_Trans.h")>
+    %endif
+    %openfile FileBuf
+    char sim_count = 1;
+    /* 控制律内部在线调参*/
+    //extern short LongMode_ac_fail_flag;
+    %closefile FileBuf
+    %<LibCacheGlobalPrmData(FileBuf)>
+%endfunction %% BlockTypeSetup
+
+%% =================================================
+%% Function: BlockInstanceSetup 
+%%
+%% =================================================
+%function BlockInstanceSetup(block,system) void
+%endfunction %% BlockInstanceSetup
+%% =================================================
+%% Function: Start 
+%%
+%%  Initialize video capture port
+%% =================================================
+%function Start(block,system) Output
+	/* Start for %<ParamSettings.FunctionName> block: '%<Name>' */
+    {
+		/* 控制律初始化 */
+        readFile_init();
+        //InsertUserVars("%<LibGetBlockPath(block)>","LongMode_ac_fail_flag",uvt_short,&LongMode_ac_fail_flag,1,0);
+	}
+%endfunction %% Start
+%% =================================================
+%% Function: Outputs 
+%%
+%% =================================================
+%function Outputs(block, system) Output
+    /* Outputs for %<ParamSettings.FunctionName> block: '%<Name>' */
+    
+        HomeLLA_output((void *)%<LibBlockOutputSignalAddr(0, "", "", 0)>);
+
+       %% /*控制律调度*/
+       %% if (0 == sim_count % 5) {
+       %%     cl_step();
+       %%     sim_count = 0;
+       %% }
+       %% sim_count++;
+  
+         /* 输出所有数据到总线 */
+        %% gnc_cmd_output((void *)%<LibBlockOutputSignalAddr(0, "", "", 0)>);
+  %%
+%endfunction
+
+%% =================================================
+%% Function: Terminate 
+%%
+%% =================================================
+%function Terminate(block, system) Output
+    {
+        sim_count = 0;
+    }
+%endfunction
+%% [EOF] LoadHomePoint_Code.tlc

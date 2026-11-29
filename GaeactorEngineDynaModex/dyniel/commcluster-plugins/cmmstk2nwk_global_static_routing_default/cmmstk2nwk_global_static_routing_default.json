@@ -1,0 +1,76 @@
+{
+    "pluginName" : "cmmstk2nwk_global_static_routing_default",
+    "pluginNote" : "GlobalStaticRoutingDetault",
+    "pluginNoteI18n" : "全局默认静态路由",
+    "pluginDescription": {
+        "introduction": "全局默认静态路由模块是一个网络通信基础插件，用于定义和管理网络设备中的默认静态路由规则。其核心功能是通过手动配置路由表条目，指定数据包的默认转发路径，确保在目标地址未匹配任何特定路由时，流量能够通过预设的默认网关或接口进行传输。本插件支持多协议、多接口场景，适用于需要稳定路由策略的网络架构。",
+        "coreFunctions": [
+            "默认路由配置",
+            "静态路由表管理",
+            "路由优先级控制",
+            "路由持久化"
+        ],
+        "functions": [
+            "多网络接口绑定",
+            "路由策略隔离",
+            "动态路由兼容性",
+            "路由状态监控"
+        ],
+        "applicationScenarios": [
+            "企业网络出口管理",
+            "云计算虚拟网络",
+            "物联网边缘网关",
+            "多链路负载均衡"
+        ],
+        "application": [
+            "分支机构网络互联",
+            "5G CPE设备",
+            "工业控制网络"
+        ],
+        "parameters": [
+            {
+                "name": "最大路由条目数",
+                "value": "1024条"
+            },
+            {
+                "name": "协议支持",
+                "value": "IPv4, IPv6"
+            },
+            {
+                "name": "优先级范围（Metric）",
+                "value": "0∼255(数值越小优先级越高)"
+            },
+            {
+                "name": "配置生效时间",
+                "value": "<100ms"
+            },
+            {
+                "name": "兼容性",
+                "value": "Linux/Windows网络栈"
+            },
+            {
+                "name": "日志输出",
+                "value": "Syslog, JSON"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "多接口下默认路由不生效？",
+                "solution": "检查接口状态及IP配置，或通过策略路由（Policy-Based Routing）指定出口条件。"
+            }
+        ]
+    },
+    "pluginSignature" : "cmmstk2nwk_wHMDWfIVKpH65IythJbT",
+    "pluginDefaultSettings" : {
+    }
+}

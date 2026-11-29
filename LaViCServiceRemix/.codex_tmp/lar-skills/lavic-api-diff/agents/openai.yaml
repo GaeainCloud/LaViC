@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "LaViC 接口对比"
+  short_description: "对比两份接口快照并输出新增变更删除结果"
+  default_prompt: "请使用 lavic-api-regression 项目对比两份接口快照，输出新增、变更和删除的接口结果，并保存为可复用的 diff 文件。"

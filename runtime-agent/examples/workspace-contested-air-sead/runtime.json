@@ -1,0 +1,50 @@
+{
+  "recordSig": "sr_contested_air_sead_s01",
+  "tickHz": 1,
+  "decisionArchitecture": "hybrid",
+  "taskGoal": {
+    "decisionLoop": "task_goal",
+    "todoSourceMode": "task_goal_executor",
+    "globalPlanningEnabled": true,
+    "autoCompleteGlobalGoalOnChildSuccess": false,
+    "trackFusion": {
+      "enabled": true,
+      "minDistinctTicks": 2,
+      "maxAgeTicks": 30,
+      "requireOpposingIff": true
+    }
+  },
+  "adaptiveTick": {
+    "enabled": true,
+    "idleTickHz": 0.25,
+    "activeTickHz": 2,
+    "activateOnEventTypes": [
+      "target_detected",
+      "target_updated",
+      "command_rejected",
+      "weapon_launch",
+      "weapon_impact"
+    ],
+    "activateOnKeywords": [
+      "red-ewr-01",
+      "red-sam-",
+      "red-interceptor-",
+      "radarOff",
+      "radarOn",
+      "launchWeapon"
+    ]
+  },
+  "phases": ["observe", "orient", "coordinate", "command", "review"],
+  "agents": [
+    "airspace-track-fusion",
+    "blue-air-operations-commander",
+    "blue-sead-coordinator",
+    "red-iads-commander",
+    "air-combat-reviewer"
+  ],
+  "workflows": ["default"],
+  "defaults": {
+    "proposalTimeoutMs": 300,
+    "reviewTimeoutMs": 150
+  }
+}

@@ -1,0 +1,53 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "AFSBrawlerMover",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "AFSBrawlerMover",
+            "dynPluginName": "iagnt_dynamics_afs_brawler",
+            "dynSettings": {
+                "modeSettings": [
+                    {
+                        "modeIndex": 20,
+                        "modeName": "NewHeading",
+                        "modeNameI18n": "执行航点",
+                        "modeKeyword": "NewHeading",
+                        "modeParamType": "Waypoint"
+                    },
+                    {
+                        "modeIndex": 21,
+                        "modeName": "NewHeadings",
+                        "modeNameI18n": "执行航点列",
+                        "modeKeyword": "NewHeadings",
+                        "modeParamType": "Waypoints"
+                    }
+                ]
+            }
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [
+    ],
+    "varpool": [
+    ],
+    "waypoints": [
+    ]
+}

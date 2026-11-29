@@ -1,0 +1,41 @@
+{
+    "pluginName" : "iagnt_rscheduler_parkingpath",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "rSchedulerName" : "AirportParkingPath",
+    "rSchedulerNameI18n" : "机场停泊路径",
+    "rSchedulerKey" : "rscheduler_7F3IxOys6RWn1uOUGAgt",
+    "rSchedulerKeyword" : "AirportParkingPath",
+    "rscType" : 4
+}

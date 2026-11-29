@@ -1,0 +1,149 @@
+server:
+  port: 7982
+  tomcat:
+    max-http-form-post-size: 65536
+    connection-timeout: 180000
+logging:
+  level:
+    root: INFO
+    net.schmizz.sshj: WARN
+
+spring:
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+  main:
+    allow-bean-definition-overriding: true
+  data:
+    # mongoDB数据库 ip需要根据实际情况修改，mongoDEb默认端口27017，部署时候如果有修改需要修改。账号密码根据部署时设置的账号密码
+    mongodb:
+      host: "${MONGO_HOST:127.0.0.1}" #421指定MongoDB服务地址
+      port: 27017 #指定端口，默认就为27017
+      database: lavicV16012 #指定使用的数据库(集合)
+      username: "${MONGO_APP_USERNAME:lavic}"
+      password: "${MONGO_APP_PASSWORD:}"
+      authentication-database: admin
+    neo4j:
+      uri: "${NEO4J_URI:bolt://127.0.0.1:7687}"
+      username: "${NEO4J_APP_USERNAME:neo4j}"
+      password: "${NEO4J_APP_PASSWORD:}"
+  # agent注册进nacos的名字配置，gateway路由服务名
+  application:
+    name: core
+  mvc:
+    async:
+      request-timeout: 6000000
+    pathmatch:
+      matching-strategy: ant_path_matcher
+    static-path-pattern: /**
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+
+#springfox:
+#  documentation:
+#    swagger-ui:
+#      enabled: true
+#    swagger:
+#      v2:
+#        path: /v2/api-docs
+#    auto-startup: true
+#    enabled: true
+
+# gaeactor的配置信息
+# 注意：getPlugin需要根据静态gaeactor manager http接口来设置，默认端口19089。ip需要根据具体服务器设置
+# 静态gaeactor： 需要单独启动的gaeactor，在gaeactor文件包中使用Dockerfile_gaeactor_hub，之后执行sh文件
+# 静态gaeactor使用原因： doe中启动服务是通过前台创建想定后创建DOE才会启动一个gaeactor，但是在这之前，需要在中后台新建Agent并且设置插件信息，但是插件信息又是需要从gaeactor接口获取，所以需要一个静态Gaeeactor为中后台创建Agent选择插件提供接口
+Gaeactor:
+  maxPort: 30000
+  getPlugins: "${GAEACTOR_GET_PLUGINS_URL:http://127.0.0.1:19089/getPlugins}"
+  reviewUrl: "${GAEACTOR_REVIEW_URL:http://127.0.0.1:19088}"
+  shellCommand: cmd.exe
+  shellOption: /c
+  workDir: D:/gaeactor/Release_20250512_03/
+  startScript: run_group_cmd.bat
+  killScript: killprocesses.bat
+  redisPwd: "${REDIS_PASSWORD:}"
+  privateIp: "${POD_IP:127.0.0.1}"
+  publicIp: "${LAVIC_PUBLIC_IP:127.0.0.1}"
+  service: gaeactor_hub_http_port,gaeactor_hub_websocket_port,gaeactor_hub_heartbeat_port,review,gaeactor_hub_manager_http_port,gaeactor_hub_manager_websocket_port,gaeactor_process_monitor_http_port,redis_port
+  sourcePorts: 18087,31769,31770,31771,18088,18092,16379
+  ports: 18087,31769,31770,31771,18088,18092,16379
+  imageName: "${GAEACTOR_IMAGE_NAME:gaeactor:1.0}"
+  redis:
+    authentication: "${REDIS_PASSWORD:}" #获取所有插件的接口，这个接口单独处理，需要设置固定ip端口
+  logDir: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\logs
+
+
+minio:
+  # URL,域名，或者ip地址
+  endpoint: "${MINIO_HOST:127.0.0.1}"
+  publicEndpoint: "${MINIO_PUBLIC_ENDPOINT:127.0.0.1:9000}"
+  # 端口号
+  port: 9000
+  accessKey: "${MINIO_APP_USERNAME:}"
+  # 密码
+  secretKey: "${MINIO_APP_PASSWORD:}"
+  # 默认的存储桶
+  bucketName: lavic
+  # 储存日志
+  logPath: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\minio
+  campUrl: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\minio\导调方.jpg
+
+
+
+# gitlab设置信息
+# enable： 设置是否使用gitlab。enable如果设置为true,则部署的服务必须有gitlab,且必须设置可用的gitLab路径token,需要从gitLab管理员账号下获取token
+# ip端口信息需要部署gitLab之后通过管理员账号在gitLab设置后获取
+# logPath： 部署的时候，此文件需要挂载，此文件存在目的是为了从gitlab中通过Clone或者pull时候可以将数据导入到本地的指定目录。logPath就是这个指定的目录
+gitlab:
+  enable: false
+  url: "${GITLAB_URL:http://127.0.0.1:8928/}"
+  accessToken: "${GITLAB_ACCESS_TOKEN:}"
+  localPath: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\gitlab
+
+# Agent校验文件路径
+schema:
+  agent: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\schema\AgentData_schema.json
+  enableCheck: false
+  agentPattern: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\schema\patterndata_schema.json
+  doctrine: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\schema\doctrine_schema.json
+  doe: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\schema\doe_schema.json
+
+
+# agent数据导出的路径，部署时候此文件需要挂载，此处的路径为容器内的下载路径
+agent:
+  exportUrl: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\agent\
+elevation:
+  rootPath: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\hgt
+doe:
+  dataUrl: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\doe\data
+  resultUrl: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\doe\result
+  doeDir: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\doe\doe
+ai:
+  markitdown: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\coze\markitdown
+
+dllPath: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\dll
+
+center:
+  enable: false  #是否启动中央服务器
+  sync: false #是否启动数据同步，将中央服务器的数据同步到本地
+  url: "${CENTER_URL:http://127.0.0.1:9999/}"
+
+model:
+  zipPath: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\model\zip\
+  tempPath: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\model\temp\
+
+coze:
+  configFilePath: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\config\coze_oauth_config.json
+  uId: 2821777799781259
+
+version:
+  versionPath: D:\java\01.software\06.idea\workspace\lavic_service_V2.0\lavic_core\src\main\resources\serviceData\config\version.properties
+
+file:
+  excelSavePath: "D:\\javaproject\\lavic-service\\lavic_upload\\src\\main\\resources\\航班信息.xlsx"
+

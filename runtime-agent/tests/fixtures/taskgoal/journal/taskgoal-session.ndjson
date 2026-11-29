@@ -1,0 +1,6 @@
+{"type":"session.started","sessionId":"session-001","recordSig":"sig-001","at":"2026-06-16T00:00:00Z"}
+{"type":"world.tick.synced","tickId":1,"worldSnapshotHash":"snap-001"}
+{"type":"executor.catalog.refreshed","tickId":1,"catalogVersion":"cat-v1"}
+{"type":"agent.run.started","record":{"agentRunId":"run-001","agentId":"agent-001","authorityLevel":"frontline","trigger":{"type":"global_goal","id":"global-001"},"input":{"worldSnapshotHash":"snap-001","taskGoalGraphRevision":0,"executorCatalogVersion":"cat-v1","agentContractHash":"abc123"},"output":{"patches":[],"notes":[]},"status":"running","startedAt":"2026-06-16T00:00:01Z"}}
+{"type":"agent.run.completed","record":{"agentRunId":"run-001","agentId":"agent-001","authorityLevel":"frontline","trigger":{"type":"global_goal","id":"global-001"},"input":{"worldSnapshotHash":"snap-001","taskGoalGraphRevision":0,"executorCatalogVersion":"cat-v1","agentContractHash":"abc123"},"output":{"patches":[],"notes":["Test note"]},"status":"completed","startedAt":"2026-06-16T00:00:01Z","completedAt":"2026-06-16T00:00:02Z"}}
+{"type":"world.tick.synced","tickId":2,"worldSnapshotHash":"snap-002"}

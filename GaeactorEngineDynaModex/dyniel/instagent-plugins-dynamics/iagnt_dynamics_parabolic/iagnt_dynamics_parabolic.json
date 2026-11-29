@@ -1,0 +1,48 @@
+{
+    "pluginName": "iagnt_dynamics_parabolic",
+    "pluginNote": "Parabolic",
+    "pluginNoteI18n": "自由拋体",
+    "pluginDescription": {
+        "introduction": "自由拋体插件通过模拟物体在重力作用下的抛射运动，提供了一个直观的方式来研究物体的轨迹、速度和加速度等动力学特性。用户可以通过调整初始条件，如初速度、发射角度和高度，来观察不同参数对运动轨迹的影响。",
+        "coreFunctions": [
+            "抛物线运动建模",
+            "动态参数调整",
+            "碰撞与落点预测"
+        ],
+        "functions": [
+            "基础抛体计算",
+            "空气阻力模型",
+            "环境参数适配",
+            "动态状态更新"
+        ],
+        "applicationScenarios": [
+            "军事仿真",
+            "教育实验"
+        ],
+        "application": [
+            "炮弹弹道验证",
+            "月球环境模拟"
+        ],
+        "parameters": [],
+        "usageGuide": [
+            "快速启动步骤",
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "callSteps": [
+            "导入系统参数",
+            "配置仿真参数",
+            "设置初始条件",
+            "运行仿真",
+            "查看分析结果"
+        ],
+        "faq": []
+    },
+    "pluginSignature": "dynamics_Q0tMoUoJMvxyT1iRqNu9",
+    "pluginDefaultSettings": {
+        "dynSettings": {}
+    }
+}

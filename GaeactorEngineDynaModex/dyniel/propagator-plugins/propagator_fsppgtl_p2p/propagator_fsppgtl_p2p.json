@@ -1,0 +1,86 @@
+{
+    "pluginName" : "propagator_fsppgtl_p2p",
+    "pluginNote" : "FreeSpacePropagationLoss(P2P)",
+    "pluginNoteI18n" : "自由空间传播损耗(点对点)",
+    "pluginDescription": {
+        "introduction": "自由空间传播损耗（点对点）插件是一个基于ITU-R P.525-3标准的无线信号传播损耗计算工具，专用于理想自由空间环境下点对点（P2P）通信链路的路径损耗建模。其核心功能是通过Friis公式计算电磁波在无遮挡、无干扰环境中的理论传输损耗，为无线系统设计、链路预算分析及网络规划提供基础支持。",
+        "coreFunctions": [
+            "自由空间路径损耗计算",
+            "标准兼容性",
+            "理想化环境建模"
+        ],
+        "functions": [
+            "参数输入范围",
+            "多单位支持",
+            "实时计算与输出"
+        ],
+        "applicationScenarios": [
+            "卫星通信链路预算",
+            "微波中继系统设计",
+            "无线网络规划",
+            "教学与科研"
+        ],
+        "application": [
+            "低轨卫星星座设计",
+            "5G毫米波基站覆盖分析",
+            "深空通信研究"
+        ],
+        "parameters": [
+            {
+                "name": "计算精度",
+                "value": "±0.1dB（双精度浮点运算）"
+            },
+            {
+                "name": "输入接口",
+                "value": "频率（Hz）、距离（m）"
+            },
+            {
+                "name": "输出接口",
+                "value": "路径损耗（dB）"
+            },
+            {
+                "name": "兼容性",
+                "value": "Windows/Linux,MATLAB/Python API"
+            },
+            {
+                "name": "响应时间",
+                "value": "<1ms（单次计算）​"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "实际环境损耗与理论值偏差较大？",
+                "solution": "自由空间模型仅适用于理想环境，实际需叠加多径损耗、大气衰减等修正项。"
+            },
+            {
+                "question": "高频段（如毫米波）计算结果是否可靠？",
+                "solution": "是，但需注意高频信号易受雨雪天气影响，需额外考虑ITU-R P.838雨衰模型。"
+            },
+            {
+                "question": "如何扩展非理想环境下的损耗计算？",
+                "solution": "建议集成其他插件（如 propagator_itu_urban）实现多模型联合仿真。"
+            },
+            {
+                "question": "输入参数超出范围如何处理？",
+                "solution": "插件自动提示无效输入，并限制计算在标准定义的有效范围内。"
+            }
+        ]
+    },
+    "pluginSignature" : "propagator_WyzOzZf6iy2AvTjw411H",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 0,
+    "ITU_Standard_Code" : "ITU-R P.525-3",
+    "pluginVariables" : [
+    ]
+}

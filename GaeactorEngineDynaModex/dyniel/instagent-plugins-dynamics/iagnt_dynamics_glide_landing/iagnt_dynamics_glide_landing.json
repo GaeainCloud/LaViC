@@ -1,0 +1,79 @@
+{
+    "pluginName": "iagnt_dynamics_glide_landing",
+    "pluginNote": "Glide Landing",
+    "pluginNoteI18n": "滑跑降落",
+    "pluginDescription": {
+        "introduction": "滑跑降落插件提供了一个详细的模拟环境，用于研究飞行器在接触地面后的行为。通过精确模拟降落过程中的动力学参数，如速度、加速度、摩擦力等，用户可以优化降落策略，提高降落的安全性和效率。",
+        "coreFunctions": [
+            "无动力滑行控制",
+            "动态环境适配"
+        ],
+        "functions": [
+            "滑跑轨迹计算",
+            "制动逻辑控制",
+            "环境参数适配",
+            "紧急状态处理"
+        ],
+        "applicationScenarios": [
+            "飞行训练模拟",
+            "跑道设计验证",
+            "无人机回收测试"
+        ],
+        "application": [
+            "民航客机紧急着陆",
+            "舰载机着舰滑跑",
+            "极地科考飞机降落"
+        ],
+        "parameters": [
+            {
+                "name": "初始滑跑速度",
+                "value": "50-100 m/s"
+            },
+            {
+                "name": "最大减速度",
+                "value": "3.5 m/s²"
+            },
+            {
+                "name": "跑道摩擦系数",
+                "value": "0.3-0.8"
+            },
+            {
+                "name": "最小停止距离",
+                "value": "500-1500 m"
+            }
+        ],
+        "usageGuide": [
+            "1. 设置初始降落参数（速度、重量等）",
+            "2. 配置跑道环境（长度、摩擦系数等）",
+            "3. 选择制动模式（自动/手动）",
+            "4. 启动滑跑模拟",
+            "5. 分析滑跑数据"
+        ],
+        "callSteps": [
+            "1. 初始化滑跑模拟器",
+            "2. 设置飞行器动力学参数",
+            "3. 配置跑道特性",
+            "4. 注册事件监听器",
+            "5. 执行滑跑模拟",
+            "6. 获取性能分析报告"
+        ],
+        "faq": [
+            {
+                "question": "如何模拟不同跑道条件？",
+                "solution": "通过setRunwayCondition()接口设置摩擦系数和坡度参数"
+            },
+            {
+                "question": "能否模拟刹车失效情况？",
+                "solution": "调用simulateBrakeFailure()可测试紧急制动系统"
+            },
+            {
+                "question": "如何获取最优制动点？",
+                "solution": "系统会自动计算并标记最佳制动起始位置"
+            }
+        ]
+    },
+    "pluginSignature": "dynamics_JuNCuRJCuZi9WqZuc4PS",
+    "pluginDefaultSettings": {
+        "dynSettings": {}
+    }
+}

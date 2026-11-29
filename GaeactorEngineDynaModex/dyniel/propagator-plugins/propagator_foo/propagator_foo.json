@@ -1,0 +1,89 @@
+{
+    "pluginName" : "propagator_foo",
+    "pluginNote" : "Foo",
+    "pluginNoteI18n" : "缺省",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "propagator_Sbh76PtRFZR6MEHaJWSL",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 255,
+    "ITU_Standard_Code" : "",
+    "pluginVariables" : [
+        {
+            "varKeyword" : "opt",
+            "varType" : "String",
+            "varUnit" : "",
+            "varLimits" : "P2A,P2P,TIERWAVE,RADAR",
+            "varNameEn" : "Model Options",
+            "varNoteEn" : "Model Options, P2A:Peer2Area, P2P:Peer2Peer, TIERWAVE:Tier Wave, RADAR: Transmitter/Receiver Radar Model",
+            "varNameI18n" : "模型选项",
+            "varNoteI18n" : "模型选择，P2A:点到区链路, P2P:点到点, TIERWAVE:层波, RADAR: 雷达收发器损耗建模",
+            "varDefault" : "RADAR"
+        },
+        {
+            "varKeyword" : "f",
+            "varType" : "Double",
+            "varUnit" : "MHz",
+            "varLimits" : "f>=0.01",
+            "varNameEn" : "System Frequency(MHz)",
+            "varNoteEn" : "System Frequency(MHz)",
+            "varNameI18n" : "系统的频率(MHz)",
+            "varNoteI18n" : "系统的频率(MHz)",
+            "varDefault" : 1.0
+        },
+        {
+            "varKeyword" : "sigma",
+            "varType" : "Double",
+            "varUnit" : "m^2",
+            "varLimits" : "sigma>=0.00000001",
+            "varNameEn" : "Radar Cross Section(m^2)",
+            "varNoteEn" : "Radar Cross Section(m^2)",
+            "varNameI18n" : "雷达目标的横截面(m^2)",
+            "varNoteI18n" : "雷达目标的横截面(m^2)",
+            "varDefault" : 1.0
+        },
+        {
+            "varKeyword" : "d",
+            "varType" : "Double",
+            "varUnit" : "km",
+            "varLimits" : "d>=0.0000",
+            "varNameEn" : "Radar-Target Distance(km)",
+            "varNoteEn" : "Radar-Target Distance(km)",
+            "varNameI18n" : "雷达与目标之间的距离(km)",
+            "varNoteI18n" : "雷达与目标之间的距离(km)",
+            "varDefault" : 1.0
+        }
+    ]
+}

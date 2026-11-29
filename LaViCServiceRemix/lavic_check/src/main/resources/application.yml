@@ -1,0 +1,59 @@
+server:
+  port: 7985
+  tomcat:
+    max-http-form-post-size: 65536
+    connection-timeout: 180000
+logging:
+  level:
+    root: INFO
+    net.schmizz.sshj: WARN
+
+spring:
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 500MB
+      max-request-size: 500MB
+  main:
+    allow-bean-definition-overriding: true
+  data:
+    # mongoDB数据库 ip需要根据实际情况修改，mongoDEb默认端口27017，部署时候如果有修改需要修改。账号密码根据部署时设置的账号密码
+    mongodb:
+      host: "${MONGO_HOST:127.0.0.1}" #421指定MongoDB服务地址
+      port: 27017 #指定端口，默认就为27017
+      database: lavicV16012 #指定使用的数据库(集合)
+      username: "${MONGO_APP_USERNAME:lavic}"
+      password: "${MONGO_APP_PASSWORD:}"
+      authentication-database: admin
+  application:
+    name: check
+  mvc:
+    async:
+      request-timeout: 6000000
+    pathmatch:
+      matching-strategy: ant_path_matcher
+    static-path-pattern: /**
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+  profiles:
+    active: dev
+
+docker:
+  # 本地服务
+  url: "${DOCKER_HOST:tcp://127.0.0.1:2375}" #dev云上控制docker
+  ip: "${DOCKER_IP:127.0.0.1}" #dev显示IP
+  noDoEService: /gateway,/user,/core,/static_gaeactor,/nacos,/mongodb,/minio,/neo4j-instance
+  service: /gateway,/user,/core,/static_gaeactor,/nacos,/mongodb,/minio,/neo4j-instance
+  monitor:
+    ip: "${DOCKER_MONITOR_IP:127.0.0.1}"
+    username: node1
+    password: "${DOCKER_MONITOR_PASSWORD:}"
+
+
+
+
+
+
+

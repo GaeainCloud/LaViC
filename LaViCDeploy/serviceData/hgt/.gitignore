@@ -1,0 +1,4 @@
+# Keep the mount directory tracked without committing elevation datasets.
+*.hgt
+*.HGT
+!.gitignore

@@ -1,0 +1,35 @@
+﻿%% SYSTLC: Rass Linux Target TMF: rass_gcc.tmf MAKE: make_rtw EXTMODE: no_ext_comm
+%% SYSTLC: Rass Windows Target TMF: rass_vc.tmf MAKE: make_rtw EXTMODE: no_ext_comm
+%% SYSTLC: Rass QNX Target TMF: rass_qnx.tmf MAKE: make_rtw EXTMODE: no_ext_comm
+%%
+
+%selectfile NULL_FILE
+
+%assign CodeFormat = "Embedded-C"
+%assign TargetType = "RT"
+%assign Language   = "C"
+
+%assign AutoBuildProcedure = TLC_FALSE
+%assign SuppressSetEventsForThisBaseRateFcn = TLC_FALSE
+%assign InlineSetEventsForThisBaseRateFcn  = TLC_TRUE
+%assign SuppressMultiTaskScheduler = TLC_TRUE
+
+%include "codegenentry.tlc"
+
+%if !IsModelReferenceTarget() 
+  %include "rass_interface.tlc"
+%endif
+
+/%
+  BEGIN_RTW_OPTIONS
+  %----------------------------------------%
+  % ÅäÖÃRTWÑ¡Ïî %
+  %----------------------------------------%
+
+  rtwgensettings.DerivedFrom = 'ert.tlc';
+  rtwgensettings.BuildDirSuffix = '_rass';
+  rtwgensettings.Version = '1';
+  rtwgensettings.SelectCallback = ['rass_select_handler(hDlg, hSrc)'];
+
+  END_RTW_OPTIONS 
+%/

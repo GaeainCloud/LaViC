@@ -1,0 +1,41 @@
+{
+    "pluginName" : "cgntviff_rcrt",
+    "pluginNote" : "RC/RT",
+    "pluginNoteI18n" : "遥控/遥测",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "cgntviff_wnCXUTYPeIVwA4HoMOHU",
+    "pluginDefaultSettings" : {
+    }
+}

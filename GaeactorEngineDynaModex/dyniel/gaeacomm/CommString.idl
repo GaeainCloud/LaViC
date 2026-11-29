@@ -1,0 +1,9 @@
+module CommType {
+    struct CommString {
+        string agentIdSnd;
+        string agentIdRcv;
+        string topic;
+        string subtopic;
+        string message;
+    };
+};

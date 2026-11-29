@@ -1,0 +1,50 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+    image: lavic-gateway:local
+    pull_policy: if_not_present
+    environment:
+      JWT_SECRET:
+    ports:
+      - "7980:7980"
+    restart: unless-stopped
+
+  user:
+    build:
+      context: .
+      dockerfile: Dockerfile.user
+    image: lavic-user:local
+    pull_policy: if_not_present
+    environment:
+      JWT_SECRET:
+    ports:
+      - "7981:7981"
+    restart: unless-stopped
+
+  core:
+    # Use LaViCDeploy for the full local stack. This helper only builds and runs
+    # the current service images from monorepo-local Dockerfiles.
+    # The core image build expects gaeactor_linux_amd64 to be staged in this
+    # directory before `docker compose build core`.
+    build:
+      context: .
+      dockerfile: Dockerfile.core
+    image: lavic-core:local
+    pull_policy: if_not_present
+    # Core launches dynamic Gaeactor children; an init process must reap them.
+    init: true
+    environment:
+      JWT_SECRET:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+      JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8
+    ports:
+      - "7982:7982"
+    volumes:
+      - lavic-elevation-data:/app/serviceData/hgt
+    restart: unless-stopped
+
+volumes:
+  lavic-elevation-data:

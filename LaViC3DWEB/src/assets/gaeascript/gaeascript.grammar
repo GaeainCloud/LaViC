@@ -1,0 +1,359 @@
+@dialects { }
+
+@precedence {
+  else @right,
+  prefix,
+  exp @left,
+  times @left,
+  plus @left,
+  shift @left,
+  rel @left,
+  satisfies,
+  equal @left,
+  bitAnd @left,
+  bitXor @left,
+  bitOr @left,
+  and @left,
+  or @left,
+  xor @left,
+  nand @left,
+  mand @left,
+  mor @left,
+  assign @right,
+  comma @left,
+  statement @cut
+}
+
+@top Script { Hashbang? statement* }
+
+@top SingleExpression { expression }
+
+statement[@isGroup=Statement] {
+    ForStatement { kw<"for"> ForSpec statement } |
+    WhileStatement { kw<"while"> ParenthesizedExpression statement } |
+    DoWhileStatement { kw<"do"> statement kw<"while"> ParenthesizedExpression } |
+    IfStatement { kw<"if"> ParenthesizedExpression statement (!else kw<"else"> statement)? } |
+    SwitchStatement { kw<"switch"> ParenthesizedExpression SwitchBody { "{" switchItem* "}" } } |
+    ReturnStatement { kw<"return"> (noSemi expression)? semi } |
+    TryStatement {
+      kw<"try"> Block
+      CatchClause { kw<"catch"> ("(" pattern ")")? Block }?
+      FinallyClause { kw<"finally"> Block }?
+    } |
+    BreakStatement { kw<"break"> (noSemi Label)? semi } |
+    ContinueStatement { kw<"continue"> (noSemi Label)? semi } | 
+    LabeledStatement { Label ":" statement } |
+    declaration
+
+} 
+
+ForSpec {
+  "(" VariableDeclaration? ";" expression? ";" expression? ")"
+}
+
+declaration {
+  FunctionDeclaration 
+}
+
+FunctionDeclaration {
+   ReturnType FunctionName Parameters (Block | semi)
+}
+
+// 返回类型定义
+ReturnType {
+    kw<"int"> | kw<"double"> | kw<"inline"> | kw<"auto">
+}
+
+// 函数名，可以是标识符，可能有修饰符
+FunctionName {
+    VariableName
+}
+
+// 函数名定义，标识符（函数名），可能有修饰符
+VariableName {
+    kw<"int"> | kw<"double"> | kw<"inline"> | kw<"auto">? identifier
+}
+
+// 参数列表，可能有一个或多个参数
+Parameters {
+    "(" ParameterList? ")"
+}
+
+// 参数列表定义
+ParameterList {
+    Parameter ("," Parameter)*
+}
+
+// 单个参数的定义，包括类型和标识符
+Parameter {
+    Type identifier
+}
+
+// 类型定义
+Type {
+    kw<"int"> | kw<"double"> | kw<"auto">
+}
+
+// 返回语句定义
+ReturnStatement {
+    kw<"return"> expression? ";"
+}
+
+variableDeclarationKeyword {
+  kw<"let"> | kw<"var"> | kw<"const"> 
+}
+
+VariableDeclaration {
+  variableDeclarationKeyword commaSep1<patternAssignTyped> semi
+}
+
+patternAssignTyped {
+  pattern Optional? TypeAnnotation? ("=" expressionNoComma)?
+}
+
+commaSep1<content> {
+  content ("," content)*
+}
+
+commaSep<content> {
+  "" | content ("," content?)*
+}
+
+TypeAnnotation { ":" type }
+
+pattern { VariableDefinition | ArrayPattern | ObjectPattern }
+
+ArrayPattern {
+  "[" commaSep<("..."? patternAssign)?> ~destructure "]"
+}
+
+ObjectPattern {
+  "{" commaSep<PatternProperty> ~destructure "}"
+}
+
+patternAssign {
+  pattern ("=" expressionNoComma)?
+}
+
+expression[@isGroup=Expression] {
+    expressionNoComma | SequenceExpression
+}
+
+SequenceExpression {
+  expressionNoComma !comma ("," expressionNoComma)+
+}
+
+expressionNoComma {
+    Number |
+    String |
+    UnaryExpression |  // 添加UnaryExpression支持按位非
+    BinaryExpression |
+    FunctionCall | // 添加函数调用支持
+    specificKeyword 
+
+}
+
+UnaryExpression {
+  !prefix (kw<"void"> | kw<"typeof"> | kw<"delete"> |
+          LogicOp<"!"> | BitOp<"~"> | incdec | incdecPrefix | plusMin)
+  expressionNoComma
+}
+
+FunctionCall {
+  (kw<"acos"> | kw<"acosh"> | kw<"asin"> | kw<"asinh"> | kw<"atan"> | kw<"atan2"> | kw<"atanh"> |
+   kw<"cos"> | kw<"cosh"> | kw<"cot"> | kw<"csc"> | kw<"sec"> | kw<"sin"> | kw<"sinc"> |
+   kw<"sinh"> | kw<"tan"> | kw<"tanh"> | kw<"deg2rad"> | kw<"rad2deg"> | kw<"deg2grad"> | kw<"grad2deg"> |
+   kw<"absolute_hgt"> | kw<"relative_hgt"> | kw<"latitude"> | kw<"longitude"> | kw<"get_agent_latitude"> | kw<"get_agent_longitude"> |
+   kw<"get_agent_relative_hgt"> | kw<"get_agent_runtime_d"> | kw<"get_agent_runtime_t"> | kw<"get_agent_speed"> | kw<"get_agent_speed_last_nonzero"> | kw<"speed"> |
+   kw<"set_speed"> | kw<"set_agent_speed"> | kw<"set_delay_trigger_agent_action"> | kw<"set_delay_trigger_agent_speed"> |
+   kw<"action"> | kw<"agent_attach"> | kw<"agent_attach2"> | kw<"agent_detach"> | kw<"agent_detach2"> | kw<"agent_speak"> |
+   kw<"commstack_send"> | kw<"comm_send"> | kw<"comm_upsert_contact"> | kw<"dyn_feat"> | kw<"dyn_progress"> | kw<"dyn_shift"> |
+   kw<"end"> | kw<"exit_navigation"> | kw<"foo"> | kw<"var_get_number"> | kw<"var_set_number"> | kw<"get_agent_var_d"> |
+   kw<"get_agent_var_number"> | kw<"get_agent_var_string"> | kw<"get_agent_var_strings_element"> | kw<"get_agent_var_strings_length"> |
+   kw<"get_stopping_vicinity_dist"> | kw<"get_target_mean_location"> | kw<"get_target_modsig"> | kw<"get_target_modsigs_size"> |
+   kw<"ib_register_aab"> | kw<"is_missionable"> | kw<"is_navigating"> | kw<"is_target_known"> | kw<"navigate"> |
+   kw<"plot_reset"> | kw<"plot_show"> | kw<"poi_get_space_occupy_agent"> | kw<"poi_is_matching_keyword"> | kw<"poi_remove_space_occupy_agent"> |
+   kw<"poi_set_space_occupy_agent"> | kw<"poi_var_get_number"> | kw<"poi_var_get_number_by_location"> | kw<"poi_var_set_number"> |
+   kw<"protoc_get_param_bytes"> | kw<"protoc_get_param_double"> | kw<"protoc_get_param_int"> | kw<"protoc_get_param_str"> |
+   kw<"protoc_set_param_bytes"> | kw<"protoc_set_param_double"> | kw<"protoc_set_param_int"> | kw<"protoc_set_param_str"> |
+   kw<"schedule_is_resource_assigned"> | kw<"schedule_recycle_resource"> | kw<"schedule_take_resource"> | kw<"set_agent_lifespan"> |
+   kw<"set_agent_var_d"> | kw<"set_agent_var_number"> | kw<"set_agent_var_string"> | kw<"set_agent_var_strings_by_graphroute_neighbors_ids"> |
+   kw<"set_agent_var_strings_by_handling_agent_ids"> | kw<"set_agent_var_strings_by_target_ids"> | kw<"set_target_handling_agent_ids"> |
+   kw<"set_target_modsig"> | kw<"smd_create_by"> | kw<"smd_create_by_tmpl"> | kw<"smd_create_with"> | kw<"smd_ctrl"> | kw<"smd_exists"> |
+   kw<"smd_operate_orient"> | kw<"smd_operate_position"> | kw<"smd_recycle"> | kw<"smd_workingmode_set"> | kw<"dbg_print"> |
+   kw<"dbl2str"> | kw<"dbl2strex"> | kw<"int2str"> | kw<"str2dbl"> | kw<"str2int"> | kw<"str2longlong"> | kw<"str_contains"> |
+   kw<"str_endwith"> | kw<"str_startwith"> | kw<"bitwise_and"> | kw<"bitwise_and_not"> | kw<"bitwise_or"> | kw<"bitwise_xor">
+  )
+  "(" expressionNoComma ")"
+}
+
+specificKeyword {
+  kw<"fbb_alon"> | kw<"fbb_alat"> | kw<"fbb_ahgt"> | kw<"fbb_aref"> | kw<"fbb_aid"> |
+  kw<"fbb_abdist"> | kw<"fbb_usage"> | kw<"fbb_modsig"> | kw<"fbb_field"> |
+  kw<"fbb_poi_key"> | kw<"fbb_bid"> | kw<"fbb_blon"> | kw<"fbb_blat"> | kw<"fbb_bhgt"> |
+  kw<"fbb_bref"> | kw<"fbb_event_type"> | kw<"fbb_event_timestamp"> | kw<"fbb_a_sensingid"> |
+  kw<"fbb_self_id"> | kw<"fbb_self_iffcode"> | kw<"fbb_a_iffcode"> | kw<"fbb_b_iffcode"> |
+  kw<"fbb_sensorulidType"> | kw<"fbb_entityulidType"> |
+  kw<"WAVE_PTY_USAGE_UNDEFINED"> | kw<"WAVE_PTY_USAGE_ECHOSENSE"> | kw<"WAVE_PTY_USAGE_INTFERNCE"> |
+  kw<"WAVE_PTY_USAGE_SUPRESSOR"> | kw<"WAVE_PTY_USAGE_LASERBURN"> | kw<"WAVE_PTY_USAGE_VIBRATION"> |
+  kw<"WAVE_PTY_USAGE_MCRWVBURN"> | kw<"WAVE_PTY_USAGE_SHOCKWAVE"> | kw<"WAVE_PTY_USAGE_DETECTION"> |
+  kw<"WAVE_PTY_USAGE_EXPLOSION"> | kw<"WAVE_PTY_USAGE_SPACEOVRLP"> | kw<"WAVE_PTY_USAGE___COMM___"> |
+  kw<"WAVE_PTY_USAGE__INFRARED"> |
+  kw<"FMD_WKMD____SLEEP___"> | kw<"FMD_WKMD___SEARCH___"> | kw<"FMD_WKMD_COARSETRACK"> |
+  kw<"FMD_WKMD__FINETRACK_"> | kw<"FMD_WKMD___LOSTPRC__"> | kw<"FMD_WKMD_REFLECTION_"> |
+  kw<"FMD_EVENT_TYPE_ADD_"> | kw<"FMD_EVENT_TYPE_REMOVE_"> | kw<"FMD_EVENT_TYPE_UPDATE_"> |
+  kw<"AGENT_LIFESPAN_STATUS_VALID"> | kw<"AGENT_LIFESPAN_STATUS_INVALID_STOP_STEP"> |
+  kw<"AGENT_LIFESPAN_STATUS_INVALID_STOP_STEP_CLEAR_RES">
+}
+
+switchItem {
+  CaseLabel { kw<"case"> expression ":" } |
+  DefaultLabel { kw<"default"> ":" } |
+  statement
+}
+
+BinaryExpression {
+  expressionNoComma !exp ArithOp<"**"> expressionNoComma |  // x ** y,x 的 y 次幂let
+  expressionNoComma !times (divide | ArithOp<"%"> | ArithOp<"*">) expressionNoComma | //除法,取模,乘法 *,/,%
+  expressionNoComma !plus plusMin expressionNoComma |  //+,-
+  expressionNoComma !shift BitOp<">>" ">"? | "<<"> expressionNoComma | //移位,右移>>,左移<<
+  expressionNoComma !rel (LessThan | CompareOp<"<=" | ">" "="?> | kw<"instanceof">) expressionNoComma |  //<, <=, >, >=
+  (expressionNoComma | PrivatePropertyName) !rel ~tsIn kw<"in"> expressionNoComma | //if (key in object)
+  expressionNoComma !equal CompareOp<"==" "="? | "!=" "="? | "<>" "="? > expressionNoComma | // == != <>
+  expressionNoComma !bitOr (BitOp { "|" } | kw<"mor">) expressionNoComma |  //按位或
+  expressionNoComma !bitXor (BitOp<"^"> | kw<"xor">) expressionNoComma |  //按位异或和xor
+  expressionNoComma !bitAnd (BitOp { "&" } | kw<"mand">) expressionNoComma |  //按位与
+  expressionNoComma !and (LogicOp<"&&"> | kw<"and">) expressionNoComma |  //与
+  expressionNoComma !or (LogicOp<"||" | "??"> | kw<"or">) expressionNoComma |
+  expressionNoComma !nand LogicOp<"~&&"> expressionNoComma
+}
+
+ParenthesizedExpression { "(" expression ")" }
+
+PatternProperty {
+  "..." patternAssign |
+  ((PropertyName | Number | String) ~destructure (":" pattern)? |
+   ("[" expression "]" ~destructure ":" pattern)) ("=" expressionNoComma)?
+}
+
+type[@isGroup=Type] {
+  LiteralType {
+    Number |
+    boolean |
+    String
+  }
+}
+
+Block {
+  !statement "{" statement* "}"
+}
+
+Optional { "?" }
+
+kw<term> { @specialize[@name={term}]<identifier, term> }
+
+semi { ";" | insertSemi }
+
+boolean { @specialize[@name=BooleanLiteral]<identifier, "true" | "false"> }
+
+plusMin { ArithOp<"+" | "-"> }
+
+PrivatePropertyName { privateIdentifier }
+
+VariableDefinition { identifier ~arrow }
+
+PropertyName { word ~propName }
+
+Label { identifier }
+
+@skip { spaces | newline | LineComment | BlockComment }
+
+@skip {} {
+    String[isolate] {
+        '"' (stringContentDouble | Escape)* ('"' | "\n") |
+        "'" (stringContentSingle | Escape)* ("'" | "\n")
+    }
+    BlockComment[isolate] { "/*" (blockCommentContent | blockCommentNewline)* blockCommentEnd }
+}
+
+@local tokens {
+  blockCommentEnd { "*/" }
+  blockCommentNewline { "\n" }
+  @else blockCommentContent
+}
+
+@tokens {
+    spaces[@export] { $[\u0009 \u000b\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000\ufeff]+ }
+    newline[@export] { $[\r\n\u2028\u2029] }
+
+    LineComment[isolate] { "//" ![\n]* }
+
+    Hashbang { "#!" ![\n]* }
+
+    divide[@name=ArithOp] { "/" }
+
+    @precedence { "/*", LineComment, divide }
+
+    @precedence { "/*", LineComment, RegExp }
+
+    stringContentSingle { ![\\\n']+ }
+
+    stringContentDouble { ![\\\n"]+ } 
+
+    identifierChar { @asciiLetter | $[_$\u{a1}-\u{10ffff}] }
+
+    word { identifierChar (identifierChar | @digit)* }
+
+    identifier { word }
+
+    privateIdentifier { "#" word }
+
+    @precedence { spaces, newline, identifier }
+
+    @precedence { spaces, newline, word }
+
+    LessThan[@name=CompareOp] { "<" }
+
+    hex { @digit | $[a-fA-F] }
+
+    Number {
+        (@digit ("_" | @digit)* ("." ("_" | @digit)*)? | "." @digit ("_" | @digit)*)
+        (("e" | "E") ("+" | "-")? ("_" | @digit)+)? |
+        @digit ("_" | @digit)* "n" |
+        "0x" (hex | "_")+ "n"? |
+        "0b" $[01_]+ "n"? |
+        "0o" $[0-7_]+ "n"?
+    }
+
+    @precedence { Number "." }
+
+    Escape {
+      "\\" ("x" hex hex | "u" ("{" hex+ "}" | hex hex hex hex) | ![xu])
+    }
+
+    ArithOp<expr> { expr }
+    LogicOp<expr> { expr }
+    BitOp<expr> { expr }
+    CompareOp<expr> { expr }
+
+    @precedence { "*", ArithOp }
+
+    RegExp[isolate] { "/" (![/\\\n[] | "\\" ![\n] | "[" (![\n\\\]] | "\\" ![\n])* "]")+ ("/" $[dgimsuvy]*)? }
+
+
+}
+
+@context trackNewline from "./tokens.js"
+
+@external tokens noSemicolon from "./tokens" { noSemi }
+
+@external tokens operatorToken from "./tokens" {
+ incdec[@name=ArithOp],
+ incdecPrefix[@name=ArithOp]
+}
+
+@external tokens operatorToken from "./tokens" { insertSemi }
+
+@external propSource gaeaHighlight from "./highlight"
+
+@detectDelim

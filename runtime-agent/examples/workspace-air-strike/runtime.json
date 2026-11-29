@@ -1,0 +1,71 @@
+{
+  "recordSig": "sr_air_strike_workspace",
+  "tickHz": 1,
+  "decisionArchitecture": "hybrid",
+  "adaptiveTick": {
+    "enabled": true,
+    "idleTickHz": 0.25,
+    "activeTickHz": 1,
+    "activateOnEventTypes": ["target_detected"],
+    "activateOnKeywords": ["target_detected", "air_platform", "ground_target", "AWC", "CCA", "bunker", "fort", "碉堡"]
+  },
+  "promptEnvelope": {
+    "enabled": false,
+    "cacheKeyMode": "stable-prefix-hash",
+    "debug": true
+  },
+  "scenarioContextIndex": {
+    "enabled": false,
+    "legacyAgentPromptCompat": true
+  },
+  "contextPolicy": {
+    "enabled": false,
+    "maxPlatforms": 6,
+    "maxTracks": 4,
+    "maxTargets": 4,
+    "maxEvents": 4,
+    "maxCommandAcks": 8,
+    "includeFailedAcksAlways": true,
+    "activePlanMode": "hash-and-goals"
+  },
+  "llmPolicy": {
+    "enabled": false,
+    "maxLlmCallsPerTick": 1,
+    "maxLlmCallsPerMinute": 4,
+    "maxUncachedPromptTokensPerMinute": 20000,
+    "idleSlowDecision": false
+  },
+  "decisionPlugins": {
+    "enabled": false,
+    "plugins": ["air-strike-fast"]
+  },
+  "phases": [
+    "search",
+    "detect",
+    "assign",
+    "strike",
+    "assess"
+  ],
+  "agents": [
+    "red-strike-observer",
+    "red-strike-commander",
+    "strike-reviewer"
+  ],
+  "workflows": [
+    "default"
+  ],
+  "slowDecision": {
+    "enabled": true,
+    "maxRuntimeMs": 120000,
+    "minIntervalMs": 60000,
+    "timeoutBackoffMs": 120000,
+    "todoEnabled": true,
+    "todoIntervalMs": 10000,
+    "todoMaxPerCycle": 3,
+    "llmAnalysisInterval": 5
+  },
+  "defaults": {
+    "proposalTimeoutMs": 250,
+    "reviewTimeoutMs": 120
+  }
+}

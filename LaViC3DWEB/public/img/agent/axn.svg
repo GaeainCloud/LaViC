@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="axn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        stroke-width: 0px;
+      }
+    </style>
+  </defs>
+  <path class="cls-2" d="M51.57,11.07v42.16H9.41V11.07h42.16M53.57,9.07H7.41v46.16h46.16V9.07h0Z"/>
+  <polygon class="cls-1" points="58.82 43.05 38.94 25.07 39.01 51.83 44.37 49.45 47.09 55.59 56.17 51.57 53.45 45.43 58.82 43.05"/>
+</svg>

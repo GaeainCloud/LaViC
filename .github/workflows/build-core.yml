@@ -1,0 +1,154 @@
+name: Build & Push Core
+
+on:
+  push:
+    branches:
+      - release_*
+    paths:
+      - CppSharedArtifacts/**
+      - Deconflictor/**
+      - GaeactorEngine/**
+      - GaeactorEngineDynaModex/**
+      - MPAR/**
+      - SAR/**
+      - gaeactor-build/**
+      - LaViCServiceRemix/pom.xml
+      - LaViCServiceRemix/libs/**
+      - LaViCServiceRemix/lavic_aop/**
+      - LaViCServiceRemix/lavic_common/**
+      - LaViCServiceRemix/lavic_eval/**
+      - LaViCServiceRemix/lavic_core/**
+      - LaViCServiceRemix/Dockerfile.core
+      - .github/workflows/build-core.yml
+  workflow_dispatch:
+
+jobs:
+  build-gaeactor-packages:
+    runs-on: ubuntu-latest-m
+    permissions:
+      contents: read
+      packages: read
+    container:
+      image: ghcr.io/gaeaincloud/gaeactor-build-base:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build release and debug gaeactor packages
+        env:
+          WORKSPACE_ROOT: ${{ github.workspace }}
+          USE_LOCAL_SOURCES: 1
+          BRANCH_NAME: ${{ github.ref_name }}
+          BUILD_NUMBER: ${{ github.run_number }}
+          TARGET_ARCH: amd64
+          BUILD_MODE: native
+          BUILD_PACKAGE_TARGETS: Release,Debug
+          EMPTY_TARBALL: /opt/gaeactor/assets/gaeactor_linux_amd64_empty.tar.gz
+          QT_PATH: /opt/Qt/5.15.2/gcc_64/lib/cmake
+        run: |
+          chmod +x gaeactor-build/scripts/*.sh gaeactor-build/deploy/*.sh
+          cd gaeactor-build
+          ./scripts/build_packages.sh
+
+      - name: Upload amd64 gaeactor artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaeactor-core-amd64
+          path: |
+            gaeactor-build/dist/gaeactor_release_*_linux_amd64.tar.gz
+            gaeactor-build/dist/gaeactor_debug_*_linux_amd64.tar.gz
+          if-no-files-found: error
+
+  build-and-push:
+    needs: build-gaeactor-packages
+    runs-on: ubuntu-latest-m
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package_kind: release
+          - package_kind: debug
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download gaeactor artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: gaeactor-core-amd64
+          path: dist
+
+      - name: Prepare gaeactor build context
+        run: |
+          rm -rf LaViCServiceRemix/gaeactor_linux_amd64
+          tarball="$(ls -1 dist/gaeactor_${{ matrix.package_kind }}_*_linux_amd64.tar.gz | sort -V | tail -n 1)"
+          if [[ -z "${tarball}" ]]; then
+            echo "Missing gaeactor tarball for ${{ matrix.package_kind }}" >&2
+            exit 1
+          fi
+          tar -xzf "${tarball}" -C LaViCServiceRemix
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: maven
+
+      - name: Build core jar
+        working-directory: LaViCServiceRemix
+        run: |
+          mvn install:install-file -Dfile=libs/taskflow-core-1.0.0-SNAPSHOT.jar -DgroupId=org.taskflow -DartifactId=taskflow-core -Dversion=1.0.0-SNAPSHOT -Dpackaging=jar
+          mvn -pl lavic_core -am clean package -DskipTests
+
+      - name: Set image tags
+        run: |
+          BRANCH_NAME="${GITHUB_REF_NAME}"
+          ASSET_VERSION="${BRANCH_NAME#release_}"
+          RELEASE_TAG="${BRANCH_NAME//\//-}"
+          DEBUG_TAG="debug_${ASSET_VERSION//\//-}"
+
+          if [[ "${{ matrix.package_kind }}" == "debug" ]]; then
+            {
+              echo "IMAGE_TAG=debug_${RELEASE_TAG}"
+              echo "IMAGE_TAGS<<EOF"
+              echo "swr.cn-southwest-2.myhuaweicloud.com/gaeaincloud/lavic-core:${DEBUG_TAG}"
+              echo "EOF"
+            } >> "$GITHUB_ENV"
+          else
+            {
+              echo "IMAGE_TAG=${RELEASE_TAG}"
+              echo "IMAGE_TAGS<<EOF"
+              echo "swr.cn-southwest-2.myhuaweicloud.com/gaeaincloud/lavic-core:${RELEASE_TAG}"
+              echo "swr.cn-southwest-2.myhuaweicloud.com/gaeaincloud/lavic-core:latest"
+              echo "EOF"
+            } >> "$GITHUB_ENV"
+          fi
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to SWR
+        uses: docker/login-action@v3
+        with:
+          registry: swr.cn-southwest-2.myhuaweicloud.com
+          username: ${{ vars.SWR_USERNAME }}
+          password: ${{ secrets.SWR_PASSWORD }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v5
+        with:
+          context: LaViCServiceRemix
+          file: LaViCServiceRemix/Dockerfile.core
+          build-args: |
+            GAEACTOR_PACKAGE_DIR=gaeactor_linux_amd64
+          push: true
+          provenance: false
+          sbom: false
+          tags: ${{ env.IMAGE_TAGS }}

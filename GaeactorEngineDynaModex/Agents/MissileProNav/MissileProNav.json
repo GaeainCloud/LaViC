@@ -1,0 +1,108 @@
+{
+    "axns": [],
+    "azimuth0": 0,
+    "dynamicsPredictedNSteps": 20,
+    "fldmds": [],
+    "freelanceable": false,
+    "initDynamics": "MissileProNav",
+    "locatable": false,
+    "missionable": true,
+    "missionableDynamics": [
+        {
+            "dynAsDefault": true,
+            "dynKeyword": "MissileProNav",
+            "dynPluginName": "iagnt_dynamics_missile_targeting",
+            "dynSettings": {
+                "missileConfigs" : {
+                    "missile_type" : "HsiungFent3",
+                    "max_speed" : 850,
+                    "max_acceleration" : 35,
+                    "max_thrust" : 600000,
+                    "burn_time" : 60,
+                    "fuel_mass" : 18000,
+                    "total_mass" : 24000,
+                    "drag_coefficient" : 0.6,
+                    "cross_section_area" : 1.7,
+                    "lift_coefficient" : 0.25,
+                    "wing_area" : 2.5
+                },
+                "targetConfigs" : {
+                    "target_min_speed" : 0.0,
+                    "target_max_speed" : 600.0
+                },
+                "targetState0" : {
+                    "target_latitude" : 120.05,
+                    "target_longitude" : 30.05,
+                    "target_altitude" : 50.0
+                },
+                "modeSettings" : [
+                    {
+                        "modeIndex" : 0,
+                        "modeName" : "Launch",
+                        "modeNameI18n" : "发射",
+                        "modeKeyword" : "Launch",
+                        "modeParamType" : "Location"
+                    },
+                    {
+                        "modeIndex" : 1,
+                        "modeName" : "SelfDestroy",
+                        "modeNameI18n" : "自爆",
+                        "modeKeyword" : "SelfDestroy",
+                        "modeParamType" : ""
+                    },
+                    {
+                        "modeIndex" : 30,
+                        "modeName" : "ChangeTargetLocation",
+                        "modeNameI18n" : "改变目标位置",
+                        "modeKeyword" : "ChangeTargetLocation",
+                        "modeParamType" : "Location"
+                    }
+                ]
+            }
+        }
+    ],
+    "navigatable": false,
+    "oodas": [],
+    "operatable": true,
+    "pois": [],
+    "rSchedulers": [],
+    "recoveryProperty": 0,
+    "speed": 0,
+    "stopCond": {
+        "stopCondType": 0,
+        "vicinityDist": 0
+    },
+    "useIb": false,
+    "vardefs": [],
+    "varpool": [],
+    "waypoints": [
+        {
+            "wpsKey": "223497492109557761",
+            "wpsUsage": "rootInit",
+            "wpsKeyword": "LaunchingWpk",
+            "wpsFrame": 0,
+            "wps": [
+                {
+                    "wpsCore": [
+                        120.0,
+                        30.0,
+                        50.0,
+                        0.0,
+                        0.0
+                    ],
+                    "useExt": 0,
+                    "speed": 0.0,
+                    "roll": 0.0,
+                    "pitch": 0.0,
+                    "yaw": 0.0,
+                    "yawEx": 0.0
+                }
+            ],
+            "wpsGenPOIs": [],
+            "wpsPathPlanner": "",
+            "wpsGenFences": [],
+            "wpsGenTimeConsumed": 0,
+            "wpsTalk": []
+        }
+    ]
+}

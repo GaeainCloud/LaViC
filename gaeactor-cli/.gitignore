@@ -1,0 +1,25 @@
+# Keep this package source-only by default.
+*
+
+# Repository metadata
+!/.gitignore
+
+# Descriptive files
+!/*.md
+
+# Package and tool configuration
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vitest.config.ts
+
+# CLI wrappers
+!/gaeactor
+!/gaeactor.cmd
+!/gaeactor.ps1
+
+# Source and tests
+!/src/
+!/src/**
+!/tests/
+!/tests/**

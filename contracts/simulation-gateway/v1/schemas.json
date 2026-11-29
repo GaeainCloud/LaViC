@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lavic.local/contracts/simulation-gateway/v1/schemas.json",
+  "$comment": "SimulationGateway protocol 1.0. Active capability names are the required properties of $defs.capabilities.",
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "source", "version"],
+      "properties": {
+        "supported": { "type": "boolean" },
+        "source": { "enum": ["engine", "adapter"] },
+        "version": { "type": "string", "minLength": 1 },
+        "reasonIfUnavailable": { "type": "string", "minLength": 1 }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/capability" },
+      "required": [
+        "strictLiveObservation", "factionGuard", "controllerEpoch",
+        "atomicReservation", "durableCommands", "authoritativeStatus",
+        "retireIfAbsent", "eventReplay", "settleOrEquivalent"
+      ]
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "retryable", "nextStep", "traceId"],
+      "properties": {
+        "code": {
+          "enum": [
+            "INCOMPATIBLE_PROTOCOL", "ACTIVE_UNSUPPORTED", "AUTH_DENIED",
+            "CONTROL_LOST", "ENGINE_EPOCH_CHANGED", "STALE_OBSERVATION",
+            "SCHEMA_MISMATCH", "COMMAND_CONFLICT", "COMMAND_NOT_FOUND",
+            "DELIVERY_UNKNOWN", "EVENT_GAP", "UPSTREAM_UNAVAILABLE"
+          ]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "field": { "type": "string", "minLength": 1 },
+        "retryable": { "type": "boolean" },
+        "nextStep": { "type": "string", "minLength": 1 },
+        "traceId": { "type": "string", "minLength": 1 },
+        "commandId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "bindRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocolVersion", "sideId", "runFingerprint", "mode", "traceId"],
+      "properties": {
+        "protocolVersion": { "const": "1.0" },
+        "sideId": { "type": "string", "minLength": 1 },
+        "runFingerprint": { "type": "string", "minLength": 1 },
+        "expectedEngineInstanceId": { "type": "string", "minLength": 1 },
+        "mode": { "enum": ["readonly", "active"] },
+        "factions": { "type": "array", "items": { "type": "object" } },
+        "traceId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "controlRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocolVersion", "traceId"],
+      "properties": {
+        "protocolVersion": { "const": "1.0" },
+        "sideId": { "type": "string", "minLength": 1 },
+        "expectedEpoch": { "type": "integer", "minimum": 0 },
+        "runtimeSessionId": { "type": "string", "minLength": 1 },
+        "factions": { "type": "array", "items": { "type": "object" } },
+        "runFingerprint": { "type": "string", "minLength": 1 },
+        "traceId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "commandProvenance": {
+      "type": "object",
+      "required": [
+        "runFingerprint", "controllerSessionId", "controllerEpoch",
+        "missionGoalId", "taskGoalId", "taskGoalRevision", "invocationId",
+        "ownershipRevision", "expectedEntityRevisions", "validUntilWallTime"
+      ],
+      "properties": {
+        "runFingerprint": { "type": "string", "minLength": 1 },
+        "controllerSessionId": { "type": "string", "minLength": 1 },
+        "controllerEpoch": { "type": "integer", "minimum": 1 },
+        "missionGoalId": { "type": "string", "minLength": 1 },
+        "taskGoalId": { "type": "string", "minLength": 1 },
+        "taskGoalRevision": { "type": "integer", "minimum": 0 },
+        "invocationId": { "type": "string", "minLength": 1 },
+        "ownershipRevision": { "type": "string", "minLength": 1 },
+        "expectedEntityRevisions": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "validUntilWallTime": { "type": "string", "format": "date-time" }
+      }
+    },
+    "portableCommand": {
+      "type": "object",
+      "allOf": [
+        { "$ref": "#/$defs/commandProvenance" },
+        {
+          "type": "object",
+          "required": [
+            "protocolVersion", "sideId", "commandId", "actorId", "actionId",
+            "contractId", "contractDigest", "params", "traceId"
+          ],
+          "properties": {
+            "protocolVersion": { "const": "1.0" },
+            "sideId": { "type": "string", "minLength": 1 },
+            "commandId": { "type": "string", "minLength": 1 },
+            "actorId": { "type": "string", "minLength": 1 },
+            "targetId": { "type": "string", "minLength": 1 },
+            "actionId": { "type": "string", "minLength": 1 },
+            "contractId": { "type": "string", "minLength": 1 },
+            "contractDigest": { "type": "string", "minLength": 1 },
+            "params": { "type": "object" },
+            "approval": { "type": "object" },
+            "traceId": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "portableCommandClosed": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/portableCommand" }],
+      "unevaluatedProperties": false
+    },
+    "actionCheck": {
+      "type": "object",
+      "allOf": [
+        { "$ref": "#/$defs/portableCommand" },
+        {
+          "type": "object",
+          "required": ["observationVersion", "contextRef"],
+          "properties": {
+            "observationVersion": { "type": "string", "minLength": 1 },
+            "contextRef": { "type": "string", "minLength": 1 }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "command": {
+      "type": "object",
+      "allOf": [
+        { "$ref": "#/$defs/portableCommand" },
+        {
+          "type": "object",
+          "required": ["observationVersion", "contextRef", "engineInstanceId", "deadlineSimTime"],
+          "properties": {
+            "observationVersion": { "type": "string", "minLength": 1 },
+            "contextRef": { "type": "string", "minLength": 1 },
+            "engineInstanceId": { "type": "string", "minLength": 1 },
+            "deadlineSimTime": { "type": "number" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "commandOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocolVersion", "sideId", "controllerEpoch", "traceId"],
+      "properties": {
+        "protocolVersion": { "const": "1.0" },
+        "sideId": { "type": "string", "minLength": 1 },
+        "controllerEpoch": { "type": "integer", "minimum": 1 },
+        "traceId": { "type": "string", "minLength": 1 },
+        "evidenceRefs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "command": { "$ref": "#/$defs/portableCommandClosed" }
+      }
+    },
+    "handshake": {
+      "type": "object",
+      "required": [
+        "protocolVersion", "supportedProtocolVersions", "traceId", "engineReachable",
+        "capabilities", "readyForActive"
+      ],
+      "properties": {
+        "protocolVersion": { "const": "1.0" },
+        "supportedProtocolVersions": { "type": "array", "contains": { "const": "1.0" } },
+        "traceId": { "type": "string", "minLength": 1 },
+        "engineReachable": { "type": "boolean" },
+        "engineInstanceId": { "type": "string", "minLength": 1 },
+        "runFingerprint": { "type": "string", "minLength": 1 },
+        "engineRunId": { "type": "string", "minLength": 1 },
+        "battleValid": { "type": "boolean" },
+        "simulationTime": { "type": "number" },
+        "capabilities": { "$ref": "#/$defs/capabilities" },
+        "readyForActive": { "type": "boolean" }
+      }
+    },
+    "observationEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocolVersion", "traceId", "runId", "sideId", "engineInstanceId",
+        "runFingerprint", "observationVersion", "contextRef", "source",
+        "observedAtSimTime", "observation"
+      ],
+      "properties": {
+        "protocolVersion": { "const": "1.0" },
+        "traceId": { "type": "string", "minLength": 1 },
+        "runId": { "type": "string", "minLength": 1 },
+        "sideId": { "type": "string", "minLength": 1 },
+        "engineInstanceId": { "type": "string", "minLength": 1 },
+        "runFingerprint": { "type": "string", "minLength": 1 },
+        "observationVersion": { "type": "string", "minLength": 1 },
+        "contextRef": { "type": "string", "minLength": 1 },
+        "source": { "const": "engine" },
+        "observedAtSimTime": { "type": "number" },
+        "observation": { "type": "object" }
+      }
+    },
+    "runtimeEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventId", "type", "recordSig", "source", "payload"],
+      "properties": {
+        "eventId": { "type": "string", "minLength": 1 },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "recordSig": { "type": "string", "minLength": 1 },
+        "tickId": { "type": "integer", "minimum": 0 },
+        "simTime": { "type": "number" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["subsystem"],
+          "properties": { "subsystem": { "type": "string", "minLength": 1 } }
+        },
+        "payload": { "type": "object" }
+      }
+    },
+    "eventPage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocolVersion", "traceId", "runId", "sideId", "source", "events", "nextCursor"
+      ],
+      "properties": {
+        "protocolVersion": { "const": "1.0" },
+        "traceId": { "type": "string", "minLength": 1 },
+        "runId": { "type": "string", "minLength": 1 },
+        "sideId": { "type": "string", "minLength": 1 },
+        "engineInstanceId": { "type": "string", "minLength": 1 },
+        "source": { "const": "engine" },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/runtimeEvent" } },
+        "nextCursor": { "type": "string", "minLength": 1 },
+        "observedAtSimTime": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_图层_2" data-name="图层 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 145.72 179.3">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 5px;
+      }
+    </style>
+  </defs>
+  <g id="_图层_16" data-name="图层 16">
+    <path class="cls-1" d="M117.53,79.3c0-25.14-20.85-45.42-46.21-44.47-22.75.85-41.42,19.14-42.72,41.86-.51,8.89,1.6,17.26,5.63,24.4,2.7,4.79,5.42,9.57,7.88,14.5l11.11,22.28c.46.84,1.33,1.36,2.29,1.36h34.45c.95,0,1.82-.52,2.28-1.35l11.99-23.15c2.13-4.11,4.3-8.21,6.72-12.15,4.17-6.77,6.58-14.74,6.58-23.28Z"/>
+    <rect class="cls-1" x="57.53" y="160.8" width="30" height="2" rx="1" ry="1"/>
+    <rect class="cls-1" x="54.53" y="148.8" width="37" height="2" rx="1" ry="1"/>
+    <path class="cls-1" d="M61.95,172.8h22.16c.23,0,.42.19.42.42v.98c0,1.43-1.17,2.6-2.6,2.6h-17.8c-1.43,0-2.6-1.17-2.6-2.6v-.98c0-.23.19-.42.42-.42Z"/>
+    <rect class="cls-1" x="2.98" y="93.72" width="16.76" height="2" rx="1" ry="1" transform="translate(-25.35 6.67) rotate(-15.79)"/>
+    <rect class="cls-1" x="25.42" y="24.88" width="18.28" height="2" rx="1" ry="1" transform="translate(32.59 -17.25) rotate(50.56)"/>
+    <rect class="cls-1" x="1.58" y="55.77" width="18.85" height="2" rx="1" ry="1" transform="translate(27 1.2) rotate(27.02)"/>
+    <rect class="cls-1" x="62.38" y="11.65" width="20.3" height="2" rx="1" ry="1" transform="translate(85.18 -59.88) rotate(90)"/>
+    <rect class="cls-1" x="101.77" y="26.22" width="18.28" height="2" rx="1" ry="1" transform="translate(202.38 -41.14) rotate(129.44)"/>
+    <rect class="cls-1" x="125.98" y="95.46" width="16.76" height="2" rx="1" ry="1" transform="translate(237.39 225.85) rotate(-164.21)"/>
+    <rect class="cls-1" x="125.29" y="57.52" width="18.85" height="2" rx="1" ry="1" transform="translate(281.31 49.43) rotate(152.98)"/>
+  </g>
+</svg>

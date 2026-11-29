@@ -1,0 +1,389 @@
+# Rass 2013 ��Ȩ����
+
+#���������뻷��
+MAKECMD         = nmake
+HOST            = PC
+BUILD           = yes
+SYS_TARGET_FILE = rass.tlc
+BUILD_SUCCESS	= Rass Win32 Target Created
+COMPILER_TOOL_CHAIN = vc
+
+#TLC��������
+MODEL                   = |>MODEL_NAME<|
+MODULES                 = |>MODEL_MODULES<|
+MAKEFILE                = |>MAKEFILE_NAME<|
+MATLAB_ROOT             = |>MATLAB_ROOT<|
+ALT_MATLAB_ROOT         = |>ALT_MATLAB_ROOT<|
+MATLAB_BIN              = |>MATLAB_BIN<|
+ALT_MATLAB_BIN          = |>ALT_MATLAB_BIN<|
+S_FUNCTIONS             = |>S_FUNCTIONS<|
+S_FUNCTIONS_LIB         = |>S_FUNCTIONS_LIB<|
+NUMST                   = |>NUMST<|
+NCSTATES                = |>NCSTATES<|
+BUILDARGS               = |>BUILDARGS<|
+MULTITASKING            = |>MULTITASKING<|
+INTEGER_CODE            = |>INTEGER_CODE<|
+MAT_FILE                = |>MAT_FILE<|
+ONESTEPFCN              = |>COMBINE_OUTPUT_UPDATE_FCNS<|
+TERMFCN                 = |>INCLUDE_MDL_TERMINATE_FCN<|
+B_ERTSFCN               = |>GENERATE_ERT_S_FUNCTION<|
+MEXEXT                  = |>MEXEXT<|
+EXT_MODE                = |>EXT_MODE<|
+TMW_EXTMODE_TESTING     = |>TMW_EXTMODE_TESTING<|
+EXTMODE_TRANSPORT       = |>EXTMODE_TRANSPORT<|
+EXTMODE_STATIC          = |>EXTMODE_STATIC_ALLOC<|
+EXTMODE_STATIC_SIZE     = |>EXTMODE_STATIC_ALLOC_SIZE<|
+MULTI_INSTANCE_CODE     = |>MULTI_INSTANCE_CODE<|
+MODELREFS               = |>MODELREFS<|
+SHARED_SRC              = |>SHARED_SRC<|
+SHARED_SRC_DIR          = |>SHARED_SRC_DIR<|
+SHARED_BIN_DIR          = |>SHARED_BIN_DIR<|
+SHARED_LIB              = |>SHARED_LIB<|
+GEN_SAMPLE_MAIN         = |>GEN_SAMPLE_MAIN<|
+TARGET_LANG_EXT         = |>TARGET_LANG_EXT<|
+MEX_OPT_FILE            = |>MEX_OPT_FILE<|
+PORTABLE_WORDSIZES      = |>PORTABLE_WORDSIZES<|
+SHRLIBTARGET            = |>SHRLIBTARGET<|
+VISUAL_VER              = |>VISUAL_VER<|
+OPTIMIZATION_FLAGS      = |>OPTIMIZATION_FLAGS<|
+
+#����ģ��
+MODELLIB                  = |>MODELLIB<|
+MODELREF_LINK_LIBS        = |>MODELREF_LINK_LIBS<|
+MODELREF_LINK_RSPFILE     = |>MODELREF_LINK_RSPFILE_NAME<|
+MODELREF_INC_PATH         = |>START_MDLREFINC_EXPAND_INCLUDES<|-I|>MODELREF_INC_PATH<| |>END_MDLREFINC_EXPAND_INCLUDES<|
+RELATIVE_PATH_TO_ANCHOR   = |>RELATIVE_PATH_TO_ANCHOR<|
+MODELREF_TARGET_TYPE      = |>MODELREF_TARGET_TYPE<|
+
+!if "$(MATLAB_ROOT)" != "$(ALT_MATLAB_ROOT)"
+MATLAB_ROOT = $(ALT_MATLAB_ROOT)
+!endif
+!if "$(MATLAB_BIN)" != "$(ALT_MATLAB_BIN)"
+MATLAB_BIN = $(ALT_MATLAB_BIN)
+!endif
+
+#��Matlab�̳�ȱʡ��VC���뻷������
+!include $(MATLAB_ROOT)\rtw\c\tools\vctools.mak
+
+#����sfunction������Ŀ
+SFCN = 0
+!if "$(MODELREF_TARGET_TYPE)" == "SIM"
+SFCN = 1
+!endif
+!if $(B_ERTSFCN)==1
+SFCN = 1
+!endif
+
+PERL = $(MATLAB_ROOT)\sys\perl\win32\bin\perl
+
+#���ð���·��
+MATLAB_INCLUDES =                    $(MATLAB_ROOT)\extern\include
+MATLAB_INCLUDES = $(MATLAB_INCLUDES);$(MATLAB_ROOT)\simulink\include
+MATLAB_INCLUDES = $(MATLAB_INCLUDES);$(MATLAB_ROOT)\rtw\c\src
+MATLAB_INCLUDES = $(MATLAB_INCLUDES);$(MATLAB_ROOT)\rtw\c\src\ext_mode\common
+MATLAB_INCLUDES = $(MATLAB_INCLUDES);"C:\Program Files\PCommLite\Include"
+#MATLAB_INCLUDES = $(MATLAB_INCLUDES);C:\ADLINK\PCIS-DASK\Include
+#MATLAB_INCLUDES = $(MATLAB_INCLUDES);C:\ADLINK\D2K-DASK\Include
+#MATLAB_INCLUDES = $(MATLAB_INCLUDES);"C:\VMIC GE Fanuc\Rfm2g Utilities\inc"
+
+#���ö������·��
+|>START_EXPAND_INCLUDES<|
+MATLAB_INCLUDES = $(MATLAB_INCLUDES);|>EXPAND_DIR_NAME<||>END_EXPAND_INCLUDES<|
+
+INCLUDE = .;$(RELATIVE_PATH_TO_ANCHOR);$(MATLAB_INCLUDES);$(INCLUDE)
+
+!if "$(SHARED_SRC_DIR)" != ""
+INCLUDE = $(INCLUDE);$(SHARED_SRC_DIR)
+!endif
+
+
+#���ñ�����ѡ��
+# �Ż�ѡ��
+OPT_OPTS = 
+
+# General User Options
+OPTS = /O2
+
+!if "$(OPTIMIZATION_FLAGS)" != ""
+CC_OPTS = $(OPTIMIZATION_FLAGS) $(OPTS) $(EXT_CC_OPTS)
+MEX_OPT_OPTS = OPTIMFLAGS="$(OPTIMIZATION_FLAGS) /MD"
+!else
+CC_OPTS = $(OPT_OPTS) $(OPTS) $(EXT_CC_OPTS)
+MEX_OPT_OPTS = $(OPT_OPTS)
+!endif
+
+CPP_REQ_DEFINES = -DMODEL=$(MODEL) -DNUMST=$(NUMST) -DNCSTATES=$(NCSTATES) \
+		  -DMAT_FILE=$(MAT_FILE) -DINTEGER_CODE=$(INTEGER_CODE) \
+		  -DONESTEPFCN=$(ONESTEPFCN) -DTERMFCN=$(TERMFCN) \
+		  -DHAVESTDIO -DMULTI_INSTANCE_CODE=$(MULTI_INSTANCE_CODE)
+
+!if "$(MODELREF_TARGET_TYPE)" == "SIM"
+CPP_REQ_DEFINES = $(CPP_REQ_DEFINES) -DMDL_REF_SIM_TGT=1
+!else
+CPP_REQ_DEFINES = $(CPP_REQ_DEFINES) -DMT=$(MULTITASKING)
+!endif
+
+!if $(PORTABLE_WORDSIZES) == 1
+CPP_REQ_DEFINES = $(CPP_REQ_DEFINES) -DPORTABLE_WORDSIZES
+!endif
+
+# ���ø澯��Ϣ
+# Uncomment this line to move warning level to W4
+# cflags = $(cflags:W3=W4)
+!if $(SFCN)==1
+CVARSFLAG = $(cvarsdll)
+!else
+CVARSFLAG = $(cvarsmt)
+!endif
+
+CFLAGS = $(MODELREF_INC_PATH) $(CC_OPTS) $(CPP_REQ_DEFINES) $(USER_INCLUDES) \
+	 $(cflags) $(CVARSFLAG) $(CFLAGS_VERSPECIFIC)
+
+CPPFLAGS = $(MODELREF_INC_PATH) $(CPP_OPTS) $(CC_OPTS) $(CPP_REQ_DEFINES) \
+	 $(USER_INCLUDES) $(cflags) $(CVARSFLAG) $(CPPFLAGS_VERSPECIFIC)
+
+LDFLAGS = $(ldebug) $(conflags) $(EXT_LIB) $(conlibsmt) libcpmt.lib /dll #/NODEFAULTLIB:"libc"
+
+#----------------------------- Դ�ļ� -----------------------------------
+ADD_SRCS =
+
+!if $(SFCN) == 0
+!if "$(MODELREF_TARGET_TYPE)" == "NONE"
+!if $(SHRLIBTARGET) == 1
+PRODUCT   = $(RELATIVE_PATH_TO_ANCHOR)\$(MODEL)_win32.dll
+REQ_SRCS  = $(MODEL).$(TARGET_LANG_EXT) $(MODULES) $(EXT_SRC)
+!else
+PRODUCT   = $(RELATIVE_PATH_TO_ANCHOR)\$(MODEL).dll
+REQ_SRCS  = $(MODEL).$(TARGET_LANG_EXT) $(MODULES) $(EXT_SRC)
+!if $(GEN_SAMPLE_MAIN) == 0
+REQ_SRCS  = $(REQ_SRCS) 
+!else
+REQ_SRCS  = $(REQ_SRCS)
+!endif
+!endif
+!else
+PRODUCT   = $(MODELLIB)
+REQ_SRCS  = $(MODULES)  $(EXT_SRC)
+!endif
+SRCS = $(REQ_SRCS) $(USER_SRCS) $(ADD_SRCS) $(S_FUNCTIONS)
+!else
+MEX          = $(MATLAB_BIN)\mex
+!if "$(MODELREF_TARGET_TYPE)" == "SIM"
+PRODUCT      = $(RELATIVE_PATH_TO_ANCHOR)\$(MODEL)_msf.$(MEXEXT)
+!else
+PRODUCT      = $(RELATIVE_PATH_TO_ANCHOR)\$(MODEL)_sf.$(MEXEXT)
+!endif
+REQ_SRCS  = $(MODULES) 
+!if $(B_ERTSFCN)==1
+REQ_SRCS  = $(MODEL).$(TARGET_LANG_EXT) $(REQ_SRCS) 
+!endif
+!if "$(MODELREF_TARGET_TYPE)" == "SIM"
+RTW_SFUN_SRC = $(MODEL)_msf.$(TARGET_LANG_EXT)
+SRCS = $(REQ_SRCS) $(USER_SRCS) $(ADD_SRCS)
+!else
+RTW_SFUN_SRC = $(MODEL)_sf.$(TARGET_LANG_EXT)
+SRCS = $(REQ_SRCS) $(USER_SRCS) $(ADD_SRCS) $(S_FUNCTIONS)
+!endif
+!endif
+
+USER_SRCS =
+
+OBJS_CPP_UPPER = $(SRCS:.CPP=.obj)
+OBJS_CPP_LOWER = $(OBJS_CPP_UPPER:.cpp=.obj)
+OBJS_C_UPPER = $(OBJS_CPP_LOWER:.C=.obj)
+OBJS = $(OBJS_C_UPPER:.c=.obj)
+SHARED_OBJS = $(SHARED_SRC:.c=.obj)
+
+#-------------------------- ���ӿ��ļ� -------------------------------
+LIBS = 
+|>START_PRECOMP_LIBRARIES<|
+!if "$(OPT_OPTS)" == "$(DEFAULT_OPT_OPTS)"
+!if $(INTEGER_CODE) == 0
+!if $(SFCN)==1
+LIBS = $(LIBS) |>EXPAND_LIBRARY_LOCATION<|\|>EXPAND_LIBRARY_NAME<|_rtwsfcn_vc.lib
+!else
+LIBS = $(LIBS) |>EXPAND_LIBRARY_LOCATION<|\|>EXPAND_LIBRARY_NAME<|_ert_vc.lib
+!endif
+!else
+LIBS = $(LIBS) |>EXPAND_LIBRARY_LOCATION<|\|>EXPAND_LIBRARY_NAME<|_int_ert_vc.lib
+!endif
+!else
+LIBS = $(LIBS) |>EXPAND_LIBRARY_NAME<|.lib
+!endif
+|>END_PRECOMP_LIBRARIES<|
+|>START_EXPAND_LIBRARIES<|
+LIBS = $(LIBS) |>EXPAND_LIBRARY_NAME<|.lib |>END_EXPAND_LIBRARIES<|
+
+#LIBS = $(LIBS) "c:\Program Files\PCommLite\Lib\x86\PCOMM.LIB"
+#LIBS = $(LIBS) c:\ADLINK\PCIS-DASK\Lib\PCI-Dask.lib
+#LIBS = $(LIBS) c:\ADLINK\D2K-DASK\Lib\D2K-Dask.lib
+#LIBS = $(LIBS) "c:\VMIC GE Fanuc\Rfm2g Utilities\Lib\rfm2gdll_stdc.lib"
+
+CMD_FILE = $(MODEL).lnk
+GEN_LNK_SCRIPT = $(MATLAB_ROOT)\rtw\c\tools\mkvc_lnk.pl
+
+!if $(SFCN) == 1
+LIBFIXPT = $(MATLAB_ROOT)\extern\lib\win32\microsoft\libfixedpoint.lib
+LIBS     = $(LIBS) $(LIBFIXPT)
+!endif
+
+!if "$(MODELREF_TARGET_TYPE)" == "SIM"
+LIBMWMATHUTIL = $(MATLAB_ROOT)\extern\lib\win32\microsoft\libmwmathutil.lib
+LIBS     = $(LIBS) $(LIBMWMATHUTIL)
+!endif
+
+#--------------------------------- ������� --------------------------------------
+all: set_environment_variables $(PRODUCT)
+
+!if $(SFCN) == 0
+!if "$(MODELREF_TARGET_TYPE)" == "NONE"
+#--- Shared library target (.dll) ---
+!if $(SHRLIBTARGET)==1
+$(PRODUCT) : $(OBJS) $(SHARED_LIB) $(LIBS) $(MODELREF_LINK_LIBS)
+	@cmd /C "echo ### Linking ..."
+	$(PERL) $(GEN_LNK_SCRIPT) $(CMD_FILE) $(OBJS)
+	$(LD) $(LDFLAGS) -dll $(S_FUNCTIONS_LIB) $(SHARED_LIB) $(LIBS) \
+    @$(CMD_FILE) @$(MODELREF_LINK_RSPFILE) -def:$(MODEL).def -out:$@
+	@del $(CMD_FILE)
+#--- Comment out the next line to retain .lib and .exp files ---
+	@del $(RELATIVE_PATH_TO_ANCHOR)\$(MODEL)_win32.lib $(RELATIVE_PATH_TO_ANCHOR)\$(MODEL)_win32.exp
+	@cmd /C "echo $(BUILD_SUCCESS) dynamically linked library $(PRODUCT)"
+!else
+#--- Stand-alone model (.exe) ---
+$(PRODUCT) : $(OBJS) $(SHARED_LIB) $(LIBS) $(MODELREF_LINK_LIBS)
+	@cmd /C "echo ### Linking ..."
+	$(PERL) $(GEN_LNK_SCRIPT) $(CMD_FILE) $(OBJS) 
+	$(LD) $(LDFLAGS) $(S_FUNCTIONS_LIB) $(SHARED_LIB) $(LIBS) @$(CMD_FILE) @$(MODELREF_LINK_RSPFILE) -out:$@
+	@del $(CMD_FILE)
+	@cmd /C "echo $(BUILD_SUCCESS) Rass Target File $(MODEL).dll"
+!endif
+!else
+#--- Model reference RTW Target ---
+$(PRODUCT) : $(OBJS) $(SHARED_LIB) 
+	@cmd /C "echo ### Linking ..."
+	$(PERL) $(GEN_LNK_SCRIPT) $(CMD_FILE) $(OBJS)
+	$(LD) -lib /OUT:$(MODELLIB) @$(CMD_FILE) $(S_FUNCTIONS_LIB)
+	@cmd /C "echo $(BUILD_SUCCESS) static library $(MODELLIB)"
+!endif	
+!else
+#--- Model reference SIM Target ---
+$(PRODUCT) : $(OBJS) $(SHARED_LIB) $(LIBS) $(RTW_SFUN_SRC) $(MODELREF_LINK_LIBS)
+	$(PERL) $(GEN_LNK_SCRIPT) $(CMD_FILE) $(OBJS)
+	$(LD) -lib /OUT:$(MODELLIB) @$(CMD_FILE) $(S_FUNCTIONS_LIB)
+	@cmd /C "echo  Created static library $(MODELLIB)"
+	$(MEX) $(MEX_OPT_OPTS) $(MEX_OPT_FILE) $(MODELREF_INC_PATH) $(RTW_SFUN_SRC) $(MODELLIB) @$(MODELREF_LINK_RSPFILE) $(SHARED_LIB) $(LIBS) -outdir $(RELATIVE_PATH_TO_ANCHOR)
+	@cmd /C "echo  $(BUILD_SUCCESS) mex file: $(PRODUCT)"
+!endif
+
+
+
+#-------------------------- ģ������ӹ��� ----------------------
+!if $(GEN_SAMPLE_MAIN) == 0
+{$(MATLAB_ROOT)\rtw\c\ert}.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+!endif
+
+{$(MATLAB_ROOT)\rtw\c\src}.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+
+{$(MATLAB_ROOT)\rtw\c\src\ext_mode\common}.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+
+{$(MATLAB_ROOT)\rtw\c\src\ext_mode\tcpip}.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+
+{$(MATLAB_ROOT)\rtw\c\src\ext_mode\serial}.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+
+{$(MATLAB_ROOT)\rtw\c\src\ext_mode\custom}.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+
+# Additional sources
+
+|>START_EXPAND_RULES<|{|>EXPAND_DIR_NAME<|}.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+
+|>END_EXPAND_RULES<|
+
+|>START_EXPAND_RULES<|{|>EXPAND_DIR_NAME<|}.cpp.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CPPFLAGS) $<
+
+|>END_EXPAND_RULES<|
+
+
+# Put these rules last, otherwise nmake will check toolboxes first
+
+{$(MATLAB_ROOT)/simulink/src}.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+
+{$(MATLAB_ROOT)/simulink/src}.cpp.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CPPFLAGS) $<
+
+{$(RELATIVE_PATH_TO_ANCHOR)}.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+
+{$(RELATIVE_PATH_TO_ANCHOR)}.cpp.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CPPFLAGS) $<
+
+.c.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CFLAGS) $<
+
+.cpp.obj :
+	@cmd /C "echo ### Compiling $<"
+	$(CC) $(CPPFLAGS) $<
+
+!if "$(SHARED_LIB)" != ""
+$(SHARED_LIB) : $(SHARED_SRC)
+	@cmd /C "echo ### Creating $@"
+	@$(CC) $(CFLAGS) -Fo$(SHARED_BIN_DIR)\ @<<
+$?
+<<
+	@$(LIBCMD) /nologo /out:$@ $(SHARED_OBJS)
+	@cmd /C "echo ### $@ Created"
+!endif
+
+set_environment_variables:
+	@set INCLUDE=$(INCLUDE)
+	@set LIB=$(LIB)
+
+# Libraries:
+
+|>START_EXPAND_LIBRARIES<|MODULES_|>EXPAND_LIBRARY_NAME<| = \
+|>START_EXPAND_MODULES<|    |>EXPAND_MODULE_NAME<|.obj \
+|>END_EXPAND_MODULES<|
+
+|>EXPAND_LIBRARY_NAME<|.lib : rtw_proj.tmw $(MAKEFILE) $(MODULES_|>EXPAND_LIBRARY_NAME<|)
+	@cmd /C "echo ### Creating $@"
+	$(LIBCMD) /nologo /out:$@ $(MODULES_|>EXPAND_LIBRARY_NAME<|)
+	@cmd /C "echo ### $@ Created"
+
+|>END_EXPAND_LIBRARIES<|
+
+|>START_PRECOMP_LIBRARIES<|MODULES_|>EXPAND_LIBRARY_NAME<| = \
+|>START_EXPAND_MODULES<|    |>EXPAND_MODULE_NAME<|.obj \
+|>END_EXPAND_MODULES<|
+
+|>EXPAND_LIBRARY_NAME<|.lib : rtw_proj.tmw $(MAKEFILE) $(MODULES_|>EXPAND_LIBRARY_NAME<|)
+	@cmd /C "echo ### Creating $@"
+	$(LIBCMD) /nologo /out:$@ $(MODULES_|>EXPAND_LIBRARY_NAME<|)
+	@cmd /C "echo ### $@ Created"
+
+|>END_PRECOMP_LIBRARIES<|
+
+
+#----------------------------- Dependencies -----------------------------------
+
+$(OBJS) : $(MAKEFILE) rtw_proj.tmw

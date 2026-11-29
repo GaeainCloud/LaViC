@@ -1,0 +1,1125 @@
+#!/usr/bin/env bash
+# gaeactor — CLI for GaeactorEngine control plane (Linux / macOS)
+#
+# Dual-mode: v2 (Rust gaeactor-cli, port 3013) and v1 (C++ Hub+Manager, ports 18087/18088)
+#
+# Usage:
+#   # v2 (default)
+#   gaeactor status
+#   gaeactor snapshot --recordSig my-scenario
+#   gaeactor entity +list
+#
+#   # v1 (C++ engine)
+#   gaeactor --v1 status
+#   gaeactor --v1 snapshot
+#   gaeactor --v1 entity +action --agentId aac469e --action SET_SPEED
+#
+# Requires: curl, jq
+
+set -euo pipefail
+
+# ── Globals ───────────────────────────────────────────────────────────────
+V1_MODE=true
+FROM_AGENT=false
+AGENT_PORT="${RUNTIME_AGENT_PORT:-8096}"
+HUB_URL="${GAEACTOR_HUB_URL:-http://127.0.0.1:30001}"
+HUB_URL="${HUB_URL%/}"
+HUB_MANAGER_URL="${GAEACTOR_HUB_MANAGER_URL:-http://127.0.0.1:30005}"
+HUB_MANAGER_URL="${HUB_MANAGER_URL%/}"
+BASE_URL="${GAEACTOR_URL:-http://127.0.0.1:3013}"
+BASE_URL="${BASE_URL%/}"
+JSON_OUTPUT=false
+VERBOSE=false
+
+RECORD_SIG=""
+PATTERN_ID=""
+AGENT_ID=""
+ACTION=""
+PARAMS=""
+ENTITY_IDS=()
+AREA_ID=""
+MODEL=""
+OBJECTS=""
+OPTIONS_JSON=""
+SPEED_VALUE="1"
+PAGE="1"
+PAGE_SIZE="20"
+FILTERS=""
+VIEW="compact"
+TICK_ID="0"
+PLAN_ID=""
+COMMANDS_JSON=""
+ACTIONS_JSON=""
+
+COMMAND=""
+SUBCOMMAND=""
+REMAINING=()
+
+# ── Colors ────────────────────────────────────────────────────────────────
+if [[ -t 1 ]] && [[ -z "${NO_COLOR:-}" ]]; then
+  C_DIM='\033[2m';   C_GREEN='\033[32m'; C_YELLOW='\033[33m'
+  C_RED='\033[31m';  C_CYAN='\033[36m';  C_MAGENTA='\033[35m'
+  C_WHITE='\033[1;37m'; C_GRAY='\033[37m'; C_RESET='\033[0m'
+else
+  C_DIM=''; C_GREEN=''; C_YELLOW=''; C_RED=''; C_CYAN=''
+  C_MAGENTA=''; C_WHITE=''; C_GRAY=''; C_RESET=''
+fi
+
+dim()    { if ! $JSON_OUTPUT; then echo -e "${C_DIM}$*${C_RESET}"; fi; }
+ok()     { if ! $JSON_OUTPUT; then echo -e "${C_GREEN}$*${C_RESET}"; fi; }
+warn()   { if ! $JSON_OUTPUT; then echo -e "${C_YELLOW}$*${C_RESET}"; fi; }
+err()    { echo -e "${C_RED}$*${C_RESET}" >&2; }
+h1()     { if ! $JSON_OUTPUT; then echo -e "${C_CYAN}$*${C_RESET}"; fi; }
+h2()     { if ! $JSON_OUTPUT; then echo -e "${C_MAGENTA}$*${C_RESET}"; fi; }
+bold()   { if ! $JSON_OUTPUT; then echo -e "${C_WHITE}$*${C_RESET}"; fi; }
+
+# ── JSON helpers ──────────────────────────────────────────────────────────
+json_val() {
+  # Extract value from JSON piped via stdin; return $2 default if null/missing.
+  local expr="$1" default="${2:--}"
+  local val
+  val=$(jq -r "($expr) // \"__GEA_NULL__\"" 2>/dev/null) || true
+  if [[ -z "$val" || "$val" == "null" || "$val" == "__GEA_NULL__" ]]; then
+    printf '%s' "$default"
+  else
+    printf '%s' "$val"
+  fi
+}
+
+json_round() {
+  # Round a numeric JSON field to integer.
+  local expr="$1"
+  jq -r "if ($expr) != null then ($expr) | round else empty end" 2>/dev/null || true
+}
+
+# ── Command ID generator ──────────────────────────────────────────────────
+new_command_id() {
+  local ts rnd
+  ts=$(date +%s)
+  rnd=$(printf '%06x' $((RANDOM * RANDOM & 0xFFFFFF)))
+  echo "cli-${ts}-${rnd}"
+}
+
+# ══════════════════════════════════════════════════════════════════════════
+#  HTTP: v2 (gaeactor-cli, command-envelope style)
+# ══════════════════════════════════════════════════════════════════════════
+
+invoke_api() {
+  local method="${1:-GET}" path="${2:-/}" body="${3:-}"
+  local uri="${BASE_URL}${path}"
+  local curl_opts=(-s -w '\n%{http_code}' --connect-timeout 5 --max-time 30)
+
+  [[ "$method" != "GET" ]] && curl_opts+=(-X "$method")
+  curl_opts+=(-H "Content-Type: application/json")
+
+  if $VERBOSE; then
+    dim ">>> $method $uri"
+    [[ -n "$body" ]] && dim "$body"
+  fi
+
+  local start_ms end_ms elapsed response http_code resp_body
+  start_ms=$(date +%s%3N 2>/dev/null || date +%s000)
+  if [[ -n "$body" ]]; then
+    response=$(curl "${curl_opts[@]}" -d "$body" "$uri" 2>&1) || true
+  else
+    response=$(curl "${curl_opts[@]}" "$uri" 2>&1) || true
+  fi
+  end_ms=$(date +%s%3N 2>/dev/null || date +%s000)
+  elapsed=$((end_ms - start_ms))
+
+  http_code=$(echo "$response" | tail -1)
+  resp_body=$(echo "$response" | sed '$d')
+
+  if $VERBOSE; then
+    dim "<<< ${elapsed}ms (HTTP $http_code)"
+  fi
+
+  if [[ "$http_code" -lt 200 || "$http_code" -ge 300 ]]; then
+    err "HTTP $http_code (${elapsed}ms)"
+    if [[ -n "$resp_body" ]] && echo "$resp_body" | jq . >/dev/null 2>&1; then
+      echo "$resp_body" | jq . >&2
+    elif [[ -n "$resp_body" ]]; then
+      err "$resp_body"
+    fi
+    exit 1
+  fi
+
+  echo "$resp_body"
+}
+
+build_envelope() {
+  local cmd_name="$1" payload_json="${2:-{}}"
+  local cmd_id
+  cmd_id=$(new_command_id)
+  jq -nc \
+    --arg cmd_id "$cmd_id" --arg name "$cmd_name" --argjson payload "$payload_json" \
+    '{command_id:$cmd_id, session_id:"gaeactor-cli-session",
+      actor:{actor_id:"cli-user",actor_type:"human",roles:["admin"],
+             scopes:["world.read","world.write","environment.read","environment.write"],
+             source_adapter:"cli"},
+      name:$name, version:"v1", timing:{apply_mode:"immediate"},
+      execution:{dry_run:false, priority:"normal"}, payload:$payload}'
+}
+
+# ══════════════════════════════════════════════════════════════════════════
+#  HTTP: v1 (C++ engine, raw JSON — no command envelopes)
+# ══════════════════════════════════════════════════════════════════════════
+
+v1_get() {
+  # Usage: v1_get <hub|mgr> <path>
+  local target="${1}" path="${2}"
+  local base
+  [[ "$target" == "mgr" ]] && base="$HUB_MANAGER_URL" || base="$HUB_URL"
+  local uri="${base}${path}"
+  local curl_opts=(-s -w '\n%{http_code}' --connect-timeout 5 --max-time 30 -H "Content-Type: application/json")
+
+  if $VERBOSE; then dim ">>> GET $uri"; fi
+  local start_ms end_ms elapsed response http_code resp_body
+  start_ms=$(date +%s%3N 2>/dev/null || date +%s000)
+  response=$(curl "${curl_opts[@]}" "$uri" 2>&1) || true
+  end_ms=$(date +%s%3N 2>/dev/null || date +%s000)
+  elapsed=$((end_ms - start_ms))
+  http_code=$(echo "$response" | tail -1)
+  resp_body=$(echo "$response" | sed '$d')
+
+  if $VERBOSE; then dim "<<< ${elapsed}ms (HTTP $http_code)"; fi
+  if [[ "$http_code" -lt 200 || "$http_code" -ge 300 ]]; then
+    err "V1 HTTP $http_code (${elapsed}ms) $uri"
+    [[ -n "$resp_body" ]] && echo "$resp_body" | jq . >&2 2>/dev/null || err "$resp_body"
+    return 1
+  fi
+  echo "$resp_body"
+}
+
+v1_post() {
+  # Usage: v1_post <hub|mgr> <path> <body_json>
+  local target="${1}" path="${2}" body="${3}"
+  local base
+  [[ "$target" == "mgr" ]] && base="$HUB_MANAGER_URL" || base="$HUB_URL"
+  local uri="${base}${path}"
+  local curl_opts=(-s -w '\n%{http_code}' --connect-timeout 5 --max-time 30 -X POST -H "Content-Type: application/json")
+
+  if $VERBOSE; then dim ">>> POST $uri"; dim "$body"; fi
+  local start_ms end_ms elapsed response http_code resp_body
+  start_ms=$(date +%s%3N 2>/dev/null || date +%s000)
+  response=$(curl "${curl_opts[@]}" -d "$body" "$uri" 2>&1) || true
+  end_ms=$(date +%s%3N 2>/dev/null || date +%s000)
+  elapsed=$((end_ms - start_ms))
+  http_code=$(echo "$response" | tail -1)
+  resp_body=$(echo "$response" | sed '$d')
+
+  if $VERBOSE; then dim "<<< ${elapsed}ms (HTTP $http_code)"; fi
+  if [[ "$http_code" -lt 200 || "$http_code" -ge 300 ]]; then
+    err "V1 HTTP $http_code (${elapsed}ms) $uri"
+    [[ -n "$resp_body" ]] && echo "$resp_body" | jq . >&2 2>/dev/null || err "$resp_body"
+    return 1
+  fi
+  echo "$resp_body"
+}
+
+v1_call_safe() {
+  # Like v1_post but returns "{}" on error instead of exiting.
+  local target="${1}" path="${2}" body="${3:-}"
+  if [[ -n "$body" ]]; then
+    v1_post "$target" "$path" "$body" 2>/dev/null || echo "{}"
+  else
+    v1_get "$target" "$path" 2>/dev/null || echo "{}"
+  fi
+}
+
+# ── Auto-detect v1 URLs from runtime-agent control-plane config ───────
+auto_detect_config() {
+  local agent_url="http://127.0.0.1:${AGENT_PORT}/api/runtime/control-plane"
+  local cp_info
+  if ! cp_info=$(curl -s --max-time 3 "$agent_url" 2>/dev/null); then
+    err "Cannot reach runtime-agent at http://127.0.0.1:${AGENT_PORT}"
+    err "Make sure runtime-agent is running: cd runtime-agent && npm run daemon:start"
+    return 1
+  fi
+  if ! echo "$cp_info" | jq . >/dev/null 2>&1; then
+    err "Invalid response from runtime-agent"
+    return 1
+  fi
+
+  local mode
+  mode=$(echo "$cp_info" | json_val '.mode' '')
+  local hub_url hub_mgr_url
+
+  if [[ "$mode" == "LaViC-v1" ]]; then
+    V1_MODE=true
+    hub_url=$(echo "$cp_info" | json_val '.baseUrl' '')
+    hub_mgr_url=$(echo "$cp_info" | json_val '.hubManagerUrl' '')
+    [[ -n "$hub_url" && "$hub_url" != "-" ]] && HUB_URL="${hub_url%/}"
+    [[ -n "$hub_mgr_url" && "$hub_mgr_url" != "-" ]] && HUB_MANAGER_URL="${hub_mgr_url%/}"
+  else
+    V1_MODE=false
+    local base_url
+    base_url=$(echo "$cp_info" | json_val '.baseUrl' '')
+    [[ -n "$base_url" && "$base_url" != "-" ]] && BASE_URL="${base_url%/}"
+  fi
+
+  ok "Config loaded from runtime-agent (mode=${mode})"
+  if $V1_MODE; then
+    dim "  Hub:     ${HUB_URL}"
+    dim "  Manager: ${HUB_MANAGER_URL}"
+    local ws
+    ws=$(echo "$cp_info" | json_val '.wsUrl' '')
+    [[ -n "$ws" && "$ws" != "-" ]] && dim "  WS:      ${ws}" || warn "  WS URL not configured — positions may be missing"
+    local ifc
+    ifc=$(echo "$cp_info" | json_val '.iffcode' '')
+    [[ -n "$ifc" && "$ifc" != "-" ]] && dim "  Iffcode: ${ifc}" || dim "  Iffcode: (all)"
+  else
+    dim "  Base URL: ${BASE_URL}"
+  fi
+  echo ""
+}
+
+# ── Pretty-print platform (unified v1+v2 field names) ─────────────────────
+print_platform() {
+  local json="$1" index="$2"
+  local name id team role lon lat hgt spd hdg instance agent_key extra
+
+  name=$(echo "$json" | json_val '.name // .label // .agentId // .id')
+  id=$(echo "$json" | json_val '.agentId // .id')
+  team=$(echo "$json" | json_val '.iffcode // .team')
+  role=$(echo "$json" | json_val '.role')
+  lon=$(echo "$json" | json_round '.position.lon // .lon // .alon')
+  lat=$(echo "$json" | json_round '.position.lat // .lat // .alat')
+  hgt=$(echo "$json" | json_round '.position.hgt // .position.alt // .hgt // .ahgt')
+  spd=$(echo "$json" | json_round '.speed // .speed0')
+  hdg=$(echo "$json" | json_round '.azimuth // .heading')
+  instance=$(echo "$json" | json_val '.instanceName' '')
+  agent_key=$(echo "$json" | json_val '.agentKey' '')
+
+  printf "${C_DIM}  [%s] ${C_RESET}${C_WHITE}%s${C_RESET}${C_DIM}  %s\n${C_RESET}" "$index" "$name" "$id"
+
+  extra="team=${team}  role=${role}"
+  if [[ -n "$lon" ]] || [[ -n "$lat" ]]; then
+    extra="${extra}  pos=(${lon:--}, ${lat:--}) h=${hgt:--}"
+  fi
+  [[ -n "$spd" ]] || [[ -n "$hdg" ]] && extra="${extra}  spd=${spd:--}  hdg=${hdg:--} deg"
+  [[ -n "$instance" && "$instance" != "null" ]] && extra="${extra}  instance=${instance}"
+  [[ -n "$agent_key" && "$agent_key" != "null" ]] && extra="${extra}  key=${agent_key}"
+
+  dim "       $extra"
+}
+
+# ── Usage ─────────────────────────────────────────────────────────────────
+usage() {
+  echo ""
+  echo -e "${C_CYAN}gaeactor — control-plane CLI for GaeactorEngine${C_RESET}"
+  echo ""
+  echo -e "${C_WHITE}Usage:  gaeactor [--v1] <command> [args...]${C_RESET}"
+  echo ""
+  echo -e "${C_GRAY}Debug / Inspection:${C_RESET}"
+  echo "  status                         Health + capabilities"
+  echo "  snapshot [--recordSig <sig>]   Full world snapshot (platforms, targets, events)"
+  echo "  experiment                     Show loaded experiment info (v1: recordSig)"
+  echo ""
+  echo -e "${C_GRAY}Entity:${C_RESET}   entity +list | +runtime --ids <id,..> | +action --agentId <id> --action <name> [--params json]"
+  echo -e "${C_GRAY}Env:${C_RESET}      env +overview | +weather --areaId <id> | +collision --objects <json>    (v2 only)"
+  echo -e "${C_GRAY}Sim:${C_RESET}      sim +speed --value <n>"
+  echo -e "${C_GRAY}Events:${C_RESET}   events +page [--page <n>] [--size <n>]"
+  echo ""
+  echo -e "${C_GRAY}Advanced:${C_RESET} dispatch | schema | health | capabilities       (v2 only)"
+  echo ""
+  echo -e "${C_GRAY}Modes:${C_RESET}"
+  echo "  (default)    v1 — C++ Hub+Hub-Manager        (ports 30001/30005)"
+  echo "  --v2         v2 — gaeactor-cli Rust engine   (port 3013)"
+  echo "  --from-agent       Read engine URLs from runtime-agent config"
+  echo "                     (http://127.0.0.1:8096/api/runtime/control-plane)"
+  echo -e "${C_GRAY}Options:${C_RESET}  --json  --verbose  --agent-port <port>"
+  echo "                 --baseUrl <url>           (v2, default 3013)"
+  echo "                 --hubUrl <url>            (v1 Hub, default 30001)"
+  echo "                 --hubManagerUrl <url>     (v1 Manager, default 30005)"
+  echo ""
+}
+
+# ══════════════════════════════════════════════════════════════════════════
+#  V2 command implementations
+# ══════════════════════════════════════════════════════════════════════════
+
+v2_status() {
+  h1 "═══ gaeactor-cli status ═══ (v2)"
+  dim "Base URL: $BASE_URL"
+  echo ""
+  local health
+  health=$(invoke_api "GET" "/health")
+  if $JSON_OUTPUT; then echo "$health" | jq .; return; fi
+  ok "Health: $(echo "$health" | json_val '.status')  backend=$(echo "$health" | json_val '.backend')  v=$(echo "$health" | json_val '.version')"
+  dim "  Server time: $(echo "$health" | json_val '.timestamp')"
+  echo ""
+  local caps
+  caps=$(invoke_api "GET" "/runtime/capabilities")
+  for group in capabilities runtime health; do
+    if echo "$caps" | jq -e ".${group}" >/dev/null 2>&1; then
+      h2 "${group}:"
+      echo "$caps" | jq -r ".${group} | to_entries[] | \"  \\(if .value then \"+\" else \"-\" end)  \\(.key)\"" 2>/dev/null | while IFS= read -r ln; do
+        if [[ "$ln" == +* ]]; then echo -e "${C_GREEN}${ln}${C_RESET}"; else echo -e "${C_DIM}${ln}${C_RESET}"; fi
+      done
+      echo ""
+    fi
+  done
+}
+
+v2_snapshot() {
+  local sig="${RECORD_SIG:-observe}"
+  [[ ${#REMAINING[@]} -gt 0 ]] && sig="${REMAINING[0]}"
+  h1 "═══ Snapshot: ${sig} ═══ (v2)"
+  dim "Fetching from ${BASE_URL} ..."
+  echo ""
+  local enc_sig snap
+  enc_sig=$(printf '%s' "$sig" | jq -sRr @uri)
+  snap=$(invoke_api "GET" "/runtime/snapshot?recordSig=${enc_sig}&view=${VIEW}")
+  if $JSON_OUTPUT; then echo "$snap" | jq .; return; fi
+
+  bold "Session: $(echo "$snap" | json_val '.recordSig')  |  simTime: $(echo "$snap" | json_val '.simTime')"
+
+  local health
+  health=$(echo "$snap" | jq -r '.health // empty' 2>/dev/null || true)
+  if [[ -n "$health" ]]; then
+    dim "Health:  gaeactor=$(echo "$snap" | json_val '.health.gaeactor')  envSocket=$(echo "$snap" | json_val '.health.envSocket')  hubHttp=$(echo "$snap" | json_val '.health.hubHttp')"
+    echo ""
+  fi
+
+  print_snapshot_platforms "$snap"
+  print_snapshot_targets "$snap"
+  print_snapshot_tracks "$snap"
+  print_snapshot_events "$snap"
+  print_snapshot_formations "$snap"
+  echo ""
+}
+
+v2_entity_list() {
+  h1 "═══ entity +list ═══ (v2)"
+  local env r
+  env=$(build_envelope "world.entity.query.loaded" "{}")
+  r=$(invoke_api "POST" "/commands" "$env")
+  if $JSON_OUTPUT; then echo "$r" | jq .; return; fi
+  local st
+  st=$(echo "$r" | json_val '.status')
+  if [[ "$st" == "applied" ]]; then
+    ok "Loaded: $(echo "$r" | jq '.data.agentsId // .data.agents_id | length' 2>/dev/null || echo 0) agents, $(echo "$r" | jq '.data.patternAgents // .data.pattern_agents | length' 2>/dev/null || echo 0) pattern entries"
+    echo ""
+    echo "$r" | jq -r '.data.patternAgents // .data.pattern_agents // [] | .[] | "\(.agentId // "-")\u0000\(.agentLabel // .agentKey // "-")\u0000\(.iffcode // "-")\u0000\(.agentKey // "-")\u0000\(.instanceName // "")"' 2>/dev/null | while IFS= read -r line; do
+      local ai lab iff key inst rest
+      ai="${line%%$'\0'*}"; rest="${line#*$'\0'}"
+      lab="${rest%%$'\0'*}"; rest="${rest#*$'\0'}"
+      iff="${rest%%$'\0'*}"; rest="${rest#*$'\0'}"
+      key="${rest%%$'\0'*}"; rest="${rest#*$'\0'}"
+      inst="$rest"
+      printf "${C_DIM}  %s${C_RESET}${C_WHITE}  %s${C_RESET}" "$ai" "$lab"
+      dim "  iff=${iff}  key=${key}  inst=${inst}"
+    done
+  else
+    warn "Status: ${st}"
+  fi
+}
+
+v2_entity_runtime() {
+  local ids=("${ENTITY_IDS[@]:-${REMAINING[@]}}")
+  if [[ ${#ids[@]} -eq 0 ]]; then err "Usage: gaeactor entity +runtime --ids id1,id2,..."; exit 1; fi
+  h1 "═══ entity +runtime: $(IFS=,; echo "${ids[*]}") ═══ (v2)"
+  local id_list env r
+  id_list=$(printf '%s\n' "${ids[@]}" | jq -R . | jq -sc .)
+  env=$(build_envelope "world.entity.query.runtime" "{\"entity_ids\": ${id_list}}")
+  r=$(invoke_api "POST" "/commands" "$env")
+  if $JSON_OUTPUT; then echo "$r" | jq .; return; fi
+  ok "Status: $(echo "$r" | json_val '.status')  by=$(echo "$r" | json_val '.handledBy')"
+  local data
+  data=$(echo "$r" | jq -c '.data // ""' 2>/dev/null || true)
+  [[ -n "$data" && "$data" != '""' ]] && echo "$r" | jq '.data'
+}
+
+v2_entity_action() {
+  if [[ -z "$AGENT_ID" || -z "$ACTION" ]]; then
+    err "Usage: gaeactor entity +action --agentId <id> --action <name> [--params '{\"key\":\"val\"}']"
+    err "Actions: POINT_FLY SET_ROUTE SET_SPEED SET_TARGET SET_HANDLE_AGENTS FIRE DETONATE PAUSE RESUME STOP"
+    exit 1
+  fi
+  local pl
+  pl=$(jq -nc --arg agent_id "$AGENT_ID" --arg action "$ACTION" '{$agent_id, $action}')
+  if [[ -n "$PARAMS" ]]; then
+    if [[ "$PARAMS" == \{* ]]; then pl=$(echo "$pl" | jq --argjson p "$PARAMS" '. + {params: $p}')
+    else pl=$(echo "$pl" | jq --arg p "$PARAMS" '. + {params: $p}'); fi
+  else pl=$(echo "$pl" | jq '. + {params: {}}'); fi
+  [[ -n "$RECORD_SIG" ]] && pl=$(echo "$pl" | jq --arg rs "$RECORD_SIG" '. + {recordSig: $rs}')
+  [[ -n "$PATTERN_ID" ]] && pl=$(echo "$pl" | jq --arg pid "$PATTERN_ID" '. + {patternId: $pid}')
+
+  h1 "═══ entity +action: ${AGENT_ID} → ${ACTION} ═══ (v2)"
+  local env r
+  env=$(build_envelope "world.entity.command.action" "$pl")
+  r=$(invoke_api "POST" "/commands" "$env")
+  if $JSON_OUTPUT; then echo "$r" | jq .; return; fi
+  ok "Status: $(echo "$r" | json_val '.status')  by=$(echo "$r" | json_val '.handledBy')"
+  local ta tm
+  ta=$(echo "$r" | json_val '.trace.adapter' '')
+  tm=$(echo "$r" | json_val '.trace.legacy_method' '')
+  [[ -n "$ta" ]] && dim "  adapter=${ta}  method=${tm}"
+  local ec; ec=$(echo "$r" | jq '.errors | length' 2>/dev/null || echo 0)
+  [[ "$ec" -gt 0 ]] && { err "Errors:"; echo "$r" | jq '.errors' >&2; }
+}
+
+v2_env_overview() {
+  h1 "═══ env +overview ═══ (v2)"
+  local env r
+  env=$(build_envelope "environment.query.overview" "{}")
+  r=$(invoke_api "POST" "/commands" "$env")
+  if $JSON_OUTPUT; then echo "$r" | jq .; return; fi
+  ok "Status: $(echo "$r" | json_val '.status')  by=$(echo "$r" | json_val '.handledBy')"
+  local data; data=$(echo "$r" | jq -c '.data // ""' 2>/dev/null || true)
+  [[ -n "$data" && "$data" != '""' ]] && echo "$r" | jq '.data'
+}
+
+v2_env_weather() {
+  if [[ -z "$AREA_ID" ]]; then err "Usage: gaeactor env +weather --areaId <id> --model {\"key\":\"val\"}"; exit 1; fi
+  local m="${MODEL:-{\}}"
+  h1 "═══ env +weather: ${AREA_ID} ═══ (v2)"
+  local pl env r
+  pl=$(jq -nc --arg area_id "$AREA_ID" --argjson model "$m" '{$area_id, $model}')
+  env=$(build_envelope "environment.patch.apply.weather" "$pl")
+  r=$(invoke_api "POST" "/commands" "$env")
+  $JSON_OUTPUT && { echo "$r" | jq .; return; }
+  ok "Status: $(echo "$r" | json_val '.status')"
+}
+
+v2_env_collision() {
+  local ov="${OBJECTS:-[]}" ov2="${OPTIONS_JSON:-{\}}"
+  h1 "═══ env +collision ═══ (v2)"
+  local pl env r
+  pl=$(jq -nc --argjson objects "$ov" --argjson options "$ov2" '{$objects, $options}')
+  env=$(build_envelope "environment.query.collision" "$pl")
+  r=$(invoke_api "POST" "/commands" "$env")
+  $JSON_OUTPUT && { echo "$r" | jq .; return; }
+  ok "Status: $(echo "$r" | json_val '.status')"
+  local data; data=$(echo "$r" | jq -c '.data // ""' 2>/dev/null || true)
+  [[ -n "$data" && "$data" != '""' ]] && echo "$r" | jq '.data'
+}
+
+v2_sim_speed() {
+  h1 "═══ sim +speed: ${SPEED_VALUE} ═══ (v2)"
+  local pl env r
+  pl=$(jq -nc --arg speed "$SPEED_VALUE" '{speed: $speed}')
+  env=$(build_envelope "simulation.runtime.speed.set" "$pl")
+  r=$(invoke_api "POST" "/commands" "$env")
+  $JSON_OUTPUT && { echo "$r" | jq .; return; }
+  ok "Speed → ${SPEED_VALUE}  status: $(echo "$r" | json_val '.status')"
+}
+
+v2_events_page() {
+  local f="${FILTERS:-{\}}"
+  h1 "═══ events +page: page=${PAGE} size=${PAGE_SIZE} ═══ (v2)"
+  local pl env r
+  pl=$(jq -nc --arg page "$PAGE" --arg page_size "$PAGE_SIZE" --argjson filters "$f" '{page: $page, page_size: $page_size, $filters}')
+  env=$(build_envelope "events.query.page" "$pl")
+  r=$(invoke_api "POST" "/commands" "$env")
+  $JSON_OUTPUT && { echo "$r" | jq .; return; }
+  ok "Status: $(echo "$r" | json_val '.status')  by=$(echo "$r" | json_val '.handledBy')"
+  local evt_count; evt_count=$(echo "$r" | jq '(.data.timelines // .data.events // []) | length' 2>/dev/null || echo 0)
+  echo -e "${C_GRAY}  Count: ${evt_count}${C_RESET}"
+  echo "$r" | jq -r '(.data.timelines // .data.events // [])[] | "  [\(.timeEventStart // "?")] \(.timeEventName // .type // "-")"' 2>/dev/null | while IFS= read -r ln; do dim "$ln"; done
+}
+
+v2_dispatch() {
+  if [[ -z "$RECORD_SIG" ]]; then err "Usage: gaeactor dispatch --recordSig <sig> --tickId <n> [--actions <json>]"; exit 1; fi
+  local cmds="${COMMANDS_JSON:-[]}" acts="${ACTIONS_JSON:-[]}"
+  h1 "═══ dispatch: ${RECORD_SIG} tick=${TICK_ID} ═══ (v2)"
+  local body r
+  body=$(jq -nc --arg recordSig "$RECORD_SIG" --arg tickId "$TICK_ID" --argjson commands "$cmds" --argjson actions "$acts" '{$recordSig, $tickId, $commands, $actions}')
+  [[ -n "$PLAN_ID" ]] && body=$(echo "$body" | jq --arg planId "$PLAN_ID" '. + {$planId}')
+  r=$(invoke_api "POST" "/runtime/dispatch/batch" "$body")
+  $JSON_OUTPUT && { echo "$r" | jq .; return; }
+  ok "Tick=$(echo "$r" | json_val '.tickId')  results=$(echo "$r" | jq '.results | length' 2>/dev/null || echo 0)"
+  echo "$r" | jq -r '.results[] | "\(.status // "?")|\(.commandId // "?")"' 2>/dev/null | while IFS='|' read -r st cid; do
+    if [[ "$st" == "APPLIED" || "$st" == "ACCEPTED" ]]; then echo -e "${C_GREEN}  + ${cid}: ${st}${C_RESET}"
+    else echo -e "${C_RED}  ! ${cid}: ${st}${C_RESET}"; fi
+  done
+}
+
+v2_schema() {
+  local name="${REMAINING[0]:-}"
+  [[ -z "$name" ]] && { err "Usage: gaeactor schema <command-name>"; exit 1; }
+  h1 "═══ Schema: ${name} ═══"
+  local enc_name; enc_name=$(printf '%s' "$name" | jq -sRr @uri)
+  invoke_api "GET" "/runtime/schema/commands/${enc_name}" | jq .
+}
+
+v2_health() {
+  local r; r=$(invoke_api "GET" "/health")
+  $JSON_OUTPUT && { echo "$r" | jq .; return; }
+  ok "Health: $(echo "$r" | json_val '.status')  backend=$(echo "$r" | json_val '.backend')  v=$(echo "$r" | json_val '.version')"
+}
+
+v2_capabilities() {
+  invoke_api "GET" "/capabilities" | jq .
+}
+
+# ══════════════════════════════════════════════════════════════════════════
+#  Snapshot via runtime-agent (uses its WS connection for live v1 data)
+# ══════════════════════════════════════════════════════════════════════════
+
+agent_snapshot() {
+  local agent_url="http://127.0.0.1:${AGENT_PORT}/api/runtime/world-state"
+  h1 "═══ v1 Snapshot (via runtime-agent) ═══"
+  dim "Agent: ${agent_url}"
+  echo ""
+
+  local snap
+  snap=$(curl -s --max-time 10 "$agent_url" 2>/dev/null || true)
+  if [[ -z "$snap" ]]; then
+    err "Cannot reach runtime-agent at ${agent_url}"
+    exit 1
+  fi
+  if ! echo "$snap" | jq . >/dev/null 2>&1; then
+    err "Invalid response from runtime-agent"
+    exit 1
+  fi
+
+  if $JSON_OUTPUT; then echo "$snap" | jq .; return; fi
+
+  local sim_time rec_sig
+  sim_time=$(echo "$snap" | json_val '.simTime')
+  rec_sig=$(echo "$snap" | json_val '.recordSig')
+  bold "Session: ${rec_sig}  |  simTime: ${sim_time}"
+
+  # Health
+  local health
+  health=$(echo "$snap" | jq -r '.health // empty' 2>/dev/null || true)
+  if [[ -n "$health" ]]; then
+    dim "Health:  gaeactor=$(echo "$snap" | json_val '.health.gaeactor')  envSocket=$(echo "$snap" | json_val '.health.envSocket')  hubHttp=$(echo "$snap" | json_val '.health.hubHttp')"
+    echo ""
+  fi
+
+  print_snapshot_platforms "$snap"
+  print_snapshot_targets "$snap"
+  print_snapshot_tracks "$snap"
+  print_snapshot_events "$snap"
+  print_snapshot_formations "$snap"
+  echo ""
+}
+
+# ══════════════════════════════════════════════════════════════════════════
+#  V1 command implementations (C++ GaeactorEngine Hub + Hub-Manager)
+# ══════════════════════════════════════════════════════════════════════════
+
+v1_status() {
+  h1 "═══ GaeactorEngine v1 status ═══"
+  dim "Hub: ${HUB_URL}    Hub-Manager: ${HUB_MANAGER_URL}"
+  echo ""
+
+  # Hub health
+  local hub_ok mgr_ok hub_resp mgr_resp
+  if hub_resp=$(v1_get "hub" "/getRunningSpeed" 2>/dev/null); then hub_ok=true; else hub_ok=false; fi
+  if mgr_resp=$(v1_get "mgr" "/getGroupStatus" 2>/dev/null); then mgr_ok=true; else mgr_ok=false; fi
+
+  if $hub_ok; then
+    local speed ctrl
+    speed=$(echo "$hub_resp" | json_val '.speed' '1')
+    ctrl=$(echo "$hub_resp" | json_val '.ctrltype' '?')
+    ok "Hub:       reachable  (speed=${speed}, ctrl=${ctrl})"
+  else
+    err "Hub:       unreachable (${HUB_URL})"
+  fi
+
+  if $mgr_ok; then
+    local gs; gs=$(echo "$mgr_resp" | json_val '.status' '?')
+    ok "Hub-Mgr:   reachable  (status=${gs})"
+  else
+    err "Hub-Mgr:   unreachable (${HUB_MANAGER_URL})"
+  fi
+  echo ""
+
+  # Loaded agents
+  local agents_resp agent_count
+  if agents_resp=$(v1_get "hub" "/AgentLoadedInstances" 2>/dev/null); then
+    agent_count=$(echo "$agents_resp" | jq '.agentsId // [] | length' 2>/dev/null || echo 0)
+    local pat_count; pat_count=$(echo "$agents_resp" | jq '.patternAgents // [] | length' 2>/dev/null || echo 0)
+    ok "Agents:    ${agent_count} loaded, ${pat_count} pattern entries"
+  else
+    warn "Agents:    could not query"
+  fi
+
+  # Experiment info
+  local exp_resp doe_sig
+  if exp_resp=$(v1_get "hub" "/AgentLoadedInfos" 2>/dev/null); then
+    doe_sig=$(echo "$exp_resp" | json_val '.doeInstSignature' '')
+    [[ -n "$doe_sig" && "$doe_sig" != "-" ]] && ok "Experiment: ${doe_sig}"
+  fi
+  echo ""
+}
+
+v1_experiment() {
+  h1 "═══ v1 Loaded Experiment ═══"
+  local r
+  if r=$(v1_get "hub" "/AgentLoadedInfos" 2>/dev/null); then
+    if $JSON_OUTPUT; then echo "$r" | jq .; return; fi
+    bold "doeConfigSig:     $(echo "$r" | json_val '.doeConfigSig')"
+    bold "doeInstSignature: $(echo "$r" | json_val '.doeInstSignature')"
+    echo ""
+    local agent_count; agent_count=$(echo "$r" | jq '.agentsId // [] | length' 2>/dev/null || echo 0)
+    ok "Loaded agents: ${agent_count}"
+    echo ""
+    echo "$r" | jq '.loadedagents // []' 2>/dev/null | while IFS= read -r ln; do dim "  $ln"; done
+  else
+    err "Cannot reach Hub at ${HUB_URL}"
+    exit 1
+  fi
+}
+
+v1_snapshot() {
+  # When --from-agent: use runtime-agent's world-state API (it has WS live data)
+  if $FROM_AGENT; then
+    agent_snapshot
+    return
+  fi
+
+  # Direct mode: aggregate from C++ Hub + Hub-Manager HTTP
+  dim "Hub: ${HUB_URL}    Hub-Manager: ${HUB_MANAGER_URL}"
+  echo ""
+
+  # 1. Fetch agent instances from Hub
+  local agents_data
+  agents_data=$(v1_call_safe "hub" "/AgentLoadedInstances")
+  local agent_ids
+  agent_ids=$(echo "$agents_data" | jq -r '.agentsId // [] | .[]' 2>/dev/null || true)
+
+  # 2. Fetch sensing data (positions) from Hub-Manager
+  local sensing_data="{}"
+  if [[ -n "$agent_ids" ]]; then
+    local id_array
+    id_array=$(echo "$agent_ids" | jq -R . | jq -sc .)
+    sensing_data=$(v1_call_safe "mgr" "/SensingAgentQueryRunning" "{\"agentsId\": ${id_array}}")
+  fi
+
+  # 3. Fetch simulation state
+  local run_speed group_status
+  run_speed=$(v1_call_safe "hub" "/getRunningSpeed")
+  group_status=$(v1_call_safe "mgr" "/getGroupStatus")
+
+  # 4. Fetch events
+  local events_data
+  events_data=$(v1_call_safe "hub" "/EventsPageQuery" '{"pageNum": 0, "agentsPerPage": 50}')
+
+  local tick_id=$(date +%s)
+
+  if $JSON_OUTPUT; then
+    # Combine into a normalized snapshot JSON
+    jq -n \
+      --arg tickId "$tick_id" \
+      --argjson agents "$agents_data" \
+      --argjson sensing "$sensing_data" \
+      --argjson speed "$run_speed" \
+      --argjson status "$group_status" \
+      --argjson events "$events_data" \
+      '{
+        tickId: $tickId,
+        engine: "v1-cpp",
+        agents: $agents,
+        sensing: $sensing,
+        speed: $speed,
+        status: $status,
+        events: $events
+      }'
+    return
+  fi
+
+  # ── Summary ────────────────────────────────────────────────────────────
+  local sim_speed sim_ctrl group_st
+  sim_speed=$(echo "$run_speed" | json_val '.speed' '1')
+  sim_ctrl=$(echo "$run_speed" | json_val '.ctrltype' '—')
+  group_st=$(echo "$group_status" | json_val '.status' '—')
+  dim "Sim: speed=${sim_speed}  ctrl=${sim_ctrl}  group=${group_st}"
+  echo ""
+
+  # ── Build platforms from patternAgents + sensing positions ──────────
+  local pattern_count
+  pattern_count=$(echo "$agents_data" | jq '.patternAgents | length' 2>/dev/null || echo 0)
+  h2 "■ Platforms (${pattern_count})"
+  if [[ "$pattern_count" -eq 0 ]]; then
+    dim "  (none)"
+  else
+    local i=0
+    while [[ $i -lt $pattern_count ]]; do
+      local pa
+      pa=$(echo "$agents_data" | jq -c ".patternAgents[$i]")
+      local aid
+      aid=$(echo "$pa" | json_val '.agentId' '')
+
+      # Find position from sensing data for this agentId
+      local pos_json="{}"
+      if [[ -n "$aid" ]]; then
+        # Match sensingInfos[].bid == agentId (same as LegacyV1ControlPlane.findPosition)
+        # Prefer bvalid==true, fallback to any entry with valid coordinates
+        pos_json=$(echo "$sensing_data" | jq -c --arg id "$aid" '
+          [.sensingInfos // [] | .[] | select(.bid == $id) | .modsigaids // [] | .[] | .aidinfos // [] | .[]
+           | select(.bvalid == true and .alon != null) | {alon, alat, ahgt}]
+          as $valid
+          | if ($valid | length) > 0 then $valid[0]
+            else [.sensingInfos // [] | .[] | select(.bid == $id) | .modsigaids // [] | .[] | .aidinfos // [] | .[]
+                   | select(.alon != null and .alat != null) | {alon, alat, ahgt}]
+                 | if length > 0 then .[0] else {} end
+            end' 2>/dev/null || echo "{}")
+      fi
+
+      # Merge agent data + position (sensing first, waypoints as fallback)
+      local combined
+      combined=$(echo "$pa" | jq -c --argjson pos "$pos_json" \
+        '{
+           agentId: (.agentId // ""),
+           label: (.agentLabel // .agentKey // .agentId // ""),
+           role: (if (.iffcode // "" | ascii_downcase | test("red")) then "hostile" elif (.iffcode // "" | ascii_downcase | test("blue")) then "friendly" else (.iffcode // "unknown") end),
+           team: (.iffcode // "unknown"),
+           instanceName: (.instanceName // ""),
+           agentName: (.agentName // ""),
+           agentKey: (.agentKey // ""),
+           speed: (.speed0 // 0),
+           heading: (.azimuth // 0),
+           status: "active",
+           capabilities: [ (if .freelanceable then "freelanceable" else empty end), (if .locatable then "locatable" else empty end), (if .navigatable then "navigatable" else empty end), (if .missionable then "missionable" else empty end) ],
+           position: (
+             if $pos.alon != null then {lon: $pos.alon, lat: $pos.alat, hgt: ($pos.ahgt // 0)}
+             else
+               # Fallback: extract from waypoints[0].wps[activeIndex].wpsCore
+               (.waypoints // []) as $wps
+               | ($wps[0].wps // []) as $wparr
+               | ($wparr[.waypointsIndexActive // 0].wpsCore // []) as $core
+               | if ($core | length) >= 3 then {lon: $core[0], lat: $core[1], hgt: $core[2]}
+                 else null end
+             end
+           )
+         }')
+      print_platform "$combined" $((i+1))
+      ((i++))
+    done
+  fi
+
+  # ── Build targets from sensing data ──────────────────────────────────
+  echo ""
+  local target_count
+  target_count=$(echo "$sensing_data" | jq '[.sensingInfos // [] | .[] | .modsigaids // [] | .[] | .aidinfos // [] | .[] | select(.agnt_bid != null and .alon != null)] | unique_by(.agnt_bid) | length' 2>/dev/null || echo 0)
+  h2 "◉ Detected Targets (${target_count})"
+  if [[ "$target_count" -eq 0 ]]; then
+    dim "  (none)"
+  else
+    echo "$sensing_data" | jq -r '[.sensingInfos // [] | .[] | .modsigaids // [] | .[] | .aidinfos // [] | .[] | select(.agnt_bid != null and .alon != null)]
+      | unique_by(.agnt_bid) | .[]
+      | "  [\(.agnt_aid // "?") → \(.agnt_bid)]  dist=\(.distab)  pos=(\(.alon), \(.alat)) h=\(.ahgt)"' 2>/dev/null | while IFS= read -r ln; do dim "$ln"; done
+  fi
+
+  # ── Events ──────────────────────────────────────────────────────────
+  echo ""
+  local evt_total
+  evt_total=$(echo "$events_data" | jq '[.timelines // [] | .[] | .timeEvents // [] | .[]] | length' 2>/dev/null || echo 0)
+
+  h2 "⚡ Recent Events (${evt_total})"
+  if [[ "$evt_total" -eq 0 ]]; then
+    dim "  (none)"
+  else
+    echo "$events_data" | jq -r '.timelines // [] | .[] | .timeEvents // [] | .[] | "  [\(.timeEventStart // "?")] \(.timeEventName // .baseEventType // "?")"' 2>/dev/null | while IFS= read -r ln; do dim "$ln"; done
+  fi
+
+  echo ""
+}
+
+v1_entity_list() {
+  h1 "═══ entity +list ═══ (v1)"
+  local r
+  if r=$(v1_get "hub" "/AgentLoadedInstances" 2>/dev/null); then
+    if $JSON_OUTPUT; then echo "$r" | jq .; return; fi
+    local agent_count pat_count
+    agent_count=$(echo "$r" | jq '.agentsId // [] | length' 2>/dev/null || echo 0)
+    pat_count=$(echo "$r" | jq '.patternAgents // [] | length' 2>/dev/null || echo 0)
+    ok "Loaded: ${agent_count} agents, ${pat_count} pattern entries"
+    echo ""
+    echo "$r" | jq -r '.patternAgents // [] | .[] | "\(.agentId // "-")\u0000\(.agentLabel // .agentKey // "-")\u0000\(.iffcode // "-")\u0000\(.agentKey // "-")\u0000\(.instanceName // "")"' 2>/dev/null | while IFS= read -r line; do
+      local ai lab iff key inst rest
+      ai="${line%%$'\0'*}"; rest="${line#*$'\0'}"
+      lab="${rest%%$'\0'*}"; rest="${rest#*$'\0'}"
+      iff="${rest%%$'\0'*}"; rest="${rest#*$'\0'}"
+      key="${rest%%$'\0'*}"; rest="${rest#*$'\0'}"
+      inst="$rest"
+      printf "${C_DIM}  %s${C_RESET}${C_WHITE}  %s${C_RESET}" "$ai" "$lab"
+      dim "  iff=${iff}  key=${key}  inst=${inst}"
+    done
+  else
+    err "Cannot reach Hub at ${HUB_URL}"; exit 1
+  fi
+}
+
+v1_entity_runtime() {
+  local ids=("${ENTITY_IDS[@]:-${REMAINING[@]}}")
+  if [[ ${#ids[@]} -eq 0 ]]; then err "Usage: gaeactor --v1 entity +runtime --ids id1,id2,..."; exit 1; fi
+  h1 "═══ entity +runtime: $(IFS=,; echo "${ids[*]}") ═══ (v1)"
+  local id_array
+  id_array=$(printf '%s\n' "${ids[@]}" | jq -R . | jq -sc .)
+  local r
+  if r=$(v1_post "mgr" "/SensingAgentQueryRunning" "{\"agentsId\": ${id_array}}" 2>/dev/null); then
+    $JSON_OUTPUT && { echo "$r" | jq .; return; }
+    ok "Sensing data:"
+    echo "$r" | jq '.sensingInfos // []' 2>/dev/null
+  else
+    err "Cannot query sensing data"; exit 1
+  fi
+}
+
+v1_entity_action() {
+  if [[ -z "$AGENT_ID" || -z "$ACTION" ]]; then
+    err "Usage: gaeactor --v1 entity +action --agentId <id> --action <name>"
+    err "V1 Actions: FIRE DETONATE PAUSE RESUME STOP POINT_FLY SET_SPEED SET_ROUTE SET_TARGET SET_HANDLE_AGENTS"
+    exit 1
+  fi
+  h1 "═══ entity +action: ${AGENT_ID} → ${ACTION} ═══ (v1)"
+  local body r
+  body=$(jq -nc --arg agentId "$AGENT_ID" --arg axnKeyword "$ACTION" '{$agentId, $axnKeyword}')
+  if r=$(v1_post "hub" "/AgentAction" "$body" 2>/dev/null); then
+    $JSON_OUTPUT && { echo "$r" | jq .; return; }
+    local axn_status; axn_status=$(echo "$r" | json_val '.axnStatus' '?')
+    ok "Action status: ${axn_status}"
+    echo "$r" | jq . 2>/dev/null || true
+  else
+    err "Action failed"
+    exit 1
+  fi
+}
+
+v1_events_page() {
+  h1 "═══ events +page: page=${PAGE} size=${PAGE_SIZE} ═══ (v1)"
+  local body r
+  body=$(jq -nc --argjson pageNum "$((PAGE - 1))" --argjson agentsPerPage "$PAGE_SIZE" '{$pageNum, $agentsPerPage}')
+  if r=$(v1_post "hub" "/EventsPageQuery" "$body" 2>/dev/null); then
+    $JSON_OUTPUT && { echo "$r" | jq .; return; }
+    local evt_total
+    evt_total=$(echo "$r" | jq '[.timelines // [] | .[] | .timeEvents // [] | .[]] | length' 2>/dev/null || echo 0)
+    echo -e "${C_GRAY}  Count: ${evt_total}${C_RESET}"
+    echo "$r" | jq -r '.timelines // [] | .[] | .timeEvents // [] | .[] | "  [\(.timeEventStart // "?")] \(.timeEventName // .baseEventType // "?")"' 2>/dev/null | while IFS= read -r ln; do dim "$ln"; done
+  else
+    err "Cannot query events"; exit 1
+  fi
+}
+
+v1_sim_speed() {
+  h1 "═══ sim +speed: ${SPEED_VALUE} ═══ (v1)"
+  # v1 uses /progressCtrl to set speed
+  local body r
+  # V1 progressCtrl: set ctrltype to "start"/"stop" and speed value
+  body=$(jq -nc --argjson speed "$SPEED_VALUE" '{ctrltype: "start", ctrlparam: $speed}')
+  if r=$(v1_post "hub" "/progressCtrl" "$body" 2>/dev/null); then
+    $JSON_OUTPUT && { echo "$r" | jq .; return; }
+    ok "Speed set → ${SPEED_VALUE}  (via /progressCtrl)"
+  else
+    warn "Could not set speed (v1 /progressCtrl may not be implemented)"
+    # Fallback: just read current speed
+    local spd; spd=$(v1_call_safe "hub" "/getRunningSpeed")
+    ok "Current speed: $(echo "$spd" | json_val '.speed' '?')  (read-only fallback)"
+  fi
+}
+
+v1_health() {
+  h1 "═══ v1 Health ═══"
+  local hub_ok=false mgr_ok=false
+  local r
+
+  if r=$(v1_get "hub" "/getRunningSpeed" 2>/dev/null); then
+    hub_ok=true
+    local speed; speed=$(echo "$r" | json_val '.speed' '1')
+    ok "Hub     (${HUB_URL}): reachable  speed=${speed}"
+  else
+    err "Hub     (${HUB_URL}): unreachable"
+  fi
+
+  if r=$(v1_get "mgr" "/getGroupStatus" 2>/dev/null); then
+    mgr_ok=true
+    local st; st=$(echo "$r" | json_val '.status' '?')
+    ok "Manager (${HUB_MANAGER_URL}): reachable  status=${st}"
+  else
+    err "Manager (${HUB_MANAGER_URL}): unreachable"
+  fi
+
+  $hub_ok && $mgr_ok && return 0 || return 1
+}
+
+v1_not_available() {
+  err "Command '${1}' is not available in v1 mode (v2 / gaeactor-cli only)."
+  exit 1
+}
+
+# ── Shared pretty-print helpers ─────────────────────────────────────────────
+print_snapshot_platforms() {
+  local snap="$1"
+  local platform_count
+  platform_count=$(echo "$snap" | jq '.platforms | length' 2>/dev/null || echo 0)
+  h2 "■ Platforms (${platform_count})"
+  if [[ "$platform_count" -eq 0 ]]; then
+    dim "  (none)"
+  else
+    local i=0
+    while [[ $i -lt $platform_count ]]; do
+      print_platform "$(echo "$snap" | jq -c ".platforms[$i]")" $((i+1))
+      ((i++))
+    done
+  fi
+}
+
+print_snapshot_targets() {
+  local snap="$1"
+  echo ""
+  local target_count
+  target_count=$(echo "$snap" | jq '.targets | length' 2>/dev/null || echo 0)
+  h2 "◉ Targets (${target_count})"
+  if [[ "$target_count" -eq 0 ]]; then dim "  (none)"; else
+    echo "$snap" | jq -r '.targets[] | "  [\(.sourceAgentId // "-") → \(.targetId // .id // "-")]  " + (.targetName // .label // .targetId // .id // "-") + "\n       dist=\(.distance)  lon=\(.lon)  lat=\(.lat)  type=\(.targetType)"' 2>/dev/null | while IFS= read -r ln; do
+      if [[ "$ln" == "  ["* ]]; then
+        printf "%b" "${C_DIM}${ln%%]*}]${C_RESET}${C_WHITE}"
+        printf "%s\n" "${ln#*]  }"
+      else dim "$ln"; fi
+    done
+  fi
+}
+
+print_snapshot_tracks() {
+  local snap="$1"
+  echo ""
+  local track_count
+  track_count=$(echo "$snap" | jq '.tracks | length' 2>/dev/null || echo 0)
+  h2 "◉ Tracks (${track_count})"
+  if [[ "$track_count" -eq 0 ]]; then dim "  (none)"; else
+    echo "$snap" | jq -r '.tracks[] | "  [\(.sourceAgentId) → \(.targetId)]  score=\(.sourceScore)  dist=\(.distance)"' 2>/dev/null | while IFS= read -r ln; do dim "$ln"; done
+  fi
+}
+
+print_snapshot_events() {
+  local snap="$1"
+  echo ""
+  local event_count
+  event_count=$(echo "$snap" | jq '.recentEvents | length' 2>/dev/null || echo 0)
+  h2 "⚡ Recent Events (${event_count})"
+  if [[ "$event_count" -eq 0 ]]; then dim "  (none)"; else
+    echo "$snap" | jq -r '.recentEvents[] | "  [\(.type // "-")]  \(.timeEventName // .eventId // "")"' 2>/dev/null | while IFS= read -r ln; do dim "$ln"; done
+  fi
+}
+
+print_snapshot_formations() {
+  local snap="$1"
+  local fm_count
+  fm_count=$(echo "$snap" | jq '.formations | length' 2>/dev/null || echo 0)
+  if [[ "$fm_count" -gt 0 ]]; then
+    echo ""
+    h2 "■ Formations (${fm_count})"
+    echo "$snap" | jq -r '.formations[] | "  \(.formationName // .formation_name // .formationSig // "-") (\(.formationMembers // .formation_members // [] | length) members)"' 2>/dev/null | while IFS= read -r ln; do dim "$ln"; done
+  fi
+}
+
+# ══════════════════════════════════════════════════════════════════════════
+#  Command dispatchers (route to v1 or v2 impl based on V1_MODE)
+# ══════════════════════════════════════════════════════════════════════════
+
+cmd_status()     { if $V1_MODE; then v1_status;     else v2_status;     fi; }
+cmd_health()     { if $V1_MODE; then v1_health;     else v2_health;     fi; }
+
+cmd_snapshot()   { if $V1_MODE; then v1_snapshot;   else v2_snapshot;   fi; }
+cmd_experiment() { if $V1_MODE; then v1_experiment; else err "experiment: v2 mode — use 'snapshot' to see loaded state"; fi; }
+
+cmd_entity() {
+  case "$SUBCOMMAND" in
+    "+list")    if $V1_MODE; then v1_entity_list;    else v2_entity_list;    fi ;;
+    "+runtime") if $V1_MODE; then v1_entity_runtime; else v2_entity_runtime; fi ;;
+    "+action")  if $V1_MODE; then v1_entity_action;  else v2_entity_action;  fi ;;
+    *) err "Unknown entity command: ${SUBCOMMAND}\n  Available: +list, +runtime, +action"; exit 1 ;;
+  esac
+}
+
+cmd_env() {
+  if $V1_MODE; then v1_not_available "env"; fi
+  case "$SUBCOMMAND" in
+    "+overview")  v2_env_overview ;;
+    "+weather")   v2_env_weather ;;
+    "+collision") v2_env_collision ;;
+    *) err "Unknown env command: ${SUBCOMMAND}\n  Available: +overview, +weather, +collision"; exit 1 ;;
+  esac
+}
+
+cmd_sim() {
+  if [[ "$SUBCOMMAND" != "+speed" ]]; then err "Unknown sim command: ${SUBCOMMAND}\n  Available: +speed"; exit 1; fi
+  if $V1_MODE; then v1_sim_speed; else v2_sim_speed; fi
+}
+
+cmd_events() {
+  if [[ "$SUBCOMMAND" != "+page" ]]; then err "Unknown events command: ${SUBCOMMAND}\n  Available: +page"; exit 1; fi
+  if $V1_MODE; then v1_events_page; else v2_events_page; fi
+}
+
+cmd_dispatch()     { if $V1_MODE; then v1_not_available "dispatch"; else v2_dispatch;     fi; }
+cmd_schema()       { if $V1_MODE; then v1_not_available "schema";   else v2_schema;       fi; }
+cmd_capabilities() { if $V1_MODE; then v1_not_available "capabilities"; else v2_capabilities; fi; }
+
+# ══════════════════════════════════════════════════════════════════════════
+#  Argument parsing
+# ══════════════════════════════════════════════════════════════════════════
+
+i=1
+while [[ $i -le $# ]]; do
+  arg="${!i}"
+  case "$arg" in
+    --v1) V1_MODE=true ;;  # explicit v1 (already default)
+    --v2) V1_MODE=false ;;
+    --from-agent|--fromAgent) FROM_AGENT=true ;;
+    --agent-port|--agentPort) ((i++)); AGENT_PORT="${!i}" ;;
+    --baseUrl|--baseurl)           ((i++)); BASE_URL="${!i}"; BASE_URL="${BASE_URL%/}" ;;
+    --hubUrl|--huburl)             ((i++)); HUB_URL="${!i}"; HUB_URL="${HUB_URL%/}" ;;
+    --hubManagerUrl|--hubmanagerurl) ((i++)); HUB_MANAGER_URL="${!i}"; HUB_MANAGER_URL="${HUB_MANAGER_URL%/}" ;;
+    --json) JSON_OUTPUT=true ;;
+    --verbose|-v) VERBOSE=true ;;
+    --recordSig|--recordsig)       ((i++)); RECORD_SIG="${!i}" ;;
+    --patternId|--patternid)       ((i++)); PATTERN_ID="${!i}" ;;
+    --agentId|--agentid)           ((i++)); AGENT_ID="${!i}" ;;
+    --action)                      ((i++)); ACTION="${!i}" ;;
+    --params)                      ((i++)); PARAMS="${!i}" ;;
+    --ids)                         ((i++)); IFS=',' read -ra ENTITY_IDS <<< "${!i}" ;;
+    --areaId|--areaid)             ((i++)); AREA_ID="${!i}" ;;
+    --model)                       ((i++)); MODEL="${!i}" ;;
+    --objects)                     ((i++)); OBJECTS="${!i}" ;;
+    --options)                     ((i++)); OPTIONS_JSON="${!i}" ;;
+    --value)                       ((i++)); SPEED_VALUE="${!i}" ;;
+    --page)                        ((i++)); PAGE="${!i}" ;;
+    --size|--pageSize|--pagesize)  ((i++)); PAGE_SIZE="${!i}" ;;
+    --filters)                     ((i++)); FILTERS="${!i}" ;;
+    --view)                        ((i++)); VIEW="${!i}" ;;
+    --tickId|--tickid)             ((i++)); TICK_ID="${!i}" ;;
+    --planId|--planid)             ((i++)); PLAN_ID="${!i}" ;;
+    --commands)                    ((i++)); COMMANDS_JSON="${!i}" ;;
+    --actions)                     ((i++)); ACTIONS_JSON="${!i}" ;;
+    -*) err "Unknown option: $arg"; exit 1 ;;
+    *)
+      if [[ -z "$COMMAND" ]]; then COMMAND="$arg"
+      elif [[ -z "$SUBCOMMAND" ]]; then SUBCOMMAND="$arg"
+      else REMAINING+=("$arg"); fi
+      ;;
+  esac
+  ((i++))
+done
+
+# ── Auto-detect v1 from env or runtime-agent config ─────────────────────
+[[ "${GAEACTOR_V1:-}" == "1" || "${GAEACTOR_V1:-}" == "true" ]] && V1_MODE=true
+if $FROM_AGENT; then
+  auto_detect_config || exit 1
+fi
+
+# ══════════════════════════════════════════════════════════════════════════
+#  Dispatch
+# ══════════════════════════════════════════════════════════════════════════
+
+case "$COMMAND" in
+  "")            usage ;;
+  "status")      cmd_status ;;
+  "snapshot")    cmd_snapshot ;;
+  "experiment")  cmd_experiment ;;
+  "entity")      cmd_entity ;;
+  "env")         cmd_env ;;
+  "sim")         cmd_sim ;;
+  "events")      cmd_events ;;
+  "dispatch")    cmd_dispatch ;;
+  "schema")      cmd_schema ;;
+  "health")      cmd_health ;;
+  "capabilities") cmd_capabilities ;;
+  *)             usage ;;
+esac

@@ -1,0 +1,215 @@
+[{
+  "evalComponentSig": "674d7e4cf9308c36c0008af2",
+  "evalComponentSig": "226941706429497344",
+  "componentType": "数据源",
+  "componentName": "XML",
+  "componentNameI18n": "XmlData",
+  "inputPortType": [
+    "String"
+  ],
+  "outputPortType": [
+    "nx2Matrix"
+  ]
+},
+{
+  "evalComponentSig": "674d7e54f9308c36c0008af3",
+  "evalComponentSig": "226941707481743360",
+  "componentType": "数据源",
+  "componentName": "Excel",
+  "componentNameI18n": "ExcelData",
+  "inputPortType": [
+    "String"
+  ],
+  "outputPortType": [
+    "nx2Matrix"
+  ]
+},
+{
+  "evalComponentSig": "674d7e80f9308c36c0008af4",
+  "evalComponentSig": "226941713321263104",
+  "componentType": "数据源",
+  "componentName": "TXT",
+  "componentNameI18n": "TxtData",
+  "inputPortType": [
+    "String"
+  ],
+  "outputPortType": [
+    "String"
+  ]
+},
+{
+  "evalComponentSig": "674d7e8ef9308c36c0008af5",
+  "evalComponentSig": "226941715145261056",
+  "componentType": "数据源",
+  "componentName": "仿真运行结果",
+  "componentNameI18n": "JsonData",
+  "inputPortType": [
+    "String",
+    "List<Object>"
+  ],
+  "outputPortType": [
+    "String",
+    "List<Object>"
+  ]
+},
+{
+  "evalComponentSig": "674d7ecbf9308c36c0008af6",
+  "evalComponentSig": "226941723085602816",
+  "componentType": "数据源",
+  "componentName": "SQLITE",
+  "componentNameI18n": "SqliteData",
+  "inputPortType": [
+    "DatabaseConfig"
+  ],
+  "outputPortType": [
+    "nx2Matrix"
+  ]
+},
+{
+  "evalComponentSig": "674d7ee6f9308c36c0008af7",
+  "evalComponentSig": "226941726589681664",
+  "componentType": "数据预处理",
+  "componentName": "去重",
+  "componentNameI18n": "Distinct",
+  "inputPortType": [
+    "nx2Matrix"
+  ],
+  "outputPortType": [
+    "nx2Matrix"
+  ]
+},
+{
+  "evalComponentSig": "674d7f46f9308c36c0008af8",
+  "evalComponentSig": "226941739155292160",
+  "componentType": "数据预处理",
+  "componentName": "因子分析",
+  "componentNameI18n": "FactorAnalysis",
+  "inputPortType": [
+    "nx2Matrix"
+  ],
+  "outputPortType": [
+    "nx2Matrix"
+  ]
+},
+{
+  "evalComponentSig": "674d7f51f9308c36c0008af9",
+  "evalComponentSig": "226941740706791424",
+  "componentType": "数据预处理",
+  "componentName": "主成分分析",
+  "componentNameI18n": "PCA",
+  "inputPortType": [
+    "nx2Matrix"
+  ],
+  "outputPortType": [
+    "nx2Matrix"
+  ]
+},
+{
+  "evalComponentSig": "674d7f6af9308c36c0008afa",
+  "evalComponentSig": "226941743936143360",
+  "componentType": "数据预处理",
+  "componentName": "去噪",
+  "componentNameI18n": "RDPDenoise",
+  "inputPortType": [
+    "nx2Matrix"
+  ],
+  "outputPortType": [
+    "nx2Matrix"
+  ]
+},
+{
+  "evalComponentSig": "674d7f77f9308c36c0008afb",
+  "evalComponentSig": "226941745648992256",
+  "componentType": "数据预处理",
+  "componentName": "曲线拟合",
+  "componentNameI18n": "LinearRegression",
+  "inputPortType": [
+    "nx2Matrix"
+  ],
+  "outputPortType": [
+    "nx2Matrix"
+  ]
+},
+{
+  "evalComponentSig": "674d7fa4f9308c36c0008afc",
+  "evalComponentSig": "226941751591927808",
+  "componentType": "数据预处理",
+  "componentName": "数据合理性校验",
+  "componentNameI18n": "DataValevalComponentSigation",
+  "inputPortType": [
+    "nx2Matrix"
+  ],
+  "outputPortType": [
+    "String"
+  ]
+},
+{
+  "evalComponentSig": "674d7fbef9308c36c0008afd",
+  "evalComponentSig": "226941754966638592",
+  "componentType": "数据预处理",
+  "componentName": "文本数据提取",
+  "componentNameI18n": "TxtExtra",
+  "inputPortType": [
+    "String"
+  ],
+  "outputPortType": [
+    "List<Map<String, List<String>>>"
+  ]
+},
+{
+  "evalComponentSig": "674d7fcdf9308c36c0008afe",
+  "evalComponentSig": "226941756892086272",
+  "componentType": "数据预处理",
+  "componentName": "完整性校验",
+  "componentNameI18n": "JsonExtra",
+  "inputPortType": [
+    "String"
+  ],
+  "outputPortType": [
+    "List<String>"
+  ]
+},
+{
+  "evalComponentSig": "674d8007f9308c36c0008aff",
+  "evalComponentSig": "226941764527292416",
+  "componentType": "评估结果展示",
+  "componentName": "导出评估结果",
+  "componentNameI18n": "ExportTxt",
+  "inputPortType": [
+    "nx2Matrix",
+    "String",
+    "List<String>",
+    "List<Map<String, List<String>>>"
+  ],
+  "outputPortType": [
+    "String"
+  ]
+},
+{
+  "evalComponentSig": "674d8031f9308c36c0008b00",
+  "evalComponentSig": "226941770008854528",
+  "componentType": "评估结果展示",
+  "componentName": "图形绘制",
+  "componentNameI18n": "DataFrame",
+  "inputPortType": [
+    "nx2Matrix",
+    "String",
+    "List<String>"
+  ],
+  "outputPortType": [
+    "String"
+  ]
+},
+{
+  "evalComponentSig": "674d7f51f9308c36c2109ac9",
+  "evalComponentSig": "226931740716791424",
+  "componentType": "数据预处理",
+  "componentName": "门限过滤",
+  "componentNameI18n": "ThresholdFilter",
+  "inputPortType": [
+    "List<Object>"
+  ],
+  "outputPortType": [
+    "Map<String,Object>"
+  ]
+}]

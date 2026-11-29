@@ -1,0 +1,441 @@
+package com.gaea.util.doe;
+
+import com.gaea.cmo.util.TimeUtil;
+import com.gaea.util.CommonUtil;
+
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.*;
+
+/**
+ * GaeactorCommand
+ * <p>
+ *
+ * @author LRR
+ * @since 2025/3/12
+ */
+public class GaeactorCommand {
+
+
+    private static final ExecutorService executorService = Executors.newFixedThreadPool(100);
+    private final ConcurrentMap<String, Process> processMap = new ConcurrentHashMap<>();
+    private final ConcurrentMap<String, Future<Void>> logFutureMap = new ConcurrentHashMap<>();
+
+    /**
+     * 閸忔娊妫存稉鈧紒鍒eactor
+     * @return
+     */
+    public String stopSimpleGaeactor(String groupName, CommonUtil commonUtil){
+        Process process = null;
+        Future<Void> future = null;
+        try {
+            //鐠嬪啰鏁ら崗鎶芥４gaeactor閻ㄥ嫯鍓奸張?
+            StringBuilder commandBuilder = new StringBuilder(commonUtil.killScript);
+            commandBuilder.append(" ").append(groupName);
+
+            String command = commandBuilder.toString();
+
+            System.out.println("閸忔娊妫撮崨鎴掓姢" + command);
+
+            ProcessBuilder processBuilder = new ProcessBuilder(commonUtil.shellCommand, commonUtil.shellOption, command);
+            // 鐠佸墽鐤嗗銉ょ稊閻╊喖缍?
+            processBuilder.directory(new File(commonUtil.workDir));
+
+            process = processBuilder.start();
+
+
+            String fileName = TimeUtil.getCurrentTime("yyyy-MM-dd HHmmss") + "_" + groupName + "_stop.log";
+
+            // 绾喕绻氭潏鎾冲毉閺冦儱绻旈弬鍥︽鐎涙ê婀?
+            File outputFile = new File(commonUtil.gaeactorLogDir,fileName);
+            outputFile.getParentFile().mkdirs(); // 閸掓稑缂撻悥鍓佹窗瑜版洩绱欐俊鍌涚亯娑撳秴鐡ㄩ崷顭掔礆
+            outputFile.createNewFile(); // 閸掓稑缂撻弬鍥︽閿涘牆顩ч弸婊€绗夌€涙ê婀敍?
+
+
+            //瀵倹顒炴潏鎾冲毉gaeactor閺冦儱绻?
+            Process finalProcess = process;
+            Callable<Void> printLog = new Callable<Void>() {
+                @Override
+                public Void call() throws Exception {
+                    // 閼惧嘲褰囨潻娑氣柤閻ㄥ嫯绶崙鐑樼ウ閿涘牊鐖ｉ崙鍡氱翻閸戠尨绱?
+                    BufferedReader outputReader = new BufferedReader(
+                            new InputStreamReader(finalProcess.getInputStream(), "UTF-8")); // Linux 姒涙顓荤紓鏍垳娑?UTF-8
+                    // 閼惧嘲褰囨潻娑氣柤閻ㄥ嫰鏁婄拠顖涚ウ閿涘牊鐖ｉ崙鍡涙晩鐠囶垽绱?
+                    BufferedReader errorReader = new BufferedReader(
+                            new InputStreamReader(finalProcess.getErrorStream(), "UTF-8")); // Linux 姒涙顓荤紓鏍垳娑?UTF-8
+
+                    // 娴ｈ法鏁ゆ潻钘夊濡€崇础閸愭瑥鍙嗛弬鍥︽閿涘瞼鈥樻穱婵囩垼閸戝棜绶崙鍝勬嫲閺嶅洤鍣柨娆掝嚖闁棄鍟撻崗?
+                    try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile, true))) {
+                        // 閸愭瑥鍙嗛弽鍥у櫙鏉堟挸鍤?
+                        writer.write("閺嶅洤鍣潏鎾冲毉:");
+                        writer.newLine();
+                        writer.flush();
+                        
+                        String line;
+                        while ((line = outputReader.readLine()) != null) {
+                            writer.write(line);
+                            writer.newLine();
+                            writer.flush();
+                        }
+                        
+                        // 閸愭瑥鍙嗛弽鍥у櫙闁挎瑨顕?
+                        writer.write("閺嶅洤鍣柨娆掝嚖:");
+                        writer.newLine();
+                        writer.flush();
+                        
+                        while ((line = errorReader.readLine()) != null) {
+                            writer.write(line);
+                            writer.newLine();
+                            writer.flush();
+                        }
+                    }
+
+                    return null;
+                }
+            };
+
+            future = executorService.submit(printLog);
+
+            // 缁涘绶熼懘姘拱閹笛嗩攽缂佹挻娼敍宀勪缉閸忓秮鈧粌鍑￠崣鎴濇嚒娴犮倓绲炬潻娑氣柤鐏忔碍婀柅鈧崙琛♀偓婵堟畱缁旂偞鈧?
+            boolean finished = process.waitFor(30, TimeUnit.SECONDS);
+            if (!finished) {
+                process.destroyForcibly();
+                throw new RuntimeException("閸忔娊妫撮崨鎴掓姢鐡掑懏妞? " + command);
+            }
+
+            // 缁涘绶熼弮銉ョ箶濞戝牐鍨傜€瑰本鍨氶敍宀勪缉閸忓秴鐡欐潻娑氣柤鏉堟挸鍤張顏囶嚢鐎瑰苯顕遍懛鎾▎婵?
+            if (future != null) {
+                future.get(5, TimeUnit.SECONDS);
+            }
+
+            int exitCode = process.exitValue();
+            if (exitCode != 0) {
+                if (isNonZeroStopAcceptable(exitCode, groupName, commonUtil)) {
+                    System.out.println("Stop script non-zero exit but target process is not alive. exitCode=" + exitCode + ", group=" + groupName);
+                    reapManagedProcess(groupName, 10);
+                    return outputFile.getAbsolutePath();
+                }
+                throw new RuntimeException("Stop command failed, exitCode=" + exitCode + ", command=" + command);
+            }
+
+            reapManagedProcess(groupName, 10);
+            return outputFile.getAbsolutePath();
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            if (process != null && process.isAlive()) {
+                process.destroyForcibly();
+            }
+        }
+
+    }
+
+
+
+    /**
+     * 閸氼垰濮╂稉鈧紒鍒eactor
+     *
+     * @param
+     * @param
+     * @return
+     */
+    private boolean isNonZeroStopAcceptable(int exitCode, String groupName, CommonUtil commonUtil) {
+        if (exitCode != 137 && exitCode != 143) {
+            return false;
+        }
+        return !isGroupProcessAlive(groupName, commonUtil);
+    }
+
+    private boolean isGroupProcessAlive(String groupName, CommonUtil commonUtil) {
+        Process checkProcess = null;
+        try {
+            String checkCommand = "ps -eo pid=,args=";
+            ProcessBuilder checkBuilder = new ProcessBuilder(commonUtil.shellCommand, commonUtil.shellOption, checkCommand);
+            checkBuilder.directory(new File(commonUtil.workDir));
+            checkProcess = checkBuilder.start();
+            boolean finished = checkProcess.waitFor(5, TimeUnit.SECONDS);
+            if (!finished) {
+                checkProcess.destroyForcibly();
+                return true;
+            }
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(checkProcess.getInputStream(), "UTF-8"))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    if (isTargetGroupProcessLine(line, groupName, commonUtil)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        } catch (Exception e) {
+            return true;
+        } finally {
+            if (checkProcess != null && checkProcess.isAlive()) {
+                checkProcess.destroyForcibly();
+            }
+        }
+    }
+
+    private boolean isTargetGroupProcessLine(String line, String groupName, CommonUtil commonUtil) {
+        if (line == null) {
+            return false;
+        }
+        String trimmed = line.trim();
+        if (trimmed.isEmpty() || !trimmed.contains(groupName)) {
+            return false;
+        }
+
+        List<String> ignoreMarkers = new ArrayList<>();
+        ignoreMarkers.add("grep " + groupName);
+        ignoreMarkers.add(commonUtil.killScript + " " + groupName);
+        ignoreMarkers.add("bash -c ps -eo pid=,args=");
+        ignoreMarkers.add("/bin/sh -c ps -eo pid=,args=");
+
+        for (String ignoreMarker : ignoreMarkers) {
+            if (trimmed.contains(ignoreMarker)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private Future<Void> submitProcessLog(Process process, File outputFile) {
+        Callable<Void> printLog = new Callable<Void>() {
+            @Override
+            public Void call() throws Exception {
+                BufferedReader outputReader = new BufferedReader(
+                        new InputStreamReader(process.getInputStream(), "UTF-8"));
+                BufferedReader errorReader = new BufferedReader(
+                        new InputStreamReader(process.getErrorStream(), "UTF-8"));
+
+                try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile, true))) {
+                    writer.write("閺嶅洤鍣潏鎾冲毉:");
+                    writer.newLine();
+                    writer.flush();
+
+                    String line;
+                    while ((line = outputReader.readLine()) != null) {
+                        writer.write(line);
+                        writer.newLine();
+                        writer.flush();
+                    }
+
+                    writer.write("閺嶅洤鍣柨娆掝嚖:");
+                    writer.newLine();
+                    writer.flush();
+
+                    while ((line = errorReader.readLine()) != null) {
+                        writer.write(line);
+                        writer.newLine();
+                        writer.flush();
+                    }
+                }
+
+                return null;
+            }
+        };
+
+        return executorService.submit(printLog);
+    }
+
+    private void reapManagedProcess(String groupName, long timeoutSeconds) {
+        Process process = processMap.remove(groupName);
+        Future<Void> future = logFutureMap.remove(groupName);
+
+        if (process == null) {
+            return;
+        }
+
+        try {
+            if (process.isAlive()) {
+                process.destroy();
+                boolean finished = process.waitFor(timeoutSeconds, TimeUnit.SECONDS);
+                if (!finished) {
+                    process.destroyForcibly();
+                    process.waitFor(5, TimeUnit.SECONDS);
+                }
+            } else {
+                process.waitFor();
+            }
+
+            if (future != null) {
+                try {
+                    future.get(5, TimeUnit.SECONDS);
+                } catch (TimeoutException e) {
+                    future.cancel(true);
+                }
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            if (process.isAlive()) {
+                process.destroyForcibly();
+            }
+        } catch (Exception e) {
+            if (process.isAlive()) {
+                process.destroyForcibly();
+            }
+            throw new RuntimeException(e);
+        }
+    }
+
+    public Process startSimpleGaeactor(String recordSig, Map<String, Integer> portMap,CommonUtil commonUtil) {
+        String command = null;
+        try {
+            // 鐠嬪啰鏁aeactor閸氼垰濮╅懘姘拱
+            StringBuilder commandBuilder = new StringBuilder(commonUtil.startScript);
+
+            commandBuilder.append(" ").append(recordSig);
+            commandBuilder.append(" ").append(commonUtil.privateIp);
+//        commandBuilder.append(" ").append("0.0.0.0");
+            commandBuilder.append(" ").append(portMap.get("gaeactor_hub_http_port"));
+            commandBuilder.append(" ").append(portMap.get("gaeactor_hub_websocket_port"));
+            //gaeactor_hub_heartbeat_port閸氬酣娓剁憰浣衡敄娑撯偓娑擃亞顏崣?
+            commandBuilder.append(" ").append(portMap.get("gaeactor_hub_heartbeat_port"));
+            commandBuilder.append(" ").append(portMap.get("review"));
+            commandBuilder.append(" ").append(portMap.get("gaeactor_hub_manager_http_port"));
+            commandBuilder.append(" ").append(portMap.get("gaeactor_hub_manager_websocket_port"));
+            commandBuilder.append(" ").append(portMap.get("gaeactor_process_monitor_http_port"));
+
+
+            commandBuilder.append(" ").append(commonUtil.privateIp);
+//        commandBuilder.append(" ").append("0.0.0.0");
+            commandBuilder.append(" ").append(portMap.get("redis_port"));
+            commandBuilder.append(" ").append(commonUtil.redisPwd);
+
+            command = commandBuilder.toString();
+
+            System.out.println(command);
+
+            String fileName = TimeUtil.getCurrentTime("yyyy-MM-dd HHmmss") + "_" + recordSig + "_start.log";
+
+            // 绾喕绻氭潏鎾冲毉閺冦儱绻旈弬鍥︽鐎涙ê婀?
+            System.out.println(commonUtil.gaeactorLogDir);
+            File outputFile = new File(commonUtil.gaeactorLogDir,fileName);
+            outputFile.getParentFile().mkdirs(); // 閸掓稑缂撻悥鍓佹窗瑜版洩绱欐俊鍌涚亯娑撳秴鐡ㄩ崷顭掔礆
+            outputFile.createNewFile(); // 閸掓稑缂撻弬鍥︽閿涘牆顩ч弸婊€绗夌€涙ê婀敍?
+
+            ProcessBuilder processBuilder = new ProcessBuilder(commonUtil.shellCommand, commonUtil.shellOption, command);
+
+            // 鐠佸墽鐤嗗銉ょ稊閻╊喖缍?
+            reapManagedProcess(recordSig, 1);
+            Process process = processBuilder.start();
+            processMap.put(recordSig, process);
+            Future<Void> future = submitProcessLog(process, outputFile);
+            logFutureMap.put(recordSig, future);
+            return process;
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+
+
+    /**
+     * 閸忔娊妫存稉鈧紒鍒eactor
+     * @return
+     */
+    public void stopASimpleGaeactor(String groupName,String scriptDir,String workDir,String logDir,String shellCommand,String shellOption ){
+        try {
+            //鐠嬪啰鏁ら崗鎶芥４gaeactor閻ㄥ嫯鍓奸張?
+            StringBuilder commandBuilder = new StringBuilder(scriptDir);
+            commandBuilder.append(" ").append(groupName);
+
+            String command = commandBuilder.toString();
+
+            System.out.println("閸忔娊妫撮崨鎴掓姢" + command);
+
+            ProcessBuilder processBuilder = new ProcessBuilder(shellCommand, shellOption, command);
+            // 鐠佸墽鐤嗗銉ょ稊閻╊喖缍?
+            processBuilder.directory(new File(workDir));
+
+            Process process = processBuilder.start();
+
+
+            String fileName = TimeUtil.getCurrentTime("yyyy-MM-dd HHmmss") + "_" + groupName + "_stop.log";
+
+            // 绾喕绻氭潏鎾冲毉閺冦儱绻旈弬鍥︽鐎涙ê婀?
+            File outputFile = new File(logDir,fileName);
+            outputFile.getParentFile().mkdirs(); // 閸掓稑缂撻悥鍓佹窗瑜版洩绱欐俊鍌涚亯娑撳秴鐡ㄩ崷顭掔礆
+            outputFile.createNewFile(); // 閸掓稑缂撻弬鍥︽閿涘牆顩ч弸婊€绗夌€涙ê婀敍?
+
+
+            // 瀵倹顒炵拠璇插絿閺嶅洤鍣潏鎾冲毉閸滃本鐖ｉ崙鍡涙晩鐠囶垽绱濋柆鍨帳闂冭顢?
+            Callable<Void> printLog = new Callable<Void>() {
+                @Override
+                public Void call() throws Exception {
+                    // 閼惧嘲褰囨潻娑氣柤閻ㄥ嫯绶崙鐑樼ウ閿涘牊鐖ｉ崙鍡氱翻閸戠尨绱?
+                    BufferedReader outputReader = new BufferedReader(
+                            new InputStreamReader(process.getInputStream(), "UTF-8"));
+                    // 閼惧嘲褰囨潻娑氣柤閻ㄥ嫰鏁婄拠顖涚ウ閿涘牊鐖ｉ崙鍡涙晩鐠囶垽绱?
+                    BufferedReader errorReader = new BufferedReader(
+                            new InputStreamReader(process.getErrorStream(), "UTF-8"));
+
+                    // 娴ｈ法鏁ゆ潻钘夊濡€崇础閸愭瑥鍙嗛弬鍥︽
+                    try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile, true))) {
+                        // 閸愭瑥鍙嗛弽鍥у櫙鏉堟挸鍤?
+                        writer.write("閺嶅洤鍣潏鎾冲毉:");
+                        writer.newLine();
+                        writer.flush();
+                        
+                        String line;
+                        while ((line = outputReader.readLine()) != null) {
+                            writer.write(line);
+                            writer.newLine();
+                            writer.flush();
+                        }
+                        
+                        // 閸愭瑥鍙嗛弽鍥у櫙闁挎瑨顕?
+                        writer.write("閺嶅洤鍣柨娆掝嚖:");
+                        writer.newLine();
+                        writer.flush();
+                        
+                        while ((line = errorReader.readLine()) != null) {
+                            writer.write(line);
+                            writer.newLine();
+                            writer.flush();
+                        }
+                    }
+                    
+                    return null;
+                }
+            };
+
+            Future<Void> future = executorService.submit(printLog);
+            
+            // 缁涘绶熸潻娑氣柤闁偓閸戝搫鑻熼崶鐐存暪鐠у嫭绨敍宀勬Щ濮濄垹鍏婄亸姝岀箻缁?
+            try {
+                int exitCode = process.waitFor();
+                System.out.println("閸忔娊妫存潻娑氣柤闁偓閸戠尨绱濋柅鈧崙铏圭垳: " + exitCode);
+                
+                // 缁涘绶熼弮銉ョ箶閸愭瑥鍙嗙€瑰本鍨?
+                future.get();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                System.err.println("缁涘绶熸潻娑氣柤闁偓閸戠儤妞傜悮顐¤厬閺? " + e.getMessage());
+                // 瀵搫鍩楃紒鍫燁剾鏉╂稓鈻?
+                if (process.isAlive()) {
+                    process.destroyForcibly();
+                }
+            } catch (Exception e) {
+                System.err.println("鐠囪褰囨潻娑氣柤鏉堟挸鍤弮璺哄毉闁? " + e.getMessage());
+            } finally {
+                // 绾喕绻氭潻娑氣柤鐠у嫭绨悮顐﹀櫞閺€?
+                if (process.isAlive()) {
+                    process.destroyForcibly();
+                }
+                process.destroy();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+}

@@ -1,0 +1,37 @@
+*SOF
+% 功放信号功率，单位：W
+$ Pwr
+150
+
+% 功放分辨率，单位：dB
+$ Ls
+95
+
+% 功放滚转通道舵机带宽，单位：Hz
+$ roll_freq
+20
+
+% 功放俯仰通道舵机带宽，单位：Hz
+$ pitch_freq
+20
+
+% 功放偏航通道舵机带宽，单位：Hz
+$ yaw_freq
+20
+
+% 功放俯仰安装角，单位：deg
+$ pitch_mount_ang
+0
+
+% 功放滚转安装角，单位：deg
+$ roll_mount_ang
+0
+
+% 功放散射角度，单位：deg
+$ ang
+80
+
+% 背景噪声，单位：dB
+$ Lp
+20
+*EOF

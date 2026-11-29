@@ -1,0 +1,14 @@
+.git
+.github
+.idea
+.vscode
+.DS_Store
+*.log
+docker-compose.yml
+**/target
+!lavic_gateway/target/
+!lavic_gateway/target/gateway.jar
+!lavic_user/target/
+!lavic_user/target/user.jar
+!lavic_core/target/
+!lavic_core/target/core.jar

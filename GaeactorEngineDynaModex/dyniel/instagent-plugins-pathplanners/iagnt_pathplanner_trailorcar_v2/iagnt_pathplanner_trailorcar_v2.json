@@ -1,0 +1,96 @@
+{
+    "pluginName" : "iagnt_pathplanner_trailorcar_v2",
+    "pluginDescription": {
+        "introduction": "有挂车可前进后退规划器是一款专为带挂车车辆设计的智能路径规划工具，支持车辆在复杂环境中进行前进与后退的多方向路径规划。其核心功能是通过优化搜索算法，结合挂车动力学特性，生成可执行的联合运动轨迹，尤其适用于需要频繁倒车、窄通道通行及复杂转向的场景。",
+        "coreFunctions": [
+            "双向路径规划",
+            "挂车动力学建模",
+            "实时避障与重规划",
+            "运动轨迹平滑"
+        ],
+        "functions": [
+            "多模式切换",
+            "高精度地图适配",
+            "参数化配置",
+            "动态性能优化"
+        ],
+        "applicationScenarios": [
+            "物流仓储倒车作业",
+            "港口集装箱运输",
+            "农业机械作业",
+            "特种车辆救援"
+        ],
+        "application": [
+            "无人卡车倒车入库",
+            "机场行李拖车调度",
+            "智能农机田间作业"
+        ],
+        "parameters": [
+            {
+                "name": "最大规划距离",
+                "value": "1km（可扩展）"
+            },
+            {
+                "name": "支持车辆类型",
+                "value": "单牵引车+单挂车（铰接式）"
+            },
+            {
+                "name": "最小转弯半径",
+                "value": "5m（默认值，可配置）"
+            },
+            {
+                "name": "规划周期",
+                "value": "50ms∼500ms（依赖地图分辨率）"
+            },
+            {
+                "name": "输出路径精度",
+                "value": "±0.1m（位置）,±1∘（航向）"
+            },
+            {
+                "name": "兼容接口",
+                "value": "MATLAB/Simulink"
+            },
+            {
+                "name": "输入数据",
+                "value": "起点/终点坐标、障碍物地图、挂车摆动角限制"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "挂车在后退时轨迹偏差过大？",
+                "solution": "检查挂车动力学参数（如铰接点位置、最大摆动角），或启用轨迹跟踪闭环控制。"
+            },
+            {
+                "question": "复杂环境中规划时间过长？",
+                "solution": "降低地图分辨率，或启用启发式搜索加速模式（如RRT*混合策略）。"
+            },
+            {
+                "question": "动态障碍物触发频繁重规划？",
+                "solution": "设置障碍物运动预测模型（如卡尔曼滤波），减少无效重规划次数。"
+            },
+            {
+                "question": "路径存在急转或不可执行段？",
+                "solution": "调整车辆运动学约束参数（如最大转向角），或启用后处理平滑算法。"
+            },
+            {
+                "question": "如何支持多挂车场景？",
+                "solution": "当前版本仅支持单挂车，多挂车需定制扩展运动学模型与搜索逻辑。"
+            }
+        ]
+    },
+    "pathplannerName" : "Bkwd/Frwd Vehicle w. Trailor",
+    "pathplannerNameI18n" : "有挂车可前进后退规划器器",
+    "pathplannerKey" : "pathplanner_ydvdwLVDSsyhSCW0gn5T",
+    "pathplannerKeyword" : "Foo",
+    "pathplannerSettings" : {}
+}

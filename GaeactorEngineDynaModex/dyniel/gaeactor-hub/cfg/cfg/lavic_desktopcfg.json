@@ -1,0 +1,87 @@
+{
+    "recording": true,
+    "localip":"0.0.0.0",
+
+    "display_remote":true,
+    "display_remote_url":"ws://0.0.0.0:31769",
+    
+    "LavicDesktop_http_port":18089,
+    "LavicDesktop_log_port":18090,
+    "LavicDesktop_review_port":18091,
+
+    "tokenstr":"",
+    "delete_action_url":"http://121.37.93.124:7980/api/v1/lavic_agent/deleteAction?agentKey=%1&scriptId=%2",
+    "delete_agentdata_url":"http://121.37.93.124:7980/api/v1/lavic_agent/deleteAgent?id=%1",
+    "delete_FldmdforAgent_url":"http://121.37.93.124:7980/api/v1/lavic_agent/deleteFldmdforAgent?agentKey=%1&fldmdKey=%2",
+    "delete_OODAData_url":"http://121.37.93.124:7980/api/v1/lavic_agent/deleteOODAData?agentKey=%1&scriptId=%2",
+    "delete_Variable_url":"http://121.37.93.124:7980/api/v1/lavic_agent/deleteVariable?agentKey=%1&varKeyword=%2&varSig=%3",
+    "get_AgentByIdurl":"http://121.37.93.124:7980/api/v1/lavic_agent/getAgentById?id=%1",
+    "get_AgentByAgentIdurl":"http://121.37.93.124:7980/api/v1/lavic_agent/getInstanceByAgentId?agentId=%1",
+    "get_agentdata_url":"http://121.37.93.124:7980/api/v1/lavic_agent/getAllAgent",
+    "save_Action_url":"http://121.37.93.124:7980/api/v1/lavic_agent/saveAction",
+    "save_agentdata_url":"http://121.37.93.124:7980/api/v1/lavic_agent/saveAgent",    
+    "save_FldmdForAgent_url":"http://121.37.93.124:7980/api/v1/lavic_agent/saveFldmdForAgent",
+    "save_OODAData_url":"http://121.37.93.124:7980/api/v1/lavic_agent/saveOODAData",
+    "save_SmdforFldmd_url":"http://121.37.93.124:7980/api/v1/lavic_agent/saveSmdforFldmd",
+    "save_Variable_url":"http://121.37.93.124:7980/api/v1/lavic_agent/saveVariable",
+    "select_FldmdForAgent_url":"http://121.37.93.124:7980/api/v1/lavic_agent/selectFldmdForAgent?agentKey=%1",
+    "update_Action_url":"http://121.37.93.124:7980/api/v1/lavic_agent/updateAction",
+    "update_Agent_url":"http://121.37.93.124:7980/api/v1/lavic_agent/updateAgent",
+    "update_FldmdforAgent_url":"http://121.37.93.124:7980/api/v1/lavic_agent/updateFldmdforAgent",
+    "update_OODAData_url":"http://121.37.93.124:7980/api/v1/lavic_agent/updateOODAData",
+    "update_Smd_url":"http://121.37.93.124:7980/api/v1/lavic_agent/updateSmd",
+    "update_Variable_url":"http://121.37.93.124:7980/api/v1/lavic_agent/updateVariable",
+
+    "get_agentpattern_url":"http://121.37.93.124:7980/api/v1/lavic_agent/getAllAgentPattern",
+    "add_agentpattern_url":"http://121.37.93.124:7980/api/v1/lavic_agent/saveAgentPattern",
+    "update_agentpattern_url":"http://121.37.93.124:7980/api/v1/lavic_agent/updateAgentPattern",
+    "delete_agentpattern_url":"http://121.37.93.124:7980/api/v1/lavic_agent/deleteAgentPatternById",    
+    "execute_agentpattern_url":"http://0.0.0.0:18087/RuntimeData",
+    "execute_agentdata_url":"http://0.0.0.0:18087/AgentData",
+    "execute_runningspeed_url":"http://0.0.0.0:18087/RunningSpeed",
+    "get_runningspeed_url":"http://0.0.0.0:18087/getRunningSpeed",
+    "execute_poicmd_url":"http://0.0.0.0:18087/PoiCmd",
+
+    
+    "map_using_local":false,    
+    "map_web_url":"https://mts0.google.com/vt/lyrs=s&x={x}&y={y}&z={z}&s=Galile",
+    
+    "map_elevation_dir":"E:/SaveMapTiles/leshan",
+    "map_local_dir1":"E:/SaveMapTiles/Bing/Satellite/{z}/{x}-{y}.png",
+    "map_local_dir":"E:/map/sc/bingmaps/satellite/{z}/{x}/{y}.jpg",
+    "showmap":true,
+    
+
+    "map_web_url_osm1":"http://a.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "map_web_url_osm2":"http://b.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "map_web_url_osm3":"http://c.tile.openstreetmap.org/{z}/{x}/{y}.png",
+
+    "map_web_url_google_satellite1":"https://mts0.google.com/vt/lyrs=s@186112443&hl={lcl}&x={x}&y={y}&z={z}&s=Galile",
+    "map_web_url_google_satellite2":"https://mts1.google.com/vt/lyrs=s@186112443&hl={lcl}&x={x}&y={y}&z={z}&s=Galile",
+    "map_web_url_google_satellite3":"https://mts2.google.com/vt/lyrs=s@186112443&hl={lcl}&x={x}&y={y}&z={z}&s=Galile",
+
+    "map_web_url_google_schema1":"https://mts0.google.com/vt/lyrs=m@110&hl={lcl}&x={x}&y={y}&z={z}",
+    "map_web_url_google_schema2":"https://mts1.google.com/vt/lyrs=m@110&hl={lcl}&x={x}&y={y}&z={z}",
+    "map_web_url_google_schema3":"https://mts2.google.com/vt/lyrs=m@110&hl={lcl}&x={x}&y={y}&z={z}",
+
+
+    "map_web_url_google_hybird1":"https://mts0.google.com/vt/lyrs=s,m@110&hl={lcl}&x={x}&y={y}&z={z}",
+    "map_web_url_google_hybird2":"https://mts1.google.com/vt/lyrs=s,m@110&hl={lcl}&x={x}&y={y}&z={z}",
+    "map_web_url_google_hybird3":"https://mts2.google.com/vt/lyrs=s,m@110&hl={lcl}&x={x}&y={y}&z={z}",
+
+
+    "map_web_url_bing_satellite1":"http://t0.tiles.virtualearth.net/tiles/a{qk}.jpeg?g=181&mkt={lcl}",
+    "map_web_url_bing_satellite2":"http://t1.tiles.virtualearth.net/tiles/a{qk}.jpeg?g=181&mkt={lcl}",
+    "map_web_url_bing_satellite3":"http://t2.tiles.virtualearth.net/tiles/a{qk}.jpeg?g=181&mkt={lcl}",
+
+
+    "map_web_url_bing_schema1":"http://t0.tiles.virtualearth.net/tiles/r{qk}.jpeg?g=181&mkt={lcl}",
+    "map_web_url_bing_schema2":"http://t1.tiles.virtualearth.net/tiles/r{qk}.jpeg?g=181&mkt={lcl}",
+    "map_web_url_bing_schema3":"http://t2.tiles.virtualearth.net/tiles/r{qk}.jpeg?g=181&mkt={lcl}",
+
+
+    "map_web_url_bing_hybird1":"http://t0.tiles.virtualearth.net/tiles/h{qk}.jpeg?g=181&mkt={lcl}",
+    "map_web_url_bing_hybird2":"http://t1.tiles.virtualearth.net/tiles/h{qk}.jpeg?g=181&mkt={lcl}",
+    "map_web_url_bing_hybird3":"http://t2.tiles.virtualearth.net/tiles/h{qk}.jpeg?g=181&mkt={lcl}"
+
+}

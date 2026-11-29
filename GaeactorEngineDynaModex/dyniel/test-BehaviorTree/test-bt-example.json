@@ -1,0 +1,30 @@
+{
+    "bts": [
+        {
+            "btActivated": true,
+            "btKey": "bt_76hkfifjiodq7irueqe9",
+            "btName": "COMM_SILENT",
+            "btNameI18n": "无线电通信管控",
+            "btnds": [
+                {
+                    "depth": 0,
+                    "btnd": {
+                        "btndkey": "btnd_1234567890",
+                        "btndName": "",
+                        "btndNameI18n": "",
+                        "btndKeyword" : "",
+                        "btndType": 0,
+                        "btndAxns": [
+                            {
+                                "btndAxnKey": "",
+                                "btndAxnInputObject": ""
+                            }
+                        ],
+                        "btndScriptActivated": false,
+                        "btndScript": []
+                    }
+                }
+            ]
+        }
+    ]
+}

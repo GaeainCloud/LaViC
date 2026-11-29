@@ -1,0 +1,5 @@
+add_subdirectory(iagnt_pathplanner_trailorcar_v2)
+add_subdirectory(iagnt_pathplanner_foo)
+add_subdirectory(iagnt_pathplanner_hybrid_astar_1vehicle)
+add_subdirectory(iagnt_pathplanner_trailercar_v1)
+

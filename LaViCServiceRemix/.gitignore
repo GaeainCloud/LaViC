@@ -1,0 +1,44 @@
+target/
+gaeactor_linux_amd64/
+gaeactor_linux_arm64/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+!**/src/main/resources/serviceData/rsa/*
+!**/src/main/resources/serviceData/agent/*
+**/src/main/resources/serviceData/logs/*.log
+!**/src/main/resources/serviceData/logs/.gitkeep
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store

@@ -1,0 +1,84 @@
+[{
+  "id": "agntjetds_225139805467578368",
+  "code": "A",
+  "description": "机载",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225198474379845632",
+  "code": "S",
+  "description": "水面舰艇",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225216947872231424",
+  "code": "B",
+  "description": "水下移动式，潜艇",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225216948759719936",
+  "code": "D",
+  "description": "无人驾驶运载工具",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225216949548642304",
+  "code": "F",
+  "description": "地面固定",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225216950416470016",
+  "code": "G",
+  "description": "地面通用",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225216951425200128",
+  "code": "K",
+  "description": "水陆两用",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225216953331511296",
+  "code": "M",
+  "description": "地面移动式",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225216956198580224",
+  "code": "P",
+  "description": "便携式",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225216957549015040",
+  "code": "T",
+  "description": "地面可运输式",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225216959340638208",
+  "code": "U",
+  "description": "通用",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225217115374424064",
+  "code": "V",
+  "description": "地面车载",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225217116413562880",
+  "code": "W",
+  "description": "水面或水下",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+},
+{
+  "id": "agntjetds_225217117329494016",
+  "code": "Z",
+  "description": "有人和无人驾驶空中运输工具",
+  "_class": "com.gaea.pojo.agent.equip.InstallPosition"
+}]

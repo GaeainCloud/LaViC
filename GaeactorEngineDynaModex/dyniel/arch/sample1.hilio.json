@@ -1,0 +1,213 @@
+{
+    "generalSettings": {
+        "engine": "FRAME_dynielmate_mathphys_model_protocol__R9M2F",
+        "name": "",
+        "signature": ""
+    },
+    "serverSettings": {
+        "serverPort": 23000,
+        "tickMinInterval": 50,
+        "dynamicModelPath": ""
+    },
+    "states": [
+        {
+            "name": "wkmd_rt",
+            "type": "uint8"
+        },
+        {
+            "name": "crsid_rt",
+            "type": "uint8"
+        },
+        {
+            "name": "mpxid_rt",
+            "type": "uint32"
+        }
+    ],
+    "connectors": [
+        {
+            "keyedname": "cnnctr_longitude",
+            "slxIndexType": 0,
+            "slxIndex": 0,
+            "slxAlias": "longitude"
+        },
+        {
+            "keyedname": "cnnctr_latitude",
+            "slxIndexType": 0,
+            "slxIndex": 0,
+            "slxAlias": "latitude"
+        },
+        {
+            "keyedname": "cnnctr_tgtlongitude",
+            "slxIndexType": 0,
+            "slxIndex": 0,
+            "slxAlias": "tgtlongitude"
+        },
+        {
+            "keyedname": "cnnctr_tgtlatitude",
+            "slxIndexType": 0,
+            "slxIndex": 0,
+            "slxAlias": "tgtlatitude"
+        },
+        {
+            "keyedname": "cnnctr_tgtaltitude",
+            "slxIndexType": 0,
+            "slxIndex": 0,
+            "slxAlias": "tgtaltitude"
+        },
+        {
+            "keyedname": "cnnctr_ignite",
+            "slxIndexType": 0,
+            "slxIndex": 0,
+            "slxAlias": "ignite"
+        }
+    ],
+    "missions": {
+        "mpxdef": "standard_ariel_vehicles",
+        "mpxaxns": [
+            {
+                "type": "waypoint",
+                "actions": [
+                    "actionset3('wplo', 'cnnctr_tgtlongitude', 'wpla', 'cnnctr_tgtlatitude', 'wphgt', 'cnnctr_tgtaltitude');"
+                ]
+            }
+        ],
+        "modeId0": 10,
+        "maxCourses": 20,
+        "majorCourseIndex": 0
+    },
+    "functions": [
+        {
+            "keyedname": "mission_upload",
+            "type": "incall",
+            "msgkeys": [],
+            "caches": [],
+            "tempvars": [
+                {
+                    "name": "wpsetok",
+                    "type": "uint8"
+                }
+            ],
+            "frameprox": [
+                {
+                    "state": "s0",
+                    "msgkey": "",
+                    "ping": [
+                        "var crsid := framegeti(inframe, 'PARAM_crsid', 3);",
+                        "var mpxid := framegeti(inframe, 'PARAM_mpxid', 4);",
+                        "var mssnseg := framegets(inframe, 'PARAM_mssnseg', 5);",
+                        "wpsetok := missionset(crsid, mpxid, mssnseg, 6);",
+                        "pingaccepted := 1; "
+                    ],
+                    "pong": [
+                        "var x := framegetd(inframe, 'PARAM_x', 7);",
+                        "var y := framegetd(inframe, 'PARAM_y', 8);",
+                        "framesetd(outframe, 'PARAM_x', 'x', 9);",
+                        "framesetd(outframe, 'PARAM_y', 'y', 10);"
+                    ]
+                }
+            ]
+        },
+        {
+            "keyedname": "mode_shift",
+            "type": "incall",
+            "msgkeys": [],
+            "caches": [],
+            "tempvars": [
+                {
+                    "name": "wpsetok",
+                    "type": "uint8"
+                }
+            ],
+            "frameprox": [
+                {
+                    "state": "s0",
+                    "msgkey": "",
+                    "ping": [
+                        "var modeid := framegeti(inframe, 'PARAM_modeid', 11);",
+                        "wpsetok := systemset('workmode', modeid, 12);",
+                        "pingaccepted := 1; "
+                    ],
+                    "pong": [
+                        "framesetd(outframe, 'PARAM_resp', wpsetok, 13);"
+                    ]
+                }
+            ]
+        },
+        {
+            "keyedname": "position_attitude",
+            "type": "outplay",
+            "msgkeys": [],
+            "caches": [],
+            "tempvars": [],
+            "frameprox": [
+                {
+                    "state": "s0",
+                    "msgkey": "",
+                    "ping": [],
+                    "pong": [
+                        "framesetd(outframe, 'PARAM_longitude', 'cnnctr_longitude', 14);",
+                        "framesetd(outframe, 'PARAM_latitude', 'cnnctr_latitude', 15);",
+                        "framesetd(outframe, 'PARAM_roll', 'cnnctr_roll', 16);",
+                        "framesetd(outframe, 'PARAM_pitch', 'cnnctr_pitch', 17);",
+                        "framesetd(outframe, 'PARAM_yaw', 'cnnctr_yaw', 18);"
+                    ]
+                }
+            ]
+        },
+        {
+            "keyedname": "system",
+            "type": "outplay",
+            "msgkeys": [],
+            "caches": [],
+            "tempvars": [],
+            "frameprox": [
+                {
+                    "state": "s0",
+                    "msgkey": "",
+                    "ping": [],
+                    "pong": [
+                        "var wkmd := systemget('workmode');",
+                        "framesetd(outframe, 'PARAM_workmode', wkmd);"
+                    ]
+                }
+            ]
+        }
+    ],
+    "modes": [
+        {
+            "modeName": "ground",
+            "modeId": 10,
+            "bindFunctions": [
+                "position_attitude"
+            ]
+        },
+        {
+            "modeName": "auto",
+            "modeId": 9,
+            "bindFunctions": [
+                "position_attitude"
+            ]
+        },
+        {
+            "modeName": "rtl",
+            "modeId": 8,
+            "bindFunctions": [
+                "position_attitude"
+            ]
+        },
+        {
+            "modeName": "loiter",
+            "modeId": 1,
+            "bindFunctions": [
+                "position_attitude"
+            ]
+        },
+        {
+            "modeName": "backandforth",
+            "modeId": 2,
+            "bindFunctions": [
+                "position_attitude"
+            ]
+        }
+    ]
+}

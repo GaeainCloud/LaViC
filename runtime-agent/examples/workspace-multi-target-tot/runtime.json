@@ -1,0 +1,42 @@
+{
+  "recordSig": "sr_multi_target_tot_s02",
+  "tickHz": 1,
+  "decisionArchitecture": "hybrid",
+  "taskGoal": {
+    "decisionLoop": "task_goal",
+    "todoSourceMode": "task_goal_executor",
+    "globalPlanningEnabled": true,
+    "autoCompleteGlobalGoalOnChildSuccess": false
+  },
+  "adaptiveTick": {
+    "enabled": true,
+    "idleTickHz": 0.25,
+    "activeTickHz": 1,
+    "activateOnEventTypes": [
+      "target_detected",
+      "target_updated",
+      "command_rejected",
+      "weapon_impact"
+    ],
+    "activateOnKeywords": [
+      "red-radar-",
+      "red-runway-",
+      "red-tel-",
+      "launchWeapon",
+      "changeWeaponTarget",
+      "retargetLoiterMunition"
+    ]
+  },
+  "phases": ["observe", "coordinate", "command", "review"],
+  "agents": [
+    "isr-coordinator",
+    "strike-package-commander",
+    "weapon-resource-manager",
+    "strike-reviewer"
+  ],
+  "workflows": ["default"],
+  "defaults": {
+    "proposalTimeoutMs": 300,
+    "reviewTimeoutMs": 150
+  }
+}

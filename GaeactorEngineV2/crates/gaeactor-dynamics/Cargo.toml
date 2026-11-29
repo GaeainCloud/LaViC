@@ -1,0 +1,11 @@
+[package]
+name = "gaeactor-dynamics"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+gaeactor-model-sdk = { path = "../gaeactor-model-sdk" }
+serde.workspace = true
+serde_json.workspace = true
+sgp4.workspace = true

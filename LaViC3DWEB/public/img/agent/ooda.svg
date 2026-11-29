@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="ooda" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+
+      .cls-2 {
+        fill: #fff;
+        stroke-width: 0px;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M38.69,10.01c6.92,2.1,12.46,7.38,14.92,14.14"/>
+  <path class="cls-1" d="M38.69,53.99c6.92-2.1,12.46-7.38,14.92-14.14"/>
+  <path class="cls-1" d="M25.31,53.99c-6.92-2.1-12.46-7.38-14.92-14.14"/>
+  <path class="cls-1" d="M25.31,10.01c-6.92,2.1-12.46,7.38-14.92,14.14"/>
+  <circle class="cls-2" cx="9.37" cy="32" r="5.93"/>
+  <circle class="cls-2" cx="54.63" cy="32" r="5.93"/>
+  <circle class="cls-2" cx="32" cy="9.37" r="5.93"/>
+  <circle class="cls-2" cx="32" cy="54.63" r="5.93"/>
+  <circle class="cls-2" cx="9.37" cy="32" r="5.93"/>
+</svg>

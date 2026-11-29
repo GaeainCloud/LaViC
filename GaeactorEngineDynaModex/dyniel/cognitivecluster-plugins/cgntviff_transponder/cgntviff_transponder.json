@@ -1,0 +1,41 @@
+{
+    "pluginName" : "cgntviff_transponder",
+    "pluginNote" : "Transponder",
+    "pluginNoteI18n" : "应答器",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "cgntviff_kwcPsTvDlvbTF08SkNvN",
+    "pluginDefaultSettings" : {
+    }
+}

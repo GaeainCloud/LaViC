@@ -1,0 +1,116 @@
+{
+    "pluginName" : "gaingraph_surface_array",
+    "pluginNote" : "Surface Array",
+    "pluginNoteI18n" : "面阵列天线图",
+    "pluginDescription": {
+        "introduction": "面阵列天线图插件是一款专业的天线设计与分析工具，专用于面阵列天线的增益计算、波束成形优化及辐射模式可视化。该插件支持多维参数配置，能够精确模拟大规模阵列天线的电磁特性，适用于雷达系统设计、5G基站优化及卫星通信天线仿真场景。",
+        "coreFunctions": [
+            "阵元拓扑建模",
+            "频率响应分析",
+            "波束赋形优化",
+            "多物理场耦合分析"
+        ],
+        "functions": [
+            "参数化配置",
+            "辐射模式可视化",
+            "动态扫描仿真",
+            "兼容性扩展"
+        ],
+        "applicationScenarios": [
+            "5G Massive MIMO天线设计",
+            "相控阵雷达系统",
+            "卫星通信多波束天线",
+            "电子战阵列天线"
+        ],
+        "application": [
+            "5G基站波束赋形优化",
+            "机载雷达抗干扰设计",
+            "低轨卫星多波束天线"
+        ],
+        "parameters": [
+            {
+                "name": "阵元规模",
+                "value": "M×N(M,N>8,默认16×16)"
+            },
+            {
+                "name": "设计频率范围",
+                "value": "1MHz∼100GHz(需满足f>1MHz)"
+            },
+            {
+                "name": "增益精度",
+                "value": "±0.5dBi(理论计算值)"
+            },
+            {
+                "name": "扫描角度范围",
+                "value": "±60∘(方位角与俯仰角)"
+            },
+            {
+                "name": "输出格式",
+                "value": "CSV, JSON"
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            "1，导入系统参数",
+            "2，配置仿真参数",
+            "3，设置初始条件",
+            "4，运行仿真",
+            "5，查看分析结果"
+        ],
+        "faq": [
+            {
+                "question": "阵元数量设置过小导致性能下降？",
+                "solution": "确保 M 和 N 均大于8，否则无法满足方向图主瓣宽度要求。"
+            },
+            {
+                "question": "高频段仿真结果不准确？",
+                "solution": "检查设计频率是否超出硬件支持范围，或启用“互耦补偿”功能修正阵元间耦合效应。"
+            },
+            {
+                "question": "增益计算值与实测偏差较大？",
+                "solution": "检查接地板设计、馈电网络损耗等实际因素，或导入实测S参数校准模型。"
+            }
+        ]
+    },
+    "pluginSignature" : "gaingraph_JuU2s8jjaxlYsThvkayG",
+    "pluginDefaultSettings" : {
+    },
+    "pluginIndex" : 0,
+    "pluginVariables" : [
+        {
+            "varKeyword" : "M",
+            "varType" : "Integer",
+            "varUnit" : "#",
+            "varLimits" : "M > 8",
+            "varNameEn" : "AzmUnitQty",
+            "varNoteEn" : "Azimuth Unit Quantity Number",
+            "varNameI18n" : "方位角方向阵元数量",
+            "varNoteI18n" : "方位角方向阵元数量",
+            "varDefault" : 16
+        },
+        {
+            "varKeyword" : "N",
+            "varType" : "Integer",
+            "varUnit" : "#",
+            "varLimits" : "N > 8",
+            "varNameEn" : "PitchUnitQty",
+            "varNoteEn" : "Pitch Unit Quantity Number",
+            "varNameI18n" : "俯仰角方向阵元数量",
+            "varNoteI18n" : "俯仰角方向阵元数量",
+            "varDefault" : 16
+        },
+        {
+            "varKeyword" : "FreqDesign",
+            "varType" : "Double",
+            "varUnit" : "Hz",
+            "varLimits" : "f > 1000000.0",
+            "varNameEn" : "FreqDesign",
+            "varNoteEn" : "Frequency Designed",
+            "varNameI18n" : "设计频率",
+            "varNoteI18n" : "设计频率",
+            "varDefault" : 1000000.0
+        }
+    ]
+}

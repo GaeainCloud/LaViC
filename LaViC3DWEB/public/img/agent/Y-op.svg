@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Y" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: 2px;
+      }
+
+      .cls-2 {
+        font-family: MicrosoftYaHeiLight, 'Microsoft YaHei';
+        font-size: 37.68px;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="19.61" y="17.34" width="24.93" height="9.32" transform="translate(54.07 -10.07) rotate(90)"/>
+  <rect class="cls-1" x="-6.71" y="24.34" width="45.25" height="9.32" transform="translate(44.92 13.08) rotate(90)"/>
+  <line class="cls-1" x1="-.53" y1="35.48" x2="64.53" y2="8.53"/>
+  <text class="cls-2" transform="translate(38.12 62.26)"><tspan x="0" y="0">Y</tspan></text>
+</svg>

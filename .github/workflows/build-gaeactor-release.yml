@@ -1,0 +1,240 @@
+name: Build Gaeactor Packages
+
+on:
+  push:
+    branches:
+      - release_*
+    paths:
+      - CppSharedArtifacts/**
+      - Deconflictor/**
+      - GaeactorEngine/**
+      - GaeactorEngineDynaModex/**
+      - MPAR/**
+      - SAR/**
+      - gaeactor-build/**
+      - .github/workflows/build-gaeactor-release.yml
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run environment preflight only, or build an amd64 Release artifact
+        required: true
+        default: preflight
+        type: choice
+        options:
+          - preflight
+          - build
+
+jobs:
+  select-builds:
+    runs-on: ubuntu-latest
+    permissions: {}
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - name: Select build matrix
+        id: matrix
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+
+          amd64='{"arch":"amd64","build_mode":"native","base_image":"ghcr.io/gaeaincloud/gaeactor-build-base@sha256:7d858211febb7db0b04eb794553f034a023a029591f6d3f7af9e58e1cab5336c","empty_tarball":"/opt/gaeactor/assets/gaeactor_linux_amd64_empty.tar.gz","qt_path":"/opt/Qt/5.15.2/gcc_64/lib/cmake"}'
+          arm64='{"arch":"arm64","build_mode":"cross","base_image":"ghcr.io/gaeaincloud/gaeactor-build-base:cross-arm64-latest","empty_tarball":"/opt/gaeactor/assets/gaeactor_linux_arm64_empty.tar.gz","qt_path":"/usr/lib/aarch64-linux-gnu/cmake/Qt5"}'
+
+          case "${EVENT_NAME}" in
+            workflow_dispatch)
+              matrix="{\"include\":[${amd64}]}"
+              ;;
+            push)
+              matrix="{\"include\":[${amd64},${arm64}]}"
+              ;;
+            *)
+              echo "Unsupported event: ${EVENT_NAME}" >&2
+              exit 1
+              ;;
+          esac
+
+          echo "matrix=${matrix}" >> "${GITHUB_OUTPUT}"
+
+  build:
+    needs: select-builds
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select-builds.outputs.matrix) }}
+    runs-on: ubuntu-latest-m
+    permissions:
+      contents: read
+      packages: read
+    container:
+      image: ${{ matrix.base_image }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Preflight Gaeactor build environment (${{ matrix.arch }})
+        shell: bash
+        env:
+          BASE_IMAGE: ${{ matrix.base_image }}
+          TARGET_ARCH: ${{ matrix.arch }}
+          BUILD_MODE: ${{ matrix.build_mode }}
+          EMPTY_TARBALL: ${{ matrix.empty_tarball }}
+          QT_PATH: ${{ matrix.qt_path }}
+        run: |
+          set -euo pipefail
+
+          git config --global --add safe.directory "${GITHUB_WORKSPACE}"
+          source_sha="$(git rev-parse HEAD)"
+          if [[ "${source_sha}" != "${GITHUB_SHA}" ]]; then
+            echo "Checkout SHA ${source_sha} does not match GITHUB_SHA ${GITHUB_SHA}." >&2
+            exit 1
+          fi
+
+          for command_name in cmake gcc g++ git sha256sum tar; do
+            if ! command -v "${command_name}" >/dev/null 2>&1; then
+              echo "Missing required command: ${command_name}" >&2
+              exit 1
+            fi
+          done
+          if ! command -v file >/dev/null 2>&1 && ! command -v readelf >/dev/null 2>&1; then
+            echo "Neither file nor readelf is available for ELF architecture checks." >&2
+            exit 1
+          fi
+
+          for source_dir in \
+            CppSharedArtifacts \
+            Deconflictor \
+            GaeactorEngine \
+            GaeactorEngineDynaModex \
+            MPAR \
+            SAR; do
+            if [[ ! -d "${source_dir}" ]]; then
+              echo "Missing monorepo source directory: ${source_dir}" >&2
+              exit 1
+            fi
+          done
+          if [[ ! -f gaeactor-build/scripts/build_packages.sh ]]; then
+            echo "Missing gaeactor-build/scripts/build_packages.sh" >&2
+            exit 1
+          fi
+          if [[ ! -d "${QT_PATH}" ]]; then
+            echo "Missing Qt CMake path: ${QT_PATH}" >&2
+            exit 1
+          fi
+          if [[ ! -f "${EMPTY_TARBALL}" ]]; then
+            echo "Missing empty runtime tarball: ${EMPTY_TARBALL}" >&2
+            exit 1
+          fi
+
+          platform="linux_${TARGET_ARCH}"
+          third_tarball="$(
+            find /opt/gaeactor/assets -maxdepth 1 -type f \
+              -name "3rd_${platform}_*.tar.gz" -print \
+              | sort -V \
+              | tail -n 1
+          )"
+          if [[ -z "${third_tarball}" || ! -f "${third_tarball}" ]]; then
+            echo "Missing third-party tarball for ${platform}." >&2
+            exit 1
+          fi
+
+          tar -tzf "${EMPTY_TARBALL}" >/dev/null
+          tar -tzf "${third_tarball}" >/dev/null
+
+          echo "source_ref=${GITHUB_REF}"
+          echo "source_sha=${source_sha}"
+          echo "base_image=${BASE_IMAGE}"
+          echo "target_arch=${TARGET_ARCH}"
+          echo "build_mode=${BUILD_MODE}"
+          echo "empty_tarball=${EMPTY_TARBALL}"
+          echo "third_tarball=${third_tarball}"
+          echo "qt_path=${QT_PATH}"
+          cmake --version
+          gcc --version | sed -n '1p'
+          g++ --version | sed -n '1p'
+          nproc
+          if command -v free >/dev/null 2>&1; then
+            free -h
+          fi
+          df -h "${GITHUB_WORKSPACE}"
+          sha256sum "${EMPTY_TARBALL}" "${third_tarball}"
+
+          echo "THIRD_TARBALL=${third_tarball}" >> "${GITHUB_ENV}"
+
+      - name: Build Gaeactor packages (${{ matrix.arch }})
+        if: ${{ github.event_name == 'push' || inputs.mode == 'build' }}
+        env:
+          WORKSPACE_ROOT: ${{ github.workspace }}
+          USE_LOCAL_SOURCES: 1
+          BRANCH_NAME: ${{ github.ref_name }}
+          BUILD_NUMBER: ${{ github.run_number }}
+          TARGET_ARCH: ${{ matrix.arch }}
+          BUILD_MODE: ${{ matrix.build_mode }}
+          BUILD_PACKAGE_TARGETS: ${{ github.event_name == 'workflow_dispatch' && 'Release' || 'Release,Debug' }}
+          EMPTY_TARBALL: ${{ matrix.empty_tarball }}
+          QT_PATH: ${{ matrix.qt_path }}
+          CMAKE_TOOLCHAIN_FILE_ARM64: gaeactor-build/cmake/toolchains/linux-arm64.cmake
+        run: |
+          chmod +x gaeactor-build/scripts/*.sh gaeactor-build/deploy/*.sh
+          cd gaeactor-build
+          ./scripts/build_packages.sh
+
+      - name: Upload manual build artifact (${{ matrix.arch }})
+        if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.mode == 'build' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaeactor-${{ matrix.arch }}-${{ github.sha }}
+          path: |
+            gaeactor-build/dist/gaeactor_release_*_linux_${{ matrix.arch }}.tar.gz
+            gaeactor-build/dist/gaeactor_debug_*_linux_${{ matrix.arch }}.tar.gz
+          if-no-files-found: error
+
+      - name: Upload release artifacts (${{ matrix.arch }})
+        if: ${{ success() && github.event_name == 'push' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaeactor-${{ matrix.arch }}-${{ github.sha }}
+          path: gaeactor-build/dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    if: ${{ github.event_name == 'push' }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Compute release tag from branch
+        shell: bash
+        run: |
+          REF_NAME="${GITHUB_REF_NAME}"
+          if [[ "${REF_NAME}" =~ ^release_([0-9]+\.[0-9]+\.[0-9]+)_alpha\.([0-9]+)$ ]]; then
+            RELEASE_TAG="v${BASH_REMATCH[1]}-alpha.${BASH_REMATCH[2]}"
+          elif [[ "${REF_NAME}" =~ ^release_([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            RELEASE_TAG="v${BASH_REMATCH[1]}"
+          else
+            echo "Unsupported release branch name: ${REF_NAME}" >&2
+            exit 1
+          fi
+          echo "RELEASE_TAG=${RELEASE_TAG}" >> "$GITHUB_ENV"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create GitHub Release
+        if: ${{ hashFiles('dist/gaeactor_release_*.tar.gz') != '' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: ${{ env.RELEASE_TAG }}
+          overwrite: true
+          fail_on_unmatched_files: false
+          files: |
+            dist/gaeactor_release_*.tar.gz
+            dist/gaeactor_debug_*.tar.gz

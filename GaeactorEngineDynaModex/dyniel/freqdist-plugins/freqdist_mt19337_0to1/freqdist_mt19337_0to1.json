@@ -1,0 +1,43 @@
+{
+    "pluginName" : "freqdist_mt19337_0to1",
+    "pluginNote" : "Uniform Dist.[0~1M]",
+    "pluginNoteI18n" : "均匀分布(0~1M)",
+    "pluginDescription": {
+        "introduction": "",
+        "coreFunctions": [
+            ""
+        ],
+        "functions": [
+            ""
+        ],
+        "applicationScenarios": [
+            ""
+        ],
+        "application": [
+            ""
+        ],
+        "parameters": [
+            {
+                "name": "",
+                "value": ""
+            }
+        ],
+        "usageGuide": [
+            ""
+        ],
+        "callSteps": [
+            ""
+        ],
+        "faq": [
+            {
+                "question": "",
+                "solution": ""
+            }
+        ]
+    },
+    "pluginSignature" : "freqdist_1doVZ5duZWO4YxP5ZMOH",
+    "pluginDefaultSettings" : {
+    },
+    "pluginVariables" : [
+    ]
+}

@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>低空航线旅客流量分析报告</title>
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Preline UI -->
+  <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.css" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&family=Fira+Code&family=Montserrat:wght@400;500;600;700&family=Caveat&display=swap" rel="stylesheet">
+  <!-- ApexCharts -->
+  <script src="https://fastly.jsdelivr.net/npm/apexcharts@3.45.1/dist/apexcharts.min.js"></script>
+  <!-- html2pdf -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Preline JS -->
+  <script src="https://fastly.jsdelivr.net/npm/preline@2.0.3/dist/preline.min.js" defer></script>
+  <script>
+    // 当页面加载完成后检查Font Awesome是否成功加载
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        const testEl = document.createElement('i');
+        testEl.className = 'fas fa-home fa-loading-check';
+        document.body.appendChild(testEl);
+        
+        const isFontAwesomeLoaded = window.getComputedStyle(testEl).getPropertyValue('font-family').includes('Font Awesome');
+        document.body.removeChild(testEl);
+        
+        if (!isFontAwesomeLoaded) {
+          console.warn('Font Awesome加载失败，使用备用图标');
+          
+          // 将所有Font Awesome图标替换为备用图标
+          document.querySelectorAll('[class*="fa-"]').forEach(function(el) {
+            // 保留原始类但添加备用类
+            const classList = Array.from(el.classList);
+            const iconClass = classList.find(cls => cls.startsWith('fa-'));
+            
+            if (iconClass) {
+              el.classList.add('font-awesome-fallback');
+            }
+          });
+        }
+      }, 1000); // 等待1秒，给图标加载留出时间
+    });
+  </script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: "#eff6ff",
+              100: "#dbeafe",
+              200: "#bfdbfe",
+              300: "#93c5fd",
+              400: "#60a5fa",
+              500: "#3b82f6",
+              600: "#2563eb",
+              700: "#1d4ed8",
+              800: "#1e40af",
+              900: "#1e3a8a"
+            },
+            secondary: {
+              50: "#f8fafc",
+              100: "#f1f5f9",
+              200: "#e2e8f0",
+              300: "#cbd5e1",
+              400: "#94a3b8",
+              500: "#64748b",
+              600: "#475569",
+              700: "#334155",
+              800: "#1e293b",
+              900: "#0f172a"
+            },
+            neutral: {
+              50: "#fafafa",
+              100: "#f4f4f5",
+              200: "#e4e4e7",
+              300: "#d4d4d8",
+              400: "#a1a1aa",
+              500: "#71717a",
+              600: "#52525b",
+              700: "#3f3f46",
+              800: "#27272a",
+              900: "#18181b"
+            }
+          },
+          borderRadius: {
+            DEFAULT: '8px',
+          },
+          typography: {
+            DEFAULT: {
+              css: {
+                fontSize: '16px',
+                lineHeight: 1.5,
+              }
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+            mono: ['Fira Code', 'monospace'],
+            display: ['Montserrat', 'system-ui', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    .chart-container {
+      height: 300px;
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hover-scale {
+      transition: transform 0.2s ease-in-out;
+    }
+    .hover-scale:hover {
+      transform: scale(1.02);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      border-color: var(--color-primary-300);
+    }
+    .dark .card-hover:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+      border-color: var(--color-primary-700);
+    }
+  </style>
+</head>
+<body class="bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 transition-colors duration-300">
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-50 bg-white dark:bg-neutral-800 shadow-sm">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <h1 class="text-xl md:text-2xl font-display font-bold text-primary-700 dark:text-primary-400">
+        <i class="fas fa-plane-departure mr-2"></i>低空航线旅客流量分析报告
+      </h1>
+      <div class="flex items-center space-x-4">
+        <button id="downloadPdf" class="no-print bg-primary-600 hover:bg-primary-700 text-white px-3 py-1.5 rounded-md text-sm flex items-center transition-all">
+          <i class="fas fa-file-pdf mr-2"></i>导出PDF
+        </button>
+        <button id="darkModeToggle" class="no-print p-2 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors">
+          <i class="fas fa-moon dark:hidden"></i>
+          <i class="fas fa-sun hidden dark:block"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <!-- 主要内容 -->
+  <main class="container mx-auto px-4 py-8 max-w-7xl" id="report-content">
+    <!-- 报告标题 -->
+    <div class="text-center mb-12 fade-in">
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-neutral-900 dark:text-white">《低空航线旅客流量分析报告》</h1>
+      <p class="text-neutral-600 dark:text-neutral-300 max-w-3xl mx-auto">
+        本报告提供了城市低空交通综合客流量评估与预测，为低空经济发展和城市空中交通规划提供数据支持
+      </p>
+      <div class="mt-6 inline-flex">
+        <span class="px-3 py-1 text-xs font-medium bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-200 rounded-full mr-2">
+          <i class="fas fa-calendar-alt mr-1"></i> 报告日期: 2024年6月15日
+        </span>
+        <span class="px-3 py-1 text-xs font-medium bg-secondary-100 text-secondary-800 dark:bg-secondary-900 dark:text-secondary-200 rounded-full">
+          <i class="fas fa-chart-line mr-1"></i> 数据更新: 实时
+        </span>
+      </div>
+    </div>
+
+    <!-- 系统概述 -->
+    <section class="mb-12 fade-in">
+      <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+        <i class="fas fa-info-circle mr-2 text-primary-600 dark:text-primary-400"></i>系统概述
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-xl font-semibold mt-1 text-neutral-900 dark:text-white">评估目标</h3>
+            </div>
+            <div class="p-2 bg-primary-100 dark:bg-primary-900/50 rounded-md">
+              <i class="fas fa-users text-primary-600 dark:text-primary-400"></i>
+            </div>
+          </div>
+          <p class="mt-3 text-neutral-600 dark:text-neutral-300 text-sm">
+            识别最优起降点位置，平衡运营效率与环境影响
+          </p>
+        </div>
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-xl font-semibold mt-1 text-neutral-900 dark:text-white">数据维度</h3>
+            </div>
+            <div class="p-2 bg-green-100 dark:bg-green-900/50 rounded-md">
+              <i class="fas fa-route text-primary-600 dark:text-primary-400"></i>
+            </div>
+          </div>
+          <p class="mt-3 text-neutral-600 dark:text-neutral-300 text-sm">
+            5大核心评估维度，12项关键指标
+          </p>
+        </div>
+        <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-5 card-hover">
+          <div class="flex items-start justify-between">
+            <div>
+              <h3 class="text-xl font-semibold mt-1 text-neutral-900 dark:text-white">分析方法</h3>
+            </div>
+            <div class="p-2 bg-purple-100 dark:bg-purple-900/50 rounded-md">
+              <i class="fas fa-chart-line text-purple-600 dark:text-purple-400"></i>
+            </div>
+          </div>
+          <p class="mt-3 text-neutral-600 dark:text-neutral-300 text-sm">
+            GIS空间分析结合多准则决策分析(MCDA)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 景区客流分布图 -->
+    <section class="mb-20" data-aos="fade-up">
+          <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+            <i class="fas fa-users mr-2 text-primary-600 dark:text-primary-400"></i>景区客流分布分析
+          </h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 旺季客流分布 -->
+          
+          <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+            <div class="p-5">
+              <div class="relative rounded-xl overflow-hidden h-72 bg-gradient-to-r from-neutral-100 to-neutral-200 dark:from-neutral-800 dark:to-neutral-700">
+                <img src="https://images.unsplash.com/photo-1506197061617-7f5c0b093236?auto=format&fit=crop&w=800&q=80" alt="旺季客流分布图" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                  <p class="text-white text-sm">旺季客流分布</p>
+                </div>
+              </div>
+              <div class="mt-4">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm text-neutral-500 dark:text-neutral-400">日均客流量</span>
+                    <span class="font-medium text-lg">12,000 人次</span>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm">主入口</span>
+                        <span class="text-sm">35%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill bg-primary-600" style="width: 35%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm">缆车站</span>
+                        <span class="text-sm">28%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill bg-primary-500" style="width: 28%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm">核心景点</span>
+                        <span class="text-sm">15%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill bg-primary-400" style="width: 15%"></div>
+                    </div>
+                </div>
+                
+                <p class="text-neutral-700 dark:text-neutral-300">
+                    旺季(5-10月)客流主要集中在主入口、缆车站和核心景点区域，呈现典型的峰值分布模式。
+                </p>
+            </div>
+            </div>
+          </div>
+
+          <!-- 淡季客流分布 -->
+          <div class="bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+            <div class="p-5">
+              <div class="relative rounded-xl overflow-hidden h-72 bg-gradient-to-r from-neutral-100 to-neutral-200 dark:from-neutral-800 dark:to-neutral-700">
+                <img src="https://images.unsplash.com/photo-1516496636080-14fb876e029d?auto=format&fit=crop&w=800&q=80" alt="淡季客流分布图" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                  <p class="text-white text-sm">淡季客流分布</p>
+                </div>
+              </div>
+              <div class="mt-4">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm text-neutral-500 dark:text-neutral-400">日均客流量</span>
+                    <span class="font-medium text-lg">3,500 人次</span>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm">室内展馆</span>
+                        <span class="text-sm">42%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill bg-secondary-600" style="width: 42%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm">温泉区域</span>
+                        <span class="text-sm">35%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill bg-secondary-500" style="width: 35%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm">其他区域</span>
+                        <span class="text-sm">23%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill bg-secondary-400" style="width: 23%"></div>
+                    </div>
+                </div>
+                
+                <p class="text-neutral-700 dark:text-neutral-300">
+                    淡季(11-4月)客流主要集中在室内展馆和温泉区域，整体分布更为分散均匀。
+                </p>
+            </div>
+            </div>
+          </div>
+
+      </div>
+    </section>
+
+      <section class="mb-12 fade-in">
+        <!-- 旅游路线设置前后对比 -->
+        <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+          <i class="fas fa-route mr-2 text-primary-600 dark:text-primary-400"></i>旅游路线设置前后对比
+        </h2>
+        <div class="material-card bg-white dark:bg-neutral-800 mt-10" data-aos="fade-up" data-aos-delay="300">
+          <div class="p-5 bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-neutral-200 dark:divide-neutral-700">
+                    <thead>
+                        <tr>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">景点区域</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">设置前客流(%)</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">设置后客流(%)</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">变化率</th>
+                            <th class="px-4 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">状态</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-neutral-200 dark:divide-neutral-700">
+                        <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/50">
+                            <td class="py-3 px-4 font-medium">主入口广场</td>
+                            <td class="py-3 px-4">35%</td>
+                            <td class="py-3 px-4">25%</td>
+                            <td class="py-3 px-4 text-red-500">-28.6%</td>
+                            <td class="py-3 px-4"><span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">已优化</span></td>
+                        </tr>
+                        <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/50">
+                            <td class="py-3 px-4 font-medium">缆车站</td>
+                            <td class="py-3 px-4">28%</td>
+                            <td class="py-3 px-4">22%</td>
+                            <td class="py-3 px-4 text-red-500">-21.4%</td>
+                            <td class="py-3 px-4"><span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">已优化</span></td>
+                        </tr>
+                        <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/50">
+                            <td class="py-3 px-4 font-medium">核心观景区</td>
+                            <td class="py-3 px-4">15%</td>
+                            <td class="py-3 px-4">20%</td>
+                            <td class="py-3 px-4 text-green-500">+33.3%</td>
+                            <td class="py-3 px-4"><span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">流量增加</span></td>
+                        </tr>
+                        <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/50">
+                            <td class="py-3 px-4 font-medium">餐饮区</td>
+                            <td class="py-3 px-4">12%</td>
+                            <td class="py-3 px-4">15%</td>
+                            <td class="py-3 px-4 text-green-500">+25.0%</td>
+                            <td class="py-3 px-4"><span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">流量增加</span></td>
+                        </tr>
+                        <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/50">
+                            <td class="py-3 px-4 font-medium">休闲区</td>
+                            <td class="py-3 px-4">10%</td>
+                            <td class="py-3 px-4">18%</td>
+                            <td class="py-3 px-4 text-green-500">+80.0%</td>
+                            <td class="py-3 px-4"><span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">流量增加</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-6 p-4 bg-neutral-50 dark:bg-neutral-800 rounded-lg border-l-4 border-primary-500 text-neutral-700 dark:text-neutral-300">
+                <p class="font-medium">路线优化成效分析：</p>
+                <p>通过优化旅游路线，成功将主入口和缆车站的人流压力分散至其他区域，核心观景区和休闲区的客流量明显提升，整体人流分布更加均衡合理。</p>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- 景区地理环境信息 -->
+      <section class="mb-12 fade-in">
+          <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+            <i class="fas fa-map-marked-alt mr-2 text-primary-600 dark:text-primary-400"></i>景区地理环境信息
+          </h2>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <!-- 景区景点分布 -->
+              <div class="lg:col-span-8 xl:col-span-9 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden">
+                  <div class="material-card bg-white dark:bg-neutral-800 h-full" data-aos="fade-right" data-aos-delay="100">
+                      <div class="h-72 sm:h-96 bg-neutral-200 relative overflow-hidden">
+                          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1200&q=80" alt="景区景点分布图" class="w-full h-full object-cover">
+                          <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/70 flex items-end">
+                              <div class="p-6 text-white">
+                                  <h3 class="text-2xl font-bold mb-2">景区景点分布</h3>
+                                  <p>总面积约120平方公里，主要景点分布在峡谷两侧</p>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+              <!-- 地形高程分析 -->
+              <div class="lg:col-span-4 xl:col-span-3 ">
+                  <div class="material-card bg-white dark:bg-neutral-800 h-full card-hover border border-neutral-200 rounded-lg shadow-sm " data-aos="fade-left" data-aos-delay="200">
+                      <div class="p-6 border-b border-neutral-100 dark:border-neutral-700">
+                          <h3 class="text-xl font-bold text-neutral-800 dark:text-neutral-100">地形高程分析</h3>
+                      </div>
+                      <div class="p-6">
+                          <div class="mb-6">
+                              <div class="flex justify-between items-center mb-2">
+                                  <span class="text-sm text-neutral-600 dark:text-neutral-400">最低海拔</span>
+                                  <span class="font-medium">320m</span>
+                              </div>
+                              <div class="progress-bar">
+                                  <div class="progress-bar-fill bg-green-500" style="width: 25%"></div>
+                              </div>
+                          </div>
+                          
+                          <div class="mb-6">
+                              <div class="flex justify-between items-center mb-2">
+                                  <span class="text-sm text-neutral-600 dark:text-neutral-400">平均海拔</span>
+                                  <span class="font-medium">650m</span>
+                              </div>
+                              <div class="progress-bar">
+                                  <div class="progress-bar-fill bg-blue-500" style="width: 50%"></div>
+                              </div>
+                          </div>
+                          
+                          <div class="mb-6">
+                              <div class="flex justify-between items-center mb-2">
+                                  <span class="text-sm text-neutral-600 dark:text-neutral-400">最高海拔</span>
+                                  <span class="font-medium">1280m</span>
+                              </div>
+                              <div class="progress-bar">
+                                  <div class="progress-bar-fill bg-purple-500" style="width: 100%"></div>
+                              </div>
+                          </div>
+                          
+                          <div class="bg-neutral-50 dark:bg-neutral-700 p-4 rounded-lg">
+                              <h4 class="font-medium mb-2 text-neutral-800 dark:text-neutral-100">峡谷特征</h4>
+                              <div class="flex justify-between items-center mb-1">
+                                  <span class="text-sm">平均深度</span>
+                                  <span class="text-sm font-medium">200m</span>
+                              </div>
+                              <div class="flex justify-between items-center">
+                                  <span class="text-sm">最大深度</span>
+                                  <span class="text-sm font-medium">350m</span>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- 气象数据 -->
+      <section class="mb-12 fade-in">
+          <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+            <i class="fas fa-thermometer-half mr-2 text-primary-600 dark:text-primary-400"></i>气象数据分析
+          </h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <!-- 旺季气象数据 -->
+              <div class="p-6 material-card bg-white dark:bg-neutral-800 card-hover border border-neutral-200 rounded-lg shadow-sm " data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-sun text-primary-600 dark:text-primary-400 mr-3"></i>旺季气象数据 (5-10月)
+                </h3>
+                <div class="p-6">
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg">
+                            <div class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">平均气温</div>
+                            <div class="text-2xl font-medium text-neutral-900 dark:text-neutral-100">26.4°C</div>
+                        </div>
+                        <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg">
+                            <div class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">降水量</div>
+                            <div class="text-2xl font-medium text-neutral-900 dark:text-neutral-100">185mm/月</div>
+                        </div>
+                        <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg">
+                            <div class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">温度梯度</div>
+                            <div class="text-2xl font-medium text-neutral-900 dark:text-neutral-100">0.65°C/100m</div>
+                        </div>
+                        <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg">
+                            <div class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">平均风速</div>
+                            <div class="text-2xl font-medium text-neutral-900 dark:text-neutral-100">4.5 m/s</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 bg-yellow-50 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 rounded-lg">
+                        <i class="fas fa-exclamation-triangle mr-3"></i>
+                        <p>旺季易出现短时强降雨，可能影响部分室外活动和交通安全。</p>
+                    </div>
+                </div>
+              </div>
+              
+              <!-- 淡季气象数据 -->
+              <div class="p-6 material-card bg-white dark:bg-neutral-800 card-hover border border-neutral-200 rounded-lg shadow-sm " data-aos="fade-up" data-aos-delay="200">
+                  <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-snowflake text-primary-600 dark:text-primary-400 mr-3"></i>淡季气象数据 (11-4月)
+                  </h3>
+                  <div class="p-6">
+                      <div class="grid grid-cols-2 gap-4 mb-6">
+                          <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg">
+                              <div class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">平均气温</div>
+                              <div class="text-2xl font-medium text-neutral-900 dark:text-neutral-100">5.2°C</div>
+                          </div>
+                          <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg">
+                              <div class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">降水量</div>
+                              <div class="text-2xl font-medium text-neutral-900 dark:text-neutral-100">35mm/月</div>
+                          </div>
+                          <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg">
+                              <div class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">温度梯度</div>
+                              <div class="text-2xl font-medium text-neutral-900 dark:text-neutral-100">0.48°C/100m</div>
+                          </div>
+                          <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg">
+                              <div class="text-sm text-neutral-500 dark:text-neutral-400 mb-1">平均风速</div>
+                              <div class="text-2xl font-medium text-neutral-900 dark:text-neutral-100">4.6 m/s</div>
+                          </div>
+                      </div>
+                      
+                      <div class="flex items-center p-4 bg-blue-50 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 rounded-lg">
+                          <i class="fas fa-info-circle mr-3"></i>
+                          <p>淡季温度低，部分景区道路可能结冰，需加强安全措施和室内活动规划。</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- 全年气象变化趋势 -->
+          <div class="material-card bg-white dark:bg-neutral-800 mt-8 card-hover border border-neutral-200 rounded-lg shadow-sm" data-aos="fade-up" data-aos-delay="300">
+              <div class="p-5">
+                  <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                      <i class="fas fa-thermometer-half mr-2 text-primary-600 dark:text-primary-400"></i>全年气象变化趋势
+                  </h3>
+                  <div class="relative rounded-xl overflow-hidden h-72">
+                      <div id="weather-trend-chart" class="h-full w-full"></div>
+                  </div>
+                  <div class="mt-4">
+                      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div class="p-4 rounded-lg">
+                              <h4 class="text-md font-medium mb-2 text-neutral-800 dark:text-neutral-100">旺季特征</h4>
+                              <ul class="list-disc list-inside space-y-1 text-sm text-neutral-600 dark:text-neutral-300">
+                                  <li>温度高，湿度大</li>
+                                  <li>降雨集中，多雷暴天气</li>
+                                  <li>气压变化显著</li>
+                              </ul>
+                          </div>
+                          <div class="p-4 rounded-lg">
+                              <h4 class="text-md font-medium mb-2 text-neutral-800 dark:text-neutral-100">淡季特征</h4>
+                              <ul class="list-disc list-inside space-y-1 text-sm text-neutral-600 dark:text-neutral-300">
+                                  <li>温度低，昼夜温差大</li>
+                                  <li>降水少，湿度低</li>
+                                  <li>风速较大，高海拔有雪</li>
+                              </ul>
+                          </div>
+                          <div class="p-4  rounded-lg">
+                              <h4 class="text-md font-medium mb-2 text-neutral-800 dark:text-neutral-100">气象影响评估</h4>
+                              <ul class="list-disc list-inside space-y-1 text-sm text-neutral-600 dark:text-neutral-300">
+                                  <li>旺季需加强排水和防暑措施</li>
+                                  <li>淡季需增加保暖和防滑设施</li>
+                                  <li>过渡期气候舒适，适合推广</li>
+                              </ul>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- 景区交通系统 -->
+      <section class="mb-12 fade-in">
+          <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+            <i class="fas fa-bus mr-2 text-primary-600 dark:text-primary-400"></i>景区交通系统
+          </h2>
+          
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+              <!-- 景区班车路线 -->
+              <div class="p-6 material-card bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover" data-aos="fade-right" data-aos-delay="100">
+                  <div class="relative rounded-xl overflow-hidden h-72 bg-gradient-to-r from-neutral-100 to-neutral-200 dark:from-neutral-800 dark:to-neutral-700">
+                    <img src="https://images.unsplash.com/photo-1602940659805-770d1b3b9911?auto=format&fit=crop&w=800&q=80" alt="景区班车路线图" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                      <p class="text-white text-sm">景区班车路线</p>
+                    </div>
+                  </div>
+                  <div class="mt-4">
+                      <div class="mb-6">
+                          <h4 class="text-lg font-medium mb-3 text-neutral-900 dark:text-neutral-100">班车时刻表</h4>
+                          <div class="rounded-lg overflow-hidden">
+                              <div class="overflow-x-auto">
+                                  <table class="w-full text-left">
+                                      <thead>
+                                          <tr class="border-b border-neutral-200 dark:border-neutral-600">
+                                              <th class="py-3 px-4 font-medium">时间段</th>
+                                              <th class="py-3 px-4 font-medium">运营时间</th>
+                                              <th class="py-3 px-4 font-medium">发车频率</th>
+                                          </tr>
+                                      </thead>
+                                      <tbody>
+                                          <tr class="border-b border-neutral-200 dark:border-neutral-600">
+                                              <td class="py-3 px-4">旺季(5-10月)</td>
+                                              <td class="py-3 px-4">7:00-19:00</td>
+                                              <td class="py-3 px-4">10分钟/班</td>
+                                          </tr>
+                                          <tr>
+                                              <td class="py-3 px-4">淡季(11-4月)</td>
+                                              <td class="py-3 px-4">8:00-17:00</td>
+                                              <td class="py-3 px-4">20分钟/班</td>
+                                          </tr>
+                                      </tbody>
+                                  </table>
+                              </div>
+                          </div>
+                      </div>
+                      
+                      <div class="flex items-center justify-between mb-4">
+                          <span>票价</span>
+                          <div>
+                              <span class="px-3 py-1 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 rounded-full text-sm">单程30元/人</span>
+                              <span class="px-3 py-1 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 rounded-full text-sm ml-2">往返50元/人</span>
+                          </div>
+                      </div>
+                      
+                      <div class="flex items-center bg-neutral-50 dark:bg-neutral-700 p-3 rounded-lg">
+                          <i class="fas fa-leaf text-green-600 dark:text-green-400 mr-2"></i>
+                          <p class="text-sm text-neutral-700 dark:text-neutral-300">全部采用新能源车辆，减少碳排放，保护景区生态环境。</p>
+                      </div>
+                  </div>
+              </div>
+              
+              <!-- 游客自驾线路 -->
+              <div class="p-6 material-card bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 overflow-hidden card-hover" data-aos="fade-left" data-aos-delay="200">
+                  <div class="relative rounded-xl overflow-hidden h-72 bg-gradient-to-r from-neutral-100 to-neutral-200 dark:from-neutral-800 dark:to-neutral-700">
+                    <img src="https://images.unsplash.com/photo-1602940659805-770d1b3b9911?auto=format&fit=crop&w=800&q=80" alt="景区班车路线图" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+                      <p class="text-white text-sm">景区班车路线</p>
+                    </div>
+                  </div>
+                  <div class="mt-4">
+                      <h4 class="text-lg font-medium mb-4 text-neutral-900 dark:text-neutral-100">自驾注意事项</h4>
+                      <ul class="space-y-3">
+                          <li class="flex items-start">
+                              <div class="flex-none bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 p-1 rounded-full mt-0.5 mr-3">
+                                  <i class="fas fa-car-side text-sm"></i>
+                              </div>
+                              <p class="text-neutral-700 dark:text-neutral-300">景区内限速30公里/小时，请遵守限速规定</p>
+                          </li>
+                          <li class="flex items-start">
+                              <div class="flex-none bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300 p-1 rounded-full mt-0.5 mr-3">
+                                  <i class="fas fa-exclamation-triangle text-sm"></i>
+                              </div>
+                              <p class="text-neutral-700 dark:text-neutral-300">旺季(5-10月)实行交通管制，请关注景区通知</p>
+                          </li>
+                          <li class="flex items-start">
+                              <div class="flex-none bg-yellow-100 dark:bg-yellow-900 text-yellow-600 dark:text-yellow-300 p-1 rounded-full mt-0.5 mr-3">
+                                  <i class="fas fa-parking text-sm"></i>
+                              </div>
+                              <p class="text-neutral-700 dark:text-neutral-300">停车场收费10元/小时，最高80元/天</p>
+                          </li>
+                          <li class="flex items-start">
+                              <div class="flex-none bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 p-1 rounded-full mt-0.5 mr-3">
+                                  <i class="fas fa-ban text-sm"></i>
+                              </div>
+                              <p class="text-neutral-700 dark:text-neutral-300">部分路段禁止私家车通行，请遵循标识指引</p>
+                          </li>
+                      </ul>
+                      
+                      <div class="mt-6 p-4 bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 rounded-lg flex items-start">
+                          <i class="fas fa-lightbulb mr-3"></i>
+                          <p class="text-sm">推荐优先使用景区班车或步行探索，能更好地体验自然风景并减少碳足迹。</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- eVTOL空中交通系统 -->
+          <div class="material-card bg-white dark:bg-neutral-800" data-aos="fade-up" data-aos-delay="300">
+              <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+                <i class="fas fa-helicopter mr-2 text-primary-600 dark:text-primary-400"></i>eVTOL空中交通系统
+              </h2>
+              
+              <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                      <div>
+                          <!-- <h4 class="text-lg font-medium mb-4 text-neutral-900 dark:text-neutral-100">系统特性</h4> -->
+                          <div class="grid grid-cols-2 gap-4 mb-6">
+                              <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg text-center">
+                                  <div class="fas fa-users text-purple-500 dark:text-purple-400 text-3xl mb-2"></div>
+                                  <div class="text-sm text-neutral-500 dark:text-neutral-400">运载能力</div>
+                                  <div class="font-medium mt-1">4-6人/架次</div>
+                              </div>
+                              <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg text-center">
+                                  <div class="fas fa-route text-purple-500 dark:text-purple-400 text-3xl mb-2"></div>
+                                  <div class="text-sm text-neutral-500 dark:text-neutral-400">航程</div>
+                                  <div class="font-medium mt-1">80-100公里</div>
+                              </div>
+                              <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg text-center">
+                                  <div class="fas fa-tachometer-alt text-purple-500 dark:text-purple-400 text-3xl mb-2"></div>
+                                  <div class="text-sm text-neutral-500 dark:text-neutral-400">巡航速度</div>
+                                  <div class="font-medium mt-1">120-150km/h</div>
+                              </div>
+                              <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg text-center">
+                                  <div class="fas fa-parachute-box text-purple-500 dark:text-purple-400 text-3xl mb-2"></div>
+                                  <div class="text-sm text-neutral-500 dark:text-neutral-400">应急处置</div>
+                                  <div class="font-medium mt-1">3个应急降落点</div>
+                              </div>
+                          </div>
+                          
+                          <div class="p-4 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-800 dark:text-indigo-200 rounded-lg">
+                              <h5 class="font-medium mb-2 flex items-center">
+                                  <i class="fas fa-chart-line mr-2"></i>
+                                  效率提升数据
+                              </h5>
+                              <ul class="space-y-1 text-sm">
+                                  <li class="flex justify-between items-center">
+                                      <span>通行时间缩短</span>
+                                      <span class="font-medium">45%</span>
+                                  </li>
+                                  <li class="flex justify-between items-center">
+                                      <span>拥堵区域减少</span>
+                                      <span class="font-medium">60%</span>
+                                  </li>
+                                  <li class="flex justify-between items-center">
+                                      <span>游客满意度提升</span>
+                                      <span class="font-medium">85%</span>
+                                  </li>
+                              </ul>
+                          </div>
+                      </div>
+                      
+                      <div class="bg-neutral-100 dark:bg-neutral-700 rounded-lg relative overflow-hidden">
+                          <img src="https://images.unsplash.com/photo-1602940659805-770d1b3b9911?auto=format&fit=crop&w=800&q=80" alt="eVTOL航线图" class="w-full h-full object-cover">
+                          <div class="absolute bottom-0 left-0 right-0 p-4 bg-black/50 text-white">
+                              <h5 class="font-medium mb-1">eVTOL飞行路线示意图</h5>
+                              <p class="text-sm text-white/80">连接景区各主要景点，提供全景鸟瞰体验</p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- 综合评估分析 -->
+      <section class="mb-12 fade-in">
+          <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+              <i class="fas fa-chart-line mr-2 text-primary-600 dark:text-primary-400"></i>综合评估分析
+          </h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+              <!-- 客流分布优化 -->
+              <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                  <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-users text-primary-600 dark:text-primary-400 mr-3"></i>
+                    客流分布优化
+                </h3>
+                  <div class="mt-6">
+                      <div class="flex items-center text-neutral-800 dark:text-neutral-200 justify-between mb-2">
+                          <span class="text-3xl font-bold">33.3%</span>
+                          <div class="px-3 py-1 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 rounded-full text-sm">
+                              核心景点客流增加
+                          </div>
+                      </div>
+                      <div class="flex items-center text-neutral-800 dark:text-neutral-200 justify-between mb-4">
+                          <span class="text-3xl font-bold">28.6%</span>
+                          <div class="px-3 py-1 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-full text-sm">
+                              入口区拥堵减少
+                          </div>
+                      </div>
+                      
+                      <div class="h-40 bg-neutral-100 dark:bg-neutral-700 rounded-lg flex items-center justify-center mb-4">
+                          <div id="flow-distribution-chart"></div>  
+                      </div>
+                      
+                      <p class="text-neutral-700 dark:text-neutral-300 text-sm">
+                          通过路线优化，成功将主入口和缆车站的人流压力分散至其他区域，整体客流分布更加均衡合理。
+                      </p>
+                  </div>
+              </div>
+              
+              <!-- 路线效率提升 -->
+              <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                  <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-route text-primary-600 dark:text-primary-400 mr-3"></i>
+                    路线效率提升
+                  </h3>
+                  <div class="mt-6">
+                      <div class="flex items-center text-neutral-800 dark:text-neutral-200 justify-between mb-2">
+                          <span class="text-3xl font-bold">45%</span>
+                          <div class="px-3 py-1 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 rounded-full text-sm">
+                              平均通行时间缩短
+                          </div>
+                      </div>
+                      <div class="flex items-center text-neutral-800 dark:text-neutral-200 justify-between mb-4">
+                          <span class="text-3xl font-bold">60%</span>
+                          <div class="px-3 py-1 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-full text-sm">
+                              物资运输效率提升
+                          </div>
+                      </div>
+                      
+                      <div class="h-40 bg-neutral-100 dark:bg-neutral-700 rounded-lg flex items-center justify-center mb-4">
+                        <div id="route-efficiency-chart"></div>
+                      </div>
+                      
+                      <p class="text-neutral-700 dark:text-neutral-300 text-sm">
+                          新增eVTOL航线后，景区内交通效率显著提升，特别是在地形复杂区域的通行速度和便捷性。
+                      </p>
+                  </div>
+              </div>
+              
+              <!-- 成本收益分析 -->
+              <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                  <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-money-bill-trend-up text-primary-600 dark:text-primary-400 mr-3"></i>
+                    成本收益分析
+                  </h3>
+                  <div class="mt-6">
+                      <div class="mb-4">
+                          <div class="flex justify-between items-center mb-1">
+                              <span class="text-sm">初期投资增加</span>
+                              <span class="text-sm text-orange-600 dark:text-orange-400 font-medium">+15%</span>
+                          </div>
+                          <div class="progress-bar">
+                              <div class="progress-bar-fill bg-orange-500" style="width: 15%"></div>
+                          </div>
+                      </div>
+                      
+                      <div class="mb-4">
+                          <div class="flex justify-between items-center mb-1">
+                              <span class="text-sm">运营成本降低</span>
+                              <span class="text-sm text-green-600 dark:text-green-400 font-medium">-20%</span>
+                          </div>
+                          <div class="progress-bar">
+                              <div class="progress-bar-fill bg-green-500" style="width: 20%"></div>
+                          </div>
+                      </div>
+                      
+                      <div class="mb-4">
+                          <div class="flex justify-between items-center mb-1">
+                              <span class="text-sm">收入增长</span>
+                              <span class="text-sm text-green-600 dark:text-green-400 font-medium">+25%</span>
+                          </div>
+                          <div class="progress-bar">
+                              <div class="progress-bar-fill bg-green-500" style="width: 25%"></div>
+                          </div>
+                      </div>
+                      
+                      <div class="h-32 bg-neutral-100 dark:bg-neutral-700 rounded-lg flex items-center justify-center mb-4">
+                          <div id="cost-benefit-chart"></div>
+                      </div>
+                      
+                      <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded-lg text-green-800 dark:text-green-200">
+                          <h4 class="font-medium text-sm mb-1">投资回报周期</h4>
+                          <p class="text-sm">预计3.2年内可收回全部初期投资</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- 乘客满意度调查 -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+            <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                  <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-smile text-primary-600 dark:text-primary-400 mr-3"></i>
+                    满意度评分
+                  </h3>
+                  <div class="mt-6">
+                      <div class="space-y-5">
+                          <div>
+                              <div class="flex items-center justify-between mb-2">
+                                  <div class="flex items-center">
+                                      <span class="fas fa-bus mr-2 text-blue-500"></span>
+                                      <span>交通便利性</span>
+                                  </div>
+                                  <div class="flex">
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star-half-alt text-amber-400"></span>
+                                      <span class="ml-2 text-neutral-700 dark:text-neutral-300 font-medium">4.3</span>
+                                  </div>
+                              </div>
+                              <div class="progress-bar">
+                                  <div class="progress-bar-fill bg-blue-500" style="width: 86%"></div>
+                              </div>
+                          </div>
+                          
+                          <div>
+                              <div class="flex items-center justify-between mb-2">
+                                  <div class="flex items-center">
+                                      <span class="fas fa-tree mr-2 text-green-500"></span>
+                                      <span>景点舒适度</span>
+                                  </div>
+                                  <div class="flex">
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                        <span class="fas fa-star text-neutral-300 dark:text-neutral-600"></span>
+                                      <span class="ml-2 text-neutral-700 dark:text-neutral-300 font-medium">3.9</span>
+                                  </div>
+                              </div>
+                              <div class="progress-bar">
+                                  <div class="progress-bar-fill bg-green-500" style="width: 78%"></div>
+                              </div>
+                          </div>
+                          
+                          <div>
+                              <div class="flex items-center justify-between mb-2">
+                                  <div class="flex items-center">
+                                      <span class="fas fa-headset mr-2 text-purple-500"></span>
+                                      <span>服务态度</span>
+                                  </div>
+                                  <div class="flex">
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-neutral-300 dark:text-neutral-600"></span>
+                                      <span class="ml-2 text-neutral-700 dark:text-neutral-300 font-medium">4.1</span>
+                                  </div>
+                              </div>
+                              <div class="progress-bar">
+                                  <div class="progress-bar-fill bg-purple-500" style="width: 82%"></div>
+                              </div>
+                          </div>
+                          
+                          <div>
+                              <div class="flex items-center justify-between mb-2">
+                                  <div class="flex items-center">
+                                      <span class="fas fa-heart mr-2 text-red-500"></span>
+                                      <span>整体体验</span>
+                                  </div>
+                                  <div class="flex">
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star text-amber-400"></span>
+                                      <span class="fas fa-star-half-alt text-amber-400"></span>
+                                      <span class="ml-2 text-neutral-700 dark:text-neutral-300 font-medium">4.4</span>
+                                  </div>
+                              </div>
+                              <div class="progress-bar">
+                                  <div class="progress-bar-fill bg-red-500" style="width: 88%"></div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+              
+              <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                  <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                    <i class="fas fa-comments text-primary-600 dark:text-primary-400 mr-3"></i>
+                    游客评论精选
+                  </h3>
+                  <div class="mt-6">
+                      <div class="space-y-4">
+                          <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg relative">
+                              <div class="flex items-center mb-3">
+                                  <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-800 text-blue-500 dark:text-blue-300 flex items-center justify-center mr-3">
+                                      <span class="fas fa-user text-3xl"></span>
+                                  </div>
+                                  <div>
+                                      <h5 class="font-medium">张先生</h5>
+                                      <p class="text-xs text-neutral-500 dark:text-neutral-400">2023-08-15</p>
+                                  </div>
+                                  <div class="ml-auto flex">
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                  </div>
+                              </div>
+                              <p class=" text-neutral-700 dark:text-neutral-300">
+                                  "新的交通路线大大减少了排队时间，特别是eVTOL体验非常棒！能够从空中俯瞰整个景区，景色壮观，值得推荐给所有游客。"
+                              </p>
+                              <div class="absolute top-0 left-4 transform -translate-y-1/2 text-neutral-50 dark:text-neutral-700 select-none">
+                                  <span class="fas fa-quote-left text-6xl"></span>
+                              </div>
+                          </div>
+                          
+                          <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg relative">
+                              <div class="flex items-center mb-3">
+                                  <div class="w-10 h-10 rounded-full bg-pink-100 dark:bg-pink-800 text-pink-500 dark:text-pink-300 flex items-center justify-center mr-3">
+                                      <span class="fas fa-user text-3xl"></span>
+                                  </div>
+                                  <div>
+                                      <h5 class="font-medium">李女士</h5>
+                                      <p class="text-xs text-neutral-500 dark:text-neutral-400">2023-09-02</p>
+                                  </div>
+                                  <div class="ml-auto flex">
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-neutral-300 dark:text-neutral-600 text-xs"></span>
+                                  </div>
+                              </div>
+                              <p class=" text-neutral-700 dark:text-neutral-300">
+                                  "景点之间的分流做得很好，不再感觉拥挤，可以更好地欣赏风景。特别是新增的休闲区，提供了很好的休息场所，让游览体验更加舒适。"
+                              </p>
+                              <div class="absolute top-0 left-4 transform -translate-y-1/2 text-neutral-50 dark:text-neutral-700 select-none">
+                                  <span class="fas fa-quote-left text-6xl"></span>
+                              </div>
+                          </div>
+                          
+                          <div class="p-4 bg-neutral-50 dark:bg-neutral-700 rounded-lg relative">
+                              <div class="flex items-center mb-3">
+                                  <div class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-800 text-green-500 dark:text-green-300 flex items-center justify-center mr-3">
+                                      <span class="fas fa-user text-3xl"></span>
+                                  </div>
+                                  <div>
+                                      <h5 class="font-medium">王先生</h5>
+                                      <p class="text-xs text-neutral-500 dark:text-neutral-400">2023-09-18</p>
+                                  </div>
+                                  <div class="ml-auto flex">
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star text-amber-400 text-xs"></span>
+                                      <span class="fas fa-star-half-alt text-amber-400 text-xs"></span>
+                                  </div>
+                              </div>
+                              <p class=" text-neutral-700 dark:text-neutral-300">
+                                  "对比去年的游览体验，今年的交通组织和景点分布有了明显改善。新的导览系统很智能，能根据实时人流推荐最佳游览路线。"
+                              </p>
+                              <div class="absolute top-0 left-4 transform -translate-y-1/2 text-neutral-50 dark:text-neutral-700 select-none">
+                                  <span class="fas fa-quote-left text-6xl"></span>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          
+          <!-- 综合四象限评估 -->
+          <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+              <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                <i class="fas fa-chart-line mr-2 text-primary-600 dark:text-primary-400"></i>
+                综合四象限评估
+              </h3>
+              <div class="p-8">
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                      <!-- <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg h-72 flex items-center justify-center"> -->
+                          <!-- <div class="text-center">
+                              <span class="fas fa-chart-bubble text-6xl text-neutral-400 dark:text-neutral-500"></span>
+                              <p class="mt-4 text-neutral-500 dark:text-neutral-400">四象限评估图表</p>
+                          </div> -->
+                          <!-- <div class="text-center"> -->
+                              <div id="quadrant-chart" class="h-full w-full"></div>
+                          <!-- </div> -->
+                      <!-- </div> -->
+                      
+                      <div>
+                          <h4 class="text-lg font-medium mb-6">评估结果</h4>
+                          <div class="space-y-6">
+                              <div class="flex items-start">
+                                  <div class="flex-none bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 p-2 rounded-lg mr-4">
+                                      <span class="fas fa-users text-3xl"></span>
+                                  </div>
+                                  <div>
+                                      <h5 class="font-medium mb-2">客流分布: 4.5/5</h5>
+                                      <div class="flex">
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star-half-alt text-amber-400"></span>
+                                      </div>
+                                      <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+                                          客流分布均匀性显著提升，旺季拥堵状况明显缓解
+                                      </p>
+                                  </div>
+                              </div>
+                              
+                              <div class="flex items-start">
+                                  <div class="flex-none bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 p-2 rounded-lg mr-4">
+                                      <span class="fas fa-route text-3xl"></span>
+                                  </div>
+                                  <div>
+                                      <h5 class="font-medium mb-2">路线效率: 4.5/5</h5>
+                                      <div class="flex">
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star-half-alt text-amber-400"></span>
+                                      </div>
+                                      <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+                                          通行时间和物资运输效率显著提高，特别是在峰谷地区
+                                      </p>
+                                  </div>
+                              </div>
+                              
+                              <div class="flex items-start">
+                                  <div class="flex-none bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 p-2 rounded-lg mr-4">
+                                      <span class="fas fa-money-bill-trend-up text-3xl"></span>
+                                  </div>
+                                  <div>
+                                      <h5 class="font-medium mb-2">成本分析: 3.5/5</h5>
+                                      <div class="flex">
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star text-amber-400"></span>
+                                          <span class="fas fa-star-half-alt text-amber-400"></span>
+                                          <span class="fas fa-star text-neutral-300 dark:text-neutral-600"></span>
+                                      </div>
+                                      <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
+                                          虽有初期投资增加，但长期运营成本优化良好，回报期合理
+                                      </p>
+                                  </div>
+                              </div>
+                              
+                              <div class="flex items-center mt-4 p-4 bg-primary-50 dark:bg-primary-900/20 text-primary-800 dark:text-primary-200 rounded-lg">
+                                  <span class="fas fa-check-circle text-3xl mr-3"></span>
+                                  <div>
+                                      <h4 class="font-medium">综合评级: 4.2/5</h4>
+                                      <p class="text-sm mt-1">优化措施整体效果显著，建议持续推进并进一步完善</p>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+      <!-- 结论与建议 -->
+      <section class="mb-12 fade-in">
+
+          <h2 class="text-2xl font-display font-semibold mb-6 text-neutral-800 dark:text-neutral-100 border-b border-neutral-200 dark:border-neutral-700 pb-2">
+            <i class="fas fa-lightbulb mr-2 text-primary-600 dark:text-primary-400"></i>结论与建议
+          </h2>
+          
+          <div class="relative">
+              <!-- Decorative element -->
+              <div class="absolute -right-32 bottom-20 w-64 h-64 rounded-full bg-primary-100 dark:bg-primary-900/20 -z-10 blur-3xl"></div>
+              
+              <div class="material-card bg-white dark:bg-neutral-800 p-8" data-aos="fade-up" data-aos-delay="100">
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                      <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                          <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                            <i class="fas fa-check-circle text-primary-600 dark:text-primary-400 mr-3"></i>
+                            主要发现
+                          </h3>
+
+                          <ul class="space-y-4">
+                              <li class="flex items-start">
+                                  <span class="fas fa-arrow-right text-primary-500 mr-3 mt-0.5"></span>
+                                  <p>旅游路线优化显著改善了客流分布，减少了核心区域的拥挤现象</p>
+                              </li>
+                              <li class="flex items-start">
+                                  <span class="fas fa-arrow-right text-primary-500 mr-3 mt-0.5"></span>
+                                  <p>eVTOL空中交通系统有效提升了景区内交通效率，特别是在地形复杂区域</p>
+                              </li>
+                              <li class="flex items-start">
+                                  <span class="fas fa-arrow-right text-primary-500 mr-3 mt-0.5"></span>
+                                  <p>游客满意度提升明显，特别是在交通便利性和整体体验方面</p>
+                              </li>
+                              <li class="flex items-start">
+                                  <span class="fas fa-arrow-right text-primary-500 mr-3 mt-0.5"></span>
+                                  <p>虽然初期投资增加，但长期运营成本降低，经济效益良好</p>
+                              </li>
+                          </ul>
+                          
+                          <div class="mt-8">
+                              <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                                  <span class="fas fa-lightbulb text-primary-600 dark:text-primary-400 mr-3"></span>
+                                  未来展望
+                              </h3>
+                              <p class="mb-4">
+                                  随着智能交通技术的不断发展，景区可以进一步整合无人驾驶接驳车、智能调度系统等先进技术，打造更加智慧、高效的旅游交通网络。
+                              </p>
+                              <p>
+                                  通过大数据分析游客行为，持续优化景点布局和服务设施，提升整体游客体验。结合AR/VR技术创造沉浸式景区体验，进一步提升游客满意度与景区竞争力。
+                              </p>
+                          </div>
+                      </div>
+                      
+                      <div class="card-hover bg-white dark:bg-neutral-800 rounded-lg shadow-sm border border-neutral-200 dark:border-neutral-700 p-6">
+                          <!-- <h3 class="text-2xl font-bold mb-6 flex items-center">
+                              <span class="fas fa-emoji-objects text-3xl mr-3"></span>
+                              优化建议
+                          </h3> -->
+                          <h3 class="text-xl font-display font-semibold mb-4 text-neutral-800 dark:text-neutral-100">
+                            <i class="fas fa-lightbulb text-primary-600 dark:text-primary-400 mr-3"></i>
+                            优化建议
+                          </h3>
+                          
+                          <div class="space-y-6">
+                              <div class="bg-neutral-50 dark:bg-neutral-700 p-4 rounded-lg">
+                                  <div class="flex items-center mb-2">
+                                      <div class="p-2 bg-green-100 dark:bg-green-800 text-green-600 dark:text-green-300 rounded-full mr-3">
+                                          <span class="fas fa-plane-departure text-3xl"></span>
+                                      </div>
+                                      <h4 class="font-medium">扩大eVTOL航线覆盖</h4>
+                                  </div>
+                                  <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                                      增加起降点数量，拓展覆盖范围，进一步提升空中交通效率与游客体验。
+                                  </p>
+                              </div>
+                              
+                              <div class="bg-neutral-50 dark:bg-neutral-700 p-4 rounded-lg">
+                                  <div class="flex items-center mb-2">
+                                      <div class="p-2 bg-blue-100 dark:bg-blue-800 text-blue-600 dark:text-blue-300 rounded-full mr-3">
+                                          <span class="fas fa-calendar-event text-3xl"></span>
+                                      </div>
+                                      <h4 class="font-medium">淡季特色活动</h4>
+                                  </div>
+                                  <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                                      在淡季推出特色活动，如冰雪节、摄影展等，吸引更多游客，平衡季节性差异。
+                                  </p>
+                              </div>
+                              
+                              <div class="bg-neutral-50 dark:bg-neutral-700 p-4 rounded-lg">
+                                  <div class="flex items-center mb-2">
+                                      <div class="p-2 bg-purple-100 dark:bg-purple-800 text-purple-600 dark:text-purple-300 rounded-full mr-3">
+                                          <span class="fas fa-smartphone text-3xl"></span>
+                                      </div>
+                                      <h4 class="font-medium">数字化导览系统</h4>
+                                  </div>
+                                  <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                                      加强数字化导览系统建设，提供个性化路线推荐，提升游客自主游览体验。
+                                  </p>
+                              </div>
+                              
+                              <div class="bg-neutral-50 dark:bg-neutral-700 p-4 rounded-lg">
+                                  <div class="flex items-center mb-2">
+                                      <div class="p-2 bg-amber-100 dark:bg-amber-800 text-amber-600 dark:text-amber-300 rounded-full mr-3">
+                                        <span class="fas fa-cloud text-3xl"></span>
+                                      </div>
+                                      <h4 class="font-medium">气象监测升级</h4>
+                                  </div>
+                                  <p class="text-sm text-neutral-600 dark:text-neutral-300">
+                                      定期更新气象监测设备，完善预警机制，确保空中交通安全和游客活动安排。
+                                  </p>
+                              </div>
+                          </div>
+                          
+                          <!-- <div class="mt-8 p-5 bg-primary-50 dark:bg-primary-900/30 rounded-lg border-l-4 border-primary-500">
+                              <h4 class="font-bold text-lg mb-3 text-primary-800 dark:text-primary-300">实施优先级建议</h4>
+                              <ol class="space-y-2 text-neutral-700 dark:text-neutral-300">
+                                  <li class="flex items-center">
+                                      <span class="bg-primary-100 dark:bg-primary-800 text-primary-800 dark:text-primary-200 w-6 h-6 rounded-full flex items-center justify-center mr-3 font-medium">1</span>
+                                      <span>数字化导览系统（短期，投入小，见效快）</span>
+                                  </li>
+                                  <li class="flex items-center">
+                                      <span class="bg-primary-100 dark:bg-primary-800 text-primary-800 dark:text-primary-200 w-6 h-6 rounded-full flex items-center justify-center mr-3 font-medium">2</span>
+                                      <span>淡季特色活动（中期，平衡季节性差异）</span>
+                                  </li>
+                                  <li class="flex items-center">
+                                      <span class="bg-primary-100 dark:bg-primary-800 text-primary-800 dark:text-primary-200 w-6 h-6 rounded-full flex items-center justify-center mr-3 font-medium">3</span>
+                                      <span>气象监测升级（中期，保障安全）</span>
+                                  </li>
+                                  <li class="flex items-center">
+                                      <span class="bg-primary-100 dark:bg-primary-800 text-primary-800 dark:text-primary-200 w-6 h-6 rounded-full flex items-center justify-center mr-3 font-medium">4</span>
+                                      <span>扩大eVTOL航线（长期，投入大，战略性提升）</span>
+                                  </li>
+                              </ol>
+                          </div> -->
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-neutral-100 dark:bg-neutral-800 py-8 border-t border-neutral-200 dark:border-neutral-700">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <h3 class="text-lg font-display font-semibold text-neutral-800 dark:text-neutral-100">GAEAINCLOUD</h3>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">异构飞行器航线检测专家</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <a href="#" title="公众号：云中盖娅GaeaInCloud" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <i class="fab fa-weixin text-xl"></i>
+          </a>
+          <a href="http://www.gaeaincloud.com" target="_blank" title="官网：http://www.gaeaincloud.com" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <i class="fas fa-globe text-xl"></i>
+          </a>
+          <a href="#" title="邮箱：guanwenjing@gaeaincloud.com" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <i class="fas fa-envelope text-xl"></i>
+          </a>
+        </div>
+      </div>
+      <div class="mt-6 pt-6 border-t border-neutral-200 dark:border-neutral-700 text-center text-sm text-neutral-600 dark:text-neutral-400">
+        <p>云中盖娅版权所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 默认使用暗黑模式
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('color-theme', 'dark');
+      
+      // 暗色模式切换
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      darkModeToggle.addEventListener('click', function() {
+        document.documentElement.classList.toggle('dark');
+        const isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+        updateCharts(); // 切换模式时更新图表
+        
+        // 特别更新天气图表
+        setTimeout(() => {
+            if (window.weatherChart) {
+                weatherChart.updateOptions({
+                    xaxis: {
+                        labels: {
+                            style: {
+                                colors: isDark ? '#a1a1aa' : '#71717a'
+                            }
+                        }
+                    },
+                    yaxis: [{
+                        labels: {
+                            style: {
+                                colors: isDark ? '#a1a1aa' : '#71717a'
+                            }
+                        }
+                    }],
+                    legend: {
+                        labels: {
+                            colors: isDark ? '#a1a1aa' : '#71717a'
+                        }
+                    },
+                    grid: {
+                        borderColor: isDark ? '#27272a' : '#e4e4e7'
+                    },
+                    tooltip: {
+                        theme: isDark ? 'dark' : 'light'
+                    }
+                });
+            }
+        }, 100);
+      });
+      
+      // 更新图表函数
+      function updateCharts() {
+        // 获取当前主题
+        const isDark = document.documentElement.classList.contains('dark');
+        
+        // 所有图表共享的暗色模式配置
+        const darkModeColors = {
+          background: '#27272a',
+          foreColor: '#e5e7eb',
+          grid: {
+            borderColor: '#52525b'
+          },
+          theme: {
+            mode: 'dark'
+          }
+        };
+        
+        const lightModeColors = {
+          background: '#ffffff',
+          foreColor: '#4b5563',
+          grid: {
+            borderColor: '#e5e7eb'
+          },
+          theme: {
+            mode: 'light'
+          }
+        };
+        
+        // 更新所有图表
+        Object.keys(window).forEach(key => {
+          if (key.includes('Chart') && window[key] && typeof window[key].updateOptions === 'function') {
+            window[key].updateOptions(isDark ? darkModeColors : lightModeColors);
+          }
+        });
+      }
+      
+      // PDF导出功能
+      const downloadPdf = document.getElementById('downloadPdf');
+      downloadPdf.addEventListener('click', function() {
+        const reportContent = document.getElementById('report-content');
+        const opt = {
+          margin: [10, 10, 10, 10],
+          filename: '低空乘客流量分析报告.pdf',
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        
+        // 隐藏不需要导出的元素
+        const elementsToHide = document.querySelectorAll('.no-print');
+        elementsToHide.forEach(el => el.style.display = 'none');
+        
+        // 生成PDF
+        html2pdf().set(opt).from(reportContent).save().then(() => {
+          // 恢复隐藏的元素
+          elementsToHide.forEach(el => el.style.display = '');
+        });
+      });
+
+      // 添加淡入动画
+      const fadeElements = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      fadeElements.forEach(element => {
+        element.style.opacity = 0;
+        observer.observe(element);
+      });
+
+      // 四象限评估图表
+      const quadrantChartOptions = {
+        series: [
+          {
+            name: '评估指标',
+            data: [
+              { x: 85, y: 90, name: '客流分布' },
+              { x: 88, y: 85, name: '路线效率' },
+              { x: 70, y: 80, name: '成本效益' },
+              { x: 92, y: 75, name: '用户体验' },
+              { x: 78, y: 92, name: '安全可靠性' }
+            ]
+          }
+        ],
+        chart: {
+          type: 'scatter',
+          height: '100%',
+          zoom: {
+            enabled: false
+          },
+          toolbar: {
+            show: false
+          },
+          background: 'transparent',
+          fontFamily: 'Inter, sans-serif'
+        },
+        colors: ['#3b82f6'],
+        fill: {
+          type: 'gradient',
+          gradient: {
+            shade: 'light',
+            type: 'vertical',
+            shadeIntensity: 0.5,
+            gradientToColors: ['#a855f7'],
+            inverseColors: true,
+            opacityFrom: 0.8,
+            opacityTo: 0.6,
+            stops: [0, 100]
+          }
+        },
+        xaxis: {
+          title: {
+            text: '客观评分',
+            style: {
+              fontSize: '12px',
+              fontFamily: 'Inter, sans-serif'
+            }
+          },
+          min: 60,
+          max: 100,
+          labels: {
+            style: {
+              colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a',
+              fontSize: '12px',
+              fontFamily: 'Inter, sans-serif'
+            }
+          },
+          axisBorder: {
+            show: true,
+            color: document.documentElement.classList.contains('dark') ? '#3f3f46' : '#e4e4e7'
+          },
+          axisTicks: {
+            show: true,
+            color: document.documentElement.classList.contains('dark') ? '#3f3f46' : '#e4e4e7'
+          }
+        },
+        yaxis: {
+          title: {
+            text: '用户满意度',
+            style: {
+              fontSize: '12px',
+              fontFamily: 'Inter, sans-serif'
+            }
+          },
+          min: 60,
+          max: 100,
+          labels: {
+            style: {
+              colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a',
+              fontSize: '12px',
+              fontFamily: 'Inter, sans-serif'
+            }
+          }
+        },
+        grid: {
+          borderColor: document.documentElement.classList.contains('dark') ? '#3f3f46' : '#e4e4e7',
+          xaxis: {
+            lines: {
+              show: true
+            }
+          },
+          yaxis: {
+            lines: {
+              show: true
+            }
+          }
+        },
+        markers: {
+          size: [10, 12, 14, 16, 18],
+          strokeWidth: 2,
+          strokeColors: document.documentElement.classList.contains('dark') ? "#27272a" : "#ffffff",
+          hover: {
+            size: 20
+          }
+        },
+        tooltip: {
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+          custom: function({series, seriesIndex, dataPointIndex, w}) {
+            const data = w.globals.initialSeries[seriesIndex].data[dataPointIndex];
+            return `<div class="p-2">
+              <div class="font-bold mb-1">${data.name}</div>
+              <div class="flex items-center justify-between gap-2">
+                <span>客观评分:</span>
+                <span>${data.x}/100</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span>用户满意度:</span>
+                <span>${data.y}/100</span>
+              </div>
+            </div>`;
+          }
+        },
+        annotations: {
+          xaxis: [{
+            x: 80,
+            strokeDashArray: 5,
+            borderColor: document.documentElement.classList.contains('dark') ? '#52525b' : '#a1a1aa',
+            label: {
+              borderColor: 'transparent',
+              style: {
+                fontSize: '10px',
+                color: document.documentElement.classList.contains('dark') ? '#e4e4e7' : '#71717a',
+                background: 'transparent',
+              },
+              text: '客观评分基准线',
+              position: 'top',
+              offsetY: -15
+            }
+          }],
+          yaxis: [{
+            y: 80,
+            strokeDashArray: 5,
+            borderColor: document.documentElement.classList.contains('dark') ? '#52525b' : '#a1a1aa',
+            label: {
+              borderColor: 'transparent',
+              style: {
+                fontSize: '10px',
+                color: document.documentElement.classList.contains('dark') ? '#e4e4e7' : '#71717a',
+                background: 'transparent'
+              },
+              text: '满意度基准线',
+              position: 'left',
+              offsetX: 10
+            }
+          }]
+        }
+      };
+      
+      const quadrantChart = new ApexCharts(document.querySelector("#quadrant-chart"), quadrantChartOptions);
+      quadrantChart.render();
+      window.quadrantChart = quadrantChart; // 保存到window对象
+
+      // 天气趋势图表配置
+      const weatherChartConfig = {
+          series: [{
+              name: '平均气温(°C)',
+              data: [5, 7, 12, 18, 23, 26, 28, 27, 24, 19, 12, 6]
+          }, {
+              name: '降水量(mm)',
+              data: [35, 42, 65, 95, 120, 180, 165, 155, 110, 75, 45, 30]
+          }, {
+              name: '平均风速(m/s)', 
+              data: [4.6, 4.2, 4.0, 3.8, 3.5, 4.5, 4.8, 4.5, 4.2, 4.0, 4.4, 4.6]
+          }],
+          chart: {
+              type: 'line',
+              height: '100%',
+              toolbar: {
+                  show: false
+              },
+              background: 'transparent',
+              animations: {
+                  enabled: true,
+                  easing: 'easeinout',
+                  speed: 800,
+                  animateGradually: {
+                      enabled: true,
+                      delay: 150
+                  },
+                  dynamicAnimation: {
+                      enabled: true,
+                      speed: 350
+                  }
+              }
+          },
+          stroke: {
+              curve: 'smooth',
+              width: 3,
+              lineCap: 'round'
+          },
+          colors: ['#3b82f6', '#60a5fa', '#93c5fd'],
+          xaxis: {
+              categories: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+              labels: {
+                  style: {
+                      colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a',
+                      fontSize: '12px',
+                      fontFamily: 'Inter, sans-serif'
+                  }
+              },
+              axisBorder: {
+                  show: false
+              },
+              axisTicks: {
+                  show: false
+              }
+          },
+          yaxis: [{
+              labels: {
+                  style: {
+                      colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a',
+                      fontSize: '12px',
+                      fontFamily: 'Inter, sans-serif'
+                  }
+              }
+          }],
+          legend: {
+              position: 'top',
+              horizontalAlign: 'center',
+              labels: {
+                  colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a',
+                  fontSize: '12px',
+                  fontFamily: 'Inter, sans-serif'
+              },
+              markers: {
+                  width: 12,
+                  height: 12,
+                  radius: 6
+              }
+          },
+          grid: {
+              borderColor: document.documentElement.classList.contains('dark') ? '#27272a' : '#e4e4e7',
+              strokeDashArray: 4,
+              xaxis: {
+                  lines: {
+                      show: true
+                  }
+              },
+              yaxis: {
+                  lines: {
+                      show: true
+                  }
+              }
+          },
+          tooltip: {
+              theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+              x: {
+                  show: true
+              },
+              y: {
+                  formatter: function(value) {
+                      return value.toFixed(1)
+                  }
+              }
+          },
+          responsive: [{
+              breakpoint: 640,
+              options: {
+                  chart: {
+                      height: 300
+                  },
+                  legend: {
+                      position: 'bottom',
+                      offsetY: 0
+                  }
+              }
+          }]
+      };
+
+      let weatherChart = new ApexCharts(document.querySelector("#weather-trend-chart"), weatherChartConfig);
+      weatherChart.render();
+      window.weatherChart = weatherChart; // 保存到window对象
+
+      // 客流分布优化图表
+      const flowDistributionOptions = {
+        series: [{
+          name: '优化前',
+          data: [35, 28, 15, 12, 10]
+        }, {
+          name: '优化后',
+          data: [25, 22, 20, 15, 18]
+        }],
+        chart: {
+          type: 'bar',
+          height: '100%',
+          toolbar: {
+            show: false
+          },
+          background: 'transparent'
+        },
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            columnWidth: '55%',
+            borderRadius: 4,
+            endingShape: 'rounded'
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        colors: ['#94a3b8', '#3b82f6'],
+        xaxis: {
+          categories: ['主入口', '缆车站', '核心景点', '餐饮区', '休闲区'],
+          labels: {
+            style: {
+              colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a',
+              fontSize: '10px'
+            }
+          }
+        },
+        yaxis: {
+          title: {
+            text: '客流占比(%)',
+            style: {
+              fontSize: '12px'
+            }
+          },
+          labels: {
+            style: {
+              colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a'
+            }
+          }
+        },
+        legend: {
+          position: 'top',
+          horizontalAlign: 'right',
+          fontSize: '12px',
+          markers: {
+            radius: 12
+          },
+          itemMargin: {
+            horizontal: 10
+          },
+          labels: {
+            colors: document.documentElement.classList.contains('dark') ? '#e4e4e7' : '#27272a'
+          }
+        },
+        fill: {
+          opacity: 1
+        },
+        tooltip: {
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+          y: {
+            formatter: function(val) {
+              return val + "%";
+            }
+          }
+        },
+        grid: {
+          borderColor: document.documentElement.classList.contains('dark') ? '#27272a' : '#e4e4e7'
+        }
+      };
+      
+      const flowDistributionChart = new ApexCharts(document.querySelector("#flow-distribution-chart"), flowDistributionOptions);
+      flowDistributionChart.render();
+      window.flowDistributionChart = flowDistributionChart; // 保存到window对象
+      
+      // 路线效率图表
+      const routeEfficiencyOptions = {
+        series: [{
+          name: '优化前',
+          data: [30, 40, 35, 50, 49]
+        }, {
+          name: '优化后',
+          data: [15, 20, 25, 30, 28]
+        }],
+        chart: {
+          height: '100%',
+          type: 'line',
+          toolbar: {
+            show: false
+          },
+          background: 'transparent'
+        },
+        colors: ['#94a3b8', '#60a5fa'],
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          curve: 'smooth',
+          width: [2, 3]
+        },
+        grid: {
+          borderColor: document.documentElement.classList.contains('dark') ? '#27272a' : '#e4e4e7',
+          row: {
+            colors: ['transparent', 'transparent'],
+            opacity: 0.1
+          }
+        },
+        markers: {
+          size: 0
+        },
+        xaxis: {
+          categories: ['入口到景点A', '景点A到景点B', '景点B到景点C', '景点C到景点D', '景点D到出口'],
+          labels: {
+            style: {
+              colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a',
+              fontSize: '10px'
+            }
+          }
+        },
+        yaxis: {
+          title: {
+            text: '通行时间(分钟)',
+            style: {
+              fontSize: '12px'
+            }
+          },
+          labels: {
+            style: {
+              colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a'
+            }
+          }
+        },
+        legend: {
+          position: 'top',
+          horizontalAlign: 'right',
+          fontSize: '12px',
+          markers: {
+            radius: 12
+          },
+          labels: {
+            colors: document.documentElement.classList.contains('dark') ? '#e4e4e7' : '#27272a'
+          }
+        },
+        tooltip: {
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+        }
+      };
+      
+      const routeEfficiencyChart = new ApexCharts(document.querySelector("#route-efficiency-chart"), routeEfficiencyOptions);
+      routeEfficiencyChart.render();
+      window.routeEfficiencyChart = routeEfficiencyChart; // 保存到window对象
+      
+      // 成本收益图表
+      const costBenefitOptions = {
+        series: [{
+          name: '成本',
+          data: [15, -20, -20]
+        }, {
+          name: '收益',
+          data: [0, 0, 25]
+        }],
+        chart: {
+          type: 'bar',
+          height: '100%',
+          stacked: true,
+          toolbar: {
+            show: false
+          },
+          background: 'transparent'
+        },
+        colors: ['#f87171', '#34d399'],
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            borderRadius: 4,
+            columnWidth: '55%'
+          }
+        },
+        dataLabels: {
+          enabled: false
+        },
+        stroke: {
+          width: 1,
+          colors: ['#fff']
+        },
+        xaxis: {
+          categories: ['初期投资增加', '运营成本降低', '收入增长'],
+          labels: {
+            style: {
+              colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a',
+              fontSize: '10px'
+            }
+          }
+        },
+        yaxis: {
+          labels: {
+            formatter: function(val) {
+              return val + "%";
+            },
+            style: {
+              colors: document.documentElement.classList.contains('dark') ? '#a1a1aa' : '#71717a'
+            }
+          }
+        },
+        tooltip: {
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+          y: {
+            formatter: function(val) {
+              return Math.abs(val) + "%";
+            }
+          }
+        },
+        fill: {
+          opacity: 1
+        },
+        legend: {
+          position: 'top',
+          horizontalAlign: 'right',
+          fontSize: '12px',
+          labels: {
+            colors: document.documentElement.classList.contains('dark') ? '#e4e4e7' : '#27272a'
+          }
+        },
+        grid: {
+          borderColor: document.documentElement.classList.contains('dark') ? '#27272a' : '#e4e4e7'
+        }
+      };
+      
+      const costBenefitChart = new ApexCharts(document.querySelector("#cost-benefit-chart"), costBenefitOptions);
+      costBenefitChart.render();
+      window.costBenefitChart = costBenefitChart; // 保存到window对象
+
+      // 检查系统偏好
+      if (localStorage.getItem('color-theme') === 'dark' || 
+          (!localStorage.getItem('color-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        updateCharts(); // 初始化时应用暗色模式
+      }
+
+      // 在加载后更新图表以适应暗黑模式
+      setTimeout(() => {
+        updateCharts();
+      }, 100);
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+{
+  "scenario": "S03 海上编队护航与反潜",
+  "counts": {
+    "total": 36,
+    "platforms": 13,
+    "weapons": 20,
+    "gates": 3
+  },
+  "ids": {
+    "platforms": [
+      "blue-merchant-01",
+      "blue-merchant-02",
+      "blue-merchant-03",
+      "blue-ddg-01",
+      "blue-ddg-02",
+      "blue-ffg-01",
+      "blue-asw-uav-01",
+      "blue-asw-uav-02",
+      "blue-mpa-01",
+      "red-sub-01",
+      "red-sub-02",
+      "red-fac-01",
+      "red-fac-02"
+    ],
+    "weapons": [
+      "blue-asroc-01",
+      "blue-asroc-02",
+      "blue-asroc-03",
+      "blue-asroc-04",
+      "blue-sam-01",
+      "blue-sam-02",
+      "blue-sam-03",
+      "blue-sam-04",
+      "red-asm-01",
+      "red-asm-02",
+      "red-asm-03",
+      "red-asm-04",
+      "red-asm-05",
+      "red-asm-06",
+      "red-asm-07",
+      "red-asm-08",
+      "red-torpedo-01",
+      "red-torpedo-02",
+      "red-torpedo-03",
+      "red-torpedo-04"
+    ],
+    "gates": [
+      "gate-start",
+      "gate-mid",
+      "gate-end"
+    ]
+  },
+  "parentPaths": {
+    "blue-asroc-01": "blue-ddg-01/blue-asroc-01",
+    "blue-asroc-02": "blue-ddg-01/blue-asroc-02",
+    "blue-asroc-03": "blue-ddg-02/blue-asroc-03",
+    "blue-asroc-04": "blue-ddg-02/blue-asroc-04",
+    "blue-sam-01": "blue-ddg-01/blue-sam-01",
+    "blue-sam-02": "blue-ddg-01/blue-sam-02",
+    "blue-sam-03": "blue-ddg-02/blue-sam-03",
+    "blue-sam-04": "blue-ddg-02/blue-sam-04",
+    "red-asm-01": "red-fac-01/red-asm-01",
+    "red-asm-02": "red-fac-01/red-asm-02",
+    "red-asm-03": "red-fac-01/red-asm-03",
+    "red-asm-04": "red-fac-01/red-asm-04",
+    "red-asm-05": "red-fac-02/red-asm-05",
+    "red-asm-06": "red-fac-02/red-asm-06",
+    "red-asm-07": "red-fac-02/red-asm-07",
+    "red-asm-08": "red-fac-02/red-asm-08",
+    "red-torpedo-01": "red-sub-01/red-torpedo-01",
+    "red-torpedo-02": "red-sub-01/red-torpedo-02",
+    "red-torpedo-03": "red-sub-02/red-torpedo-03",
+    "red-torpedo-04": "red-sub-02/red-torpedo-04"
+  },
+  "autoStartUavs": [
+    "blue-asw-uav-01",
+    "blue-asw-uav-02"
+  ],
+  "sonarPlatforms": [
+    "blue-ddg-01",
+    "blue-ddg-02",
+    "blue-ffg-01",
+    "blue-asw-uav-01",
+    "blue-asw-uav-02",
+    "red-sub-01",
+    "red-sub-02"
+  ],
+  "radarPlatforms": [
+    "blue-ddg-01",
+    "blue-ddg-02",
+    "blue-ffg-01",
+    "blue-mpa-01",
+    "red-fac-01",
+    "red-fac-02"
+  ]
+}

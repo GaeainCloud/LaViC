@@ -1,0 +1,7 @@
+FROM eclipse-temurin:11-jre-jammy
+WORKDIR /app
+COPY lavic_user/target/user.jar /app/app.jar
+COPY lavic_user/src/main/resources/model.config /app/model.config
+EXPOSE 7981
+ENV JAVA_OPTS="-Xms1g -Xmx1g"
+ENTRYPOINT ["sh","-c","java ${JAVA_OPTS} -jar /app/app.jar"]

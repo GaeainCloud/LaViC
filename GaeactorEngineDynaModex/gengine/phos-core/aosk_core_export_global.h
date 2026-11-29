@@ -1,0 +1,12 @@
+﻿#ifndef AOSK_CORE_EXPORT_GLOBAL_H
+#define AOSK_CORE_EXPORT_GLOBAL_H
+
+#include <QtCore/qglobal.h>
+
+#if defined(PHOS_CORE_LIBRARY)
+#  define AOS_KERNEL_CORE_EXPORT Q_DECL_EXPORT
+#else
+#  define AOS_KERNEL_CORE_EXPORT Q_DECL_IMPORT
+#endif
+
+#endif // AOSK_CORE_EXPORT_GLOBAL_H

@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "LaViC 接口回归"
+  short_description: "统一执行接口发现、快照对比与网关回归测试"
+  default_prompt: "请使用 lavic-api-regression 项目完成接口发现、快照对比或网关回归测试，并根据配置文件决定是否登录、是否加载 mockData 以及输出结果路径。"

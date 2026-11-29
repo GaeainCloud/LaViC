@@ -1,0 +1,17 @@
+先将压缩包解压缩，注意要带着文件夹解压缩，不要直接解压缩
+
+https://www.fftw.org/install/windows.html
+
+Windows系统下，需要运行Visual Studio下的lib命令，然后用def文件生成lib文件
+
+!! 注意，生成库文件的时候，官网并没有提示只是平台的X86和X64差别，而这个差别会导致链接失败，最好加上/MACHINE:X64参数
+
+lib /MACHINE:X64 /def:libfftw3-3.def
+lib /MACHINE:X64 /def:libfftw3f-3.def
+lib /MACHINE:X64 /def:libfftw3l-3.def
+
+
+
+拷贝dll文件到运行目录
+
+
